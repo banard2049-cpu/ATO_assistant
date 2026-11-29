@@ -8,7 +8,7 @@ const script = fs.readFileSync(path.join(__dirname, '../aibp/card-translations.j
 const cards = require('../aibp/card-translations.json');
 const theatreTerms = require('../theatre/terms.js');
 
-function renderer(context) {
+function renderer(context, createElement) {
   const node = {
     addEventListener() {},
     setAttribute() {},
@@ -19,11 +19,15 @@ function renderer(context) {
   const sandbox = vm.createContext({
     URL,
     window: { addEventListener() {}, ATO_THEATRE_TERMS: theatreTerms },
-    document: { currentScript: { src: 'https://ato.test/aibp/card-translations.js' }, getElementById: () => node },
+    document: { currentScript: { src: 'https://ato.test/aibp/card-translations.js' }, getElementById: () => node, createElement },
     MutationObserver: class { observe() {} },
   });
   vm.runInContext(script.replace('  void synchronize();', `
     window.test = { bodySize, fanBodySize, layoutText, layoutCardTitle, printedInkRows, coverText, clearOfBanners, clearOfGuards, separateRows, localizeBossNames, fanTextChanged,
+      cardText, drawText, setIcon: (label, icon) => {
+        const { token, companion, color } = iconSources.get(label);
+        inlineIcons.set(token, { ...icon, companion, color });
+      },
       paintCard: card => paintTranslation(image, face, card),
     };
   `), sandbox);
@@ -114,6 +118,21 @@ test('Protected printed artwork is copied from the original after erasure', () =
   assert.deepEqual(copies.at(-1).args, [75, 11, 375, 525, 75, 53]);
 });
 
+test('God Given Law cleanup leaves the complete action glyph and no clipped letters', () => {
+  const panels = cards['ps/other/3b6e9d20/9ed0d98c.bin'];
+  const ignore = panels.find(patch => patch.text === '忽略');
+  const following = panels.find(patch => patch.text === '（「无情太阳」前）');
+  const guard = panels.find(patch => patch.kind === 'guard' && patch.preserve);
+  assert.ok(ignore && following && guard);
+  const [left, top, right, bottom] = guard.lines[0];
+  assert.equal(ignore.lines[0][2], left);
+  assert.equal(following.lines[0][0], right);
+  assert.ok(left >= 990, 'the guard must start after the printed “Ignore”');
+  assert.ok(right >= 1200, 'the guard must contain the full exclamation glyph');
+  assert.ok(bottom >= Math.max(ignore.lines[0][3], following.lines[0][3]));
+  assert.ok(top <= Math.min(ignore.lines[0][1], following.lines[0][1]));
+});
+
 test('Flavor is italic Songti and emphasis uses a bold body font', () => {
   const { layoutText } = renderer();
   const context = metricsContext();
@@ -147,6 +166,175 @@ test('Wrapped rules keep a word together when there is room on the next row', ()
   assert.deepEqual(Array.from(lines, row => row.line), ['每次造成', '危险。']);
 });
 
+test('Rule text wraps and paints at the original glyph width', () => {
+  const painted = [];
+  const context = Object.assign(metricsContext(), {
+    save() {}, restore() {}, beginPath() {}, rect() {}, clip() {}, translate() {},
+    scale() { assert.fail('card text was scaled'); },
+    fillText(text) { painted.push(text); },
+  });
+  const { layoutText, drawText } = renderer(context);
+  const strips = [
+    { left: 0, top: 0, right: 115, bottom: 24 },
+    { left: 0, top: 25, right: 115, bottom: 49 },
+  ];
+  const lines = layoutText(context, { kind: 'body', text: '先获得奖励。再结算攻击。' }, strips, 18);
+  assert.equal(lines.length, 2);
+  for (const line of lines) {
+    assert.match(line.font, / 18px /);
+    drawText(context, line);
+  }
+  assert.equal(painted.join(''), '先获得奖励。再结算攻击。');
+});
+
+test('Long Neck wraps across the rule column even though the English first line is short', () => {
+  const { layoutText } = renderer();
+  const context = metricsContext();
+  const patch = cards['ps/MIDASCORE/MIDASCORE_BP_I_004.jpg'].find(patch => patch.en.includes('when attacking from the VP'));
+  const strips = patch.slots.map(([left, top, right, bottom]) => ({
+    left: Math.round(left * .075), top: Math.round(top * .105),
+    right: Math.round(right * .075), bottom: Math.round(bottom * .105),
+  }));
+  const lines = layoutText(context, patch, strips, 25);
+  assert.equal(lines.length, 2);
+  assert.match(lines[0].line, /^创建攀爬点。若攀爬点已在场，你从攀爬点/);
+  assert.equal(Array.from(lines, row => row.line).join(''), patch.text);
+});
+
+test('Inline icons keep their numbers, follow the row font and ink, and have Chinese labels', () => {
+  const painted = [];
+  const context = Object.assign(metricsContext(), {
+    save() {}, beginPath() {}, rect() {}, clip() {}, translate() {}, scale() {}, restore() {}, fillText() {},
+    drawImage(canvas, x, y, width, height) { painted.push({ color: canvas.color, width, height }); },
+  });
+  const render = renderer(context, () => {
+    const canvas = { getContext: () => ({
+      drawImage() {}, fillRect() {
+        assert.equal(this.globalCompositeOperation, 'source-in');
+        canvas.color = this.fillStyle;
+      },
+    }) };
+    return canvas;
+  });
+  const patch = { kind: 'body', text: '每次造成 3 [危险]。' };
+  const icon = { mask: {}, left: 0, top: 0, width: 40, height: 50, inks: new Map() };
+  assert.equal(render.cardText(patch.text, true), '每次造成 3 危险。');
+  render.setIcon('危险', icon);
+  assert.equal(render.cardText(patch.text), '每次造成 3 危险。');
+  const strips = [
+    { left: 0, top: 0, right: 113, bottom: 25 },
+    { left: 0, top: 25, right: 220, bottom: 50 },
+  ];
+  const [first, second] = render.layoutText(context, patch, strips, 20);
+  assert.equal(first.line, '每次造成');
+  assert.match(second.runs[0].text, /^3\s*$/);
+  assert.ok(second.runs[1].icon);
+  render.drawText(context, second);
+  const [pale] = render.layoutText(context, { kind: 'body', text: '[危险] +2' },
+    [{ left: 0, top: 0, right: 240, bottom: 48, dark: true }], 40);
+  render.drawText(context, pale);
+  assert.equal(painted[0].color, '#242421');
+  assert.equal(painted[1].color, '#fff7e6');
+  assert.equal(painted[0].height, 19 * 1.12);
+  assert.equal(painted[1].height, 39 * 1.12);
+  assert.ok(Math.abs(painted[1].width / painted[1].height - painted[0].width / painted[0].height) < 1e-10);
+
+  const skill = { kind: 'body', text: '进行检定。/[+意志]' };
+  assert.equal(render.cardText(skill.text, true), '进行检定。/意志');
+  render.setIcon('+意志', icon);
+  const [, skillLine] = render.layoutText(context, skill, strips, 20);
+  const skillIcon = skillLine.runs.findIndex(run => run.icon);
+  assert.ok(skillIcon >= 0);
+  assert.equal(skillLine.runs[skillIcon + 1].text, '意志');
+  assert.equal(render.cardText(skill.text), '进行检定。/意志');
+});
+
+test('Priority Target uses matching red for the four characters and icon, including C5', () => {
+  const painted = [];
+  const context = Object.assign(metricsContext(), {
+    save() {}, beginPath() {}, rect() {}, clip() {}, translate() {}, scale() {}, restore() {},
+    fillText(text) { painted.push([text, this.fillStyle]); },
+    drawImage(canvas) { painted.push(['icon', canvas.color]); },
+  });
+  const render = renderer(context, () => {
+    const canvas = { getContext: () => ({
+      drawImage() {}, fillRect() { canvas.color = this.fillStyle; },
+    }) };
+    return canvas;
+  });
+  const findPatch = source => cards[source].find(patch => patch.text.includes('首要目标'));
+  const c4Fixed = findPatch('ps/DAHAKA/DAHAKA_AI_I_001.jpg');
+  const c4Icon = findPatch('ps/DAHAKA/DAHAKA_AI_I_003.jpg');
+  const c5Icon = findPatch('ps/TITAN_X/TITAN_X_AI_III_005.jpg');
+  const reward = findPatch('ps/MIDASCORE/MIDASCORE_BP_I_001.jpg');
+  const strips = [{ left: 0, top: 0, right: 300, bottom: 25, dark: true }];
+  const paint = patch => {
+    const [line] = render.layoutText(context, patch, strips, 20);
+    render.drawText(context, line);
+    return painted.splice(0);
+  };
+  const red = '#a42e36';
+  const light = '#fff7e6';
+  const priorityText = [['视野内的', light], ['首要目标', red], ['。', light]];
+  assert.equal(c4Fixed.text, c4Icon.text);
+  assert.deepEqual(paint(c4Fixed), priorityText);
+  assert.deepEqual(paint(c4Icon), priorityText);
+  assert.equal(render.cardText(c4Icon.text), '视野内的首要目标。');
+  const tokenName = [['首要目标', red], ['指示物', light], ['。', light]];
+  assert.deepEqual(paint(reward), [['获得', light], ...tokenName]);
+  assert.equal(render.cardText(reward.text), '获得首要目标指示物。');
+
+  const icon = { mask: {}, left: 0, top: 0, width: 50, height: 50 };
+  render.setIcon('+首要目标', { ...icon, inks: new Map() });
+  render.setIcon('首要目标指示物', { ...icon, inks: new Map() });
+  assert.deepEqual(paint(c4Fixed), [priorityText[0], ['icon', red], ...priorityText.slice(1)]);
+  assert.deepEqual(paint(c5Icon), [['icon', red], ['首要目标', red], ['。', light]]);
+  assert.deepEqual(paint(reward), [['获得', light], ['icon', red], ...tokenName]);
+});
+
+test('Bonus Attack is measured and painted in bold as part of regular rules text', () => {
+  const painted = [];
+  const context = metricsContext();
+  const measureText = context.measureText.bind(context);
+  Object.assign(context, {
+    save() {}, beginPath() {}, rect() {}, clip() {}, translate() {}, scale() {}, restore() {},
+    fillText(text) { painted.push([text, this.font.split(' ')[0]]); },
+    measureText(text) {
+      const metrics = measureText(text);
+      if (this.font.startsWith('700 ')) metrics.width += 8;
+      return metrics;
+    },
+  });
+  const render = renderer(context);
+  const patch = cards['ps/MIDASCORE/MIDASCORE_BP_I_001.jpg'].find(({ text }) => text.includes('额外攻击'));
+  const [line] = render.layoutText(context, patch, [{ left: 0, top: 0, right: 300, bottom: 25 }], 20);
+  assert.equal(line.runs.at(-1).x, 228);
+  render.drawText(context, line);
+  assert.deepEqual(painted, [['你可以执行一次', '400'], ['额外攻击', '700'], ['！', '400']]);
+  assert.equal(render.cardText(patch.text), '你可以执行一次额外攻击！');
+
+  const wrapped = render.layoutText(context, patch, [
+    { left: 0, top: 0, right: 242, bottom: 25 },
+    { left: 0, top: 25, right: 242, bottom: 50 },
+  ], 20);
+  assert.equal(wrapped.length, 2);
+  assert.equal(wrapped[1].runs[0].text, '额外攻击');
+});
+
+test('Afterthought uses the corrected card title and a full-size strip for Least Pain', () => {
+  const patches = cards['ps/TITAN_X/TITAN_X_SIGNATURE_X_001.jpg'];
+  assert.equal(patches.find(patch => patch.kind === 'card-title').text, '闪念瞬击');
+  const least = patches.find(patch => patch.en === 'Target: Least Pain.');
+  const nearest = patches.find(patch => patch.en === 'Target: Closest Titan in sight.');
+  const [left, top, right, bottom] = least.slots[0];
+  const [inkLeft, , , inkBottom] = least.lines[0];
+  assert.equal(least.ink, 'light');
+  assert.equal(left, inkLeft);
+  assert.ok(right >= nearest.lines[0][2]);
+  assert.ok(bottom > inkBottom && bottom < nearest.lines[0][1]);
+  assert.ok(bottom - top >= 350);
+});
+
 test('Fan labels in narrow slots shrink proportionally without stretching glyphs', () => {
   const { layoutText } = renderer();
   const strips = [{ left: 5, top: 0, right: 56, bottom: 20 }];
@@ -156,7 +344,6 @@ test('Fan labels in narrow slots shrink proportionally without stretching glyphs
   assert.equal(label.line, '不可避免击退');
   assert.match(label.font, / 8px /);
   assert.match(shortLabel.font, / 19px /);
-  assert.equal(label.scale, 1);
   const context = metricsContext();
   context.measureText = () => ({ width: 18, actualBoundingBoxAscent: 0, actualBoundingBoxDescent: 0 });
   assert.match(layoutText(context, { ...patch, text: '玩弄' }, strips, 20)[0].font, / 19px /);
@@ -179,7 +366,6 @@ test('Fan body rules share the printed card size across short and long lines', (
   for (const { patch, strips, sourceRows } of sources) {
     const [line] = layoutText(context, patch, strips, fittedSize, sourceRows);
     assert.match(line.font, / 19px /);
-    assert.equal(line.scale, 1);
   }
 });
 
@@ -475,6 +661,39 @@ test('Calibrated cleanup removes tinted letters without tinting their background
   }
 });
 
+test('Ribbon cleanup preserves the original texture below an oversized OCR box', () => {
+  const { coverText } = renderer();
+  const width = 120, height = 60;
+  const rect = { left: 8, top: 13, right: 112, bottom: 49 };
+  const data = new Uint8ClampedArray(width * height * 4);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const grain = (x + y * 3) % 9;
+      const background = y >= 15 && y < 44 && x >= 4 && x < 116
+        ? [172 + grain, 153 + grain, 102 + grain, 255]
+        : [234 + grain, 222 + grain, 200 + grain, 255];
+      const letter = x >= 32 && x < 49 && y >= 19 && y <= 39;
+      const border = (y === 14 || y === 44) && x >= 4 && x < 116;
+      data.set(letter ? [254, 246, 216, 255] : border ? [210, 192, 153, 255] : background, (y * width + x) * 4);
+    }
+  }
+  let cleaned;
+  const context = {
+    createImageData: (width, height) => ({ width, data: new Uint8ClampedArray(width * height * 4) }),
+    putImageData: image => { cleaned = image; },
+  };
+  assert.equal(coverText(context, { width, height, data }, rect, 'light', true), true);
+  const sample = (x, y) => ((y - rect.top) * cleaned.width + x - rect.left) * 4;
+  for (const y of [13, 14, 44, 45, 46, 47, 48]) {
+    const start = (y * width + rect.left) * 4;
+    assert.deepEqual(cleaned.data.slice(sample(rect.left, y), sample(rect.left, y) + cleaned.width * 4),
+      data.slice(start, start + cleaned.width * 4));
+  }
+  assert.ok(cleaned.data[sample(40, 29) + 2] <= 110);
+  const restoredTexture = new Set(Array.from({ length: 16 }, (_, i) => cleaned.data[sample(40, 20 + i) + 2]));
+  assert.ok(restoredTexture.size > 2);
+});
+
 test('Paper replacement clears pale halos without copying the tint of a nearby label', () => {
   const { coverText } = renderer();
   const width = 32, height = 24;
@@ -509,8 +728,9 @@ test('The reported Midas cards wrap at rule boundaries below their printed ribbo
   const [hit, survival] = golden.filter(patch => patch.text.startsWith('若'));
   assert.ok(hit.lines[0][0] < 970);
   assert.equal(survival.erase.length, 1);
-  assert.match(hit.text, /9 危险及迈达斯 5。$/);
-  assert.match(survival.text, /^若你存活/);
+  assert.equal(survival.slots.length, 2);
+  assert.match(hit.text, /9 \[危险\]及迈达斯 5。$/);
+  assert.equal(survival.text, '若存活，获得「黄金渴求诅咒」（Goldthirst Curse）苦痛。');
 
   for (const code of ['I_003', 'II_002', 'III_003']) {
     const card = cards[`ps/MIDASCORE/MIDASCORE_AI_${code}.jpg`];
@@ -519,7 +739,7 @@ test('The reported Midas cards wrap at rule boundaries below their printed ribbo
     assert.ok(conditions[0].lines[0][2] < 4750 && conditions[1].lines[0][0] > 5350);
     const rules = card.filter(patch => patch.slots && patch.ink !== 'light');
     assert.ok(rules.flatMap(patch => patch.lines).every(([, top]) => top >= 7300));
-    assert.match(rules[1].text, /^每次命中造成 [34] 危险。$/);
+    assert.match(rules[1].text, /^每次命中造成 [34] \[危险\]。$/);
   }
 
   for (const code of ['I_004', 'II_006']) {
@@ -527,28 +747,48 @@ test('The reported Midas cards wrap at rule boundaries below their printed ribbo
     const target = card.find(patch => patch.ink === 'red');
     assert.ok(target.lines[0][0] > 2840);
     const rules = card.filter(patch => patch.slots && !patch.ink);
-    assert.match(rules[0].text, /4 危险。$/);
+    assert.match(rules[0].text, /4 \[危险\]。$/);
     assert.equal(rules[1].text, '若命中至少两次，你被贯穿。');
   }
 });
 
-test('Card 192 uses compact numbering so its reward line is not horizontally squeezed', () => {
-  const reward = cards['ps/DEMIDJINN/DEMIDJINN_BP_III_001.jpg']
-    .filter(patch => patch.en?.includes('[theatre icon]'))
-    .map(patch => patch.text);
-  assert.equal(reward.at(-1), '第192张），');
+test('Secret-deck rewards wrap as one block with equipment and adversary icons', () => {
+  const patches = cards['ps/DEMIDJINN/DEMIDJINN_BP_III_001.jpg'];
+  const rewards = patches.filter(patch => patch.en?.includes('[Adversary icon]'));
+  assert.equal(rewards.length, 1);
+  const [reward] = rewards;
+  assert.equal(reward.text, '获得「愿望之刃」（Wishblade）[装备]卡（秘密卡组 11，第 192 张）[宿敌]。');
+  assert.ok(reward.slots.every(([left, , right]) => left < 1000 && right > 9000));
+  assert.equal(reward.eraseSymbols.length, 2);
+  assert.ok(!patches.some(patch => patch.moveTo || patch.icons?.some(icon => icon?.label === '剧场')));
+  const { layoutText } = renderer();
+  const strips = [{ left: 0, top: 0, right: 475, bottom: 24 }, { left: 0, top: 24, right: 475, bottom: 48 }];
+  const lines = layoutText(metricsContext(), reward, strips, 20);
+  assert.match(lines.at(-1).line, /^（秘密卡组 .*）宿敌。$/);
+});
+
+test('Judge pairs redraw both pictograms before their labels in one text run', () => {
+  for (const [file, text] of [
+    ['ps/MIDASCORE/MIDASCORE_AI_III_005.jpg', '[+勇气]／[+意志]。'],
+    ['ps/THE_BABELIAN_LUNACY/THE_BABELIAN_LUNACY_AI_I_002.jpg', '[+勇气]／[+智慧]。'],
+  ]) {
+    const patch = cards[file].find(patch => patch.text === text);
+    assert.ok(patch, file);
+    assert.equal(patch.slots.length, 1);
+    assert.equal(patch.eraseSymbols.length, 2);
+  }
 });
 
 test('Condition card effects keep the weight printed on the original card', () => {
   const inkblot = cards['ps/DRAGON_OF_PHOBOS/DRAGON_OF_PHOBOS_AI_III_001.jpg'];
-  assert.equal(inkblot.find(patch => patch.text === '获得「恐怖」状态卡。')?.bold, true);
+  assert.equal(inkblot.find(patch => patch.text === '获得「恐怖」（Terror）状态卡。')?.bold, true);
 
   const attack = cards['ps/DRAGON_OF_PHOBOS/DRAGON_OF_PHOBOS_AI_I_002.jpg'];
-  const regular = attack.find(patch => patch.text?.startsWith('获得「恐怖」状态卡。每次命中'));
+  const regular = attack.find(patch => patch.text?.startsWith('获得「恐怖」（Terror）状态卡。每次命中'));
   assert.ok(regular && !regular.bold);
 
   const midas = cards['ps/MIDASCORE/MIDASCORE_AI_II_001.jpg'];
-  assert.equal(midas.find(patch => patch.text === '获得「强欲」状态卡')?.bold, true);
+  assert.equal(midas.find(patch => patch.text === '获得「强欲」（Covetous）状态卡')?.bold, true);
 });
 
 test('The two Overstep cards replace the printed Chinese title above the English title', () => {
