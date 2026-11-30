@@ -1142,6 +1142,7 @@ button.gear-group-name:hover {
 <script src="gear-inventory.js?v=20261117-future-gear"></script>
 <script src="ascension-core.js?v=20261118-core-cost1"></script>
 <script src="arsenal-loadout.js?v=20261118-save-all-loadouts1"></script>
+<script src="loadout-image.js?v=1"></script>
 <script>
 const TECH_DICTIONARY_URL = 'tech_card_dictionary.min.json';
 const fetch = window.ATO_CAMPAIGN_NOTES.createFetch(window.fetch.bind(window), {
@@ -2503,10 +2504,37 @@ function arsenalLoadoutCards(equipment, index, sideId, disabled, empty, sideName
   </div>`;
 }
 
+function hasSavedArsenalLoadout(slot) {
+  return Boolean(slot?.titanId || slot?.equipment.length || slot?.sides?.some(side => side.equipment.length));
+}
+
+function savedArsenalLoadoutImage(record, index) {
+  const slot = window.ATO_ARSENAL_LOADOUT.normalize(record?.arsenalLoadouts).slots[index];
+  if (!hasSavedArsenalLoadout(slot)) return null;
+  const inventory = window.ATO_GEAR_INVENTORY;
+  const titan = Array.isArray(record.titans) ? record.titans.find(titan => String(titan.id) === slot.titanId) : null;
+  const group = (name, equipment) => ({
+    name,
+    cards: equipment.map(id => {
+      const base = inventory.baseGearId(id);
+      return { id, name: getGearName(base), src: gearImageSrc(base) };
+    }),
+  });
+  return {
+    title: `${index + 1} 号泰坦配装`,
+    titan: titan?.name || (slot.titanId === 'legacy-titan' ? '泰坦' : slot.titanId ? '泰坦已不在记录表' : '未选择泰坦'),
+    groups: [
+      group('主要装备', slot.equipment),
+      ...(slot.sides || []).map(side => group(side.name || '针对配装', side.equipment)),
+    ],
+  };
+}
+
 function renderArsenalLoadout(editor, gearNames, disabled, optionHtml) {
   const model = window.ATO_ARSENAL_LOADOUT;
   const { slots, presets } = editor.draft;
   const visibleSlots = editor.visibleSlots ?? slots.map((_, index) => index);
+  const savedSlots = model.normalize(gearRecordState?.arsenalLoadouts).slots;
   const roster = Array.isArray(gearRecordState?.titans) ? gearRecordState.titans.filter(titan => titan?.id && Number(titan.count ?? 1) > 0)
     : Number(gearRecordState?.titan) > 0 ? [{ id: 'legacy-titan', name: '泰坦', count: Number(gearRecordState.titan) }] : [];
   const dirty = JSON.stringify(editor.draft) !== JSON.stringify(editor.baseline);
@@ -2520,6 +2548,7 @@ function renderArsenalLoadout(editor, gearNames, disabled, optionHtml) {
     const selected = available.find(preset => preset.id === fields.id);
     const ownsPreset = selected?.owner === index;
     const changed = JSON.stringify(player) !== JSON.stringify(editor.baseline.slots[index]);
+    const canExport = !disabled && hasSavedArsenalLoadout(savedSlots[index]);
     const sides = player.sides || [];
     const atSideLimit = sides.length >= ARSENAL_SIDE_LIMIT;
     // 主装备栏按自己的卡片数占宽（不设 4 张上限，否则多出来的卡会被挤到下一行）。
@@ -2537,6 +2566,7 @@ function renderArsenalLoadout(editor, gearNames, disabled, optionHtml) {
               <button type="button" class="tool-btn" data-loadout-store-preset ${disable}>${ownsPreset ? '更新方案' : '存为方案'}</button>
               ${ownsPreset ? `<button type="button" class="tool-btn" data-loadout-delete-preset ${disable}>删除方案</button>` : ''}
               <button type="button" class="tool-btn" data-loadout-save ${disabled || !changed ? 'disabled' : ''}>保存配装</button>
+              <button type="button" class="tool-btn" data-loadout-export ${canExport ? '' : 'disabled'}>导出已保存配装 PNG</button>
               ${changed ? `<button type="button" class="tool-btn" data-loadout-reset ${disable}>恢复已保存配装</button>` : ''}
             </div>
         <div class="arsenal-loadout-fields arsenal-loadout-side-actions">
@@ -2735,6 +2765,16 @@ function bindArsenalLoadout(editor, gearNames) {
     });
     bind('delete-preset', 'click', () => void saveArsenalLoadout(editor, gearNames, index, { id: fields.id }));
     bind('save', 'click', () => void saveArsenalLoadout(editor, gearNames, index));
+    bind('export', 'click', async event => {
+      if (gearMutationInFlight || gearRecordError || campaignSession.changed) return;
+      const image = savedArsenalLoadoutImage(gearRecordState, index);
+      if (!image) return;
+      const button = event.currentTarget;
+      button.disabled = true;
+      try { await window.ATO_LOADOUT_IMAGE.download(image); }
+      catch (error) { window.alert(error.message || '导出配装失败。'); }
+      finally { button.disabled = false; }
+    });
     bind('reset', 'click', () => edit(() => {
       const latest = model.normalize(gearRecordState.arsenalLoadouts);
       editor.baseline.slots[index] = latest.slots[index];
@@ -5634,7 +5674,7 @@ loadDictionaryData().then(async (appData) => {
 </script>
   <script src="../assets/ato-terms.js?v=20261110-loop-terms"></script>
   <script src="../assets/english-terms.js?v=20261011-english4"></script>
-  <script src="../assets/english-ui.js?v=20261118-ascend-core1"></script>
+  <script src="../assets/english-ui.js?v=20261130-loadout-png"></script>
   <script src="../assets/english-language.js?v=20261011-english4"></script>
   <script src="../assets/term-language.js?v=20261114-picker-label1"></script>
 </body>

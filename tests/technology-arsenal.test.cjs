@@ -515,7 +515,7 @@ test('category and cycle filters combine with Chinese, English and ID searches',
 test('the arsenal opens a draft from the active profile and renders retained gear and available stock', () => {
   const c = catalogContext();
   context(['arsenalItemIsAvailable', 'arsenalEntryOptions', 'arsenalMessageHtml', 'arsenalThumbnailHtml', 'arsenalGearNames', 'arsenalLoadoutDraft', 'arsenalLoadoutCards',
-    'renderArsenalLoadout', 'arsenalItemHtml', 'bindArsenalLoadout', 'renderArsenalPage'], c);
+    'hasSavedArsenalLoadout', 'savedArsenalLoadoutImage', 'renderArsenalLoadout', 'arsenalItemHtml', 'bindArsenalLoadout', 'renderArsenalPage'], c);
   c.window.ATO_ARSENAL_LOADOUT = loadout;
   const control = { addEventListener: noop };
   const panel = { querySelectorAll: () => [], querySelector: () => control };
@@ -552,6 +552,7 @@ test('the arsenal opens a draft from the active profile and renders retained gea
   assert.equal((html.match(/data-loadout-titan=/g) || []).length, 4);
   assert.match(html, /<option value="dream"\s+selected>梦行者/);
   assert.match(html, /data-loadout-save\s+disabled/);
+  assert.equal([...html.matchAll(/data-loadout-export[^>]*>/g)].filter(match => match[0].includes('disabled')).length, 3);
   assert.match(html, /data-loadout-remove="AJ0163"/);
   assert.match(html, /aria-label="手数 1" title="手数 1"><svg viewBox="10 34 78 78"[^>]*><image href="cards\/AJ0163.jpg"[^]*?<\/svg><b>×1<\/b>/);
   assert.doesNotMatch(html, /arsenal-loadout-card-name/);
@@ -743,4 +744,29 @@ test('gear production list shows the current cycle, later cycles and persistent 
 
   // 筛选开关必须说明它包含后续循环，否则玩家会以为后面的循环被藏了。
   assert.match(source, /只显示本循环及以后装备/);
+});
+
+test('PNG uses saved main and side gear, including ascended IDs, regardless of draft edits', () => {
+  const c = catalogContext();
+  context(['hasSavedArsenalLoadout', 'savedArsenalLoadoutImage'], c);
+  c.window.ATO_ARSENAL_LOADOUT = loadout;
+  c.gearImageSrc = id => id === 'AJ0160' ? 'cards/AJ0160.jpg' : '';
+  const record = {
+    titans: [{ id: 'dream', name: '梦行者' }],
+    arsenalLoadouts: { slots: [{ titanId: 'dream', equipment: ['AJ0160@c2'], sides: [
+      { id: 'side', name: '备用', equipment: ['AJ0257'] },
+    ] }] },
+  };
+  const original = clone(record);
+  const draft = loadout.normalize(record.arsenalLoadouts);
+  draft.slots[0].equipment = ['AJ0163'];
+  const exported = clone(c.savedArsenalLoadoutImage(record, 0));
+  assert.equal(exported.title, '1 号泰坦配装');
+  assert.equal(exported.titan, '梦行者');
+  assert.deepEqual(exported.groups.map(group => [group.name, group.cards.map(({ id, src }) => [id, src])]), [
+    ['主要装备', [['AJ0160@c2', 'cards/AJ0160.jpg']]],
+    ['备用', [['AJ0257', '']]],
+  ]);
+  assert.equal(c.savedArsenalLoadoutImage(record, 1), null);
+  assert.deepEqual(record, original);
 });
