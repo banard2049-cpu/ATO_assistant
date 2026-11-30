@@ -1194,6 +1194,12 @@
       cursor: pointer;
     }
     .exploration-effect-controls button:disabled { opacity: .55; cursor: default; }
+    .exploration-story-link {
+      display: inline-block;
+      padding: 3px 7px;
+      border: 1px solid currentColor;
+      border-radius: 4px;
+    }
     .exploration-option-tools, .exploration-delay-tools { margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--line); }
     .exploration-effect-controls input[type="number"] { max-width: 70px; padding: 3px; font: inherit; }
     .exploration-delay-tools details { flex-basis: 100%; }
@@ -11230,6 +11236,28 @@
       return box;
     }
 
+    const EXPLORATION_STORY_LINKS = {
+      "c1:6437": { effect: "conditional:maze-pilgrim", trigger: /\b0014\b/, key: "c1-3-19" },
+      "c2:13634": { effect: "manual-group:0-1-2-3-4", trigger: /Rude Awakening/i, key: "c2-10-7", label: "检定失败时打开对应剧情" },
+      "c3:13541": { effect: "conditional:tomorrows-edge-map", trigger: /Tomorrow.s Edge/i, key: "c3-10-6" },
+      "c4:9334": { effect: "conditional:curselenders", trigger: /Shortages/i, key: "c4-10-7" },
+      "c5:10314": { effect: "conditional:drown-in-fear", trigger: /Fractures/i, key: "c5-supplement-裂痕-fractures" },
+    };
+
+    function explorationStoryLink(card, item, effectState) {
+      const reference = EXPLORATION_STORY_LINKS[card.key];
+      if (!reference || item.id !== reference.effect || !item.remainder || !currentCycleConfig().storyBook
+        || item.receiptMismatch || effectState.manual[item.id] || effectState.skipped[item.id]
+        || effectState.choices.saveManual?.[item.id] || item.conditionState !== true
+        || (reference.trigger && !reference.trigger.test(item.remainder))
+        || (explorationHasRecordOperation(item) && !effectState.applied[item.id])) return null;
+      const link = document.createElement("a");
+      link.className = "exploration-story-link";
+      link.href = getStoryHref({ key: reference.key });
+      link.textContent = reference.label || "打开对应剧情";
+      return link;
+    }
+
     function createExplorationEffectList(entry, card, context) {
       const items = explorationEffectDescriptors(entry, card, context);
       if (!items.length) return null;
@@ -11346,6 +11374,8 @@
         else if (item.blocked && !item.effects.length) status.textContent = "本堆禁止该项收益";
         else status.textContent = item.requiresResource && !getExplorationSettlement(entry) ? "选择资源时一并结算" : item.conditionState === null ? "条件需确认" : "待处理";
         controls.appendChild(status);
+        const storyLink = explorationStoryLink(card, item, effectState);
+        if (storyLink) controls.appendChild(storyLink);
         if (!automaticItem(item) && typeof createStructureSaveTools === "function") {
           const saveTools = createStructureSaveTools(entry, item);
           if (saveTools) row.appendChild(saveTools);
@@ -12311,6 +12341,7 @@
       if (options.battle) params.set("battle", options.battle);
       if (options.encounter) params.set("encounter", options.encounter);
       if (options.entry) params.set("entry", options.entry);
+      if (options.key) params.set("key", options.key);
       return `./story/index.html?${params.toString()}`;
     }
 
