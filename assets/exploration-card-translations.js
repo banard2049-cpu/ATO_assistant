@@ -23,7 +23,9 @@
   const mapMarkerDir = "./map/images/ui-kit-v1/icons/markers/";
   const heroIconDir = "./hero/assets/";
   const factionIconDir = "./record/assets/ally/";
+  const resourceIconDir = "./record/assets/resource-icons/";
   const factionIconVersion = ".png?v=apk-33a166d7c1bd-ally-black-fit1";
+  const sludgeIcon = ["./assets/exploration-cards/c5/10313.png", "dark", [154, 229, 57, 35]];
   const otherIcons = {
     "进展指示物": [mapMarkerDir + "progress.png"],
     "灾祸指示物": [mapMarkerDir + "doom.png"],
@@ -38,9 +40,16 @@
     "怒气": [heroIconDir + "tri_rage.png", "light"],
     "迷宫徒派系标记": [factionIconDir + "LABYRINTHIANS" + factionIconVersion, "dark"],
     "太阳后裔标记": [factionIconDir + "SUNHEIRS" + factionIconVersion, "dark"],
-    "云贼地图板块": [factionIconDir + "CLOUDTHIEVES" + factionIconVersion, "dark"],
+    "云贼": [factionIconDir + "CLOUDTHIEVES" + factionIconVersion, "dark"],
+    "神浆指示物": sludgeIcon,
+    "封锁指示物": sludgeIcon,
   };
   const iconsByCycle = new Map();
+  const heroStatSymbols = [
+    /(?:阿尔戈)?英雄命运(?:\s*[（(]Ψ[）)])?/u,
+    /危险(?:\s*[（(]Λ[）)])?/u,
+    /怒气(?:\s*[（(]Ω[）)])?/u,
+  ];
   const diplomacyBadges = new Map([
     ["结盟", "Allied"],
     ["友善", "Friendly"],
@@ -54,11 +63,11 @@
   ]);
   const disposalRule = /^(?:改为\s*)?(?:永久移出(?:卡|牌)组|移出(?:卡|牌)组[，,]?\s*直到下一(?:次|场)定时战斗|洗回破坏卡组)[。.]?$/;
   const panelId = "exploration-card-translation";
+  const previewId = "exploration-card-preview";
   const gap = 10;
   let panel, closeButton, heading, subtitle, content, observer;
   let anchor = null;
   let renderActive;
-  let mode = "";
   let leaveTimer;
 
   function element(tag, className, text) {
@@ -77,37 +86,65 @@
     // The settlement catalog and record sheet use the same resource IDs.
     const resources = root.ATO_EXPLORATION_CARD_RESOURCES?.cycles?.[cycle]?.resources || {};
     for (const [key, entry] of Object.entries(resources)) {
-      icons[entry.zh] = ["./record/assets/resource-icons/" + key + ".png?v=20261018-apk117-black-white-fit3", "dark"];
+      icons[entry.zh] = [resourceIconDir + key + ".png?v=20261018-apk117-black-white-fit3", "dark"];
     }
     const terms = Object.keys(icons).sort((a, b) => b.length - a.length)
-      .map(term => term.replace(/[.*+?^$()|[\]{}\\]/g, "\\$&"));
-    const lookup = { icons, pattern: new RegExp(terms.join("|"), "g") };
+      .map(term => {
+        const escaped = term.replace(/[.*+?^$()|[\]{}\\]/g, "\\$&");
+        if (term === "云贼") return escaped + "(?=地图板块)";
+        return icons[term][0].startsWith(resourceIconDir) ? escaped + "(?:资源)?" : escaped;
+      });
+    const lookup = {
+      icons,
+      pattern: new RegExp([...heroStatSymbols.map(pattern => pattern.source), ...terms].join("|"), "g"),
+    };
     iconsByCycle.set(cycle, lookup);
     return lookup;
   }
 
-  function setIconText(node, text, lookup) {
-    text = lookup.bossNames?.(text) ?? text;
+  function iconParts(text, lookup) {
+    const parts = [];
     let end = 0;
     for (const match of text.matchAll(lookup.pattern)) {
-      const name = match[0];
-      const [src, tone] = lookup.icons[name];
+      const input = match[0];
+      const base = input.replace(/\s*[（(][ΨΛΩ][）)]$/, "");
+      const name = lookup.icons[base] ? base : base.replace(/资源$/, "");
+      const [src, tone, crop] = lookup.icons[name];
+      parts.push(text.slice(end, match.index), { input, src, tone, crop, name });
+      end = match.index + input.length;
+    }
+    parts.push(text.slice(end));
+    return parts;
+  }
+
+  function setIconText(node, text, lookup) {
+    for (const part of iconParts(lookup.bossNames?.(text) ?? text, lookup)) {
+      if (typeof part === "string") {
+        node.append(part);
+        continue;
+      }
+      const { src, tone, crop, name } = part;
       const label = element("span", "exploration-translation-icon-label");
       const img = element("img", "exploration-translation-icon");
-      img.alt = "";
+      img.alt = name;
       if (tone) img.classList.add("is-" + tone);
       img.addEventListener("load", () => img.classList.add("is-loaded"), { once: true });
       img.addEventListener("error", () => {
         const visible = img.isConnected;
-        img.remove();
+        img.replaceWith(name);
         if (visible) position();
       }, { once: true });
-      img.src = src;
-      label.append(img, name);
-      node.append(text.slice(end, match.index), label);
-      end = match.index + name.length;
+      label.append(img);
+      node.append(label);
+      if (crop) {
+        const loading = root.ATOExplorationCardOverlay?.loadIcon(src, tone, crop);
+        if (loading) loading.then(icon => {
+          if (icon) img.src = icon.tile.toDataURL();
+          else img.replaceWith(name);
+        });
+        else img.replaceWith(name);
+      } else img.src = src;
     }
-    node.append(text.slice(end));
   }
 
   function ensurePanel() {
@@ -153,6 +190,9 @@
     });
     languageObserver.observe(document.documentElement, {
       attributes: true, attributeOldValue: true, attributeFilter: ["data-ato-language"],
+    });
+    root.addEventListener("exploration-card-language-change", () => {
+      if (!root.ATOExplorationCardOverlay.useChinese()) close();
     });
     document.addEventListener("toggle", (event) => {
       if (anchor && event.target.tagName === "DETAILS" && !event.target.open && event.target.contains(anchor)) close();
@@ -292,21 +332,24 @@
     return list;
   }
 
-  function render(card, lookup, thresholdMet) {
-    const language = root.ATO_LANGUAGE?.get() || document.documentElement.dataset.atoLanguage;
-    const bossNames = root.ATO_THEATRE_TERMS?.bossNameTranslator?.(language);
-    lookup = { ...lookup, bossNames };
-    heading.textContent = bossNames?.(card.zh) ?? card.zh;
-    subtitle.textContent = card.code ? card.en + " · " + card.code : card.en;
+  function currentLanguage() {
+    return root.ATO_LANGUAGE?.get() || document.documentElement.dataset.atoLanguage;
+  }
+
+  function lookupWithNames(lookup) {
+    return { ...lookup, bossNames: root.ATO_THEATRE_TERMS?.bossNameTranslator?.(currentLanguage()) };
+  }
+
+  function renderTranslation(target, card, lookup, thresholdMet) {
     // Older transcriptions can include the printed footer among the rule rows.
     let footerStart = card.rules.length;
     while (footerStart > 0 && disposalRule.test(card.rules[footerStart - 1][1])) footerStart--;
-    content.replaceChildren(renderRules(card.rules.slice(0, footerStart), lookup, thresholdMet));
+    target.replaceChildren(renderRules(card.rules.slice(0, footerStart), lookup, thresholdMet));
     const footer = element("ul", "exploration-translation-footer");
     for (const row of card.rules.slice(footerStart)) footer.append(renderRule(row, lookup, thresholdMet));
     for (const text of card.footers || []) footer.append(renderRule(["", text], lookup, thresholdMet));
     if (footer.childElementCount) {
-      content.append(footer);
+      target.append(footer);
     }
   }
 
@@ -320,7 +363,7 @@
       close();
       return;
     }
-    const sheet = mode === "touch" || width < 660;
+    const sheet = width < 660;
     panel.classList.toggle("is-sheet", sheet);
     if (sheet) {
       panel.style.left = "";
@@ -345,7 +388,7 @@
   }
 
   function scheduleLeave(event) {
-    if (mode !== "hover" || anchor.contains(event.relatedTarget) || panel.contains(event.relatedTarget)) return;
+    if (!anchor || anchor.contains(event.relatedTarget) || panel.contains(event.relatedTarget)) return;
     clearLeave();
     leaveTimer = root.setTimeout(close, 160);
   }
@@ -357,68 +400,152 @@
     const previous = anchor;
     anchor = null;
     renderActive = null;
-    mode = "";
-    previous.setAttribute("aria-expanded", "false");
     if (panel.popover) panel.hidePopover();
     panel.hidden = true;
     if (restoreFocus && previous.isConnected) previous.focus({ preventScroll: true });
   }
 
-  function open(face, card, lookup, nextMode, getThresholdMatcher) {
+  function openHover(face, card, lookup, getThresholdMatcher) {
     clearLeave();
     if (anchor !== face) {
       close();
       anchor = face;
-      renderActive = () => render(card, lookup, getThresholdMatcher());
+      renderActive = () => {
+        const names = lookupWithNames(lookup);
+        heading.textContent = names.bossNames?.(card.zh) ?? card.zh;
+        subtitle.textContent = card.code ? card.en + " · " + card.code : card.en;
+        renderTranslation(content, card, names, getThresholdMatcher());
+      };
       renderActive();
-      face.setAttribute("aria-expanded", "true");
       panel.hidden = false;
       if (panel.popover) panel.showPopover();
       content.scrollTop = 0;
       observer.observe(document.body, { subtree: true, childList: true });
     }
-    mode = nextMode;
     position();
-    if (anchor && mode === "keyboard") closeButton.focus({ preventScroll: true });
+  }
+
+  function showCardPreview(face, cycle, id, card, lookup, getThresholdMatcher) {
+    const previous = document.getElementById(previewId);
+    if (previous?.open) return;
+    previous?.remove();
+    close();
+    const overlay = root.ATOExplorationCardOverlay;
+    const preview = overlay?.preview(face);
+    const source = preview?.source || (face.tagName === "IMG" ? face.src : `./assets/exploration-cards/${cycle}/${id}.png`);
+    const chineseName = lookup.bossNames?.(card.zh) ?? card.zh;
+    const originalName = card.en || chineseName;
+    const dialog = element("dialog", "exploration-card-preview");
+    dialog.id = previewId;
+    dialog.setAttribute("aria-labelledby", previewId + "-heading");
+    dialog.setAttribute("data-language-ignore", "");
+
+    let chinese = overlay?.useChinese() ?? currentLanguage() !== "en";
+    const header = element("header", "exploration-card-preview-header");
+    const title = element("h3", "exploration-translation-title", chinese ? chineseName : originalName);
+    title.id = previewId + "-heading";
+    const actions = element("div", "exploration-card-preview-actions");
+    const toggleLanguage = element("button", "secondary");
+    toggleLanguage.type = "button";
+    const dismiss = element("button", "secondary", "关闭");
+    dismiss.type = "button";
+    dismiss.autofocus = true;
+    actions.append(toggleLanguage, dismiss);
+    header.append(title, actions);
+
+    const stage = element("div", "exploration-card-preview-stage");
+    stage.classList.toggle("is-rotated", Boolean(preview?.rotate));
+    const image = element("img", "exploration-card-preview-face");
+    image.alt = originalName;
+    image.src = source;
+    stage.append(image);
+    const status = element("p", "exploration-card-preview-status", "正在加载中文卡面…");
+    status.setAttribute("role", "status");
+    status.hidden = true;
+    const fallback = element("div", "exploration-card-preview-fallback");
+    fallback.lang = "zh-Hans";
+    fallback.hidden = true;
+    dialog.append(header, stage, status, fallback);
+
+    let revision = 0;
+    async function refresh() {
+      if (!dialog.open) return;
+      const request = ++revision;
+      chinese = overlay?.useChinese() ?? chinese;
+      title.textContent = chinese ? chineseName : originalName;
+      toggleLanguage.textContent = chinese ? "原文" : "译文";
+      toggleLanguage.setAttribute("aria-pressed", String(chinese));
+      fallback.hidden = true;
+      status.hidden = !(chinese && preview);
+      const localized = chinese && preview ? await preview.translate() : null;
+      if (!dialog.open || request !== revision) return;
+      status.hidden = true;
+      image.src = localized || source;
+      image.alt = localized ? chineseName : originalName;
+      if (chinese && !localized) {
+        renderTranslation(fallback, card, lookup, getThresholdMatcher());
+        fallback.hidden = false;
+      }
+    }
+
+    toggleLanguage.addEventListener("click", () => {
+      if (overlay) overlay.setChinese(!chinese);
+      else {
+        chinese = !chinese;
+        void refresh();
+      }
+    });
+    dismiss.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+    root.addEventListener("exploration-card-language-change", refresh);
+    dialog.addEventListener("close", () => {
+      root.removeEventListener("exploration-card-language-change", refresh);
+      dialog.remove();
+    }, { once: true });
+    document.body.append(dialog);
+    face.focus({ preventScroll: true });
+    dialog.showModal();
+    void refresh();
   }
 
   function bind(face, cycle, id, getContext) {
+    root.ATOExplorationCardOverlay?.bind(face, cycle, id);
     const card = cards[cycle + ":" + id];
     if (!card) return;
     const lookup = iconsForCycle(cycle);
     const getThresholdMatcher = () => thresholdMatcher(cycle, id, getContext?.(cycle, id));
-    ensurePanel();
     face.classList.add("exploration-translation-trigger");
     face.tabIndex = 0;
     face.setAttribute("role", "button");
-    face.setAttribute("aria-label", "查看中文译文：" + card.zh);
-    face.setAttribute("aria-controls", panelId);
+    face.setAttribute("aria-label", "查看卡面：" + card.zh);
+    face.setAttribute("aria-controls", previewId);
     face.setAttribute("aria-haspopup", "dialog");
-    face.setAttribute("aria-expanded", "false");
     face.setAttribute("data-dashboard-readonly-allowed", "");
     face.addEventListener("pointerenter", (event) => {
-      if (event.pointerType === "mouse" && !(anchor && mode !== "hover")) open(face, card, lookup, "hover", getThresholdMatcher);
+      if (event.pointerType !== "mouse" || face.classList.contains("has-exploration-localization") || document.getElementById(previewId)?.open) return;
+      if (root.ATOExplorationCardOverlay?.useChinese() === false) return;
+      ensurePanel();
+      openHover(face, card, lookup, getThresholdMatcher);
     });
     face.addEventListener("pointerleave", (event) => {
       if (anchor === face) scheduleLeave(event);
     });
-    const toggle = (nextMode) => {
-      if (anchor === face && mode !== "hover") close(nextMode === "keyboard");
-      else open(face, card, lookup, nextMode, getThresholdMatcher);
-    };
+    const open = () => showCardPreview(face, cycle, id, card, lookupWithNames(lookup), getThresholdMatcher);
     face.addEventListener("click", (event) => {
-      const touch = event.pointerType === "touch" || event.pointerType === "pen" || root.matchMedia("(hover: none)").matches;
-      // A mouse click still selects a card in pickers. A touch tap reads its translation.
-      if (event.detail !== 0 && !touch && face.closest("label")) return;
       event.preventDefault();
-      toggle(event.detail === 0 ? "keyboard" : touch ? "touch" : "click");
+      open();
     });
     face.addEventListener("keydown", (event) => {
       if (event.repeat || (event.key !== "Enter" && event.key !== " ")) return;
       event.preventDefault();
-      toggle("keyboard");
+      open();
     });
   }
 
-  root.ATO_EXPLORATION_TRANSLATION_PREVIEW = { bind };
+  root.ATO_EXPLORATION_TRANSLATION_PREVIEW = {
+    bind,
+    iconParts: (text, cycle) => iconParts(text, iconsForCycle(cycle)),
+  };
 })(window);

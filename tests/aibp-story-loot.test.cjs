@@ -112,17 +112,21 @@ test('ambush grants cores only; Burden kill and terminal encounters exclude summ
   }
 });
 
-test('the four terminal victories multiply BP resources; defeats retain ordinary multipliers', () => {
+test('nemesis terminal encounters award BP resources at ×1 on victory and defeat', () => {
   const ctx = harness();
   for (const [apostle, sceneId, card] of [
     ['HERMESIAN_PURSUER', 'pursuers-end', bp()], ['THE_BURDEN', 'burden-end', bp()],
     ['DAHAKA', 'dahaka-end', { type: 'AI', level: 'I', bpLevel: 'I', combinedAibp: true, index: 1 }],
     ['TITAN_X', 'titan-end', bp()],
   ]) {
-    const normal = ctx.calculate(apostle, [card], { multiplier: 3 });
-    const end = ctx.calculate(apostle, [card], { sceneId, multiplier: 3 });
-    assert.equal(end.resourceMultiplier, 3);
-    for (const [key, amount] of Object.entries(normal.totals)) if (amount && key !== 'core') assert.equal(end.totals[key], amount * 3);
+    const normal = ctx.calculate(apostle, [card]);
+    const automatic = ctx.calculate(apostle, [card], { sceneId, recordMultiplier: 4 });
+    const manual = ctx.calculate(apostle, [card], { sceneId, multiplier: 3, recordMultiplier: 4 });
+    for (const result of [automatic, manual]) {
+      assert.equal(result.multiplier, 1);
+      assert.equal(result.resourceMultiplier, 1);
+      assert.deepEqual(clone(result.totals), clone(normal.totals));
+    }
     const defeat = ctx.calculate(apostle, [card], { sceneId, multiplier: 3, outcome: 'defeat' });
     assert.equal(defeat.resourceMultiplier, 1);
     assert.equal(defeat.rareResources.length, 0);
@@ -135,7 +139,9 @@ test('finale encounters do not receive ordinary damage, BP or core rewards', () 
     ['ALPHA_TEMENOS', 'temenos-final'], ['THE_NIETZSCJEAN', 'nietzsche-final'],
     ['SUN_DESCENDANT', 'sun-final'], ['THE_BABELIAN_LUNACY', 'babel-final'], ['UR_FLEECE', 'ur-final'],
   ]) {
-    const r = ctx.calculate(apostle, [bp('III'), ...sw(10)], { sceneId });
+    const r = ctx.calculate(apostle, [bp('III'), ...sw(10)], { sceneId, multiplier: 3, recordMultiplier: 4 });
+    assert.equal(r.multiplier, 1);
+    assert.equal(r.resourceMultiplier, 1);
     assert.ok(Object.values(r.totals).every(n => n === 0));
     assert.equal(r.storyBonus, null);
     assert.equal(r.nietzscheBonus, null);
@@ -179,9 +185,13 @@ test('rare resource text is preserved and deduplicated; numeric rewards use exis
   const r = ctx.calculate('HERMESIAN_PURSUER', [], { sceneId: 'pursuers-end' });
   const saved = ctx.applyLoot({ resources: { rare: '旧遗物' } }, r).record;
   assert.equal(saved.resources.rare, '旧遗物\n损坏的密码筒');
-  const withBp = ctx.calculate('HERMESIAN_PURSUER', [bp('III')], { sceneId: 'pursuers-end' });
+  const withBp = ctx.calculate('HERMESIAN_PURSUER', [bp(), bp('III')], {
+    sceneId: 'pursuers-end', multiplier: 3, recordMultiplier: 4,
+  });
   const second = ctx.applyLoot(saved, withBp, 'c2').record;
   assert.equal(second.resources.rare, saved.resources.rare);
+  assert.equal(second.resources.grotesqueBeak, 2);
+  assert.equal(second.resources.powderedMatter, 4);
   assert.equal(second.resources['c2-core-pursuer'], 1);
   const sun = ctx.calculate('SUN_DESCENDANT', sw(5));
   const sunRecord = ctx.applyLoot({}, sun).record;

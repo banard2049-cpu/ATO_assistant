@@ -1,0 +1,96 @@
+.tech-card-localization {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tech-card-localization-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .65rem;
+  align-items: center;
+  margin: 0 0 .35rem;
+  font-size: .85rem;
+}
+
+.tech-card-localization-controls:has(> button[hidden] + span[hidden]) {
+  display: none;
+}
+
+.tech-card-localization-controls button {
+  background: var(--panel, #fff);
+  color: var(--ink, inherit);
+  border: 1px solid var(--line, #999);
+  border-radius: 0;
+  cursor: pointer;
+  font: inherit;
+  padding: .25rem .55rem;
+}
+
+.tech-card-localization-heading {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+
+.tech-card-localization-heading .tech-card-localization-controls {
+  margin: 0;
+}
+
+.tech-card-detail-face {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tech-card-localization-stage {
+  position: relative;
+}
+
+.tech-card-localization-canvas {
+  position: absolute;
+  display: block;
+  border-radius: 4px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.tech-card-localization-canvas[hidden] {
+  display: none;
+}
+
+.tech-card-reference {
+  margin-top: .55rem;
+  font-size: .88rem;
+}
+
+.tech-card-reference summary {
+  cursor: pointer;
+}
+
+.tech-card-reference-text {
+  margin-top: .65rem;
+  line-height: 1.5;
+}
+
+.tech-card-reference-text p {
+  margin: .3rem 0;
+  white-space: pre-line;
+}
+
+.tech-card-reference-text p em {
+  font-family: SimSun, "宋体", "Songti SC", "Noto Serif CJK SC", serif;
+  font-weight: 600;
+}
+
+.tech-card-reference-flavor {
+  display: block;
+  margin: .2rem 0 .45rem;
+  font: italic 1em SimSun, "宋体", "Songti SC", "Noto Serif CJK SC", serif;
+}
+
+.card-previews.stacked .tech-card-localization .card-preview-img {
+  width: min(100%, 760px);
+}
+
+.unlocked-modal-image:has(.tech-card-localization) {
+  align-items: safe center;
+}

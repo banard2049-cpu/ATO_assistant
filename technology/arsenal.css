@@ -65,11 +65,33 @@ body[data-theme-module="technology"] .arsenal-toolbar .tool-btn:hover:not(:disab
 }
 .arsenal-detail::backdrop { background: #000a; }
 .arsenal-detail header, .arsenal-detail-actions {
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
-.arsenal-detail h3, .arsenal-detail form { margin: 0; }
+.arsenal-detail-actions { flex-wrap: wrap; }
+.arsenal-detail header h3 { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.arsenal-detail header form { display: flex; flex: none; flex-wrap: nowrap; gap: 6px; margin: 0; }
+.arsenal-detail header .tool-btn { padding-inline: clamp(5px, 2vw, 10px); white-space: nowrap; }
+.gear-card-text {
+  margin-top: 14px; padding: 10px 12px; border: 1px solid var(--line);
+  background: var(--accent-soft); color: var(--ink); font-size: 14px; line-height: 1.6;
+}
+.gear-card-text-face + .gear-card-text-face { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.gear-card-text h4 { margin: 0 0 5px; font-size: inherit; }
+.gear-card-text p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.gear-card-text-id { display: block; margin-bottom: 3px; color: var(--muted); font-size: 11px; }
+.gear-card-text .gear-card-text-traits { margin-bottom: 5px; color: var(--muted); font-size: 12px; }
+.gear-card-text .gear-card-text-stats { margin-bottom: 5px; }
+.gear-card-text-alternative:not(:first-child) { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.gear-card-text-alternative summary { color: var(--accent-strong); cursor: pointer; font-weight: 750; }
+.gear-card-text-alternative[open] summary { margin-bottom: 8px; }
 .arsenal-detail-card { width: fit-content; max-width: 100%; margin: 14px auto; }
+.arsenal-detail header button[hidden], .gear-face-stage [hidden] { display: none !important; }
+.gear-face-stage { display: grid; position: relative; }
+.gear-face-stage > img { grid-area: 1 / 1; place-self: center; }
+.gear-face-stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .arsenal-detail-card .arsenal-card-face { display: block; max-width: 100%; max-height: 64dvh; object-fit: contain; }
+.gear-image-preview:not(:has(.gear-card-text)) { width: fit-content; max-width: 94vw; }
+.gear-image-preview:not(:has(.gear-card-text)) .arsenal-card-face { max-height: 80dvh; }
 .arsenal-detail-card .arsenal-ascension-badge { width: 36px; height: 36px; }
 .arsenal-detail-card .arsenal-ascension-badge img { width: 26px; height: 26px; }
 .arsenal-detail-core { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
@@ -77,6 +99,9 @@ body[data-theme-module="technology"] .arsenal-toolbar .tool-btn:hover:not(:disab
 .arsenal-card-fallback:not([hidden]) {
   display: grid; place-items: center; width: min(64vw, 236px); aspect-ratio: 63 / 88;
   border: 1px solid var(--line); color: var(--muted); background: var(--accent-soft);
+}
+.arsenal-detail-card .gear-card-reference-id:not([hidden]) {
+  width: auto; aspect-ratio: auto; padding: 3px 8px; font-size: 12px;
 }
 .arsenal-detail-status:not(:empty) { margin-top: 8px; }
 .arsenal-item-meta { color: var(--muted); font-size: 11px; line-height: 1.6; margin-bottom: 8px; overflow-wrap: anywhere; }

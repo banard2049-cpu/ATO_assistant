@@ -895,6 +895,7 @@ Add these script tags after the main viewer script:
   }
 
   async function recordMultiplierForApostle(apostle) {
+    if (NO_LEVEL_RESOURCE_MULTIPLIER_APOSTLES.has(apostle)) return 0;
     try {
       const server = await readServerRecordState();
       if (server.available) return recordEnemyLevel(server.state || {}, apostle, server.activeCycle);
@@ -908,12 +909,6 @@ Add these script tags after the main viewer script:
     const level = Math.floor(Number(multiplier) || 0);
     const bonus = APOSTLE_LEVEL_RESOURCE_BONUS[apostle]?.[level];
     return bonus ? { ...bonus } : null;
-  }
-
-  function resourceMultiplierForApostle(apostle, multiplier) {
-    if (apostle === "BLACKBEAK") return 1;
-    if (NO_LEVEL_RESOURCE_MULTIPLIER_APOSTLES.has(apostle)) return 1;
-    return Math.max(1, Math.floor(Number(multiplier) || 1));
   }
 
   function findChimeraBonusRow(level, regularCount, secondaryCount) {
@@ -1084,16 +1079,15 @@ Add these script tags after the main viewer script:
     const damageCards = isChimera ? getRegularDamageCards(apostle, bp) : getAllDamageCards(bp);
     const secondaryDamageCards = getSecondaryDamageCards(apostle, bp);
     const resourceKeys = collectResourceKeys(apostle, map);
+    const fixedMultiplier = NO_LEVEL_RESOURCE_MULTIPLIER_APOSTLES.has(apostle);
     const recordMultiplier = options.recordMultiplier === undefined
       ? cachedRecordApostleLevel(apostle) : Number(options.recordMultiplier || 0);
     const manualMultiplier = Number(options.multiplier || 0);
-    const multiplier = Math.max(1, Math.floor(manualMultiplier || recordMultiplier || 1));
-    const resourceMultiplier = battle.ending ? multiplier : resourceMultiplierForApostle(apostle, multiplier);
-    const multiplierSource = manualMultiplier > 0
-      ? "manual"
-      : recordMultiplier > 0
-        ? "record"
-        : "default";
+    const multiplier = fixedMultiplier ? 1 : Math.max(1, Math.floor(manualMultiplier || recordMultiplier || 1));
+    const resourceMultiplier = apostle === "BLACKBEAK" ? 1 : multiplier;
+    const multiplierSource = fixedMultiplier ? "fixed"
+      : manualMultiplier > 0 ? "manual"
+      : recordMultiplier > 0 ? "record" : "default";
     const regularDamageCount = damageStackCount(damageCards);
     const secondaryDamageCount = damageStackCount(secondaryDamageCards);
 
@@ -1677,6 +1671,7 @@ Add these script tags after the main viewer script:
 
     const multiplierInput = dialog.querySelector(".loot-multiplier-input");
     multiplierInput.value = String(result.multiplier);
+    multiplierInput.disabled = result.multiplierSource === "fixed";
     const burdenSummitLabel = dialog.querySelector(".loot-burden-summit-label");
     const burdenSummitInput = dialog.querySelector(".loot-burden-summit-input");
     if (burdenSummitLabel && burdenSummitInput) {
@@ -1727,7 +1722,7 @@ Add these script tags after the main viewer script:
         <div>暴击 BP III：${result.woundedBpIIICount}（核心 +${result.details.coreBonus.reduce((sum, item) => sum + Number(item.resource.core || 0), 0)}）</div>
         <div>倍率：×${result.multiplier}</div>
         ${result.ignoresLevelResourceMultiplier ? `<div>资源倍率：×${result.resourceMultiplier}（该始徒不按等级乘资源）</div>` : ""}
-        <div>倍率来源：${result.multiplierSource === "record" ? "记录表" : result.multiplierSource === "manual" ? "手动输入" : "默认等级 1"}</div>
+        <div>倍率来源：${({ fixed: "固定倍率", record: "记录表", manual: "手动输入", default: "默认等级 1" })[result.multiplierSource]}</div>
         ${result.chimeraBonus ? `<div>奇美拉常规损伤：${escapeHtml(String(result.regularDamageCount))}</div>` : ""}
         ${result.chimeraBonus ? `<div>奇美拉第二损伤堆：${escapeHtml(String(result.secondaryDamageCount))}</div>` : ""}
         ${result.chimeraBonus ? `<div>奇美拉奖励条件：${escapeHtml(result.chimeraBonus.rowLabel || "无")}</div>` : ""}
@@ -2012,7 +2007,8 @@ Add these script tags after the main viewer script:
           if (!lastLootResult) return;
           const button = lootDialog.querySelector(".loot-record-button");
           const result = lastLootResult;
-          const controls = lootDialog.querySelectorAll(".loot-toolbar input, .loot-toolbar select, .loot-toolbar button");
+          const controls = [...lootDialog.querySelectorAll(".loot-toolbar input, .loot-toolbar select, .loot-toolbar button")]
+            .filter((control) => !control.disabled);
           controls.forEach((control) => { control.disabled = true; });
           button.disabled = true;
           button.textContent = "写入中...";

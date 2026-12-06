@@ -1654,6 +1654,7 @@
     },
     "DJ2225": {
       "src": "images/gear_cards/dj2225.jpg",
+      "back": "images/gear_cards/dj2225-back.jpg",
       "title": "Suntanned Fists/Stock Cryptex"
     },
     "DJ2229": {
@@ -1790,6 +1791,7 @@
     },
     "DJ2298": {
       "src": "images/gear_cards/dj2298.jpg",
+      "back": "images/gear_cards/dj2298-back.jpg",
       "title": "Phantom Spear"
     },
     "DJ2299": {
@@ -1988,6 +1990,7 @@
     },
     "DJ2364": {
       "src": "images/gear_cards/dj2364.jpg",
+      "back": "images/gear_cards/dj2364-back.jpg",
       "title": "Dahaka Blade/Dahaka Blade (Blindspot/Cloud)"
     },
     "DJ2365": {
@@ -2082,6 +2085,7 @@
     },
     "DJ2386": {
       "src": "images/gear_cards/dj2386.jpg",
+      "back": "images/gear_cards/dj2386-back.jpg",
       "title": "Lesser Saphos/Greater Saphos"
     },
     "EJ2391": {

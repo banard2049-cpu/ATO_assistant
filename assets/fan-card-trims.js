@@ -104,7 +104,8 @@
       if (!document || !validData(data) || element?.classList?.contains('custom-token')) return null;
       observeLoads(document);
       const base = document.baseURI || root.location?.href;
-      if (String(element.tagName || '').toLowerCase() === 'img') {
+      const originalSource = element.getAttribute?.('data-fan-card-source');
+      if (!originalSource && String(element.tagName || '').toLowerCase() === 'img') {
         const source = element.currentSrc || element.src, path = normalizePath(source, base);
         if (!path || !Object.hasOwn(data.images, path)) return null;
         const key = [source, element.naturalWidth, element.naturalHeight].join('|');
@@ -116,8 +117,8 @@
       }
       const css = String(computedStyle?.backgroundImage || '').trim();
       const source = css.match(/^url\(\s*(?:"([^"\\]*)"|'([^'\\]*)'|([^'"()\\]*))\s*\)$/);
-      if (!source) return null;
-      const url = new URL((source[1] || source[2] || source[3]).trim(), base).href;
+      if (!originalSource && !source) return null;
+      const url = new URL(originalSource || (source[1] || source[2] || source[3]).trim(), base).href;
       const path = normalizePath(url, base);
       if (!path || !Object.hasOwn(data.images, path)) return null;
       let cached = backgroundCache.get(url);
