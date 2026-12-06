@@ -481,7 +481,7 @@
     "这件装备无法再登升。": "This gear cannot ascend further.", "这件装备没有库存。": "This gear is out of stock.",
     "库存已分配给主要配装，请先卸下一件。": "All copies are equipped. Unequip one first.",
     "泰坦配装": "Titan Loadouts", "配装栏位": "Loadout slots", "选择泰坦": "Select Titan", "保存配装": "Save Loadouts",
-    "存档所有配装": "Save All Loadouts", "所有配装已存档。": "All loadouts saved.",
+    "存档所有配装": "Save All Loadouts", "导出已保存配装 PNG": "Export Saved Loadout as PNG", "所有配装已存档。": "All loadouts saved.",
     "主要装备": "Main Gear", "针对配装": "Side Loadouts", "新增针对": "Add Side Loadout", "针对名称": "Side Loadout Name", "选择装备": "Choose Gear",
     "最多四组针对配装": "Up to four side loadouts",
     "添加或拖入装备。": "Add or drag gear here.", "加入针对配装": "Add to Side Loadout", "这张装备卡已在该针对配装中。": "This card is already in this side loadout.",

@@ -976,17 +976,8 @@ button.gear-group-name:hover {
 .gear-empty { color: var(--muted); font-size: 14px; padding: 24px 0; text-align: center; }
 .gear-group.filtered { display: none; }
 .gear-item.filtered { display: none; }
-.gear-image-modal-content {
-  display: flex; flex-direction: column; align-items: center; gap: 10px;
-  max-width: 92vw; max-height: 92vh;
-}
-.gear-image-modal-content img {
-  max-width: 92vw; max-height: 84vh; object-fit: contain;
-  border-radius: 6px; box-shadow: 0 18px 50px rgba(0,0,0,.45); background: #fff;
-}
-#gearImageModalCaption {
-  color: #fff; font-weight: 800; font-size: 14px;
-}
+.gear-card-thumb img[hidden] { display: none; }
+.gear-card-thumb.empty[data-gear-preview] { cursor: pointer; }
 /* 顶栏控件多，中等宽度下排不下时改为换行，避免右侧被裁掉。 */
 @media (min-width: 981px) and (max-width: 1260px) {
   .topbar {
@@ -1062,7 +1053,10 @@ button.gear-group-name:hover {
 <link rel="stylesheet" href="../assets/theme.css?v=20261001">
 <link rel="stylesheet" href="editorial.css?v=20261001-cycle-menu">
 <link rel="stylesheet" href="tech-tree.css?v=20261002-content-paper">
-<link rel="stylesheet" href="arsenal.css?v=20261118-ascend-core1">
+<link rel="stylesheet" href="arsenal.css?v=20261205-gear-dialog-header">
+<link rel="stylesheet" href="tech-card-localization.css?v=20261205-title-weight">
+<script src="gear-card-overlay.js?v=20261205-gear-dialog-header" defer></script>
+<script src="tech-card-localization.js?v=20261206-icon-atlas" defer></script>
 <link rel="stylesheet" href="../assets/card-art.css?v=20261017-corners1">
 <script src="../assets/card-art.js?v=20261017-corners1" defer></script>
   <script src="../story/data/english-source-data.js?v=20261011-english4"></script>
@@ -1138,10 +1132,11 @@ button.gear-group-name:hover {
   <script src="voyage-action-rules.js?v=20261110-chronosail"></script>
   <script src="exploration-tech-rules.js?v=20261017-automation-audit4"></script>
   <script src="structure-tech-rules.js?v=20261117-resource-types1"></script>
-  <script src="structure-tech-client.js?v=20261019-negotiation-rows2"></script>
+  <script src="structure-tech-client.js?v=20261203-tech-card"></script>
 <script src="gear-inventory.js?v=20261117-future-gear"></script>
 <script src="ascension-core.js?v=20261118-core-cost1"></script>
 <script src="arsenal-loadout.js?v=20261118-save-all-loadouts1"></script>
+<script src="loadout-image.js?v=1"></script>
 <script>
 const TECH_DICTIONARY_URL = 'tech_card_dictionary.min.json';
 const fetch = window.ATO_CAMPAIGN_NOTES.createFetch(window.fetch.bind(window), {
@@ -1165,6 +1160,7 @@ const fetch = window.ATO_CAMPAIGN_NOTES.createFetch(window.fetch.bind(window), {
 });
 const GEAR_PRODUCTION_URL = 'ato_gear_production.json';
 const GEAR_CARD_IMAGES_URL = 'gear_card_images.json';
+const GEAR_CARD_TRANSLATIONS_URL = 'gear_card_translations.json';
 const GEAR_PART_LABELS_URL = 'gear_part_labels.json';
 
 const RESOURCE_NAMES_ZH = {
@@ -1229,6 +1225,7 @@ const TITAN_NAMES_ZH = {
 let gearProductionData = null;
 let gearCardImages = {};
 let gearCardDetails = {};
+let gearCardTranslations = {};
 let gearPartLabels = {};
 
 async function loadGearProductionData() {
@@ -1262,6 +1259,14 @@ async function loadGearProductionData() {
     console.warn('Failed to load gear part labels:', e);
     gearPartLabels = {};
   }
+  try {
+    const translationsResponse = await fetch(GEAR_CARD_TRANSLATIONS_URL, { cache: 'no-cache' });
+    const payload = translationsResponse.ok ? await translationsResponse.json() : null;
+    gearCardTranslations = payload?.version === 1 ? payload.cards || {} : {};
+  } catch (e) {
+    console.warn('Failed to load gear card translations:', e);
+    gearCardTranslations = {};
+  }
 }
 
 
@@ -1276,6 +1281,16 @@ function gearImageSrc(gearId) {
 
 function normalizeGearId(gearId) {
   return String(gearId || '').replace(/^1x/, '');
+}
+
+function gearCardTranslation(gearId) {
+  return gearCardTranslations[normalizeGearId(gearId).toUpperCase()];
+}
+
+function gearCardSearchNames(gearId) {
+  const card = gearCardTranslation(gearId);
+  return [gearProductionData?.gearCards?.[gearId], card?.title?.en, card?.title?.zh, card?.printedId,
+    card?.reverse?.title?.en, card?.reverse?.title?.zh, card?.reverse?.printedId];
 }
 
 function getGearTechNodeKey(techId) {
@@ -1298,6 +1313,8 @@ function getGearName(gearId) {
     const en = titanKey.replace(/^tt_/, '').replace(/^p/, '');
     return en.charAt(0).toUpperCase() + en.slice(1);
   }
+  const translatedTitle = gearCardTranslation(gearId)?.title?.[treeLanguage];
+  if (translatedTitle) return translatedTitle;
   if (!gearProductionData?.gearCards?.[gearId]) return gearId;
   const fullName = gearProductionData.gearCards[gearId].trim();
   if (treeLanguage === 'zh') {
@@ -1975,22 +1992,22 @@ function gearItemHtml(entry, gear) {
   const gearName = getGearName(gear.gearId);
   const isTitan = String(gear.gearId).startsWith('T:tt_');
   const imgSrc = gearImageSrc(gear.gearId);
+  const translation = gearCardTranslation(gear.gearId);
   // 提前解锁的后续循环科技会出现在本循环的列表里：把它的所属循环标出来，
   // 否则玩家看不懂这件装备为什么在这里、要扣的是哪一套资源。
   const entryRecordCycle = productionRecordCycle(entry?.cycle);
   const cycleBadge = entryRecordCycle && entryRecordCycle !== currentRecordCycleForGear()
     ? `<span class="gear-cycle-badge">循环 ${esc(String(entryRecordCycle).replace(/[^0-9]/g, '') || entryRecordCycle)}</span>`
     : '';
-  let html = `<div class="gear-item" data-gear-id="${esc(gear.gearId)}" data-search-text="${esc(gearName.toLowerCase())}">`;
-  if (imgSrc) {
-    const fallback = isTitan
-      ? `<div class=\\'gear-card-thumb empty\\'><span class=\\'empty-tag\\'>泰坦</span><span>${esc(gearName)}</span></div>`
-      : `<div class=\\'gear-card-thumb empty\\'>${esc(gear.gearId)}</div>`;
-    html += `<button type="button" class="gear-card-thumb" data-gear-img="${esc(imgSrc)}" data-gear-name="${esc(gearName)}" title="${esc(gearName)}"><img src="${esc(imgSrc)}" alt="${esc(gearName)}" loading="lazy" onerror="this.parentElement.outerHTML='${fallback}'"></button>`;
-  } else if (isTitan) {
-    html += `<div class="gear-card-thumb empty"><span class="empty-tag">泰坦</span><span>${esc(gearName)}</span></div>`;
+  const searchText = [gearName, ...gearCardSearchNames(gear.gearId)].join(' ').toLowerCase();
+  const fallback = isTitan ? `<span class="empty-tag">泰坦</span><span>${esc(gearName)}</span>` : esc(gear.gearId);
+  let html = `<div class="gear-item" data-gear-id="${esc(gear.gearId)}" data-search-text="${esc(searchText)}">`;
+  if (imgSrc || translation) {
+    html += `<button type="button" class="gear-card-thumb${imgSrc ? '' : ' empty'}" data-gear-preview="${esc(gear.gearId)}" title="${esc(gearName)}">
+      ${imgSrc ? `<img src="${esc(imgSrc)}" alt="${esc(gearName)}" loading="lazy"${translation?.rules?.zh ? ` data-gear-thumbnail="${esc(normalizeGearId(gear.gearId).toUpperCase())}"` : ''}>` : ''}
+      <span class="gear-card-thumb-fallback" ${imgSrc ? 'hidden' : ''}>${fallback}</span></button>`;
   } else {
-    html += `<div class="gear-card-thumb empty">${esc(gear.gearId)}</div>`;
+    html += `<div class="gear-card-thumb empty">${fallback}</div>`;
   }
   html += `<div class="gear-item-main"><div class="gear-item-name">${esc(gearName)}${cycleBadge}</div><div class="gear-item-cost">`;
   for (const c of gear.cost) {
@@ -2083,11 +2100,20 @@ function renderGearProductionPage() {
     });
   });
 
-  // Click thumbnail to enlarge
-  mainView.querySelectorAll('.gear-card-thumb[data-gear-img]').forEach(btn => {
+  mainView.querySelectorAll('[data-gear-preview]').forEach(btn => {
+    const gearId = btn.dataset.gearPreview;
+    const face = btn.querySelector('img');
+    const showFallback = () => {
+      face.hidden = true;
+      btn.querySelector('.gear-card-thumb-fallback').hidden = false;
+      btn.classList.add('empty');
+      if (!gearCardTranslation(gearId)) btn.disabled = true;
+    };
+    if (face?.complete && !face.naturalWidth) showFallback();
+    else face?.addEventListener('error', showFallback, { once: true });
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      showGearImageModal(btn.dataset.gearImg, btn.dataset.gearName);
+      showGearImageModal(gearId);
     });
   });
 
@@ -2106,25 +2132,105 @@ function renderGearProductionPage() {
   });
 
   applyGearSearch();
+  mountGearThumbnails();
 }
 
-function showGearImageModal(src, name) {
-  let modal = document.getElementById('gearImageModal');
-  if (!modal) {
-    modal = document.createElement('div');
-    modal.id = 'gearImageModal';
-    modal.className = 'modal-backdrop';
-    modal.innerHTML = '<div class="gear-image-modal-content"><img id="gearImageModalImg"><div id="gearImageModalCaption"></div></div>';
-    document.body.appendChild(modal);
-    modal.addEventListener('click', () => {
-      modal.classList.remove('open');
-      modal.setAttribute('aria-hidden', 'true');
-    });
+function mountGearThumbnails() {
+  window.ATOGearCardOverlay?.mountThumbnails(mainView, gearCardTranslations);
+}
+
+function gearCardTextLanguage() {
+  return document.documentElement.dataset.atoLanguage === 'en' ? 'en' : 'zh';
+}
+
+function gearCardTextHtml(gearId, language) {
+  const card = gearCardTranslation(gearId);
+  if (!card || (card.rules?.zh && gearImageSrc(gearId))) return '';
+  const renderFace = (face, lang, showTitle) => {
+    const traits = face.traits?.[lang];
+    const rules = face.rules?.[lang]?.replace(/\[\[[a-z,-]+\|([^\]~]+)(?:~[^\]]+)?\]\]/g, '$1');
+    const stats = face.stats?.[lang];
+    const reference = face.reference?.[lang];
+    if (!traits && !rules && !reference) return '';
+    const title = face.title?.[lang] || (lang === 'zh' ? '另一面' : 'Other face');
+    const referenceLabel = lang === 'zh' ? '规则参考 · 待核原卡' : 'Rules reference · card scan pending';
+    const source = /^https:\/\//.test(face.reference?.url || '')
+      ? `<a href="${esc(face.reference.url)}" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? '来源' : 'Source'}</a>`
+      : '';
+    return `<div class="gear-card-text-face">
+      ${showTitle ? `<h4>${esc(title)}</h4>` : ''}
+      ${face.printedId ? `<small class="gear-card-text-id">${esc(face.printedId)}</small>` : ''}
+      ${traits ? `<p class="gear-card-text-traits">${esc(traits)}</p>` : ''}
+      ${stats ? `<p class="gear-card-text-stats">${esc(stats)}</p>` : ''}
+      ${rules ? `<p>${esc(rules)}</p>` : ''}
+      ${reference ? `<small class="gear-card-text-id">${referenceLabel} ${source}</small><p>${esc(reference)}</p>` : ''}
+    </div>`;
+  };
+  const renderLanguage = (lang, showTitle) => renderFace(card, lang, showTitle)
+    + (card.reverse ? renderFace(card.reverse, lang, true) : '');
+  const chinese = language === 'zh';
+  const primary = renderLanguage(language, false);
+  const alternative = renderLanguage(chinese ? 'en' : 'zh', true);
+  const alternativeLabel = chinese ? (card.rules?.en ? '英文原文' : '英文规则参考') : '中文译文';
+  return `<div class="gear-card-text">
+    ${primary ? `<div lang="${chinese ? 'zh-CN' : 'en'}">${primary}</div>` : ''}
+    ${alternative ? `<details class="gear-card-text-alternative" lang="${chinese ? 'en' : 'zh-CN'}" data-language-ignore${primary ? '' : ' open'}>
+      <summary lang="${chinese ? 'zh-CN' : 'en'}">${alternativeLabel}</summary>${alternative}</details>` : ''}
+  </div>`;
+}
+
+function gearDetailHeaderHtml(titleId, name) {
+  return `<header><h3 id="${esc(titleId)}">${esc(name)}</h3>
+    <form method="dialog">
+      <button type="button" class="tool-btn" data-gear-face-language aria-pressed="false" hidden>中文卡面</button>
+      <button type="button" class="tool-btn" data-gear-face-flip aria-pressed="false" hidden>背面</button>
+      <button class="tool-btn" type="submit" autofocus>关闭</button>
+    </form>
+  </header>`;
+}
+
+function gearDetailCardHtml(gearId, name, showBadge = false) {
+  const src = gearImageSrc(gearId);
+  const referenceClass = gearCardTranslation(gearId)?.reference ? ' gear-card-reference-id' : '';
+  return `<div class="arsenal-detail-card">
+    ${src ? `<div class="gear-face-stage">
+      <img class="arsenal-card-face" src="${esc(src)}" alt="${esc(name)}">
+      <canvas aria-label="中文装备卡面" role="img" hidden></canvas>
+    </div>` : ''}
+    <span class="arsenal-card-fallback${referenceClass}" ${src ? 'hidden' : ''}>${esc(gearId)}</span>
+    ${showBadge ? arsenalCoreBadge() : ''}
+  </div>`;
+}
+
+function openGearDetailDialog(dialog, gearId) {
+  const face = dialog.querySelector('.arsenal-card-face');
+  const showFallback = () => {
+    dialog.querySelector('.gear-face-stage')?.remove();
+    dialog.querySelector('.arsenal-card-fallback').hidden = false;
+  };
+  if (face?.complete && !face.naturalWidth) showFallback();
+  else face?.addEventListener('error', showFallback, { once: true });
+  dialog.addEventListener('close', () => dialog.remove(), { once: true });
+  document.body.appendChild(dialog);
+  dialog.showModal();
+  const translation = gearCardTranslation(gearId);
+  if (face && translation?.rules) {
+    void window.ATOGearCardOverlay?.mount(dialog, gearId, translation, gearCardDetails[gearId]?.back);
   }
-  document.getElementById('gearImageModalImg').src = src;
-  document.getElementById('gearImageModalCaption').textContent = name || '';
-  modal.classList.add('open');
-  modal.setAttribute('aria-hidden', 'false');
+}
+
+function showGearImageModal(gearId) {
+  const language = gearCardTextLanguage();
+  const name = gearCardTranslation(gearId)?.title?.[language] || getGearName(gearId);
+  const dialog = document.createElement('dialog');
+  dialog.className = 'arsenal-detail gear-image-preview';
+  dialog.setAttribute('aria-labelledby', 'gearImageModalTitle');
+  dialog.innerHTML = `${gearDetailHeaderHtml('gearImageModalTitle', name)}
+    ${gearDetailCardHtml(gearId, name)}${gearCardTextHtml(gearId, language)}`;
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  openGearDetailDialog(dialog, gearId);
 }
 
 function applyGearSearch() {
@@ -2200,7 +2306,7 @@ function arsenalCatalog() {
     const originCycle = gearProductionData?.gearCycles?.[baseGearId] || cardCycles[baseGearId[0]]
       || catalog.get(baseGearId)?.cycles[0];
     const ascendedCycle = model.ascendedCycle(item.gearId);
-    const searchNames = [name, gearProductionData?.gearCards?.[baseGearId], card?.title, ...(card?.aliases || [])];
+    const searchNames = [name, ...gearCardSearchNames(baseGearId), card?.title, ...(card?.aliases || [])];
     const entrySearchText = [item.gearId, ...searchNames].join(' ').toLowerCase();
     return {
       ...item, baseGearId, name, part, originCycle, ascendedCycle, printedAscended: card?.ascended === true,
@@ -2249,8 +2355,9 @@ function arsenalThumbnailHtml(gearId, name) {
   const baseGearId = inventory.baseGearId(gearId);
   const image = gearImageSrc(baseGearId);
   const badge = inventory.ascendedCycle(gearId) || gearCardDetails[baseGearId]?.ascended ? arsenalCoreBadge() : '';
+  const localize = gearCardTranslation(baseGearId)?.rules?.zh;
   return `<button type="button" class="gear-card-thumb${image ? '' : ' empty'}" data-arsenal-details="${esc(gearId)}" title="查看 ${esc(name)}"><span class="arsenal-thumbnail-card">${image
-    ? `<img class="arsenal-card-face" src="${esc(image)}" alt="${esc(name)}" loading="lazy" draggable="false">`
+    ? `<img class="arsenal-card-face" src="${esc(image)}" alt="${esc(name)}" loading="lazy" draggable="false"${localize ? ` data-gear-thumbnail="${esc(baseGearId)}"` : ''}>`
     : esc(baseGearId)}${badge}</span></button>`;
 }
 
@@ -2262,30 +2369,20 @@ function showArsenalGearDetails(item, disabled) {
   const buttonLabel = `登升 1 件至循环 ${target.slice(1)}`;
   const coreCycle = item.ascendedCycle || item.originCycle;
   const coreName = target ? window.ATO_ASCENSION_CORE.name(coreCycle) : '';
-  const src = gearImageSrc(item.baseGearId);
+  const language = gearCardTextLanguage();
+  const name = gearCardTranslation(item.baseGearId)?.title?.[language] || item.name;
   const dialog = document.createElement('dialog');
   dialog.className = 'arsenal-detail';
   dialog.setAttribute('aria-labelledby', 'arsenalDetailName');
-  dialog.innerHTML = `<header><h3 id="arsenalDetailName">${esc(item.name)}</h3>
-    <form method="dialog"><button class="tool-btn" type="submit" autofocus>关闭</button></form></header>
-    <div class="arsenal-detail-card">
-      ${src ? `<img class="arsenal-card-face" src="${esc(src)}" alt="${esc(item.name)}">` : ''}
-      <span class="arsenal-card-fallback" ${src ? 'hidden' : ''}>${esc(item.baseGearId)}</span>
-      ${item.ascendedCycle || item.printedAscended ? arsenalCoreBadge() : ''}
-    </div>
+  dialog.innerHTML = `${gearDetailHeaderHtml('arsenalDetailName', name)}
+    ${gearDetailCardHtml(item.baseGearId, name, item.ascendedCycle || item.printedAscended)}
+    ${gearCardTextHtml(item.baseGearId, language)}
     <div class="arsenal-detail-actions">
       <span>${item.ascendedCycle ? `登升至循环 ${esc(item.ascendedCycle.slice(1))} · ` : ''}现有 ${item.quantity} 件</span>
       ${target ? `<button class="tool-btn" type="button" data-arsenal-ascend ${disabled || !operationKey || (!item.quantity && !pending) ? 'disabled' : ''}>${pending ? '重试登升' : buttonLabel}</button>` : ''}
     </div>
     ${target ? `<p class="arsenal-detail-core">登升需消耗 ${esc(coreName)} ×1<span data-core-balance></span></p>` : ''}
     <div class="arsenal-detail-status" role="status"></div>`;
-  const face = dialog.querySelector('.arsenal-card-face');
-  const showFallback = () => {
-    face.remove();
-    dialog.querySelector('.arsenal-card-fallback').hidden = false;
-  };
-  if (face?.complete && !face.naturalWidth) showFallback();
-  else face?.addEventListener('error', showFallback, { once: true });
   const button = dialog.querySelector('[data-arsenal-ascend]');
   const balanceNote = dialog.querySelector('[data-core-balance]');
   // 余额读的是幻忆记录表，读不到时既不拦人也不假装有货，交给登升时的校验兜底。
@@ -2313,9 +2410,7 @@ function showArsenalGearDetails(item, disabled) {
       button.disabled = false;
     }
   });
-  dialog.addEventListener('close', () => dialog.remove(), { once: true });
-  document.body.appendChild(dialog);
-  dialog.showModal();
+  openGearDetailDialog(dialog, item.baseGearId);
 }
 
 async function ascensionCoreBalance(cycle) {
@@ -2503,10 +2598,37 @@ function arsenalLoadoutCards(equipment, index, sideId, disabled, empty, sideName
   </div>`;
 }
 
+function hasSavedArsenalLoadout(slot) {
+  return Boolean(slot?.titanId || slot?.equipment.length || slot?.sides?.some(side => side.equipment.length));
+}
+
+function savedArsenalLoadoutImage(record, index) {
+  const slot = window.ATO_ARSENAL_LOADOUT.normalize(record?.arsenalLoadouts).slots[index];
+  if (!hasSavedArsenalLoadout(slot)) return null;
+  const inventory = window.ATO_GEAR_INVENTORY;
+  const titan = Array.isArray(record.titans) ? record.titans.find(titan => String(titan.id) === slot.titanId) : null;
+  const group = (name, equipment) => ({
+    name,
+    cards: equipment.map(id => {
+      const base = inventory.baseGearId(id);
+      return { id, name: getGearName(base), src: gearImageSrc(base) };
+    }),
+  });
+  return {
+    title: `${index + 1} 号泰坦配装`,
+    titan: titan?.name || (slot.titanId === 'legacy-titan' ? '泰坦' : slot.titanId ? '泰坦已不在记录表' : '未选择泰坦'),
+    groups: [
+      group('主要装备', slot.equipment),
+      ...(slot.sides || []).map(side => group(side.name || '针对配装', side.equipment)),
+    ],
+  };
+}
+
 function renderArsenalLoadout(editor, gearNames, disabled, optionHtml) {
   const model = window.ATO_ARSENAL_LOADOUT;
   const { slots, presets } = editor.draft;
   const visibleSlots = editor.visibleSlots ?? slots.map((_, index) => index);
+  const savedSlots = model.normalize(gearRecordState?.arsenalLoadouts).slots;
   const roster = Array.isArray(gearRecordState?.titans) ? gearRecordState.titans.filter(titan => titan?.id && Number(titan.count ?? 1) > 0)
     : Number(gearRecordState?.titan) > 0 ? [{ id: 'legacy-titan', name: '泰坦', count: Number(gearRecordState.titan) }] : [];
   const dirty = JSON.stringify(editor.draft) !== JSON.stringify(editor.baseline);
@@ -2520,6 +2642,7 @@ function renderArsenalLoadout(editor, gearNames, disabled, optionHtml) {
     const selected = available.find(preset => preset.id === fields.id);
     const ownsPreset = selected?.owner === index;
     const changed = JSON.stringify(player) !== JSON.stringify(editor.baseline.slots[index]);
+    const canExport = !disabled && hasSavedArsenalLoadout(savedSlots[index]);
     const sides = player.sides || [];
     const atSideLimit = sides.length >= ARSENAL_SIDE_LIMIT;
     // 主装备栏按自己的卡片数占宽（不设 4 张上限，否则多出来的卡会被挤到下一行）。
@@ -2537,6 +2660,7 @@ function renderArsenalLoadout(editor, gearNames, disabled, optionHtml) {
               <button type="button" class="tool-btn" data-loadout-store-preset ${disable}>${ownsPreset ? '更新方案' : '存为方案'}</button>
               ${ownsPreset ? `<button type="button" class="tool-btn" data-loadout-delete-preset ${disable}>删除方案</button>` : ''}
               <button type="button" class="tool-btn" data-loadout-save ${disabled || !changed ? 'disabled' : ''}>保存配装</button>
+              <button type="button" class="tool-btn" data-loadout-export ${canExport ? '' : 'disabled'}>导出已保存配装 PNG</button>
               ${changed ? `<button type="button" class="tool-btn" data-loadout-reset ${disable}>恢复已保存配装</button>` : ''}
             </div>
         <div class="arsenal-loadout-fields arsenal-loadout-side-actions">
@@ -2735,6 +2859,16 @@ function bindArsenalLoadout(editor, gearNames) {
     });
     bind('delete-preset', 'click', () => void saveArsenalLoadout(editor, gearNames, index, { id: fields.id }));
     bind('save', 'click', () => void saveArsenalLoadout(editor, gearNames, index));
+    bind('export', 'click', async event => {
+      if (gearMutationInFlight || gearRecordError || campaignSession.changed) return;
+      const image = savedArsenalLoadoutImage(gearRecordState, index);
+      if (!image) return;
+      const button = event.currentTarget;
+      button.disabled = true;
+      try { await window.ATO_LOADOUT_IMAGE.download(image); }
+      catch (error) { window.alert(error.message || '导出配装失败。'); }
+      finally { button.disabled = false; }
+    });
     bind('reset', 'click', () => edit(() => {
       const latest = model.normalize(gearRecordState.arsenalLoadouts);
       editor.baseline.slots[index] = latest.slots[index];
@@ -2959,6 +3093,7 @@ function renderArsenalPage() {
     if (face?.complete && !face.naturalWidth) showFallback();
     else face?.addEventListener('error', showFallback, { once: true });
   });
+  mountGearThumbnails();
 }
 
 async function adjustArsenal(gearId, delta) {
@@ -3314,6 +3449,7 @@ function dictionaryToAppData(dictionary) {
       const cardIndex = Number(record.index);
       cards[cardIndex] = {
         key: record.key || '',
+        source_tech_id: record.source_tech_id,
         guid: tabletop.guid,
         name: names.en || '',
         name_zh: names.zh || '',
@@ -4777,7 +4913,8 @@ function backThumb(card, size = 'small') {
   if (card.single_card_images) {
     const sizeClass = size === 'big' ? 'big' : 'small';
     const orientationClass = landscape ? 'landscape' : 'portrait';
-    return `<img class="unlocked-thumb-img ${sizeClass} ${orientationClass}" src="${esc(rel(imageFile))}" alt="${esc(card.name)} 背面">`;
+    const localization = card.back_image_file === imageFile ? techCardLocalizationAttribute(card, 'back') : '';
+    return `<img class="unlocked-thumb-img ${sizeClass} ${orientationClass}" src="${esc(rel(imageFile))}" alt="${esc(card.name)} 背面"${localization}>`;
   }
   const sheetW = Number(card.sheet_width || cropW);
   const sheetH = Number(card.sheet_height || cropH);
@@ -4807,7 +4944,9 @@ function modalCardImage(card, side = 'back') {
     return `<div class="card-image-missing">${esc(card.image_missing_reason || '图包未包含该卡牌图像')}</div>`;
   }
   if (card.single_card_images) {
-    return `<img class="modal-card-img" src="${esc(rel(imageFile))}" alt="${esc(card.name)} 大图">`;
+    const localization = techCardLocalizationAttribute(card, side);
+    const picture = `<img class="modal-card-img" src="${esc(rel(imageFile))}" alt="${esc(card.name)} 大图"${localization}>`;
+    return localization ? `<div class="tech-card-detail-face"><div class="preview-label">背面</div>${picture}</div>` : picture;
   }
   const cropW = Number(card.crop_width_px || 1);
   const cropH = Number(card.crop_height_px || 1);
@@ -4862,6 +5001,7 @@ function unlockedGroupsHtml(records, emptyMessage = '还没有记录。可以在
   `).join('')}</div>`;
 }
 function attachUnlockedItemHandlers(root) {
+  window.ATOTechCardLocalization?.mountThumbnails(root.querySelectorAll('img[data-localize-tech-card]'));
   root.querySelectorAll('.unlocked-item').forEach(btn => {
     btn.addEventListener('click', () => {
       showUnlockedModal(btn.dataset.page, btn.dataset.node);
@@ -4882,11 +5022,20 @@ function navigateToNode(pageKey, nodeId) {
   const node = page?.nodes.find(item => item.id === selectedNodeId);
   if (node) showNodeModal(node);
 }
+function openTechCardModal(resetScroll) {
+  unlockedModal.classList.add('open');
+  unlockedModal.setAttribute('aria-hidden', 'false');
+  if (resetScroll) {
+    unlockedModalImage.parentElement.scrollTop = 0;
+    unlockedModalImage.scrollTop = 0;
+  }
+}
 function showUnlockedModal(pageKey, nodeId) {
   const page = pageByKey(pageKey);
   const node = page?.nodes.find(item => item.id === nodeId);
   const card = node ? cardForNode(node) : null;
   if (!page || !node || !card) return;
+  const resetScroll = activeModalMode !== 'unlocked' || activeUnlockedRecord?.node !== node;
   activeUnlockedRecord = { page, node, card };
   activeModalMode = 'unlocked';
   unlockedModalTitle.textContent = displayTechReferenceName(node);
@@ -4894,17 +5043,18 @@ function showUnlockedModal(pageKey, nodeId) {
   unlockedModalMeta.textContent = `${page.label} · ${technologyMetaLabel(page.key, node)}${lock ? ` · ${lock.displayLabel}` : ''}`;
   modalTechLinks.innerHTML = renderRequirementUnlockColumns(page.key, node);
   unlockedModalImage.innerHTML = modalCardImage(card, 'back');
+  localizeTechModalImages();
   modalViewTree.classList.remove('hidden');
   modalToggleUnlock.classList.add('hidden');
   modalToggleUnimportant.classList.remove('hidden');
   modalToggleUnimportant.textContent = isUnimportantNode(page.key, node) ? '移出不重要' : '设置为不重要';
-  unlockedModal.classList.add('open');
-  unlockedModal.setAttribute('aria-hidden', 'false');
+  openTechCardModal(resetScroll);
   if (typeof renderStructureTechActions === 'function') void renderStructureTechActions(page, node);
 }
 function showNodeModal(node) {
   const page = pageByKey(viewPage);
   if (!page || isConditionDiscoveryPending(page.key, node) || (hideUnknownTech && !isDiscoveredNode(page.key, node))) return;
+  const resetScroll = activeModalMode !== 'tree' || activeUnlockedRecord?.node !== node;
   const cards = node.card_indexes.map(i => data.cards[i]).filter(Boolean);
   selectedNodeId = node.id;
   document.querySelectorAll('.node').forEach(el => el.classList.toggle('active', el.dataset.nodeId === node.id));
@@ -4919,12 +5069,12 @@ function showNodeModal(node) {
   unlockedModalImage.innerHTML = cards.length
     ? `<div class="modal-card-list">${cards.map(card => renderCard(card, node)).join('')}</div>`
     : `<div class="empty">没有找到 ${esc(displayTechName(node))} 的卡牌记录。</div>`;
+  localizeTechModalImages();
   modalViewTree.classList.add('hidden');
   modalToggleUnlock.classList.remove('hidden');
   modalToggleUnimportant.classList.add('hidden');
   updateModalUnlockButton(page.key, node);
-  unlockedModal.classList.add('open');
-  unlockedModal.setAttribute('aria-hidden', 'false');
+  openTechCardModal(resetScroll);
   if (typeof renderStructureTechActions === 'function') void renderStructureTechActions(page, node);
 }
 let structureTechActionClient = null;
@@ -5086,6 +5236,15 @@ function refreshUnlockState() {
     void renderStructureTechActions(activeUnlockedRecord.page, activeUnlockedRecord.node);
   }
 }
+function techCardLocalizationAttribute(card, side) {
+  return side === 'back' && /^[DE]A\d+$/.test(card.source_tech_id || '') && card.type?.battle_card_type !== 'production'
+    ? ' data-localize-tech-card' : '';
+}
+function localizeTechModalImages() {
+  for (const img of unlockedModalImage.querySelectorAll('img[data-localize-tech-card]')) {
+    void window.ATOTechCardLocalization?.mount(img, img.previousElementSibling);
+  }
+}
 function cardPreview(card, side = 'front') {
   const imageFile = side === 'back' ? card.back_image_file : card.face_image_file;
   const label = side === 'back' ? '背面' : '正面';
@@ -5093,7 +5252,7 @@ function cardPreview(card, side = 'front') {
     return `<div class="preview-frame"><div class="preview-label">${label}</div><div class="card-image-missing">${esc(card.image_missing_reason || '图包未包含该卡牌图像')}</div></div>`;
   }
   if (card.single_card_images) {
-    return `<div class="preview-frame"><div class="preview-label">${label}</div><img class="card-preview-img" src="${esc(rel(imageFile))}" alt="${esc(card.name)} ${label}"></div>`;
+    return `<div class="preview-frame"><div class="preview-label">${label}</div><img class="card-preview-img" src="${esc(rel(imageFile))}" alt="${esc(card.name)} ${label}"${techCardLocalizationAttribute(card, side)}></div>`;
   }
   const cropW = Number(card.crop_width_px || 1);
   const cropH = Number(card.crop_height_px || 1);
@@ -5534,6 +5693,9 @@ mainView.addEventListener('change', (event) => {
     toggleCondition(target.dataset.pageKey, target.dataset.nodeId, target.dataset.cellIndex, target.checked);
   }
 });
+new MutationObserver(mountGearThumbnails).observe(document.documentElement, {
+  attributes: true, attributeFilter: ['data-ato-language'],
+});
 languageToggle.addEventListener('click', () => {
   treeLanguage = treeLanguage === 'zh' ? 'en' : 'zh';
   queueCampaignTechnologySave();
@@ -5634,7 +5796,7 @@ loadDictionaryData().then(async (appData) => {
 </script>
   <script src="../assets/ato-terms.js?v=20261110-loop-terms"></script>
   <script src="../assets/english-terms.js?v=20261011-english4"></script>
-  <script src="../assets/english-ui.js?v=20261118-ascend-core1"></script>
+  <script src="../assets/english-ui.js?v=20261130-loadout-png"></script>
   <script src="../assets/english-language.js?v=20261011-english4"></script>
   <script src="../assets/term-language.js?v=20261114-picker-label1"></script>
 </body>

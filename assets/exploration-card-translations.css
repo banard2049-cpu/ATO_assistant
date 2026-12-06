@@ -1,5 +1,5 @@
 .exploration-translation-trigger {
-  cursor: pointer;
+  cursor: zoom-in;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
@@ -162,7 +162,7 @@
   min-inline-size: 0;
 }
 
-.exploration-translation .is-threshold-met {
+:is(.exploration-translation, .exploration-card-preview-fallback) .is-threshold-met {
   padding: 4px 8px 4px 5px;
   border-inline-start: 3px solid #399965;
   border-radius: 4px;
@@ -204,4 +204,82 @@ body[data-theme-dark] .exploration-translation-icon.is-dark {
   padding-top: 9px;
   color: var(--muted, #58636b);
   font-size: 12px;
+}
+
+.exploration-card-preview {
+  box-sizing: border-box;
+  width: fit-content;
+  min-width: min(350px, 94vw);
+  max-width: min(780px, 94vw);
+  max-height: 94dvh;
+  padding: 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line, #d4d9dd);
+  border-radius: 12px;
+  background: var(--panel, #fff);
+  color: var(--ink, #24313a);
+}
+
+.exploration-card-preview::backdrop {
+  background: #000a;
+}
+
+.exploration-card-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.exploration-card-preview-actions {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+.exploration-card-preview-actions button {
+  min-height: 44px;
+  padding-inline: 10px;
+  white-space: nowrap;
+}
+
+.exploration-card-preview-face {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 78dvh;
+  margin-inline: auto;
+  border-radius: 8px;
+}
+
+.exploration-card-preview-stage.is-rotated {
+  position: relative;
+  width: min(740px, calc(94vw - 26px), calc(78dvh * 740 / 470));
+  aspect-ratio: 740 / 470;
+  margin-inline: auto;
+}
+
+.exploration-card-preview-stage.is-rotated .exploration-card-preview-face {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: calc(100% * 740 / 470);
+  max-width: none;
+  max-height: none;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.exploration-card-preview-status,
+.exploration-card-preview-fallback {
+  margin: 10px 0 0;
+}
+
+.exploration-card-preview-status {
+  font: 14px/1.55 system-ui, sans-serif;
+}
+
+.exploration-card-preview-fallback {
+  font: 16px/1.55 system-ui, sans-serif;
 }

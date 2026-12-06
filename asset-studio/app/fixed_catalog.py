@@ -1943,15 +1943,39 @@ def fixed_catalog_payload() -> dict[str, Any]:
     gear_manifest = technology / "gear_card_images.json"
     gear_images = json.loads(gear_manifest.read_text(encoding="utf-8"))["cards"]
     gear_cycles = json.loads((technology / "ato_gear_production.json").read_text(encoding="utf-8")).get("gearCycles", {})
+    catalog_faces = [item.faces for item in additions]
+    catalog_faces.extend(item.get("faces", {}) for item in payload["items"])
+    registered_gear = {
+        faces["front"]: faces for faces in catalog_faces
+        if faces.get("front", "").startswith("technology/images/gear_cards/")
+    }
     for order, (number, card) in enumerate(gear_images.items()):
         cycle = gear_cycles.get(number) or {"A": "c1", "B": "c2", "C": "c3", "D": "c4", "E": "c5"}.get(number[0], "common")
         label = card["title"]
+        faces = {"front": f"technology/{card['src']}"}
+        if card.get("back"):
+            faces["back"] = f"technology/{card['back']}"
+        existing = registered_gear.get(faces["front"])
+        if existing is not None:
+            # Attach a playable reverse to the existing library entry and its stored front.
+            if "back" in faces:
+                existing["back"] = faces["back"]
+                if faces["front"] in existing_paths:
+                    existing_paths.add(faces["back"])
+            continue
         additions.append(CatalogItem(
             id=make_id(cycle, "装备卡", "装备卡", number, label),
             cycle=cycle, module="装备卡", subgroup="装备卡",
             name=label, number=number, sort_order=59_000 + order,
-            faces={"front": f"technology/{card['src']}"}, capture_required=False,
+            faces=faces, capture_required=False,
         ))
+
+    additions.append(CatalogItem(
+        id=make_id("common", "科技卡", "规则图标", "tech-rule-icons", "科技卡规则图标"),
+        cycle="common", module="科技卡", subgroup="规则图标",
+        name="科技卡规则图标", number="tech-rule-icons", sort_order=62_000,
+        faces={"front": "technology/images/tech-rule-icons.png"}, capture_required=False,
+    ))
 
     # 主控台 BGM：不进程序包，由使用者在根目录 assets/bgm/ 自备（见 assets/bgm/README.md）。
     # 这里只登记条目，capture_required=False 表示不需要拍摄；音频随 .atopack 的
@@ -2066,8 +2090,9 @@ def fixed_catalog_payload() -> dict[str, Any]:
         + "+c1-c3-trait-level-fronts-20261115"
         + "+theatre-reward-images-"
         + hashlib.sha256(theatre_manifest.read_bytes()).hexdigest()[:12]
-        + "+arsenal-gear-images-"
+        + "+arsenal-gear-reverse-faces-"
         + hashlib.sha256(gear_manifest.read_bytes()).hexdigest()[:12]
+        + "+tech-rule-icons"
     )
     return payload
 

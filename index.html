@@ -2557,10 +2557,11 @@
   <script src="./assets/misc-picker.js?v=20261114-misc-picker2" defer></script>
   <link rel="stylesheet" href="./assets/update/update-check.css?v=2">
   <link rel="stylesheet" href="./assets/card-art.css?v=20261017-fan-fringe5">
-  <link rel="stylesheet" href="./assets/exploration-card-translations.css?v=6">
+  <link rel="stylesheet" href="./assets/exploration-card-translations.css?v=8">
   <script src="./assets/fan-card-trims-data.js?v=20261020-fan-scan3" defer></script>
-  <script src="./assets/fan-card-trims.js?v=20261020-title-guard1" defer></script>
+  <script src="./assets/fan-card-trims.js?v=20261205-exploration" defer></script>
   <script src="./assets/card-art.js?v=20261020-title-guard1" defer></script>
+  <link rel="stylesheet" href="./technology/tech-card-localization.css?v=20261203-thumbnails">
   <link rel="stylesheet" href="./technology/trade-planner.css?v=20261019-negotiation-layout1">
   <!-- Mobile composition is enabled only by the installed APK in portrait. -->
   <link rel="stylesheet" href="./assets/mobile/common.css?v=20261028-apk-portrait1">
@@ -2899,16 +2900,20 @@
   <script src="./assets/exploration-card-choices.js?v=20261013-next-choices12"></script>
   <script src="./assets/exploration-card-delays.js?v=20261013-automation5"></script>
   <script src="./assets/exploration-card-resources.js?v=20261018-card-audit1"></script>
-  <script src="./assets/exploration-card-translations-data.js?v=4"></script>
+  <script src="./assets/exploration-card-translations-data.js?v=6"></script>
+  <script src="./assets/exploration-card-layouts.js?v=3"></script>
+  <script src="./technology/gear-card-overlay.js?v=20261206-exploration"></script>
+  <script src="./assets/exploration-card-overlay.js?v=8"></script>
   <script src="./aibp/boss-search.js?v=20261011-boss-language1"></script>
   <script src="./theatre/terms.js?v=6"></script>
-  <script src="./assets/exploration-card-translations.js?v=7"></script>
+  <script src="./assets/exploration-card-translations.js?v=14"></script>
   <script src="./technology/negotiation-rules.js?v=20261117-resource-types1"></script>
   <script src="./technology/voyage-action-rules.js?v=20261110-chronosail"></script>
   <script src="./technology/exploration-tech-rules.js?v=20261017-automation-audit4"></script>
   <script src="./technology/structure-tech-rules.js?v=20261117-resource-types1"></script>
   <script src="./technology/investigation-rules.js?v=20261018-dark-names1"></script>
-  <script src="./technology/structure-tech-client.js?v=20261020-exploration-fast1"></script>
+  <script src="./technology/tech-card-localization.js?v=20261206-icon-atlas"></script>
+  <script src="./technology/structure-tech-client.js?v=20261203-tech-localization"></script>
   <script src="./assets/exploration-trade-dialog.js?v=20261019-exploration-trade1"></script>
   <script src="./map/titan-markers.js?v=20261016-map-titan1"></script>
   <script src="./map/titan-capture-rules.js?v=20261016-map-titan1"></script>
@@ -9736,6 +9741,7 @@
           img.alt = source.title; img.loading = "lazy";
           img.style.cssText = "max-width:240px;width:100%;height:auto";
           imageContainer.appendChild(img);
+          void window.ATOTechCardLocalization?.mount(img);
         }
         box.appendChild(details);
       }

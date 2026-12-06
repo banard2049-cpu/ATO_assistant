@@ -50,6 +50,7 @@ LOCAL_ONLY_FILES = {
     # 目录，两者都不进程序包，审计也必须能独立挡住被硬塞进产物的副本。
     "assets/icons/argo.svg": "local UI glyph",
     "assets/icons/manifest.json": "local UI glyph manifest",
+    "technology/images/tech-rule-icons.png": "local tech rule glyph atlas",
     "icon-extract/svg/argo.svg": "local icon extraction workspace",
     "icon-extract/png/argo.png": "local icon extraction bitmap",
     # 密语字形（巴别语／塞壬语）：同样随资料包的 crypticFiles 段分发；同目录的
