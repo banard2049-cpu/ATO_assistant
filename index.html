@@ -11244,7 +11244,6 @@
 
     const EXPLORATION_STORY_LINKS = {
       "c1:6437": { effect: "conditional:maze-pilgrim", trigger: /\b0014\b/, key: "c1-3-19" },
-      "c2:13634": { effect: "manual-group:0-1-2-3-4", trigger: /Rude Awakening/i, key: "c2-10-7", label: "检定失败时打开对应剧情" },
       "c3:13541": { effect: "conditional:tomorrows-edge-map", trigger: /Tomorrow.s Edge/i, key: "c3-10-6" },
       "c4:9334": { effect: "conditional:curselenders", trigger: /Shortages/i, key: "c4-10-7" },
       "c5:10314": { effect: "conditional:drown-in-fear", trigger: /Fractures/i, key: "c5-supplement-裂痕-fractures" },
@@ -11260,7 +11259,7 @@
       const link = document.createElement("a");
       link.className = "exploration-story-link";
       link.href = getStoryHref({ key: reference.key });
-      link.textContent = reference.label || "打开对应剧情";
+      link.textContent = "打开对应剧情";
       return link;
     }
 

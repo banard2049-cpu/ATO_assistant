@@ -1136,7 +1136,9 @@ button.gear-group-name:hover {
 <script src="gear-inventory.js?v=20261117-future-gear"></script>
 <script src="ascension-core.js?v=20261118-core-cost1"></script>
 <script src="arsenal-loadout.js?v=20261118-save-all-loadouts1"></script>
-<script src="loadout-image.js?v=1"></script>
+<script src="../hero/argonaut-portraits.js?v=2"></script>
+<script src="../hero/hero-skills.js?v=1"></script>
+<script src="loadout-image.js?v=9"></script>
 <script>
 const TECH_DICTIONARY_URL = 'tech_card_dictionary.min.json';
 const fetch = window.ATO_CAMPAIGN_NOTES.createFetch(window.fetch.bind(window), {
@@ -2602,25 +2604,42 @@ function hasSavedArsenalLoadout(slot) {
   return Boolean(slot?.titanId || slot?.equipment.length || slot?.sides?.some(side => side.equipment.length));
 }
 
-function savedArsenalLoadoutImage(record, index) {
-  const slot = window.ATO_ARSENAL_LOADOUT.normalize(record?.arsenalLoadouts).slots[index];
+function savedArsenalLoadoutImage(record, index, heroState, selectedPresetId) {
+  const { slots, presets } = window.ATO_ARSENAL_LOADOUT.normalize(record?.arsenalLoadouts);
+  const slot = slots[index];
   if (!hasSavedArsenalLoadout(slot)) return null;
+  // Slot and preset saves are independent. Compare their contents so the name also resolves after a reload.
+  const contents = ({ titanId, equipment, sides = [] }) => JSON.stringify([
+    titanId, equipment, sides.map(side => [side.name, side.equipment]),
+  ]);
+  const savedContents = contents(slot);
+  const matching = presets.filter(preset => (preset.owner === index || preset.owner === undefined) && contents(preset) === savedContents);
+  const preset = matching.find(preset => preset.id === selectedPresetId) || matching.find(preset => preset.owner === index) || matching[0];
   const inventory = window.ATO_GEAR_INVENTORY;
-  const titan = Array.isArray(record.titans) ? record.titans.find(titan => String(titan.id) === slot.titanId) : null;
-  const group = (name, equipment) => ({
-    name,
-    cards: equipment.map(id => {
-      const base = inventory.baseGearId(id);
-      return { id, name: getGearName(base), src: gearImageSrc(base) };
-    }),
-  });
+  const hero = Array.isArray(heroState?.heroes) ? heroState.heroes[index] : null;
+  let identity = null;
+  if (hero) {
+    const portraits = window.ATO_ARGONAUT_PORTRAITS;
+    const { SKILLS, getHeroSkills } = window.ATO_HERO_SKILLS;
+    const { total } = getHeroSkills(hero);
+    identity = {
+      src: portraits.src(hero.argonaut),
+      name: portraits.displayName(hero),
+      skills: SKILLS.map(skill => ({
+        label: `${skill.zh} ${total[skill.id]}`,
+        icon: `../hero/assets/skill_${skill.id}.png`,
+      })),
+      notes: String(hero.notes || hero.abilities || '').trim(),
+    };
+  }
+  const gearImages = equipment => equipment.map(id => {
+    const base = inventory.baseGearId(id);
+    return { front: gearImageSrc(base), back: gearCardDetails[base]?.back || '', spread: base === 'ZJ3000' };
+  }).filter(card => card.front || card.back);
   return {
-    title: `${index + 1} 号泰坦配装`,
-    titan: titan?.name || (slot.titanId === 'legacy-titan' ? '泰坦' : slot.titanId ? '泰坦已不在记录表' : '未选择泰坦'),
-    groups: [
-      group('主要装备', slot.equipment),
-      ...(slot.sides || []).map(side => group(side.name || '针对配装', side.equipment)),
-    ],
+    title: preset?.name || String(identity?.name || '').trim() || `${index + 1} 号泰坦配装`,
+    hero: identity,
+    groups: [gearImages(slot.equipment), ...(slot.sides || []).map(side => gearImages(side.equipment))],
   };
 }
 
@@ -2660,7 +2679,7 @@ function renderArsenalLoadout(editor, gearNames, disabled, optionHtml) {
               <button type="button" class="tool-btn" data-loadout-store-preset ${disable}>${ownsPreset ? '更新方案' : '存为方案'}</button>
               ${ownsPreset ? `<button type="button" class="tool-btn" data-loadout-delete-preset ${disable}>删除方案</button>` : ''}
               <button type="button" class="tool-btn" data-loadout-save ${disabled || !changed ? 'disabled' : ''}>保存配装</button>
-              <button type="button" class="tool-btn" data-loadout-export ${canExport ? '' : 'disabled'}>导出已保存配装 PNG</button>
+              <button type="button" class="tool-btn" data-loadout-export title="打印时选择实际大小（100%）" ${canExport ? '' : 'disabled'}>导出已保存配装 PNG</button>
               ${changed ? `<button type="button" class="tool-btn" data-loadout-reset ${disable}>恢复已保存配装</button>` : ''}
             </div>
         <div class="arsenal-loadout-fields arsenal-loadout-side-actions">
@@ -2861,11 +2880,19 @@ function bindArsenalLoadout(editor, gearNames) {
     bind('save', 'click', () => void saveArsenalLoadout(editor, gearNames, index));
     bind('export', 'click', async event => {
       if (gearMutationInFlight || gearRecordError || campaignSession.changed) return;
-      const image = savedArsenalLoadoutImage(gearRecordState, index);
-      if (!image) return;
+      const profileId = activeAccountId;
+      const presetId = fields.id;
       const button = event.currentTarget;
       button.disabled = true;
-      try { await window.ATO_LOADOUT_IMAGE.download(image); }
+      try {
+        const campaign = await readLatestCampaign();
+        const { userId, state } = recordStateFromCampaign(campaign);
+        if (campaignSession.changed || activeAccountId !== profileId || userId !== profileId) return;
+        const heroState = window.ATO_STRUCTURE_TECH_CLIENT.profileSection(campaign.sections?.heroes, profileId);
+        const image = savedArsenalLoadoutImage(state, index, heroState, presetId);
+        if (!image) throw new Error('这套配装已从存档移除，请刷新军械库。');
+        await window.ATO_LOADOUT_IMAGE.download(image);
+      }
       catch (error) { window.alert(error.message || '导出配装失败。'); }
       finally { button.disabled = false; }
     });
