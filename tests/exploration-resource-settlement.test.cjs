@@ -679,7 +679,8 @@ function settleHarness(options = {}) {
     campaignSessionEpoch: 1,
     structureTechContext: null,
     cloneJson: clone,
-    currentCycleConfig: () => ({ id: cycle }),
+    URLSearchParams,
+    currentCycleConfig: () => ({ id: cycle, storyBook: cycle }),
     mapFactionLabel: (cycleId, factionId) => labels[factionId] || factionId,
     diplomacyValue: (_cycleId, factionId, record) => typeof options.diplomacyFromRecord === 'function'
       ? options.diplomacyFromRecord(factionId, record)
@@ -821,6 +822,9 @@ function settleHarness(options = {}) {
     fn('mutateExplorationRecord'),
     fn('writeExplorationRecordEffects'),
     fn('writeExplorationResourceChanges'),
+    constant('EXPLORATION_STORY_LINKS'),
+    fn('getStoryHref'),
+    fn('explorationStoryLink'),
     ...(source.includes('function createExplorationEffectList(') ? [fn('createExplorationEffectList')] : []),
     fn('createExplorationSettleBlock'),
     fn('createExplorationChoiceTools'),
@@ -969,16 +973,22 @@ test('four requested Drown in Fear freezes its event check before the later bonu
   for (const before of [1, 2]) {
     const entry = drawnEntry('10314', 'Drown in Fear');
     const h = settleHarness({ cycle: 'c5', activePiles: [[entry], []], fullRecord: nextRecord('c5', { paranoia: String(before), fate: '5' }) });
+    const storyLink = () => h.ctx.createExplorationSettleBlock(entry).descendants()
+      .find(node => node.className === 'exploration-story-link');
+    assert.equal(storyLink(), undefined);
     await clickAndWait(buttonNamed(h.ctx.createExplorationSettleBlock(entry), '自动结算'));
     assert.deepEqual(h.alerts, []);
     assert.equal(h.record.cycleStats.c5.paranoia, '3');
     if (before === 2) {
+      const url = new URL(storyLink().href, 'http://example.test/');
+      assert.equal(url.searchParams.get('key'), 'c5-supplement-裂痕-fractures');
       assert.match(textOf(h.ctx.createExplorationSettleBlock(entry)), /Fractures/);
       assert.equal(h.ctx.pendingExplorationEffects().length, 2);
       await clickAndWait(buttonNamed(h.ctx.createExplorationSettleBlock(entry), '已处理其余效果'));
       await clickAndWait(buttonNamed(h.ctx.createExplorationSettleBlock(entry), '自动结算'));
       assert.equal(h.record.cycleStats.c5.paranoia, '4');
     }
+    assert.equal(storyLink(), undefined);
     assert.equal(h.ctx.pendingExplorationEffects().length, 0);
     const card = dataset.cards['c5:10314'];
     const context = h.ctx.explorationCardContext(entry, card);
@@ -987,6 +997,7 @@ test('four requested Drown in Fear freezes its event check before the later bonu
     await h.ctx.writeExplorationRecordEffects(entry, [core], context, [], true);
     assert.equal(h.record.cycleStats.c5.paranoia, String(before));
     assert.equal(h.ctx.explorationEffectState(entry).manual[core.id], undefined);
+    assert.equal(storyLink(), undefined);
   }
 });
 
