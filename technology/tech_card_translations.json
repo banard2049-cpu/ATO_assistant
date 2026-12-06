@@ -1,0 +1,7801 @@
+{
+  "version": 1,
+  "cards": {
+    "DA2160": {
+      "key": "argo academy",
+      "image": "images/split_cards/bf553e5816199b30_face.jpg",
+      "title": {
+        "en": "Last Academy",
+        "zh": "最后的学院"
+      },
+      "titleBox": [
+        315,
+        50,
+        1085,
+        130
+      ],
+      "size": [
+        1400,
+        817
+      ],
+      "sections": [
+        {
+          "en": "Forgotten Knowledge",
+          "zh": "以往的知识",
+          "box": [
+            471,
+            372,
+            929,
+            412
+          ],
+          "light": true,
+          "masks": [
+            [
+              476,
+              376,
+              924,
+              408
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            517,
+            339,
+            883,
+            369
+          ]
+        },
+        {
+          "en": "Reference. When you start a new Cycle IV campaign, take all of the Combat and Structural Technology cards you have researched and remove all that have the “Cycle III only” tag. You won’t need those in Cycle IV. Note that you will also have a very limited use of Cycle III Production Facilities, so you may remove these cards too.\nPermanent. Crew Limit: 6, Hull Limit: 5.\n(You cannot gain Crew or Hull if they would exceed this limit.)",
+          "zh": "参考。开始新的循环 IV 战役时，从已研究的战斗和结构科技卡中移除所有标有「仅限循环 III」的卡。循环 IV 用不到这些卡。循环 III 的生产设施也很少能用到，可以一并移除。\n永久。船员上限为 6，船体上限为 5。若会超过上限，则不能获得对应资源。",
+          "box": [
+            92,
+            412,
+            1308,
+            712
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Reference.",
+              "Permanent."
+            ],
+            "zh": [
+              "参考。",
+              "永久。"
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "Here the philosophers and academicians conduct their research, poring over dusty tomes and phos scripture.",
+        "zh": "哲人与学者在这里从事研究，翻阅落满灰尘的典籍与光启手稿。",
+        "box": [
+          78,
+          217,
+          1322,
+          286
+        ],
+        "light": true,
+        "masks": [
+          [
+            304,
+            218,
+            1092,
+            254
+          ],
+          [
+            426,
+            254,
+            974,
+            289
+          ]
+        ]
+      }
+    },
+    "DA2161": {
+      "key": "argo’s curse",
+      "image": "images/split_cards/bec4d44e6c789ebf_face.jpg",
+      "title": {
+        "en": "Bridge Tholos",
+        "zh": "圆桌舰桥"
+      },
+      "titleBox": [
+        315,
+        50,
+        1085,
+        127
+      ],
+      "size": [
+        1400,
+        817
+      ],
+      "sections": [
+        {
+          "en": "Visiting Traders",
+          "zh": "来访商人",
+          "box": [
+            541,
+            296,
+            859,
+            343
+          ],
+          "light": true,
+          "masks": [
+            [
+              547,
+              300,
+              853,
+              340
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            366,
+            280,
+            533,
+            313
+          ],
+          "captionSize": 31
+        },
+        {
+          "en": "Gain +1 Argo Fate to exchange (up to 3 times):",
+          "zh": "阿尔戈号命运 +1，进行下列兑换（最多 3 次）。",
+          "box": [
+            92,
+            336,
+            1308,
+            398
+          ],
+          "light": true
+        },
+        {
+          "en": "3 Cursed Derelict » 1 Imperial Scroll\n4 Cursed Derelict » 1 Babylonian Contraption\n1 Imperial Scroll » 1 Cursed Derelict\n1 Babylonian Contraption » 2 Cursed Derelict",
+          "zh": "3 诅咒船骇 → 1 帝国卷轴\n4 诅咒船骇 → 1 巴比伦装置\n1 帝国卷轴 → 1 诅咒船骇\n1 巴比伦装置 → 2 诅咒船骇",
+          "box": [
+            99,
+            412,
+            709,
+            651
+          ],
+          "light": true,
+          "masks": [
+            [
+              91,
+              412,
+              709,
+              651
+            ]
+          ],
+          "fontSize": 28,
+          "alignTop": true
+        },
+        {
+          "en": "1 Cursed Bloatsack or 1 Wish Embryo » 2 Mutable Ambrosia\n1 Living Gold or 1 Old Irem Fragment » 3 Mutable Ambrosia\n4 Mutable Ambrosia » 1 Cursed Bloatsack or 1 Wish Embryo\n5 Mutable Ambrosia » 1 Living Gold or 1 Old Irem Fragment",
+          "zh": "1 诅咒胀囊或 1 愿望胚胎 → 2 易变神浆\n1 活化黄金或 1 旧伊雷姆碎片 → 3 易变神浆\n4 易变神浆 → 1 诅咒胀囊或 1 愿望胚胎\n5 易变神浆 → 1 活化黄金或 1 旧伊雷姆碎片",
+          "box": [
+            705,
+            412,
+            1315,
+            651
+          ],
+          "light": true,
+          "masks": [
+            [
+              705,
+              412,
+              1315,
+              651
+            ]
+          ],
+          "fontSize": 28,
+          "alignTop": true
+        },
+        {
+          "en": "Cooldown: 7 days.",
+          "zh": "冷却：7 天。",
+          "box": [
+            92,
+            665,
+            1308,
+            716
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Cooldown:"
+            ],
+            "zh": [
+              "冷却："
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "From here the Argonauts challenge the Dead Gods’ curse and steer the mighty Argo toward the looming Tower.",
+        "zh": "阿尔戈英雄在此挑战死去众神的诅咒，驾驭雄伟的阿尔戈号驶向前方逼近的巨塔。",
+        "box": [
+          78,
+          188,
+          1322,
+          260
+        ],
+        "light": true,
+        "masks": [
+          [
+            294,
+            191,
+            1110,
+            224
+          ],
+          [
+            436,
+            224,
+            970,
+            261
+          ]
+        ]
+      }
+    },
+    "DA2187": {
+      "key": "mortal mapmakers",
+      "image": "images/split_cards/76d5c42d37b5bed9_face.jpg",
+      "title": {
+        "en": "Tower of Folly",
+        "zh": "愚人之塔"
+      },
+      "titleBox": [
+        315,
+        50,
+        1085,
+        123
+      ],
+      "size": [
+        1400,
+        817
+      ],
+      "sections": [
+        {
+          "en": "Tower of Folly",
+          "zh": "愚人之塔",
+          "box": [
+            525,
+            387,
+            875,
+            430
+          ],
+          "light": true,
+          "masks": [
+            [
+              530,
+              390,
+              870,
+              427
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            560,
+            354,
+            840,
+            384
+          ]
+        },
+        {
+          "en": "The Exploration deck has several cards showing your efforts to strip the accursed towering carcass of its paracausal power. These cards award you with Pitiless Divine resources. If you are on Story 2A or further, during the Advancement Phase you may trade these resources for Cursed Derelict resources (any number of times):\n1 Blackened Halo ↔ 1 Cursed Derelict\n1 Burned-out Grace ↔ 1 Cursed Derelict",
+          "zh": "探索牌堆中的几张卡描述了你们试图剥夺受诅咒的巨塔残骸的超因果力量。这些卡会给你们冷酷太阳神资源。若已到达故事 2A 或后续章节，可在发展阶段用这些资源与诅咒船骇进行兑换，次数不限。\n1 黑化光环 ↔ 1 诅咒船骇\n1 燃尽恩典 ↔ 1 诅咒船骇",
+          "box": [
+            92,
+            437,
+            1308,
+            701
+          ],
+          "light": true
+        }
+      ],
+      "flavor": {
+        "en": "The remnants of the final battle in Delphi found their way onboard, and the curse of Persia stacked them, like a staircase to nowhere.",
+        "zh": "德尔菲最终一战的残骸被带上了船。波斯的诅咒将它们堆叠成一座通往虚无的阶梯。",
+        "box": [
+          78,
+          213,
+          1322,
+          286
+        ],
+        "light": true,
+        "masks": [
+          [
+            294,
+            217,
+            1110,
+            250
+          ],
+          [
+            302,
+            251,
+            1101,
+            282
+          ]
+        ]
+      }
+    },
+    "DA2188": {
+      "key": "irem protocols",
+      "image": "images/split_cards/905e13b5ff0e56fd_face.jpg",
+      "title": {
+        "en": "Irem Protocols",
+        "zh": "伊雷姆规程"
+      },
+      "titleBox": [
+        144,
+        73,
+        611,
+        140
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Ability",
+          "box": [
+            304,
+            309,
+            446,
+            350
+          ],
+          "light": true,
+          "masks": [
+            [
+              308,
+              312,
+              442,
+              347
+            ]
+          ],
+          "kind": "original"
+        },
+        {
+          "en": "Move an empty Irem Tower Terrain tile any number of spaces in a straight line. It cannot move through other Terrain tiles or the Primordial.",
+          "zh": "将空的伊雷姆塔地形板块沿直线移动任意格。不能穿过其他地形板块或始徒。",
+          "box": [
+            66,
+            359,
+            684,
+            508
+          ],
+          "light": true,
+          "masks": [
+            [
+              91,
+              359,
+              659,
+              508
+            ]
+          ]
+        },
+        {
+          "en": "Charges",
+          "box": [
+            290,
+            540,
+            460,
+            583
+          ],
+          "light": true,
+          "masks": [
+            [
+              295,
+              542,
+              455,
+              580
+            ]
+          ],
+          "value": 3,
+          "kind": "original"
+        }
+      ],
+      "flavor": {
+        "en": "Action exigent: Emergency retraction.",
+        "zh": "紧急行动：立即撤离。",
+        "box": [
+          38,
+          233,
+          712,
+          271
+        ],
+        "light": true
+      }
+    },
+    "DA2189": {
+      "key": "wish deflector",
+      "image": "images/split_cards/9d746d77fe6731bb_face.jpg",
+      "title": {
+        "en": "Wish Deflector",
+        "zh": "愿望偏转器"
+      },
+      "titleBox": [
+        144,
+        73,
+        611,
+        140
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Ability",
+          "box": [
+            304,
+            324,
+            446,
+            365
+          ],
+          "light": true,
+          "masks": [
+            [
+              308,
+              327,
+              442,
+              362
+            ]
+          ],
+          "kind": "original"
+        },
+        {
+          "en": "When a Titan becomes the target of a Wish Attack, choose that Titan. That Titan gains Wish Armor.",
+          "zh": "当一架泰坦成为愿望攻击的目标时，选择该泰坦。该泰坦获得愿望护甲。",
+          "box": [
+            66,
+            370,
+            684,
+            490
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              370,
+              687,
+              490
+            ]
+          ]
+        },
+        {
+          "en": "Charges",
+          "box": [
+            290,
+            540,
+            460,
+            583
+          ],
+          "light": true,
+          "masks": [
+            [
+              295,
+              542,
+              455,
+              580
+            ]
+          ],
+          "value": 2,
+          "kind": "original"
+        }
+      ],
+      "flavor": {
+        "en": "Wishing you did not have to wish.",
+        "zh": "只愿你不必许愿。",
+        "box": [
+          38,
+          233,
+          712,
+          271
+        ],
+        "light": true
+      }
+    },
+    "DA2190": {
+      "key": "gold transmogrifier",
+      "image": "images/split_cards/5dbe0bac750fc543_face.jpg",
+      "title": {
+        "en": "Gold Transmogrifier",
+        "zh": "黄金变形器"
+      },
+      "titleBox": [
+        144,
+        56,
+        611,
+        152
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Ability",
+          "box": [
+            304,
+            327,
+            446,
+            365
+          ],
+          "light": true,
+          "masks": [
+            [
+              308,
+              330,
+              442,
+              362
+            ]
+          ],
+          "kind": "original"
+        },
+        {
+          "en": "Choose a Titan and roll 2 Black Power dice. Count the number of Power. Turn as many of that Titan’s Midas tokens into Ambrosia tokens.",
+          "zh": "选择一架泰坦并掷 2 颗黑色强度骰。统计掷出的强度数，将该泰坦等量的迈达斯指示物转化为神浆指示物。",
+          "box": [
+            66,
+            370,
+            684,
+            490
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              370,
+              687,
+              490
+            ]
+          ]
+        },
+        {
+          "en": "Charges",
+          "box": [
+            290,
+            540,
+            460,
+            583
+          ],
+          "light": true,
+          "masks": [
+            [
+              295,
+              542,
+              455,
+              580
+            ]
+          ],
+          "value": 2,
+          "kind": "original"
+        }
+      ],
+      "flavor": {
+        "en": "Like a million tiny wishes.",
+        "zh": "宛如无数个微小的愿望。",
+        "box": [
+          38,
+          233,
+          712,
+          271
+        ],
+        "light": true
+      }
+    },
+    "DA2191": {
+      "key": "archimedean ballista",
+      "image": "images/split_cards/6309a37fc1d95f3b_face.jpg",
+      "title": {
+        "en": "Archimedean Ballista",
+        "zh": "阿基米德弩炮"
+      },
+      "titleBox": [
+        144,
+        56,
+        611,
+        152
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Ability",
+          "box": [
+            304,
+            341,
+            446,
+            382
+          ],
+          "light": true,
+          "masks": [
+            [
+              308,
+              344,
+              442,
+              379
+            ]
+          ],
+          "kind": "original"
+        },
+        {
+          "en": "Place 3 Opening tokens or 2 Fire tokens in the Kratos Pool.",
+          "zh": "在奎托斯池中放置 3 个机会指示物或 2 个火焰指示物。",
+          "box": [
+            66,
+            391,
+            684,
+            467
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              391,
+              687,
+              467
+            ]
+          ]
+        },
+        {
+          "en": "Charges",
+          "box": [
+            290,
+            542,
+            460,
+            586
+          ],
+          "light": true,
+          "masks": [
+            [
+              295,
+              545,
+              455,
+              583
+            ]
+          ],
+          "value": 2,
+          "kind": "original"
+        }
+      ],
+      "flavor": {
+        "en": "Not a ballista at all.",
+        "zh": "根本就不是弩炮。",
+        "box": [
+          38,
+          230,
+          712,
+          268
+        ],
+        "light": true
+      }
+    },
+    "DA2192": {
+      "key": "cloud support fleet",
+      "image": "images/split_cards/fc20ae3742dcb69b_face.jpg",
+      "title": {
+        "en": "Cloud Support Fleet",
+        "zh": "云层支援舰队"
+      },
+      "titleBox": [
+        144,
+        55,
+        611,
+        152
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Trireme (see Special Cycle IV Rules)",
+          "zh": "三列桨战船（见循环 IV 特殊规则）",
+          "box": [
+            66,
+            318,
+            684,
+            356
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              318,
+              687,
+              356
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Trireme (see Special Cycle IV Rules)"
+            ],
+            "zh": [
+              "三列桨战船（见循环 IV 特殊规则）"
+            ]
+          }
+        },
+        {
+          "en": "Ability",
+          "box": [
+            304,
+            365,
+            446,
+            405
+          ],
+          "light": true,
+          "masks": [
+            [
+              308,
+              368,
+              442,
+              402
+            ]
+          ],
+          "kind": "original"
+        },
+        {
+          "en": "Shifting. Elevated. Place the Cirrotrireme token or move the Cirrotrireme token to any space on the Battle Board (even if occupied).",
+          "zh": "变位。高地。将飞空战船指示物放置或移动到战斗版图上的任意一格，即使该格已被占据。",
+          "box": [
+            66,
+            408,
+            684,
+            493
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              408,
+              687,
+              493
+            ]
+          ]
+        },
+        {
+          "en": "Trireme Token",
+          "box": [
+            125,
+            522,
+            336,
+            554
+          ],
+          "light": true,
+          "masks": [
+            [
+              130,
+              525,
+              331,
+              551
+            ]
+          ],
+          "kind": "original"
+        },
+        {
+          "en": "Charges",
+          "box": [
+            458,
+            522,
+            587,
+            554
+          ],
+          "light": true,
+          "masks": [
+            [
+              463,
+              525,
+              582,
+              551
+            ]
+          ],
+          "value": 3,
+          "kind": "original"
+        },
+        {
+          "en": "Rearm",
+          "box": [
+            305,
+            770,
+            445,
+            808
+          ],
+          "light": true,
+          "masks": [
+            [
+              309,
+              773,
+              441,
+              805
+            ]
+          ],
+          "kind": "original"
+        },
+        {
+          "en": "A Titan on, adjacent to, or moving through a space with the Cirrotrireme token may flip the token to the spent side to equip any 1 Weapon Gear card from the Armory. A spent Cirrotrireme can still be moved as normal but loses the Rearm ability.",
+          "zh": "位于飞空战船指示物所在格、与该格相邻或正穿过该格的泰坦，可以将指示物翻到已耗用的一面，从军械库任选 1 张武器装备卡装备。已耗用的飞空战船仍可正常移动，但失去重新武装能力。",
+          "box": [
+            66,
+            814,
+            684,
+            957
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              814,
+              687,
+              957
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Rearm"
+            ],
+            "zh": [
+              "重新武装"
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "We have adapted the local “cirrotrireme” technology, though our cloud vessels remain inferior to the fleet of the Empire.",
+        "zh": "我们改造了当地的「飞空战船」技术，不过我们的云层舰艇仍不及帝国舰队。",
+        "box": [
+          38,
+          201,
+          712,
+          300
+        ],
+        "light": true,
+        "masks": [
+          [
+            38,
+            201,
+            712,
+            304
+          ]
+        ]
+      }
+    },
+    "DA2193": {
+      "key": "dahaka phasing",
+      "image": "images/split_cards/4e448e7f5e12002e_face.jpg",
+      "title": {
+        "en": "Dahaka Phasing",
+        "zh": "达哈卡位移"
+      },
+      "titleBox": [
+        144,
+        73,
+        611,
+        137
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Ability",
+          "box": [
+            304,
+            341,
+            446,
+            382
+          ],
+          "light": true,
+          "masks": [
+            [
+              308,
+              344,
+              442,
+              379
+            ]
+          ],
+          "kind": "original"
+        },
+        {
+          "en": "[Reaction] Choose a Titan. That Titan may perform Hermes Move 1.",
+          "zh": "［反应］选择一架泰坦。该泰坦可以执行赫尔墨斯机动 1。",
+          "box": [
+            66,
+            388,
+            684,
+            467
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              388,
+              687,
+              467
+            ]
+          ],
+          "icons": [
+            [
+              "［反应］",
+              "reaction"
+            ]
+          ]
+        },
+        {
+          "en": "Charges",
+          "box": [
+            290,
+            542,
+            460,
+            586
+          ],
+          "light": true,
+          "masks": [
+            [
+              295,
+              545,
+              455,
+              583
+            ]
+          ],
+          "value": 2,
+          "kind": "original"
+        }
+      ],
+      "flavor": {
+        "en": "Anemoi reflex.",
+        "zh": "风神反射。",
+        "box": [
+          38,
+          230,
+          712,
+          268
+        ],
+        "light": true
+      }
+    },
+    "DA2194": {
+      "key": "cloud scout fleet",
+      "image": "images/split_cards/d7e5be5a4e8a4986_face.jpg",
+      "title": {
+        "en": "Cloud Scout Fleet",
+        "zh": "云层侦察舰队"
+      },
+      "titleBox": [
+        144,
+        47,
+        611,
+        155
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Ability",
+          "box": [
+            304,
+            300,
+            446,
+            341
+          ],
+          "light": true,
+          "masks": [
+            [
+              308,
+              303,
+              442,
+              338
+            ]
+          ],
+          "kind": "original"
+        },
+        {
+          "en": "Choose a Titan that is being Wished Away. Reduce the suffered Wish Away by up to -4. You may place that Titan on any Irem Tower within range (not necessarily in front of the Primordial).",
+          "zh": "选择一架正在遭受许愿消失的泰坦。将其受到的许愿消失最多减少 4。可将该泰坦放在范围内的任意一座伊雷姆塔上，无需位于始徒正前方。",
+          "box": [
+            66,
+            350,
+            684,
+            537
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              350,
+              687,
+              537
+            ]
+          ]
+        },
+        {
+          "en": "Charges",
+          "box": [
+            290,
+            566,
+            460,
+            610
+          ],
+          "light": true,
+          "masks": [
+            [
+              295,
+              569,
+              455,
+              607
+            ]
+          ],
+          "value": 2,
+          "kind": "original"
+        }
+      ],
+      "flavor": {
+        "en": "Second generation cloudships, hemiolias of the skies.",
+        "zh": "第二代云层飞船，空中的赫米奥拉。",
+        "box": [
+          38,
+          230,
+          712,
+          271
+        ],
+        "light": true
+      }
+    },
+    "DA2195": {
+      "key": "ascension protocols",
+      "image": "images/split_cards/0a6b4409262952bd_face.jpg",
+      "title": {
+        "en": "Ascension Protocols",
+        "zh": "登升规程"
+      },
+      "titleBox": [
+        144,
+        60,
+        611,
+        158
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Ability",
+          "box": [
+            304,
+            350,
+            446,
+            394
+          ],
+          "light": true,
+          "masks": [
+            [
+              308,
+              353,
+              442,
+              391
+            ]
+          ],
+          "kind": "original"
+        },
+        {
+          "en": "Choose a Titan performing an Ascent check. Add +3 to the result.",
+          "zh": "选择一架正在进行登阶检定的泰坦，使检定结果 +3。",
+          "box": [
+            66,
+            391,
+            684,
+            470
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              391,
+              687,
+              470
+            ]
+          ]
+        },
+        {
+          "en": "Charges",
+          "box": [
+            290,
+            548,
+            460,
+            589
+          ],
+          "light": true,
+          "masks": [
+            [
+              295,
+              551,
+              455,
+              586
+            ]
+          ],
+          "value": 2,
+          "kind": "original"
+        }
+      ],
+      "flavor": {
+        "en": "Insider shortcuts.",
+        "zh": "内行人才知道的捷径。",
+        "box": [
+          38,
+          236,
+          712,
+          271
+        ],
+        "light": true
+      }
+    },
+    "DA2196": {
+      "key": "curse resistor",
+      "image": "images/split_cards/2fff03a4f4c24f85_face.jpg",
+      "title": {
+        "en": "Curse Resistor",
+        "zh": "诅咒抵抗器"
+      },
+      "titleBox": [
+        144,
+        73,
+        611,
+        146
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Ability",
+          "box": [
+            304,
+            327,
+            446,
+            368
+          ],
+          "light": true,
+          "masks": [
+            [
+              308,
+              330,
+              442,
+              365
+            ]
+          ],
+          "kind": "original"
+        },
+        {
+          "en": "Choose a Titan. Either:\n[1 Charge] Flip one of that Titan’s Condition cards.\n[2 Charges] Discard one of that Titan’s Condition cards.",
+          "zh": "选择一架泰坦，执行下列一项。\n［1 充能］翻转该泰坦的 1 张状态卡。\n［2 充能］弃置该泰坦的 1 张状态卡。",
+          "box": [
+            66,
+            368,
+            684,
+            537
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              368,
+              687,
+              537
+            ]
+          ],
+          "icons": [
+            [
+              "［1 充能］",
+              "charge"
+            ],
+            [
+              "［2 充能］",
+              "charge+charge"
+            ]
+          ]
+        },
+        {
+          "en": "Charges",
+          "box": [
+            290,
+            578,
+            460,
+            621
+          ],
+          "light": true,
+          "masks": [
+            [
+              316,
+              582,
+              466,
+              612
+            ]
+          ],
+          "value": 2,
+          "kind": "original"
+        }
+      ],
+      "flavor": {
+        "en": "By dividing the curse between several willing participants simultaneously, we weaken its effects.",
+        "zh": "让几名自愿参与者同时分担诅咒，就能削弱它的效果。",
+        "box": [
+          38,
+          230,
+          712,
+          295
+        ],
+        "light": true
+      }
+    },
+    "DA2197": {
+      "key": "argo wonders",
+      "image": "images/split_cards/158595ded78f8390_face.jpg",
+      "title": {
+        "en": "Grand Agora",
+        "zh": "巨型广场"
+      },
+      "titleBox": [
+        315,
+        50,
+        1085,
+        127
+      ],
+      "size": [
+        1400,
+        817
+      ],
+      "sections": [
+        {
+          "en": "Worthless Power",
+          "zh": "无价值的力量",
+          "box": [
+            523,
+            289,
+            877,
+            336
+          ],
+          "light": true,
+          "masks": [
+            [
+              529,
+              293,
+              871,
+              333
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            350,
+            291,
+            518,
+            318
+          ]
+        },
+        {
+          "en": "Reference. When instructed to apply Ascendancy rules, all Gear cards with a Power Level lower than IV (and without the Ascended keyword) incur the following penalties for the remainder of the Cycle:\n(Weapons only) When you attack with this Weapon, you cannot use any tokens from the Kratos Pool or place any tokens in the Kratos Pool.\nYou do not benefit from Power Re-roll X.\nIncrease all Fate costs on the card by 3.\n(Armor and Shield only) -1 Potential on Armor Roll.\n-1 Evasion re-roll (to a minimum of 0).\n-1 Evasion bonus (to a minimum of 0).",
+          "zh": "参考。按指示应用登升规则时，所有强度等级低于 IV 且没有「登升」关键词的装备卡，在本循环余下时间受到下列惩罚。\n仅限武器：用该武器攻击时，不得使用奎托斯池中的指示物，也不得向池中放置指示物。\n无法受益于强度重投 X。\n卡上所有命运代价 +3。\n仅限护甲和盾牌：护甲掷骰的潜力 -1。\n闪避重投 -1（最低为 0）。\n闪避加成 -1（最低为 0）。",
+          "box": [
+            92,
+            336,
+            1308,
+            705
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Reference.",
+              "Evasion re-roll",
+              "Evasion bonus"
+            ],
+            "zh": [
+              "参考。",
+              "闪避重投",
+              "闪避加成"
+            ]
+          },
+          "masks": [
+            [
+              92,
+              336,
+              1308,
+              714
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "To stand a chance against the Primordials, the smiths and priests of the Argo work tirelessly on new types of gear and new engineering solutions.",
+        "zh": "为了有机会击败始徒，阿尔戈号上的铁匠和祭司日夜研制新装备与新工艺。",
+        "box": [
+          78,
+          195,
+          1322,
+          271
+        ],
+        "light": true,
+        "masks": [
+          [
+            234,
+            193,
+            1169,
+            237
+          ],
+          [
+            287,
+            230,
+            1112,
+            267
+          ]
+        ]
+      }
+    },
+    "DA2198": {
+      "key": "titanosyntrofia",
+      "image": "images/split_cards/eb301a9afeeffda3_face.jpg",
+      "title": {
+        "en": "Titan Stoa",
+        "zh": "泰坦柱廊"
+      },
+      "titleBox": [
+        315,
+        50,
+        1085,
+        127
+      ],
+      "size": [
+        1400,
+        817
+      ],
+      "sections": [
+        {
+          "en": "Titanoartistia",
+          "zh": "泰坦艺术",
+          "box": [
+            556,
+            275,
+            844,
+            325
+          ],
+          "light": true,
+          "masks": [
+            [
+              561,
+              278,
+              839,
+              322
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            385,
+            276,
+            551,
+            304
+          ]
+        },
+        {
+          "en": "Immediate. Resolve Inwards Odyssey 40: Song of Life adventure (if you haven’t already).\nReference. Each time a Titan dies in Battle, other Titans may gain +1 Rage. In addition, when a Titan survives an Obol Draw, they may gain +1 Rage (as noted on the new You Live! Obol cards).",
+          "zh": "立即。结算 内蕴奥德赛 40：生命之歌 （Inwards Odyssey 40: Song of Life） 冒险（若尚未结算）。\n参考。每当一架泰坦在战斗中死亡，其他泰坦可以各获得 1 怒气。此外，泰坦在抽取硬币卡后若幸存，可以获得 1 怒气，见新增的「你活下来了！」（You Live!）硬币卡。",
+          "box": [
+            92,
+            333,
+            1308,
+            466
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Immediate.",
+              "Reference."
+            ],
+            "zh": [
+              "立即。",
+              "参考。"
+            ]
+          },
+          "italics": {
+            "en": [
+              "Inwards Odyssey 40: Song of Life"
+            ],
+            "zh": [
+              "内蕴奥德赛 40：生命之歌",
+              "Inwards Odyssey 40: Song of Life"
+            ]
+          }
+        },
+        {
+          "en": "Titanomorphosis",
+          "zh": "泰坦变形",
+          "box": [
+            534,
+            492,
+            866,
+            535
+          ],
+          "light": true,
+          "masks": [
+            [
+              539,
+              495,
+              861,
+              531
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            375,
+            490,
+            528,
+            519
+          ]
+        },
+        {
+          "en": "Reference. Unlike Fused Titans, Titans created through Titan Breeding don’t require a Primordial Core, unless it is specifically stated.",
+          "zh": "参考。与融合泰坦不同，通过泰坦培育产生的泰坦无需始徒核心，除非另有说明。",
+          "box": [
+            92,
+            535,
+            1308,
+            618
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Reference."
+            ],
+            "zh": [
+              "参考。"
+            ]
+          }
+        },
+        {
+          "en": "Titan Stoa Capacity III",
+          "zh": "泰坦柱廊容量 III",
+          "box": [
+            464,
+            633,
+            936,
+            680
+          ],
+          "light": true,
+          "masks": [
+            [
+              469,
+              636,
+              931,
+              676
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            234,
+            632,
+            459,
+            653
+          ]
+        },
+        {
+          "en": "Permanent. Titan Limit: 20 (including Titan Rearing and Grand Stoa Technologies.)",
+          "zh": "永久。泰坦上限为 20（含泰坦饲育（Titan Rearing）及巨型柱廊（Grand Stoa）的效果）。",
+          "box": [
+            92,
+            676,
+            1308,
+            734
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Permanent."
+            ],
+            "zh": [
+              "永久。"
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "Prolonged Cryptex use causes mild visual and auditory hallucinations. The Argonauts call it “dreamwalking.”",
+        "zh": "长时间使用密码箱会引起轻微幻视与幻听。阿尔戈英雄称之为「梦行」。",
+        "box": [
+          78,
+          184,
+          1322,
+          260
+        ],
+        "light": true,
+        "masks": [
+          [
+            268,
+            183,
+            1134,
+            218
+          ],
+          [
+            466,
+            218,
+            937,
+            257
+          ]
+        ]
+      }
+    },
+    "DA2199": {
+      "key": "law mora",
+      "image": "images/split_cards/a6a48ebb241fd640_face.jpg",
+      "title": {
+        "en": "Law Mora",
+        "zh": "法律摩伊赖"
+      },
+      "titleBox": [
+        144,
+        80,
+        611,
+        143
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Creative Accounting",
+          "zh": "创意会计",
+          "box": [
+            168,
+            624,
+            582,
+            665
+          ],
+          "light": true,
+          "masks": [
+            [
+              172,
+              627,
+              578,
+              662
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            240,
+            593,
+            510,
+            621
+          ]
+        },
+        {
+          "en": "Save. Gain +1 Argo Fate when you are about to gain Debt during the Voyage or Adventure Phase, to test Diplomacy (7+). Success: Lower this Debt gain by 1 (to a minimum of 0).",
+          "zh": "豁免。在航行或冒险阶段即将获得巴比伦债务时，可使阿尔戈号命运 +1，进行外交 7+ 检定。成功：本次获得的巴比伦债务减少 1，最低为 0。",
+          "box": [
+            66,
+            668,
+            684,
+            860
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              668,
+              687,
+              860
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Save.",
+              "Success:"
+            ],
+            "zh": [
+              "豁免。",
+              "成功："
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "Our negotiators have been thoroughly briefed on local trade customs.",
+        "zh": "谈判人员已详细了解当地的贸易惯例。",
+        "box": [
+          38,
+          225,
+          712,
+          298
+        ],
+        "light": true
+      }
+    },
+    "DA2200": {
+      "key": "curse economy basics",
+      "image": "images/split_cards/06d564b1bf7af8a2_face.jpg",
+      "title": {
+        "en": "Curse Economy Basics",
+        "zh": "诅咒经济基础"
+      },
+      "titleBox": [
+        144,
+        59,
+        611,
+        155
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Curse Traders",
+          "zh": "诅咒商人",
+          "box": [
+            233,
+            572,
+            517,
+            612
+          ],
+          "light": true,
+          "masks": [
+            [
+              238,
+              575,
+              512,
+              610
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            261,
+            541,
+            489,
+            569
+          ]
+        },
+        {
+          "en": "[City] Negotiation. Lose 2 Debt to add a random Cursed Trait to the next Battle.",
+          "zh": "［城市］交涉。巴比伦债务 -2，为下一场战斗加入一个随机诅咒特质。",
+          "box": [
+            66,
+            615,
+            684,
+            697
+          ],
+          "light": true,
+          "masks": [
+            [
+              65,
+              615,
+              686,
+              697
+            ],
+            [
+              87,
+              606,
+              134,
+              615
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Negotiation."
+            ],
+            "zh": [
+              "交涉。"
+            ]
+          },
+          "icons": [
+            [
+              "［城市］",
+              "city"
+            ]
+          ]
+        },
+        {
+          "en": "Recovery Procedure",
+          "zh": "恢复程序",
+          "box": [
+            174,
+            735,
+            576,
+            779
+          ],
+          "light": true,
+          "masks": [
+            [
+              178,
+              738,
+              572,
+              776
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            240,
+            711,
+            510,
+            734
+          ]
+        },
+        {
+          "en": "Lose 2 Priests to make one Argonaut lose any Curse Affliction.",
+          "zh": "失去 2 名祭司，使一名阿尔戈英雄移除任意一个诅咒苦痛。",
+          "box": [
+            66,
+            782,
+            684,
+            872
+          ],
+          "light": true,
+          "masks": [
+            [
+              65,
+              782,
+              687,
+              872
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "There are procedures here for every circumstance, even getting cursed.",
+        "zh": "这里为每一种情况都订有规程，连中诅咒也不例外。",
+        "box": [
+          38,
+          225,
+          712,
+          298
+        ],
+        "light": true
+      }
+    },
+    "DA2201": {
+      "key": "true value of life",
+      "image": "images/split_cards/d63af3dfaa840729_face.jpg",
+      "title": {
+        "en": "True Value of Life",
+        "zh": "生命的真正价值"
+      },
+      "titleBox": [
+        144,
+        59,
+        611,
+        155
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Cryptex Trauma Team",
+          "zh": "密码箱创伤小组",
+          "box": [
+            163,
+            356,
+            587,
+            397
+          ],
+          "light": true,
+          "masks": [
+            [
+              168,
+              359,
+              582,
+              394
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            240,
+            325,
+            510,
+            353
+          ]
+        },
+        {
+          "en": "Gain +1 Argo Fate when an Argonaut is about to die to ignore this death.",
+          "zh": "一名阿尔戈英雄即将死亡时，可使阿尔戈号命运 +1，忽略此次死亡。",
+          "box": [
+            66,
+            397,
+            684,
+            481
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              397,
+              687,
+              481
+            ]
+          ]
+        },
+        {
+          "en": "Charges",
+          "box": [
+            290,
+            542,
+            460,
+            586
+          ],
+          "light": true,
+          "masks": [
+            [
+              295,
+              545,
+              455,
+              583
+            ]
+          ],
+          "value": 1,
+          "kind": "original"
+        }
+      ],
+      "flavor": {
+        "en": "By training the Titans, we trained ourselves. All life is worth protecting.",
+        "zh": "训练泰坦的同时，我们也磨炼了自己。所有生命都值得保护。",
+        "box": [
+          38,
+          225,
+          712,
+          298
+        ],
+        "light": true
+      }
+    },
+    "DA2202": {
+      "key": "persian investigations",
+      "image": "images/split_cards/825a9e188aa81076_face.jpg",
+      "title": {
+        "en": "Persian Investigations",
+        "zh": "波斯调查"
+      },
+      "titleBox": [
+        144,
+        57,
+        611,
+        152
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Persian Scout Reports",
+          "zh": "波斯侦察报告",
+          "box": [
+            152,
+            700,
+            598,
+            744
+          ],
+          "light": true,
+          "masks": [
+            [
+              156,
+              703,
+              594,
+              741
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            240,
+            669,
+            510,
+            697
+          ]
+        },
+        {
+          "en": "Permanent. Gain +1 Argo Fate to re-roll your Adventure Hub’s Table roll or gain +1 Debt to choose the Hub instead.",
+          "zh": "永久。可使阿尔戈号命运 +1，重掷冒险中枢总表；或使巴比伦债务 +1，直接选择冒险中枢。",
+          "box": [
+            66,
+            744,
+            684,
+            860
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              744,
+              687,
+              860
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Permanent."
+            ],
+            "zh": [
+              "永久。"
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "Well-paid news travels fast, even across a barren wasteland.",
+        "zh": "钱给得够多，消息哪怕穿过荒凉废土也传得飞快。",
+        "box": [
+          38,
+          225,
+          712,
+          298
+        ],
+        "light": true
+      }
+    },
+    "DA2203": {
+      "key": "sustainable oasis",
+      "image": "images/split_cards/8a1e63e733164489_face.jpg",
+      "title": {
+        "en": "Sustainable Oasis",
+        "zh": "可持续绿洲"
+      },
+      "titleBox": [
+        144,
+        75,
+        611,
+        143
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Deprived Respite",
+          "zh": "困苦中的喘息",
+          "box": [
+            206,
+            650,
+            544,
+            694
+          ],
+          "light": true,
+          "masks": [
+            [
+              210,
+              653,
+              540,
+              691
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            240,
+            619,
+            510,
+            647
+          ]
+        },
+        {
+          "en": "[Oasis] Negotiation. Lose 1 Argo Fate. Alternatively, gain +1 Debt to lose 2 Argo Fate instead.\nSow marks 6+: [Oasis] Negotiation. Gain +1 Argo Fate to gain 1 Titan.",
+          "zh": "［绿洲］交涉。阿尔戈号命运 -1。也可改为巴比伦债务 +1、阿尔戈号命运 -2。\n播种标记 6+：［绿洲］交涉。阿尔戈号命运 +1，获得 1 架泰坦。",
+          "box": [
+            66,
+            697,
+            684,
+            863
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              697,
+              687,
+              863
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Negotiation.",
+              "Sow marks 6+:",
+              [
+                "Negotiation.",
+                1
+              ]
+            ],
+            "zh": [
+              "交涉。",
+              "播种标记 6+：",
+              [
+                "交涉。",
+                1
+              ]
+            ]
+          },
+          "icons": [
+            [
+              "［绿洲］",
+              "oasis"
+            ],
+            [
+              "［绿洲］",
+              "oasis",
+              1
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "The simplest pleasures remind you what you’re fighting for.",
+        "zh": "最简单的快乐会提醒你为何而战。",
+        "box": [
+          38,
+          222,
+          712,
+          295
+        ],
+        "light": true
+      }
+    },
+    "DA2204": {
+      "key": "archeohistorians",
+      "image": "images/split_cards/23d16ea28c92da25_face.jpg",
+      "title": {
+        "en": "Archeohistorians",
+        "zh": "考古历史学家"
+      },
+      "titleBox": [
+        144,
+        79,
+        611,
+        143
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Secrets of Irem",
+          "zh": "伊雷姆的秘密",
+          "box": [
+            210,
+            662,
+            540,
+            706
+          ],
+          "light": true,
+          "masks": [
+            [
+              214,
+              665,
+              536,
+              703
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            243,
+            631,
+            507,
+            659
+          ]
+        },
+        {
+          "en": "Gain +2 Argo Fate when the Argo is on an explored Map tile with Progress symbol to test Diplomacy (7+). Success: Gain +1 Progress or place 1 Progress token on Inward Odyssey.",
+          "zh": "阿尔戈号位于带有进展图标的已探索地图板块时，可使阿尔戈号命运 +2，进行外交 7+ 检定。成功：获得 1 进展，或在内蕴奥德赛上放置 1 个进展指示物。",
+          "box": [
+            66,
+            706,
+            684,
+            860
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              706,
+              687,
+              860
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Success:"
+            ],
+            "zh": [
+              "成功："
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "The stelae of Old Irem have been methodically destroyed, yet some traces of the past remain.",
+        "zh": "旧伊雷姆的石碑已被逐一摧毁，却仍留有过往的痕迹。",
+        "box": [
+          38,
+          222,
+          712,
+          295
+        ],
+        "light": true
+      }
+    },
+    "DA2205": {
+      "key": "curse exchange",
+      "image": "images/split_cards/23293c060a1f6ddd_face.jpg",
+      "title": {
+        "en": "Curse Exchange",
+        "zh": "诅咒交易"
+      },
+      "titleBox": [
+        144,
+        76,
+        611,
+        143
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Backroom Deals",
+          "zh": "幕后交易",
+          "box": [
+            214,
+            615,
+            536,
+            650
+          ],
+          "light": true,
+          "masks": [
+            [
+              219,
+              618,
+              531,
+              648
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            246,
+            584,
+            504,
+            612
+          ]
+        },
+        {
+          "en": "[City] Negotiation. Gain +1 Argo Fate to lose 1 Debt. Alternatively, gain +1 Argo Fate and +1 Debt to gain +1 Crew or +1 Hull.\nSow marks 10+: You may use this ability on Oasis tiles.",
+          "zh": "［城市］交涉。阿尔戈号命运 +1，巴比伦债务 -1。或者使阿尔戈号命运和巴比伦债务各 +1，获得 1 船员或 1 船体。\n播种标记 10+：可以在绿洲板块使用此能力。",
+          "box": [
+            66,
+            650,
+            684,
+            858
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              650,
+              687,
+              858
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Negotiation.",
+              "Sow marks 10+:"
+            ],
+            "zh": [
+              "交涉。",
+              "播种标记 10+："
+            ]
+          },
+          "icons": [
+            [
+              "［城市］",
+              "city"
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "In Thrice-Cursed Persia, everything has a price, and for a while, you can afford to pay it.",
+        "zh": "在三重诅咒的波斯，一切都有价码。至少眼下，你还付得起。",
+        "box": [
+          38,
+          222,
+          712,
+          295
+        ],
+        "light": true
+      }
+    },
+    "DA2206": {
+      "key": "plutocratic diplomacy",
+      "image": "images/split_cards/67c69ee4f1357c87_face.jpg",
+      "title": {
+        "en": "Plutocratic Diplomacy",
+        "zh": "富豪外交"
+      },
+      "titleBox": [
+        144,
+        58,
+        611,
+        158
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Treasury Liaisons",
+          "zh": "国库联络员",
+          "box": [
+            198,
+            624,
+            552,
+            665
+          ],
+          "light": true,
+          "masks": [
+            [
+              203,
+              627,
+              547,
+              662
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            240,
+            593,
+            510,
+            621
+          ]
+        },
+        {
+          "en": "[City] Negotiation. Lose 6 Cycle IV Mortal resources of your choosing and gain +1 Argo Fate to gain +1 Diplomacy with any Faction. Instead of losing Mortal resources, you may gain +1 Debt.",
+          "zh": "［城市］交涉。失去自选的 6 个循环 IV 凡人资源，使阿尔戈号命运 +1，再使与任一派系的外交 +1。可以用巴比伦债务 +1 代替失去凡人资源。",
+          "box": [
+            66,
+            668,
+            684,
+            860
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              668,
+              687,
+              860
+            ],
+            [
+              105,
+              658,
+              160,
+              668
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Negotiation."
+            ],
+            "zh": [
+              "交涉。"
+            ]
+          },
+          "icons": [
+            [
+              "［城市］",
+              "city"
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "An exchange of goods here, a promise there, and it is as if you were bonded forever.",
+        "zh": "这边交换些货物，那边许下个承诺，就仿佛结下了永远的情谊。",
+        "box": [
+          38,
+          225,
+          712,
+          300
+        ],
+        "light": true
+      }
+    },
+    "DA2207": {
+      "key": "plutocratic agents",
+      "image": "images/split_cards/9af48d642a8ec3e6_face.jpg",
+      "title": {
+        "en": "Plutocratic Agents",
+        "zh": "富豪特工"
+      },
+      "titleBox": [
+        144,
+        81,
+        611,
+        143
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Strategic Alliance",
+          "zh": "战略联盟",
+          "box": [
+            193,
+            662,
+            557,
+            703
+          ],
+          "light": true,
+          "masks": [
+            [
+              197,
+              665,
+              553,
+              700
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            240,
+            631,
+            510,
+            659
+          ]
+        },
+        {
+          "en": "[City] Negotiation. Gain +1 Argo Fate and lose 1 Diplomacy with any other Faction to gain +1 Diplomacy with the Local Faction and lose 1 Debt.",
+          "zh": "［城市］交涉。使阿尔戈号命运 +1，并使与任一其他派系的外交 -1，以使与本地派系的外交 +1、巴比伦债务 -1。",
+          "box": [
+            66,
+            709,
+            684,
+            863
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              703,
+              687,
+              863
+            ],
+            [
+              107,
+              700,
+              165,
+              709
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Negotiation."
+            ],
+            "zh": [
+              "交涉。"
+            ]
+          },
+          "icons": [
+            [
+              "［城市］",
+              "city"
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "For a deal to be good, someone needs to lose something.",
+        "zh": "一笔交易要划算，总得有人吃亏。",
+        "box": [
+          38,
+          225,
+          712,
+          300
+        ],
+        "light": true
+      }
+    },
+    "DA2208": {
+      "key": "imperial bargain",
+      "image": "images/split_cards/576f88a014b57225_face.jpg",
+      "title": {
+        "en": "Imperial Bargain",
+        "zh": "帝国交易"
+      },
+      "titleBox": [
+        144,
+        77,
+        611,
+        143
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Broker Peace",
+          "zh": "调停议和",
+          "box": [
+            233,
+            548,
+            517,
+            592
+          ],
+          "light": true,
+          "masks": [
+            [
+              238,
+              551,
+              512,
+              589
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            261,
+            517,
+            489,
+            545
+          ]
+        },
+        {
+          "en": "Immediate. Choose 1 Faction you are At War with and immediately set your Diplomacy Score with this Faction to -8. Lose 3 Diplomacy with any other Faction, and gain +1 Progress. This ability ignores the normal restrictions of the “At War” Diplomacy Threshold.",
+          "zh": "立即。选择 1 个与你交战的派系，将与该派系的外交设为 -8。使与任一其他派系的外交 -3，并获得 1 进展。此能力无视「交战」外交门槛的通常限制。",
+          "box": [
+            66,
+            598,
+            684,
+            860
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              598,
+              687,
+              860
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Immediate."
+            ],
+            "zh": [
+              "立即。"
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "Imperial peace is bought with innocent blood.",
+        "zh": "帝国的和平由无辜者的鲜血换来。",
+        "box": [
+          38,
+          228,
+          712,
+          274
+        ],
+        "light": true
+      }
+    },
+    "DA2209": {
+      "key": "imperial contact",
+      "image": "images/split_cards/afb7badacbe8e51b_face.jpg",
+      "title": {
+        "en": "Imperial Contact",
+        "zh": "帝国联络"
+      },
+      "titleBox": [
+        144,
+        81,
+        611,
+        140
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Bribing the Babloses",
+          "zh": "贿赂巴比伦人",
+          "box": [
+            166,
+            580,
+            584,
+            621
+          ],
+          "light": true,
+          "masks": [
+            [
+              171,
+              583,
+              579,
+              618
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            240,
+            549,
+            510,
+            577
+          ]
+        },
+        {
+          "en": "Immediate. Add the Whispers on the Wind Exploration card to the Exploration deck.\nWhenever you have to pay with Argo Fate or Debt, you may substitute one or the other by drawing a random Cursed Trait that will be added to the next Battle.",
+          "zh": "立即。将 风中低语 （Whispers on the Wind） 加入探索牌堆。\n每当你必须支付阿尔戈号命运或巴比伦债务时，可以抽取一个随机诅咒特质加入下一场战斗，代替其中一项支付。",
+          "box": [
+            66,
+            624,
+            684,
+            858
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              624,
+              687,
+              858
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Immediate."
+            ],
+            "zh": [
+              "立即。"
+            ]
+          },
+          "italics": {
+            "en": [
+              "Whispers on the Wind"
+            ],
+            "zh": [
+              "风中低语",
+              "Whispers on the Wind"
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "Once in the good graces of the bablos, information starts trickling down.",
+        "zh": "一旦讨得巴比伦人的欢心，消息便会陆续泄露出来。",
+        "box": [
+          38,
+          228,
+          712,
+          295
+        ],
+        "light": true
+      }
+    },
+    "DA2210": {
+      "key": "divine deals",
+      "image": "images/split_cards/f4af633cf4b6ff22_face.jpg",
+      "title": {
+        "en": "Divine Deals",
+        "zh": "神圣交易"
+      },
+      "titleBox": [
+        144,
+        78,
+        611,
+        140
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Wealth is Power",
+          "zh": "财富即权力",
+          "box": [
+            204,
+            738,
+            546,
+            779
+          ],
+          "light": true,
+          "masks": [
+            [
+              209,
+              741,
+              541,
+              776
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            240,
+            707,
+            510,
+            735
+          ]
+        },
+        {
+          "en": "Gain +1 Debt and +1 Doom to replenish 1 Summon Charge, 1 Summoning or 1 Godform.",
+          "zh": "巴比伦债务 +1、灾祸 +1，恢复 1 点召唤充能、1 次召唤或 1 次神之形态。",
+          "box": [
+            66,
+            782,
+            684,
+            869
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              782,
+              687,
+              869
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "Is it worth it, in the end?",
+        "zh": "到头来，这值得吗？",
+        "box": [
+          38,
+          228,
+          712,
+          274
+        ],
+        "light": true
+      }
+    },
+    "DA2211": {
+      "key": "sandstorm navigation",
+      "image": "images/split_cards/36c6a20e93181f7e_face.jpg",
+      "title": {
+        "en": "Sandstorm Navigation",
+        "zh": "沙暴航行"
+      },
+      "titleBox": [
+        144,
+        59,
+        611,
+        155
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Babylonian Compass",
+          "zh": "巴比伦罗盘",
+          "box": [
+            177,
+            738,
+            573,
+            779
+          ],
+          "light": true,
+          "masks": [
+            [
+              181,
+              741,
+              569,
+              776
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            240,
+            707,
+            510,
+            735
+          ]
+        },
+        {
+          "en": "Gain +1 Argo Fate to ignore the effects of the Wrath of the Anemoi Exploration card.",
+          "zh": "阿尔戈号命运 +1，忽略 阿涅摩伊之怒 （Wrath of the Anemoi） 探索卡的效果。",
+          "box": [
+            66,
+            782,
+            684,
+            869
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              776,
+              687,
+              869
+            ]
+          ],
+          "italics": {
+            "en": [
+              "Wrath of the Anemoi"
+            ],
+            "zh": [
+              "阿涅摩伊之怒",
+              "Wrath of the Anemoi"
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "This contraption is not a compass at all, but it does what it needs to.",
+        "zh": "这东西根本就不是罗盘，倒也能派上用场。",
+        "box": [
+          38,
+          225,
+          712,
+          298
+        ],
+        "light": true
+      }
+    },
+    "DA2212": {
+      "key": "sandstorm sailing",
+      "image": "images/split_cards/9e9c8842aa8d6f19_face.jpg",
+      "title": {
+        "en": "Sandstorm Sailing",
+        "zh": "沙暴航海"
+      },
+      "titleBox": [
+        144,
+        81,
+        611,
+        140
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Breathsail of the Anemoi",
+          "zh": "风神吐息之帆",
+          "box": [
+            125,
+            618,
+            625,
+            662
+          ],
+          "light": true,
+          "masks": [
+            [
+              130,
+              621,
+              620,
+              659
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            240,
+            587,
+            510,
+            615
+          ]
+        },
+        {
+          "en": "When you are about to move the Argo, gain +2 Argo Fate to move the Argo two times instead, through explored tiles, in a straight line. Do not resolve any other Voyage steps on the first tile you move to. Then [Adversary Activation].",
+          "zh": "即将移动阿尔戈号时，可以使阿尔戈号命运 +2，改为沿直线在已探索板块上移动两次。在第一次移动到达的板块上跳过其余航行步骤。然后激活宿敌。",
+          "box": [
+            66,
+            665,
+            684,
+            863
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              665,
+              687,
+              863
+            ]
+          ],
+          "icons": [
+            [
+              "激活宿敌",
+              "adversary"
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "So too can the Argo harness the errant breath of the Anemoi.",
+        "zh": "阿尔戈号也能就此驾驭风神飘忽的气息。",
+        "box": [
+          38,
+          222,
+          712,
+          298
+        ],
+        "light": true
+      }
+    },
+    "DA2213": {
+      "key": "odyssey training",
+      "image": "images/split_cards/74a472f492bad689_face.jpg",
+      "title": {
+        "en": "Odyssey Training",
+        "zh": "奥德赛训练"
+      },
+      "titleBox": [
+        144,
+        81,
+        611,
+        140
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "The Course Is Ever True",
+          "zh": "航向始终如一",
+          "box": [
+            127,
+            659,
+            623,
+            703
+          ],
+          "light": true,
+          "masks": [
+            [
+              131,
+              662,
+              619,
+              700
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            240,
+            628,
+            510,
+            656
+          ]
+        },
+        {
+          "en": "Gain +1 Argo Fate to ignore the effects of Odysseus’s Curse Exploration card. If you still follow the randomly chosen direction, lose 1 Debt.",
+          "zh": "阿尔戈号命运 +1，忽略 奥德修斯的诅咒 （Odysseus’s Curse） 探索卡的效果。若仍沿随机选定的方向移动，巴比伦债务 -1。",
+          "box": [
+            66,
+            706,
+            684,
+            863
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              700,
+              687,
+              863
+            ]
+          ],
+          "italics": {
+            "en": [
+              "Odysseus’s Curse"
+            ],
+            "zh": [
+              "奥德修斯的诅咒",
+              "Odysseus’s Curse"
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "Odysseus wandered ten years so you wouldn’t have to.",
+        "zh": "奥德修斯漂泊了十年，你就用不着再受这番苦了。",
+        "box": [
+          38,
+          225,
+          712,
+          271
+        ],
+        "light": true
+      }
+    },
+    "DA2214": {
+      "key": "merchants of the waste",
+      "image": "images/split_cards/6758de72a639d627_face.jpg",
+      "title": {
+        "en": "Merchants of the Waste",
+        "zh": "荒原商人"
+      },
+      "titleBox": [
+        144,
+        58,
+        611,
+        152
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Trade Routes",
+          "zh": "贸易路线",
+          "box": [
+            236,
+            537,
+            514,
+            583
+          ],
+          "light": true,
+          "masks": [
+            [
+              241,
+              540,
+              509,
+              580
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            264,
+            506,
+            486,
+            534
+          ]
+        },
+        {
+          "en": "Immediate. Add the Persian Trader Exploration card to the Exploration deck.\n[City] Negotiation. Gain +1 Debt to draw two Exploration cards. Choose one, discard the other. If the card gives you resources or Titans, resolve it. Otherwise, discard it without effect.",
+          "zh": "立即。将 波斯商人 （Persian Trader） 加入探索牌堆。\n［城市］交涉。巴比伦债务 +1，抽 2 张探索卡。选择 1 张，弃置另一张。若所选卡会让你获得资源或泰坦，结算该卡；否则直接弃置，忽略其效果。",
+          "box": [
+            66,
+            586,
+            684,
+            863
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              586,
+              687,
+              863
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Immediate.",
+              "Negotiation."
+            ],
+            "zh": [
+              "立即。",
+              "交涉。"
+            ]
+          },
+          "icons": [
+            [
+              "［城市］",
+              "city"
+            ]
+          ],
+          "italics": {
+            "en": [
+              "Persian Trader"
+            ],
+            "zh": [
+              "波斯商人",
+              "Persian Trader"
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "Demand drives the prices.",
+        "zh": "需求决定价格。",
+        "box": [
+          38,
+          222,
+          712,
+          274
+        ],
+        "light": true
+      }
+    },
+    "DA2215": {
+      "key": "bankers of the waste",
+      "image": "images/split_cards/b73beafe28b022c1_face.jpg",
+      "title": {
+        "en": "Bankers of the Waste",
+        "zh": "荒原银行家"
+      },
+      "titleBox": [
+        144,
+        59,
+        611,
+        158
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Price of Salvation",
+          "zh": "救赎的代价",
+          "box": [
+            185,
+            624,
+            565,
+            665
+          ],
+          "light": true,
+          "masks": [
+            [
+              190,
+              627,
+              560,
+              662
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            240,
+            593,
+            510,
+            621
+          ]
+        },
+        {
+          "en": "Save. Gain +1 Argo Fate and +1 Debt when you are about to lose Crew during the Voyage or Adventure Phase, to test Diplomacy (7+). Success: Lower this Crew loss by 1 (to a minimum of 0).",
+          "zh": "豁免。在航行或冒险阶段即将失去船员时，可使阿尔戈号命运和巴比伦债务各 +1，进行外交 7+ 检定。成功：本次失去的船员减少 1，最低为 0。",
+          "box": [
+            66,
+            668,
+            684,
+            863
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              668,
+              687,
+              863
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Save.",
+              "Success:"
+            ],
+            "zh": [
+              "豁免。",
+              "成功："
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "So they may seal your doom later, in a most profitable manner.",
+        "zh": "这样他们便能在日后亲手决定你的末日，顺带大赚一笔。",
+        "box": [
+          38,
+          225,
+          712,
+          300
+        ],
+        "light": true
+      }
+    },
+    "DA2216": {
+      "key": "argo cloud operations",
+      "image": "images/split_cards/323c564ecb539b3f_face.jpg",
+      "title": {
+        "en": "Argo Cloud Operations",
+        "zh": "阿尔戈号云层行动"
+      },
+      "titleBox": [
+        144,
+        59,
+        611,
+        158
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Argo Support IV",
+          "zh": "阿尔戈号支援 IV",
+          "box": [
+            203,
+            779,
+            547,
+            817
+          ],
+          "light": true,
+          "masks": [
+            [
+              207,
+              782,
+              543,
+              814
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            240,
+            748,
+            510,
+            776
+          ]
+        },
+        {
+          "en": "Permanent. AA Limit: 5.",
+          "zh": "永久。阿尔戈号能力上限为 5。",
+          "box": [
+            66,
+            820,
+            684,
+            860
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              820,
+              687,
+              860
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Permanent."
+            ],
+            "zh": [
+              "永久。"
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "What wonderful freedom! If only you had these during the Nietzschean War.",
+        "zh": "多么美妙的自由！尼采战争时若也有这些就好了。",
+        "box": [
+          38,
+          225,
+          712,
+          303
+        ],
+        "light": true
+      }
+    },
+    "DA2217": {
+      "key": "superior titan breeding",
+      "image": "images/split_cards/6de1f055c8d84723_face.jpg",
+      "title": {
+        "en": "Superior Titan Breeding",
+        "zh": "高级泰坦培育"
+      },
+      "titleBox": [
+        144,
+        59,
+        611,
+        158
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Delphian Strains Breeding",
+          "zh": "德尔菲血脉培育",
+          "box": [
+            117,
+            347,
+            633,
+            394
+          ],
+          "light": true,
+          "masks": [
+            [
+              121,
+              350,
+              629,
+              391
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            240,
+            316,
+            510,
+            344
+          ]
+        },
+        {
+          "en": "Lose 1 Dreamwalker Titan to note a Returner, Ascender or Dawnburner Event on the Timeline, 10 days from now. When you resolve this event, gain one Titan of the corresponding class. You cannot use this ability again until you resolve this event.",
+          "zh": "失去 1 架梦行者泰坦，在时间线上登记 10 天后的归来者、升腾者或黎明燃烧者事件。结算时获得 1 架相应型号的泰坦。结算前不能再次使用此能力。",
+          "box": [
+            66,
+            397,
+            684,
+            624
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              397,
+              687,
+              624
+            ]
+          ]
+        },
+        {
+          "en": "Accelerated Delphian Breeding",
+          "zh": "加速德尔菲培育",
+          "box": [
+            69,
+            662,
+            681,
+            706
+          ],
+          "light": true,
+          "masks": [
+            [
+              73,
+              665,
+              677,
+              703
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            240,
+            637,
+            510,
+            659
+          ]
+        },
+        {
+          "en": "You may gain +1 Argo Fate to use Delphian Strains Breeding with Cooldown: 12 days. If you do, note the chosen Breeding event 5 days from now instead.",
+          "zh": "可使阿尔戈号命运 +1，使用德尔菲血脉培育，冷却 12 天。若这样做，改为将所选培育事件登记在 5 天后。",
+          "box": [
+            66,
+            709,
+            684,
+            863
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              703,
+              687,
+              863
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "Your time in Delphi… It showed you the only way was forward.",
+        "zh": "在德尔菲的那段经历……让你明白唯有继续前行。",
+        "box": [
+          38,
+          225,
+          712,
+          300
+        ],
+        "light": true
+      }
+    },
+    "DA2218": {
+      "key": "kiss of mnemosyne",
+      "image": "images/split_cards/c45_da2218_back.jpg",
+      "title": {
+        "en": "Kiss of Mnemosyne",
+        "zh": "摩涅莫绪涅之吻"
+      },
+      "titleBox": [
+        144,
+        75,
+        611,
+        134
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Memory Shaping",
+          "zh": "记忆塑造",
+          "box": [
+            209,
+            624,
+            541,
+            665
+          ],
+          "light": true,
+          "masks": [
+            [
+              213,
+              627,
+              537,
+              662
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            242,
+            593,
+            508,
+            621
+          ]
+        },
+        {
+          "en": "When you activate a new Argonaut, gain +1 Argo Fate to choose a Mnemos card from the Mnemos Vault instead, or, if you have 4+ Alpha adventures marked, gain +3 Argo Fate to choose 2 Mnemos cards from the Mnemos Vault instead.",
+          "zh": "激活新的阿尔戈英雄时，可改用以下任一方式选取回忆卡：\n阿尔戈号命运 +1，从回忆仓储中选 1 张回忆卡。\n若已标记至少 4 个 α 级冒险，可使阿尔戈号命运 +3，从回忆仓储中选 2 张回忆卡。",
+          "box": [
+            66,
+            671,
+            684,
+            860
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              671,
+              697,
+              860
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "A love lost is a new beginning for those who dare to hope.",
+        "zh": "对仍敢心怀希望的人，失去挚爱也是新的开始。",
+        "box": [
+          38,
+          219,
+          712,
+          292
+        ],
+        "light": true
+      }
+    },
+    "DA2219": {
+      "key": "salvage operations",
+      "image": "images/split_cards/176805d6fe8a1dcd_face.jpg",
+      "title": {
+        "en": "Salvage Operations",
+        "zh": "打捞行动"
+      },
+      "titleBox": [
+        144,
+        73,
+        611,
+        140
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Recovery Enamota",
+          "zh": "打捞班组",
+          "box": [
+            193,
+            694,
+            557,
+            738
+          ],
+          "light": true,
+          "masks": [
+            [
+              197,
+              697,
+              553,
+              735
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            240,
+            663,
+            510,
+            691
+          ]
+        },
+        {
+          "en": "Gain +1 Argo Fate to draw a single Exploration card. If the card gives you resources or Titans, resolve it. Otherwise, discard it without effect.",
+          "zh": "阿尔戈号命运 +1，抽 1 张探索卡。若该卡会让你获得资源或泰坦，结算该卡；否则直接弃置，忽略其效果。",
+          "box": [
+            66,
+            741,
+            684,
+            860
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              741,
+              687,
+              860
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "Specialized recovery crews risk life and limb to retrieve lost equipment.",
+        "zh": "专业的打捞船员冒着生命危险找回遗失的装备。",
+        "box": [
+          38,
+          225,
+          712,
+          298
+        ],
+        "light": true
+      }
+    },
+    "DA2220": {
+      "key": "the dreamed torus",
+      "image": "images/split_cards/b7b9309e7cc7400d_face.jpg",
+      "title": {
+        "en": "The Dreamed Torus",
+        "zh": "梦境环面"
+      },
+      "titleBox": [
+        144,
+        83,
+        611,
+        140
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Rejuvenate Land",
+          "zh": "复苏土地",
+          "box": [
+            207,
+            601,
+            543,
+            645
+          ],
+          "light": true,
+          "masks": [
+            [
+              212,
+              604,
+              538,
+              642
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            241,
+            570,
+            509,
+            598
+          ]
+        },
+        {
+          "en": "Immediate. Make 1 Sow tally mark.\n[Oasis] Negotiation. Lose 1 Debt.\nSow marks 8+: [Oasis] Negotiation. Gain +1 Argo Fate to make one Argonaut lose any Curse Affliction.",
+          "zh": "立即。记录 1 个播种标记。\n［绿洲］交涉。巴比伦债务 -1。\n播种标记 8+：［绿洲］交涉。阿尔戈号命运 +1，使一名阿尔戈英雄移除任意一个诅咒苦痛。",
+          "box": [
+            66,
+            650,
+            684,
+            860
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              650,
+              687,
+              860
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Immediate.",
+              "Negotiation.",
+              "Sow marks 8+:",
+              [
+                "Negotiation.",
+                1
+              ]
+            ],
+            "zh": [
+              "立即。",
+              "交涉。",
+              "播种标记 8+：",
+              [
+                "交涉。",
+                1
+              ]
+            ]
+          },
+          "icons": [
+            [
+              "［绿洲］",
+              "oasis"
+            ],
+            [
+              "［绿洲］",
+              "oasis",
+              1
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "Others shared it.",
+        "zh": "还有别人也做过这个梦。",
+        "box": [
+          38,
+          225,
+          712,
+          274
+        ],
+        "light": true
+      }
+    },
+    "DA2223": {
+      "key": "ropeseller theorem",
+      "image": "images/split_cards/c45_da2223_back.jpg",
+      "title": {
+        "en": "Ropeseller Theorem",
+        "zh": "绳索贩子定理"
+      },
+      "titleBox": [
+        144,
+        73,
+        611,
+        131
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Ability",
+          "box": [
+            304,
+            300,
+            446,
+            344
+          ],
+          "light": true,
+          "masks": [
+            [
+              308,
+              303,
+              442,
+              341
+            ]
+          ],
+          "kind": "original"
+        },
+        {
+          "en": "When the Primordial reveals an AI card or triggers a Signature that targets a specific Titan, change the Targeting to Target: Most Midas tokens.",
+          "zh": "始徒揭示一张 AI 卡或触发一个以特定泰坦为目标的标志时，将目标条件改为「目标：迈达斯指示物最多」。",
+          "box": [
+            66,
+            347,
+            684,
+            502
+          ],
+          "light": true,
+          "masks": [
+            [
+              50,
+              347,
+              687,
+              502
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Target:"
+            ],
+            "zh": [
+              "目标："
+            ]
+          }
+        },
+        {
+          "en": "Charges",
+          "box": [
+            290,
+            537,
+            460,
+            580
+          ],
+          "light": true,
+          "masks": [
+            [
+              295,
+              540,
+              455,
+              578
+            ]
+          ],
+          "value": 1,
+          "kind": "original"
+        }
+      ],
+      "flavor": {
+        "en": "In the end, it defeats itself.",
+        "zh": "到头来，它会自取灭亡。",
+        "box": [
+          38,
+          225,
+          712,
+          268
+        ],
+        "light": true
+      }
+    },
+    "DA2224": {
+      "key": "the work is never done",
+      "image": "images/split_cards/c45_da2224_back.jpg",
+      "title": {
+        "en": "The Work Is Never Done",
+        "zh": "工作永无止境"
+      },
+      "titleBox": [
+        144,
+        49,
+        611,
+        143
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Final Tear",
+          "zh": "最后的泪水",
+          "box": [
+            264,
+            435,
+            486,
+            481
+          ],
+          "light": true,
+          "masks": [
+            [
+              268,
+              438,
+              482,
+              478
+            ]
+          ],
+          "kind": "heading",
+          "caption": [
+            286,
+            404,
+            464,
+            432
+          ]
+        },
+        {
+          "en": "You may use this as a Sisyphus Tear. If you do, discard this card and note a Final Tear Event on the Timeline, 30 days from now. When you resolve this event, gain this card. You cannot use this ability again until you resolve this event.",
+          "zh": "可将本卡当作西西弗斯之泪（Sisyphus Tear）使用。若这样做，弃置本卡，并在时间线上登记 30 天后的「最后的泪水」（Final Tear）事件。结算此事件时取回本卡。结算前不能再次使用此能力。",
+          "box": [
+            66,
+            481,
+            684,
+            712
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              481,
+              697,
+              712
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Sisyphus Tear"
+            ],
+            "zh": [
+              "西西弗斯之泪（Sisyphus Tear）"
+            ]
+          }
+        },
+        {
+          "en": "Remember: You cannot gain Sisyphus Gear cards or Sisyphus Tears!",
+          "zh": "牢记：你不能获得西西弗斯装备卡或西西弗斯之泪！",
+          "box": [
+            66,
+            776,
+            684,
+            860
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              776,
+              697,
+              860
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Remember:"
+            ],
+            "zh": [
+              "牢记："
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "Not all tears are an evil.",
+        "zh": "流泪并非总是坏事。",
+        "box": [
+          38,
+          225,
+          712,
+          268
+        ],
+        "light": true
+      }
+    },
+    "EA2722": {
+      "key": "sharing the knowledge",
+      "image": "images/split_cards/c5_ea2722_back.jpg",
+      "title": {
+        "en": "Last Academy",
+        "zh": "最后的学院"
+      },
+      "titleBox": [
+        130,
+        46,
+        970,
+        98
+      ],
+      "size": [
+        1100,
+        640
+      ],
+      "sections": [
+        {
+          "en": "Forgotten Knowledge",
+          "zh": "以往的知识",
+          "box": [
+            389,
+            326,
+            718,
+            349
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            422,
+            299,
+            685,
+            323
+          ]
+        },
+        {
+          "en": "Reference. When you start a new Cycle V campaign, take all of the Combat and Structural Technology cards you have researched and remove all that have a \"Cycle IV only\" tag. You won’t need them in Cycle V. Note that you will also have a very limited use of Cycle IV Production Facilities, so you may remove these cards too.\nPermanent. Crew Limit: 6, Hull Limit: 6. (You cannot gain [Crew] or [Hull] if they would exceed this limit.)",
+          "zh": "参考。开始新的循环 V 战役时，拿出已研究的全部战斗科技和结构科技卡，并移除所有带有“仅限循环 IV”标签的卡。这些卡在循环 V 中用不到。循环 IV 的生产设施在本循环也极少用到，你可以一并移除。\n永久。船员上限：6，船体上限：6。若会超过对应上限，则无法获得船员或船体。",
+          "box": [
+            70,
+            356,
+            1030,
+            554
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Reference.",
+              "Permanent."
+            ],
+            "zh": [
+              "参考。",
+              "永久。"
+            ]
+          },
+          "icons": [
+            [
+              "船员",
+              "crew",
+              1
+            ],
+            [
+              "船体",
+              "hull",
+              1
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "Here the philosophers and academicians conduct their research, poring over dusty tomes and phos scripture.",
+        "zh": "哲学家和学者在这里潜心研究，翻阅积满灰尘的典籍和光启手稿。",
+        "box": [
+          55,
+          166,
+          1045,
+          223
+        ],
+        "light": true,
+        "masks": [
+          [
+            242,
+            170,
+            863,
+            197
+          ],
+          [
+            338,
+            197,
+            774,
+            223
+          ]
+        ]
+      }
+    },
+    "EA2723": {
+      "key": "voyage home",
+      "image": "images/split_cards/c5_ea2723_back.jpg",
+      "title": {
+        "en": "Damaged Bridge Tholos",
+        "zh": "损坏的圆桌舰桥"
+      },
+      "titleBox": [
+        130,
+        46,
+        970,
+        98
+      ],
+      "size": [
+        1100,
+        640
+      ],
+      "sections": [
+        {
+          "en": "Visiting Traders",
+          "zh": "来访商人",
+          "box": [
+            435,
+            249,
+            670,
+            272
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            269,
+            219,
+            426,
+            260
+          ],
+          "captionSize": 31
+        },
+        {
+          "en": "Gain +1 Argo Fate to exchange (up to 3 times):",
+          "zh": "阿尔戈号命运 +1，最多兑换 3 次：",
+          "box": [
+            358,
+            282,
+            748,
+            315
+          ],
+          "light": true
+        },
+        {
+          "en": "3 Atlantean Tekne » 1 Orichalcum Chunk\n4 Atlantean Tekne » 1 Liquid Aether\n1 Orichalcum Chunk » 1 Atlantean Tekne\n1 Liquid Aether » 2 Atlantean Tekne",
+          "zh": "3 亚特兰提斯仪器 → 1 山铜块\n4 亚特兰提斯仪器 → 1 液态以太\n1 山铜块 → 1 亚特兰提斯仪器\n1 液态以太 → 2 亚特兰提斯仪器",
+          "box": [
+            84,
+            318,
+            534,
+            509
+          ],
+          "light": true,
+          "masks": [
+            [
+              84,
+              318,
+              534,
+              509
+            ]
+          ],
+          "fontSize": 22,
+          "alignTop": true
+        },
+        {
+          "en": "1 Hydradynamic Scales or 1 Photophobic Flesh » 2 Oxidized Ambrosia\n1 Amygdalan Extract or 1 Microwave Cell » 3 Oxidized Ambrosia\n4 Oxidized Ambrosia » 1 Hydradynamic Scales or 1 Photophobic Flesh\n5 Oxidized Ambrosia » 1 Amygdalan Extract or 1 Microwave Cell",
+          "zh": "1 流线鳞片或 1 畏光怪肉 → 2 氧化神浆\n1 杏仁体提取物或 1 微波细胞 → 3 氧化神浆\n4 氧化神浆 → 1 流线鳞片或 1 畏光怪肉\n5 氧化神浆 → 1 杏仁体提取物或 1 微波细胞",
+          "box": [
+            578,
+            318,
+            1016,
+            501
+          ],
+          "light": true,
+          "masks": [
+            [
+              578,
+              317,
+              1016,
+              501
+            ]
+          ],
+          "fontSize": 22,
+          "alignTop": true
+        },
+        {
+          "en": "Cooldown: 7 days.",
+          "zh": "冷却：7 天。",
+          "box": [
+            443,
+            519,
+            650,
+            547
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Cooldown:"
+            ],
+            "zh": [
+              "冷却："
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "The bridge, though much diminished, still serves its purpose.",
+        "zh": "舰桥虽已大不如前，仍能发挥作用。",
+        "box": [
+          55,
+          162,
+          1045,
+          205
+        ],
+        "light": true,
+        "masks": [
+          [
+            262,
+            166,
+            843,
+            197
+          ]
+        ]
+      }
+    },
+    "EA2749": {
+      "key": "the last wish",
+      "image": "images/split_cards/c5_ea2749_back.jpg",
+      "title": {
+        "en": "Nereidan Shell",
+        "zh": "涅瑞伊得贝壳"
+      },
+      "titleBox": [
+        130,
+        46,
+        970,
+        98
+      ],
+      "size": [
+        1100,
+        640
+      ],
+      "sections": [
+        {
+          "en": "Recycled Growth",
+          "zh": "循环生长",
+          "box": [
+            150,
+            262,
+            400,
+            287
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            175,
+            239,
+            375,
+            260
+          ]
+        },
+        {
+          "en": "The Exploration Deck has several cards showing your mining efforts. These cards award you with Babelian Lunacy Primordial resources.\n \nIf you are on Story 2A or further, during Advancement Phase, you may trade these resources for Atlantean Tekne (any number of times): \n1 Promised Futures Carcass <> 1 Atlantean Tekne\n1 Black-tainted Stepfinger <> 1 Atlantean Tekne",
+          "zh": "探索牌堆中有几张显示采矿成果的卡。它们会奖励巴比伦疯塔的始徒资源。若已到故事 2A 或之后，发展阶段可以不限次数地进行下列双向兑换：\n1 具未来承诺残躯 ↔ 1 份亚特兰提斯仪器\n1 根染黑阶梯指 ↔ 1 份亚特兰提斯仪器",
+          "box": [
+            62,
+            309,
+            490,
+            560
+          ],
+          "light": true,
+          "masks": [
+            [
+              69,
+              295,
+              480,
+              564
+            ]
+          ],
+          "erase": [
+            2,
+            7
+          ]
+        },
+        {
+          "en": "Nereidan Mode",
+          "zh": "涅瑞伊得模式",
+          "box": [
+            669,
+            263,
+            890,
+            287
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            691,
+            239,
+            868,
+            261
+          ]
+        },
+        {
+          "en": "Argo Oxygen Limit: 1 (Argo gains 1 Oxygen token). If you're submerged at the start of the Voyage Phase, flip 1 Oxygen token, if you cannot, either immediately surface or lose -1 [Hull] instead. If you’re surfaced at the start of the Voyage Phase, flip 1 Aether token. During each Movement Step, before moving, you may surface or gain +1 [Argo Fate] to submerge.",
+          "zh": "阿尔戈号氧气上限：1（阿尔戈号获得 1 个氧气指示物）。若航行阶段开始时在水下，翻转 1 个氧气指示物。若无法翻转，立即上浮或失去 1 船体。若航行阶段开始时在水面，翻转 1 个以太指示物。每个移动步骤开始移动前，你可以上浮，或使阿尔戈号命运 +1 以下潜。",
+          "box": [
+            530,
+            301,
+            1036,
+            450
+          ],
+          "light": true,
+          "masks": [
+            [
+              518,
+              294,
+              1036,
+              444
+            ]
+          ],
+          "erase": [
+            2,
+            7
+          ],
+          "icons": [
+            [
+              "船体",
+              "hull"
+            ],
+            [
+              "阿尔戈号命运",
+              "argo-fate"
+            ]
+          ]
+        },
+        {
+          "en": "Emergency Submersion",
+          "zh": "紧急潜航",
+          "box": [
+            618,
+            463,
+            932,
+            489
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            507,
+            458,
+            613,
+            479
+          ]
+        },
+        {
+          "en": "Emergency Submersion: Lose -1 [Hull] to submerge when the Nemesis is about to enter your space or when prompted (the Nemesis does not move onto your tile.)",
+          "zh": "涅墨西斯号即将进入你所在的格子时，或有指示要求时，可以失去 1 船体以下潜（涅墨西斯号不移动到你的板块）。",
+          "box": [
+            527,
+            497,
+            1023,
+            570
+          ],
+          "light": true,
+          "masks": [
+            [
+              527,
+              494,
+              1032,
+              570
+            ]
+          ],
+          "erase": [
+            2,
+            7
+          ],
+          "icons": [
+            [
+              "船体",
+              "hull"
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "The ship can extend the Shell on command, as if it is growing it. However, without an oxygen generation system, time underwater is very limited.",
+        "zh": "船体能按指令展开外壳，仿佛在自行生长。但船上没有制氧系统，能停留在水下的时间十分有限。",
+        "box": [
+          55,
+          162,
+          1045,
+          225
+        ],
+        "light": true,
+        "masks": [
+          [
+            247,
+            169,
+            855,
+            196
+          ],
+          [
+            168,
+            196,
+            939,
+            225
+          ]
+        ]
+      }
+    },
+    "EA2750": {
+      "key": "calculate statistical certainty",
+      "image": "images/split_cards/98cb1c71ac2088f2_face.jpg",
+      "title": {
+        "en": "Calculate Statistical Certainty",
+        "zh": "计算统计确定性"
+      },
+      "titleBox": [
+        130,
+        53,
+        620,
+        143
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Ability",
+          "box": [
+            310,
+            348,
+            439,
+            378
+          ],
+          "light": true,
+          "kind": "original"
+        },
+        {
+          "en": "Choose a Titan. That Titan uses the Truth Machine.",
+          "zh": "选择 1 个泰坦。该泰坦使用真相机器（Truth Machine）。",
+          "box": [
+            85,
+            393,
+            665,
+            462
+          ],
+          "light": true
+        },
+        {
+          "en": "Charges",
+          "box": [
+            298,
+            548,
+            452,
+            579
+          ],
+          "light": true,
+          "value": 3,
+          "kind": "original"
+        }
+      ],
+      "flavor": {
+        "en": "Chance of survival: bleak.",
+        "zh": "生还希望渺茫。",
+        "box": [
+          55,
+          232,
+          695,
+          275
+        ],
+        "light": true
+      }
+    },
+    "EA2751": {
+      "key": "kintsukuroi pharos",
+      "image": "images/split_cards/aa5c5e03729535e1_face.jpg",
+      "title": {
+        "en": "Kintsukuroi Pharos",
+        "zh": "金缮法洛斯"
+      },
+      "titleBox": [
+        130,
+        53,
+        620,
+        143
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Start of Battle: Choose one Kintsukuroi Pharos Payload and place it on this card. Until the end of Battle the Payload becomes the effect of this Argo Ability.",
+          "zh": "战斗开始时：选择 1 个金缮法洛斯载荷（Kintsukuroi Pharos Payload），放在本卡上。本次战斗结束前，该载荷就是这个阿尔戈号能力的效果。",
+          "box": [
+            68,
+            470,
+            680,
+            623
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Start of Battle:"
+            ],
+            "zh": [
+              "战斗开始时："
+            ]
+          }
+        },
+        {
+          "en": "Charges",
+          "box": [
+            316,
+            790,
+            434,
+            813
+          ],
+          "light": true,
+          "value": 1,
+          "kind": "original"
+        }
+      ],
+      "flavor": {
+        "en": "There is value in mending broken things.",
+        "zh": "破碎之物也值得修补。",
+        "box": [
+          55,
+          232,
+          695,
+          275
+        ],
+        "light": true
+      }
+    },
+    "EA2752": {
+      "key": "oxygen tubes",
+      "image": "images/split_cards/d2b636de568595c6_face.jpg",
+      "title": {
+        "en": "Oxygen Tubes",
+        "zh": "氧气管"
+      },
+      "titleBox": [
+        130,
+        73,
+        620,
+        140
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Ability",
+          "box": [
+            311,
+            348,
+            440,
+            378
+          ],
+          "light": true,
+          "kind": "original"
+        },
+        {
+          "en": "Choose a Titan. That Titan flips 1 Aether token.",
+          "zh": "选择 1 个泰坦。该泰坦翻转 1 个以太指示物。",
+          "box": [
+            107,
+            393,
+            643,
+            462
+          ],
+          "light": true,
+          "masks": [
+            [
+              107,
+              393,
+              643,
+              469
+            ]
+          ]
+        },
+        {
+          "en": "Charges",
+          "box": [
+            300,
+            547,
+            454,
+            578
+          ],
+          "light": true,
+          "value": 2,
+          "kind": "original"
+        }
+      ],
+      "flavor": {
+        "en": "Time bought.",
+        "zh": "争取来的时间。",
+        "box": [
+          55,
+          232,
+          695,
+          275
+        ],
+        "light": true
+      }
+    },
+    "EA2753": {
+      "key": "drag it back!",
+      "image": "images/split_cards/f52e92546f8db7cf_face.jpg",
+      "title": {
+        "en": "Drag It Back!",
+        "zh": "把它拖回来！"
+      },
+      "titleBox": [
+        130,
+        73,
+        620,
+        140
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Ability",
+          "box": [
+            313,
+            333,
+            442,
+            363
+          ],
+          "light": true,
+          "kind": "original"
+        },
+        {
+          "en": "The Titan closest to the Primordial immediately performs Pushback X or Pull X, where X is up to 3.",
+          "zh": "距离始徒最近的泰坦立即执行顶推 X 或拉近 X，X 至多为 3。",
+          "box": [
+            87,
+            363,
+            662,
+            494
+          ],
+          "light": true
+        },
+        {
+          "en": "Charges",
+          "box": [
+            301,
+            548,
+            455,
+            579
+          ],
+          "light": true,
+          "value": 2,
+          "kind": "original"
+        }
+      ],
+      "flavor": {
+        "en": "Fire forward harpoons!",
+        "zh": "发射前向鱼叉！",
+        "box": [
+          55,
+          232,
+          695,
+          275
+        ],
+        "light": true
+      }
+    },
+    "EA2754": {
+      "key": "underwater support fleet",
+      "image": "images/split_cards/68514f6ec7ea2549_face.jpg",
+      "title": {
+        "en": "Underwater Support Fleet",
+        "zh": "水下支援舰队"
+      },
+      "titleBox": [
+        130,
+        53,
+        620,
+        143
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Trireme (see Special Cycle IV Rules)",
+          "zh": "三列桨战船（见循环 IV 特殊规则）",
+          "box": [
+            147,
+            290,
+            599,
+            321
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Trireme (see Special Cycle IV Rules)"
+            ],
+            "zh": [
+              "三列桨战船（见循环 IV 特殊规则）"
+            ]
+          }
+        },
+        {
+          "en": "Omnilight / Light 2",
+          "box": [
+            203,
+            521,
+            554,
+            553
+          ],
+          "light": true,
+          "kind": "original"
+        },
+        {
+          "en": "Token",
+          "box": [
+            176,
+            575,
+            271,
+            601
+          ],
+          "light": true,
+          "kind": "original"
+        },
+        {
+          "en": "Ability",
+          "box": [
+            314,
+            339,
+            443,
+            369
+          ],
+          "light": true,
+          "kind": "original"
+        },
+        {
+          "en": "Place the Subreme token on any space adjacent to the Board Edge and move it up to 5 spaces or, if the Subreme is already on the Board, move it up to 5 spaces (even if occupied). A spent Subreme can still be moved as normal but loses the Rearm and Detect abilities.",
+          "zh": "将潜航战船指示物放在与版图边缘相邻的任意格，随后最多移动 5 格。若潜航战船已在版图上，则最多移动 5 格（即使格子已被占据）。已耗尽的潜航战船仍可照常移动，但失去重新武装和侦测能力。",
+          "box": [
+            78,
+            368,
+            681,
+            512
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Rearm",
+              "Detect"
+            ],
+            "zh": [
+              "重新武装",
+              "侦测"
+            ]
+          }
+        },
+        {
+          "en": "Rearm",
+          "box": [
+            320,
+            756,
+            438,
+            787
+          ],
+          "light": true,
+          "kind": "original"
+        },
+        {
+          "en": "A Titan on, adjacent to, or moving through a space with the Subreme token may flip the token to the spent side to equip any 1 Weapon card from the Armory or flip an Aether token.",
+          "zh": "泰坦位于潜航战船指示物所在格或其相邻格，或穿过该格时，可以将指示物翻到耗尽面，从军械库装备任意 1 张武器卡或翻转 1 个以太指示物。",
+          "box": [
+            70,
+            790,
+            680,
+            872
+          ],
+          "light": true,
+          "masks": [
+            [
+              70,
+              790,
+              680,
+              876
+            ]
+          ]
+        },
+        {
+          "en": "Detect",
+          "box": [
+            315,
+            897,
+            446,
+            927
+          ],
+          "light": true,
+          "kind": "original"
+        },
+        {
+          "en": "Flip the Subreme token to the spent side to perform a Scan.",
+          "zh": "将潜航战船指示物翻到耗尽面，以执行一次扫描。",
+          "box": [
+            70,
+            932,
+            687,
+            961
+          ],
+          "light": true
+        },
+        {
+          "en": "Charges",
+          "box": [
+            469,
+            575,
+            594,
+            599
+          ],
+          "light": true,
+          "value": 4,
+          "kind": "original"
+        }
+      ],
+      "flavor": {
+        "en": "A Galeos-class subreme, like the one you use as harpoon tips...",
+        "zh": "一艘盖莱俄斯级潜航战船，就像你们拿来当鱼叉尖的那种……",
+        "box": [
+          55,
+          199,
+          695,
+          275
+        ],
+        "light": true
+      }
+    },
+    "EA2755": {
+      "key": "flash backstep",
+      "image": "images/split_cards/6ea824994faad0aa_face.jpg",
+      "title": {
+        "en": "Flash Backstep",
+        "zh": "闪回步"
+      },
+      "titleBox": [
+        130,
+        73,
+        620,
+        140
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Ability",
+          "box": [
+            314,
+            315,
+            443,
+            345
+          ],
+          "light": true,
+          "kind": "original"
+        },
+        {
+          "en": "Choose a Titan when an adjacent Primordial performs Flash Step, Vanish or Flicker. Gain 1 Pain token to immediately move up to 9 spaces to remain adjacent.",
+          "zh": "相邻的始徒执行瞬步、消逝或暗隐时，选择 1 个泰坦。该泰坦可以获得 1 个痛苦指示物，立即移动最多 9 格，以保持与始徒相邻。",
+          "box": [
+            87,
+            360,
+            665,
+            505
+          ],
+          "light": true,
+          "masks": [
+            [
+              69,
+              354,
+              687,
+              512
+            ]
+          ]
+        },
+        {
+          "en": "Charges",
+          "box": [
+            302,
+            549,
+            456,
+            580
+          ],
+          "light": true,
+          "value": 2,
+          "kind": "original"
+        }
+      ],
+      "flavor": {
+        "en": "Is pain elation? Or are you projecting?",
+        "zh": "痛苦就是欢欣吗？还是你把自己的感受投射了过去？",
+        "box": [
+          55,
+          232,
+          695,
+          275
+        ],
+        "light": true
+      }
+    },
+    "EA2756": {
+      "key": "painkiller shot",
+      "image": "images/split_cards/2f725ad652016391_face.jpg",
+      "title": {
+        "en": "Painkiller Shot",
+        "zh": "止痛射击"
+      },
+      "titleBox": [
+        130,
+        73,
+        620,
+        140
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Ability",
+          "box": [
+            313,
+            375,
+            442,
+            405
+          ],
+          "light": true,
+          "kind": "original"
+        },
+        {
+          "en": "Choose a Titan. Either lower Pain and/or Bleed gain to 1, or ignore all Pain tokens this Round.",
+          "zh": "选择 1 个泰坦。令其本次获得的痛苦指示物和／或出血指示物数量降为 1，或令其在本轮无视所有痛苦指示物。",
+          "box": [
+            65,
+            408,
+            689,
+            504
+          ],
+          "light": true,
+          "masks": [
+            [
+              64,
+              418,
+              687,
+              495
+            ]
+          ]
+        },
+        {
+          "en": "Charges",
+          "box": [
+            301,
+            550,
+            455,
+            581
+          ],
+          "light": true,
+          "value": 2,
+          "kind": "original"
+        }
+      ],
+      "flavor": {
+        "en": "A new philosophical protocol allows us to “trick” a Titan’s nervous system.",
+        "zh": "一套新的哲学规程，让我们可以“骗过”泰坦的神经系统。",
+        "box": [
+          55,
+          232,
+          695,
+          308
+        ],
+        "light": true
+      }
+    },
+    "EA2757": {
+      "key": "triskelion override",
+      "image": "images/split_cards/de08404a37978758_face.jpg",
+      "title": {
+        "en": "Triskelion Override",
+        "zh": "三曲盘覆盖"
+      },
+      "titleBox": [
+        130,
+        73,
+        620,
+        140
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Ability",
+          "box": [
+            314,
+            351,
+            443,
+            381
+          ],
+          "light": true,
+          "kind": "original"
+        },
+        {
+          "en": "Choose a Titan. Gain 3 Pain tokens to perform a [Combat Action] or [Movement Action] , then gain a [Combat Action] or [Movement Action] Fatigue token.",
+          "zh": "选择 1 个泰坦。该泰坦获得 3 个痛苦指示物，以执行一次战斗动作或移动动作，随后获得一个战斗动作或移动动作透支指示物。",
+          "box": [
+            65,
+            388,
+            690,
+            476
+          ],
+          "light": true,
+          "masks": [
+            [
+              65,
+              388,
+              687,
+              476
+            ]
+          ],
+          "icons": [
+            [
+              "战斗动作",
+              "combat-action"
+            ],
+            [
+              "战斗动作",
+              "combat-action",
+              1
+            ],
+            [
+              "移动动作",
+              "movement-action"
+            ],
+            [
+              "移动动作",
+              "movement-action",
+              1
+            ]
+          ]
+        },
+        {
+          "en": "Charges",
+          "box": [
+            303,
+            550,
+            457,
+            581
+          ],
+          "light": true,
+          "value": 2,
+          "kind": "original"
+        }
+      ],
+      "flavor": {
+        "en": "Is pushing them this far worth it?",
+        "zh": "把他们逼到这一步，值得吗？",
+        "box": [
+          55,
+          232,
+          695,
+          275
+        ],
+        "light": true
+      }
+    },
+    "EA2758": {
+      "key": "inner light",
+      "image": "images/split_cards/922b50eda8ab502e_face.jpg",
+      "title": {
+        "en": "Inner Light",
+        "zh": "内在之光"
+      },
+      "titleBox": [
+        130,
+        73,
+        620,
+        140
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Ability",
+          "box": [
+            314,
+            315,
+            443,
+            345
+          ],
+          "light": true,
+          "kind": "original"
+        },
+        {
+          "en": "Choose a Titan that is about to die from Disemboweled, Fear, Dread, Terror or Holy Terror. That Titan draws a Grave Trauma instead.",
+          "zh": "选择 1 个即将因剖腹（Disemboweled）、恐慌（Fear）、恐惧（Dread）、恐怖（Terror）或大恐怖（Holy Terror）而死亡的泰坦。改为让该泰坦抽取 1 张重度创伤卡（Grave Trauma）。",
+          "box": [
+            80,
+            355,
+            670,
+            515
+          ],
+          "light": true
+        },
+        {
+          "en": "Charges",
+          "box": [
+            300,
+            564,
+            454,
+            595
+          ],
+          "light": true,
+          "value": 2,
+          "kind": "original"
+        }
+      ],
+      "flavor": {
+        "en": "Let there be light.",
+        "zh": "要有光。",
+        "box": [
+          55,
+          232,
+          695,
+          275
+        ],
+        "light": true
+      }
+    },
+    "EA2759": {
+      "key": "anchor drop pod",
+      "image": "images/split_cards/d7ed24dd0bb8501a_face.jpg",
+      "title": {
+        "en": "Anchor Drop Pod",
+        "zh": "锚点投放舱"
+      },
+      "titleBox": [
+        130,
+        53,
+        620,
+        143
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Ability",
+          "box": [
+            314,
+            279,
+            443,
+            309
+          ],
+          "light": true,
+          "kind": "original"
+        },
+        {
+          "en": "If, during the first Primordial or Titan Round, a Titan dies, replace them with a new Titan from the Stoa. Choose a Battle Board space you want to Deploy (see Cycle V, p. 11) the new Titan to and roll a d10:\n1-5: It lands 3 spaces away from the chosen space in a random direction.\n6-10: It lands on the chosen space.\nIf it lands on the Primordial, place 2 Closing and 1 Hope tokens in the Kratos Pool and Deploy the Titan on any adjacent space.",
+          "zh": "在首个始徒轮或首个泰坦轮中，若有泰坦死亡，从泰坦柱廊取出 1 架新泰坦替代。选择战斗版图上要部署新泰坦的格（见循环 V 故事书第 11 页），掷 1 颗 D10。\n1–5：它落在距所选格 3 格的随机方向上。\n6–10：它落在所选格。\n若落在始徒身上，在奎托斯池中放置 2 个空挡指示物和 1 个希望指示物，并将该泰坦部署在任意相邻格。",
+          "box": [
+            66,
+            316,
+            680,
+            746
+          ],
+          "light": true
+        },
+        {
+          "en": "Charges",
+          "box": [
+            318,
+            773,
+            433,
+            794
+          ],
+          "light": true,
+          "value": 1,
+          "kind": "original"
+        }
+      ],
+      "flavor": {
+        "en": "Prepare for Titan Drop!",
+        "zh": "准备投放泰坦！",
+        "box": [
+          55,
+          218,
+          695,
+          261
+        ],
+        "light": true
+      }
+    },
+    "EA2760": {
+      "key": "soulbalm",
+      "image": "images/split_cards/fd4f1917c5f69de6_face.jpg",
+      "title": {
+        "en": "Soulbalm",
+        "zh": "灵魂香膏"
+      },
+      "titleBox": [
+        130,
+        73,
+        620,
+        140
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Ability",
+          "box": [
+            311,
+            350,
+            440,
+            380
+          ],
+          "light": true,
+          "kind": "original"
+        },
+        {
+          "en": "Choose a Titan. That Titan discards all Despair tokens or a Fear or Terror Condition card.",
+          "zh": "选择 1 个泰坦。该泰坦弃置所有绝望指示物，或弃置 1 张恐慌（Fear）或恐怖（Terror）状态卡。",
+          "box": [
+            68,
+            386,
+            682,
+            468
+          ],
+          "light": true
+        },
+        {
+          "en": "Charges",
+          "box": [
+            299,
+            548,
+            453,
+            579
+          ],
+          "light": true,
+          "value": 1,
+          "kind": "original"
+        }
+      ],
+      "flavor": {
+        "en": "Can you hear me? You are not alone in this.",
+        "zh": "你能听到我吗？你不是独自面对这一切。",
+        "box": [
+          55,
+          232,
+          695,
+          275
+        ],
+        "light": true
+      }
+    },
+    "EA2761": {
+      "key": "the future of the argo",
+      "image": "images/split_cards/c5_ea2761_back.jpg",
+      "title": {
+        "en": "Half-lit Agora",
+        "zh": "半明广场"
+      },
+      "titleBox": [
+        130,
+        46,
+        970,
+        98
+      ],
+      "size": [
+        1100,
+        640
+      ],
+      "sections": [
+        {
+          "en": "Lying Power",
+          "zh": "谎言之力",
+          "box": [
+            458,
+            228,
+            648,
+            251
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            323,
+            216,
+            452,
+            242
+          ]
+        },
+        {
+          "en": "Reference. When instructed to apply Ascendancy rules, all Gear cards with a Power Level lower than V (and without the Ascended keyword) incur the following penalties for the remainder of the Cycle: \n(Weapons only) When you attack with this weapon, you cannot use any tokens from the Kratos Pool or place any tokens in the Kratos Pool. \nYou do not benefit from Power Re-roll X \nIncrease all [Fate] costs on the card by 4\n(Armor and Shield only) -1 [Potential] on Armor Roll \n-1 Evasion re-roll [Evasion Re-roll] (to a minimum of 0) \n-1 Evasion bonus [Evasion Bonus] (to a minimum of 0)",
+          "zh": "参考。按指示应用登升规则时，强度等级低于 V 且没有「登升」关键词的所有装备卡，在本循环余下时间内受到以下惩罚：\n（仅限武器）使用此武器攻击时，不能使用奎托斯池的指示物，也不能往池中放置指示物。\n你无法从强度重投 X 获益。\n卡上所有命运代价 +4。\n（仅限护甲和盾牌）护甲掷骰时潜力 −1。\n闪避重投 −1（最低为 0）。\n闪避加成 −1（最低为 0）。",
+          "box": [
+            73,
+            258,
+            1025,
+            552
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Reference.",
+              "Evasion re-roll",
+              "Evasion bonus"
+            ],
+            "zh": [
+              "参考。",
+              "闪避重投",
+              "闪避加成"
+            ]
+          },
+          "icons": [
+            [
+              "命运",
+              "fate"
+            ],
+            [
+              "潜力",
+              "potential"
+            ],
+            [
+              "闪避重投",
+              "evasion-reroll",
+              0,
+              "after"
+            ],
+            [
+              "闪避加成",
+              "evasion-bonus",
+              0,
+              "after"
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "Repairing the Argo is far beyond your capabilities, but you will make do.",
+        "zh": "彻底修好阿尔戈号远超你们的能力，你们只能将就着用。",
+        "box": [
+          55,
+          162,
+          1045,
+          205
+        ],
+        "light": true,
+        "masks": [
+          [
+            202,
+            166,
+            900,
+            197
+          ]
+        ]
+      }
+    },
+    "EA2762": {
+      "key": "shared fates",
+      "image": "images/split_cards/c5_ea2762_back.jpg",
+      "title": {
+        "en": "Titan Oikos",
+        "zh": "泰坦家园"
+      },
+      "titleBox": [
+        130,
+        46,
+        970,
+        98
+      ],
+      "size": [
+        1100,
+        640
+      ],
+      "sections": [
+        {
+          "en": "Titanoartistia",
+          "zh": "泰坦艺术",
+          "box": [
+            452,
+            229,
+            651,
+            253
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            305,
+            215,
+            447,
+            239
+          ]
+        },
+        {
+          "en": "Immediate. Resolve Inwards Odyssey 40: Song of Life adventure (if you haven’t already). \nReference. Each time a Titan dies in Battle, other Titans may gain +1 [Rage] . In addition, when a Titan survives an Obol Draw, they may gain +1 [Rage] (as noted on the new You Live! Obol cards).",
+          "zh": "立即。结算 内蕴奥德赛 40：生命之歌 （Inwards Odyssey 40: Song of Life） 冒险（若尚未结算）。\n参考。每当有泰坦在战斗中死亡，其他泰坦可以各获得 +1 怒气。此外，泰坦从一次硬币抽取中幸存时，可以获得 +1 怒气（见新的 你活下来了！ （You Live!） 硬币卡）。",
+          "box": [
+            71,
+            257,
+            1029,
+            359
+          ],
+          "light": true,
+          "masks": [
+            [
+              71,
+              255,
+              1031,
+              371
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Immediate.",
+              "Reference."
+            ],
+            "zh": [
+              "立即。",
+              "参考。"
+            ]
+          },
+          "icons": [
+            [
+              "怒气",
+              "rage"
+            ],
+            [
+              "怒气",
+              "rage",
+              1
+            ]
+          ],
+          "italics": {
+            "en": [
+              "Inwards Odyssey 40: Song of Life",
+              "You Live!"
+            ],
+            "zh": [
+              "内蕴奥德赛 40：生命之歌",
+              "Inwards Odyssey 40: Song of Life",
+              "你活下来了！",
+              "You Live!"
+            ]
+          }
+        },
+        {
+          "en": "Titanomorphosis",
+          "zh": "泰坦变形",
+          "box": [
+            432,
+            391,
+            672,
+            415
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            294,
+            378,
+            427,
+            402
+          ]
+        },
+        {
+          "en": "Reference. Unlike Fused Titans, Titans created through Titan Breeding don’t require a Primordial Core, unless it is specifically stated.",
+          "zh": "参考。与融合泰坦不同，通过泰坦培育获得的泰坦无需始徒核心，除非另有明确说明。",
+          "box": [
+            75,
+            416,
+            1024,
+            476
+          ],
+          "light": true,
+          "masks": [
+            [
+              75,
+              416,
+              1024,
+              484
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Reference."
+            ],
+            "zh": [
+              "参考。"
+            ]
+          }
+        },
+        {
+          "en": "Titan Stoa Capacity III",
+          "zh": "泰坦柱廊容量 III",
+          "box": [
+            349,
+            507,
+            750,
+            530
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            118,
+            495,
+            344,
+            518
+          ]
+        },
+        {
+          "en": "Permanent. Titan Limit: 20.",
+          "zh": "永久。泰坦上限：20。",
+          "box": [
+            207,
+            535,
+            898,
+            566
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Permanent."
+            ],
+            "zh": [
+              "永久。"
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "Dreamwalking Argonauts report having hazy visions of faraway lands. It becomes hard for them to discern what’s real and what’s not.",
+        "zh": "梦行中的阿尔戈英雄说，他们在朦胧中看见了遥远的土地，现实和幻象越来越难分辨。",
+        "box": [
+          55,
+          140,
+          1045,
+          198
+        ],
+        "light": true,
+        "masks": [
+          [
+            207,
+            142,
+            896,
+            168
+          ],
+          [
+            247,
+            168,
+            859,
+            196
+          ]
+        ]
+      }
+    },
+    "EA2763": {
+      "key": "argo crew rebuilding",
+      "image": "images/split_cards/5de5331bd42f8c1d_face.jpg",
+      "title": {
+        "en": "Argo Crew Rebuilding",
+        "zh": "阿尔戈号船员重建"
+      },
+      "titleBox": [
+        130,
+        53,
+        620,
+        143
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Argo Comissions",
+          "zh": "阿尔戈号征募",
+          "box": [
+            220,
+            738,
+            533,
+            771
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            251,
+            707,
+            502,
+            735
+          ]
+        },
+        {
+          "en": "[City] Negotiation. Gain +1 [Argo Fate] to gain +1 [Crew] and +1 [Paranoia] .",
+          "zh": "城市交涉。阿尔戈号命运 +1，获得 1 船员和 1 猜忌。",
+          "box": [
+            70,
+            777,
+            680,
+            858
+          ],
+          "light": true,
+          "icons": [
+            [
+              "城市",
+              "city"
+            ],
+            [
+              "阿尔戈号命运",
+              "argo-fate"
+            ],
+            [
+              "船员",
+              "crew"
+            ],
+            [
+              "猜忌",
+              "paranoia"
+            ]
+          ],
+          "masks": [
+            [
+              70,
+              773,
+              680,
+              858
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "With the Cyclades touched by an environmental disaster, there is no shortage of volunteers.",
+        "zh": "环境灾难波及基克拉泽斯后，前来报名的志愿者络绎不绝。",
+        "box": [
+          55,
+          232,
+          695,
+          308
+        ],
+        "light": true
+      }
+    },
+    "EA2764": {
+      "key": "argo philosophy",
+      "image": "images/split_cards/48bc44d67dbddcfe_face.jpg",
+      "title": {
+        "en": "Argo Philosophy",
+        "zh": "阿尔戈号哲学"
+      },
+      "titleBox": [
+        130,
+        73,
+        620,
+        140
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Argo Syneikismos",
+          "zh": "阿尔戈融合",
+          "box": [
+            210,
+            626,
+            543,
+            658
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            243,
+            595,
+            510,
+            623
+          ]
+        },
+        {
+          "en": "Save. Gain +1 [Argo Fate] when you are about to lose [Crew] during the Voyage or Adventure phase to test Diplomacy (7+). Success: Lower this [Crew] loss by 1 (to a minimum of 0).",
+          "zh": "豁免。航行或冒险阶段即将失去船员时，可以使阿尔戈号命运 +1，进行一次外交检定（7+）。成功：本次船员损失减少 1（最低为 0）。",
+          "box": [
+            70,
+            669,
+            680,
+            858
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Save.",
+              "Success:"
+            ],
+            "zh": [
+              "豁免。",
+              "成功："
+            ]
+          },
+          "icons": [
+            [
+              "阿尔戈号命运",
+              "argo-fate"
+            ],
+            [
+              "船员",
+              "crew"
+            ],
+            [
+              "船员",
+              "crew",
+              1
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "No mortal or Titan left behind, no task too great for the many hands of the Argo.",
+        "zh": "绝不抛下任何凡人或泰坦。阿尔戈号上人手众多，什么难关都能一起闯过去。",
+        "box": [
+          55,
+          232,
+          695,
+          308
+        ],
+        "light": true
+      }
+    },
+    "EA2765": {
+      "key": "argo initiative",
+      "image": "images/split_cards/531700e0ad7b6da2_face.jpg",
+      "title": {
+        "en": "The Argo Initiative",
+        "zh": "阿尔戈号计划"
+      },
+      "titleBox": [
+        130,
+        73,
+        620,
+        140
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Cyclades Recruitment",
+          "zh": "基克拉泽斯招募",
+          "box": [
+            169,
+            701,
+            583,
+            735
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            241,
+            670,
+            511,
+            698
+          ]
+        },
+        {
+          "en": "Lose 8 Atlantean Tekne resources to add the Cyclades Recruitment Drive Exploration card to the Exploration deck.",
+          "zh": "失去 8 份亚特兰提斯仪器。\n将 基克拉泽斯招募行动 加入探索牌堆。\n（Cyclades Recruitment Drive）",
+          "box": [
+            72,
+            746,
+            679,
+            857
+          ],
+          "light": true,
+          "italics": {
+            "en": [
+              "Cyclades Recruitment Drive"
+            ],
+            "zh": [
+              "基克拉泽斯招募行动",
+              "Cyclades Recruitment Drive"
+            ]
+          },
+          "masks": [
+            [
+              66,
+              743,
+              687,
+              864
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "A few fast hemiolias traveling from polis to polis.",
+        "zh": "几艘轻快的双层桨船在各座城邦之间往返。",
+        "box": [
+          55,
+          232,
+          695,
+          275
+        ],
+        "light": true
+      }
+    },
+    "EA2766": {
+      "key": "atlantean investigations",
+      "image": "images/split_cards/bf733534bd3e4db8_face.jpg",
+      "title": {
+        "en": "Atlantean Investigations",
+        "zh": "亚特兰蒂斯调查"
+      },
+      "titleBox": [
+        130,
+        53,
+        620,
+        143
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Cyclades Scout Reports",
+          "zh": "基克拉泽斯侦察报告",
+          "box": [
+            149,
+            664,
+            604,
+            697
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            242,
+            633,
+            512,
+            661
+          ]
+        },
+        {
+          "en": "Gain +1 [Argo Fate] to roll twice for the Adventure Hubs Table and choose one result (once). If you roll the same result on both dice, choose the hub instead.",
+          "zh": "阿尔戈号命运 +1，为冒险中枢总表掷骰两次并选择一个结果（限一次）。若两次结果相同，改为任选一处冒险中枢。",
+          "box": [
+            71,
+            709,
+            679,
+            857
+          ],
+          "light": true,
+          "icons": [
+            [
+              "阿尔戈号命运",
+              "argo-fate"
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "Between the islands and the fallen underwater kingdom of Atlantis, there is so much lost knowledge here...",
+        "zh": "岛屿之间，沉没的亚特兰蒂斯王国里，埋藏着许多失传的知识……",
+        "box": [
+          55,
+          232,
+          695,
+          341
+        ],
+        "light": true
+      }
+    },
+    "EA2767": {
+      "key": "pattern deciphering",
+      "image": "images/split_cards/cdadda757d1933e3_face.jpg",
+      "title": {
+        "en": "Pattern Deciphering",
+        "zh": "模式破译"
+      },
+      "titleBox": [
+        130,
+        53,
+        620,
+        143
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Ancient Truths",
+          "zh": "古老的真相",
+          "box": [
+            233,
+            582,
+            523,
+            614
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            262,
+            551,
+            494,
+            579
+          ]
+        },
+        {
+          "en": "Gain +1 [Argo Fate] when the Argo is on an explored Map tile with [Progress] symbol to test Diplomacy (7+).\nSuccess: Gain +1 [Progress] .\nGain +2 [Argo Fate] when the Argo is on an explored Map tile with [Siren] symbol to test Diplomacy (7+).\nSuccess: Gain +1 [Argo Knowledge] .",
+          "zh": "阿尔戈号位于带有进展图标的已探索地图板块时，可以使阿尔戈号命运 +1，进行一次外交检定（7+）。成功：进展 +1。\n阿尔戈号位于带有塞壬图标的已探索地图板块时，可以使阿尔戈号命运 +2，进行一次外交检定（7+）。成功：阿尔戈号知识 +1。",
+          "box": [
+            72,
+            622,
+            684,
+            857
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Success:",
+              [
+                "Success:",
+                1
+              ]
+            ],
+            "zh": [
+              "成功：",
+              [
+                "成功：",
+                1
+              ]
+            ]
+          },
+          "icons": [
+            [
+              "阿尔戈号命运",
+              "argo-fate"
+            ],
+            [
+              "阿尔戈号命运",
+              "argo-fate",
+              1
+            ],
+            [
+              "进展",
+              "progress"
+            ],
+            [
+              "进展",
+              "progress",
+              1
+            ],
+            [
+              "塞壬",
+              "siren"
+            ],
+            [
+              "阿尔戈号知识",
+              "argo-knowledge"
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "There are at least two distinct scripts here. Also, it is very curious to find Centimanes and Babelian symbols here.",
+        "zh": "这里至少有两种不同的文字。遗迹里居然还找到了多臂巨人和巴比伦的符号，着实令人好奇。",
+        "box": [
+          55,
+          232,
+          695,
+          308
+        ],
+        "light": true
+      }
+    },
+    "EA2768": {
+      "key": "scientific debunking",
+      "image": "images/split_cards/03b96a5e428ac5ac_face.jpg",
+      "title": {
+        "en": "Scientific Debunking",
+        "zh": "科学驳斥"
+      },
+      "titleBox": [
+        130,
+        53,
+        620,
+        143
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Scientific Method",
+          "zh": "科学方法",
+          "box": [
+            206,
+            621,
+            549,
+            654
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            242,
+            590,
+            512,
+            618
+          ]
+        },
+        {
+          "en": "Save. Gain +1 [Argo Fate] when you are about to gain [Paranoia] to test Diplomacy (7+).\nSuccess: Lower this [Paranoia] gain by 1 (to a minimum of 0). \n [City] Negotiation. Gain +1 [Argo Fate] to lose -1 [Paranoia] .",
+          "zh": "豁免。即将获得猜忌时，可以使阿尔戈号命运 +1，进行一次外交检定（7+）。成功：本次获得的猜忌减少 1（最低为 0）。\n城市交涉。阿尔戈号命运 +1，猜忌 −1。",
+          "box": [
+            71,
+            669,
+            681,
+            859
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Save.",
+              "Success:",
+              "Negotiation."
+            ],
+            "zh": [
+              "豁免。",
+              "成功：",
+              "交涉。"
+            ]
+          },
+          "icons": [
+            [
+              "城市",
+              "city"
+            ],
+            [
+              "阿尔戈号命运",
+              "argo-fate"
+            ],
+            [
+              "阿尔戈号命运",
+              "argo-fate",
+              1
+            ],
+            [
+              "猜忌",
+              "paranoia"
+            ],
+            [
+              "猜忌",
+              "paranoia",
+              1
+            ],
+            [
+              "猜忌",
+              "paranoia",
+              2
+            ]
+          ],
+          "masks": [
+            [
+              71,
+              663,
+              681,
+              859
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "Taking a cue from the Followers of Areté, you send out “philosopher pilgrims”, to spread more accurate knowledge of the natural world.",
+        "zh": "你借鉴阿瑞特追随者的做法，派出“哲学朝圣者”，传播对自然世界更准确的认识。",
+        "box": [
+          55,
+          232,
+          695,
+          341
+        ],
+        "light": true
+      }
+    },
+    "EA2769": {
+      "key": "the peace mission",
+      "image": "images/split_cards/6a79ee04d1d34ddf_face.jpg",
+      "title": {
+        "en": "The Peace Mission",
+        "zh": "和平使命"
+      },
+      "titleBox": [
+        130,
+        73,
+        620,
+        140
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Peace Emissaries",
+          "zh": "和平使者",
+          "box": [
+            213,
+            742,
+            543,
+            776
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            246,
+            711,
+            510,
+            739
+          ]
+        },
+        {
+          "en": "Immediate. Add the Peace Emissaries Exploration card to the Exploration deck.",
+          "zh": "立即。将 和平使者 （Peace Emissaries） 加入探索牌堆。",
+          "box": [
+            70,
+            784,
+            680,
+            868
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Immediate."
+            ],
+            "zh": [
+              "立即。"
+            ]
+          },
+          "italics": {
+            "en": [
+              "Peace Emissaries"
+            ],
+            "zh": [
+              "和平使者",
+              "Peace Emissaries"
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "You send diplomats to the various factions, to diffuse growing tensions.",
+        "zh": "你向各派系派出外交使节，缓和不断加剧的紧张局势。",
+        "box": [
+          55,
+          232,
+          695,
+          308
+        ],
+        "light": true
+      }
+    },
+    "EA2770": {
+      "key": "cyclades intelligence",
+      "image": "images/split_cards/7c0d3f39b8ed7130_face.jpg",
+      "title": {
+        "en": "Cyclades Intelligence",
+        "zh": "基克拉泽斯情报"
+      },
+      "titleBox": [
+        130,
+        53,
+        620,
+        143
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Symmachy Liaisons",
+          "zh": "同盟联络员",
+          "box": [
+            200,
+            740,
+            552,
+            774
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            241,
+            709,
+            511,
+            737
+          ]
+        },
+        {
+          "en": "Immediate. Add the Symmachy Liaisons Exploration card to the Exploration deck.",
+          "zh": "立即。将 同盟联络员 （Symmachy Liaisons） 加入探索牌堆。",
+          "box": [
+            72,
+            783,
+            682,
+            860
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Immediate."
+            ],
+            "zh": [
+              "立即。"
+            ]
+          },
+          "italics": {
+            "en": [
+              "Symmachy Liaisons"
+            ],
+            "zh": [
+              "同盟联络员",
+              "Symmachy Liaisons"
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "Agents are already here, though some of them may also work for the Symmachy.",
+        "zh": "密探们已经到了，其中有些人可能也在为邦联同盟效力。",
+        "box": [
+          55,
+          232,
+          695,
+          308
+        ],
+        "light": true
+      }
+    },
+    "EA2771": {
+      "key": "spiral theory",
+      "image": "images/split_cards/853e55d9d9f4f445_face.jpg",
+      "title": {
+        "en": "Spiral Theory",
+        "zh": "螺旋理论"
+      },
+      "titleBox": [
+        130,
+        73,
+        620,
+        140
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Eldritch Knowledge",
+          "zh": "神秘知识",
+          "box": [
+            178,
+            697,
+            582,
+            730
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            245,
+            666,
+            515,
+            694
+          ]
+        },
+        {
+          "en": "[Silver Ruins] Negotiation. Lose -1 [Argo Fate] .\nFleeting Truth: When you gain [Argo Knowledge] , instead of gaining it, you may lose -2 [Argo Fate] .",
+          "zh": "白银遗迹交涉。阿尔戈号命运 −1。\n短暂的真相：将获得阿尔戈号知识时，你可以改为使阿尔戈号命运 −2。",
+          "box": [
+            72,
+            744,
+            682,
+            865
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Negotiation.",
+              "Fleeting Truth:"
+            ],
+            "zh": [
+              "交涉。",
+              "短暂的真相："
+            ]
+          },
+          "icons": [
+            [
+              "白银遗迹",
+              "silver-ruins"
+            ],
+            [
+              "阿尔戈号命运",
+              "argo-fate"
+            ],
+            [
+              "阿尔戈号命运",
+              "argo-fate",
+              1
+            ],
+            [
+              "阿尔戈号知识",
+              "argo-knowledge"
+            ]
+          ],
+          "masks": [
+            [
+              72,
+              737,
+              682,
+              872
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "These spiral patterns tell of the cyclical nature of the world... perhaps. Perhaps you are grasping. But it is no coincidence that sirens congregate here.",
+        "zh": "这些螺旋图案似乎揭示了世界循环往复的本质。也许是你想多了。但塞壬聚集在这里，绝非巧合。",
+        "box": [
+          55,
+          232,
+          695,
+          341
+        ],
+        "light": true
+      }
+    },
+    "EA2772": {
+      "key": "fresher start",
+      "image": "images/split_cards/f30780c9f249acf2_face.jpg",
+      "title": {
+        "en": "Fresher Start",
+        "zh": "新的开始"
+      },
+      "titleBox": [
+        130,
+        73,
+        620,
+        140
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Go Off Grid",
+          "zh": "避开追踪",
+          "box": [
+            238,
+            510,
+            514,
+            543
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            266,
+            479,
+            486,
+            507
+          ]
+        },
+        {
+          "en": "Immediate. Gain +1 Unavoidable [Doom] to remove the Nemesis and all Adversaries from the Map. Additionally, choose 1 Faction that is Aligned With Nemesis and immediately set your Diplomacy Score with this Faction to -9.\nThis ability ignores the normal restrictions of the \"Aligned With Nemesis\" Diplomacy Threshold.",
+          "zh": "立即。获得 1 点不可避免的灾祸，从地图移除涅墨西斯号和所有宿敌。然后选择 1 个与涅墨西斯号结盟的派系，立即将你与该派系的外交值设为 −9。此能力无视“与涅墨西斯号结盟”外交门槛的通常限制。",
+          "box": [
+            71,
+            552,
+            684,
+            860
+          ],
+          "light": true,
+          "masks": [
+            [
+              61,
+              552,
+              687,
+              866
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Immediate."
+            ],
+            "zh": [
+              "立即。"
+            ]
+          },
+          "icons": [
+            [
+              "灾祸",
+              "doom"
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "Weeks of planning and preparation allow you to submerge for much, much longer. You doubt the crew could survive another “silent run” like this one, though.",
+        "zh": "经过数周筹划和准备，你得以在水下潜行更久。可若再来一次这样的“静默航行”，船员恐怕撑不住了。",
+        "box": [
+          55,
+          232,
+          695,
+          341
+        ],
+        "light": true
+      }
+    },
+    "EA2773": {
+      "key": "grassroots diplomacy",
+      "image": "images/split_cards/8451db1c743ade99_face.jpg",
+      "title": {
+        "en": "Grassroots Diplomacy",
+        "zh": "基层外交"
+      },
+      "titleBox": [
+        130,
+        53,
+        620,
+        143
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Cyclades Emissaries",
+          "zh": "基克拉泽斯使者",
+          "box": [
+            190,
+            593,
+            563,
+            625
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            242,
+            562,
+            512,
+            590
+          ]
+        },
+        {
+          "en": "[City] Negotiation. Lose 4 Cycle V Mortal resources of your choosing and gain +1 [Argo Fate] to gain +1 Diplomacy with the Local Faction or 12 Mortal resources of your choosing and gain +1 [Argo Fate] to gain +1 Diplomacy with any Faction.",
+          "zh": "城市交涉。阿尔戈号命运 +1，并在以下两项中选择一项：\n失去任选的 4 份循环 V 凡人资源，与当地派系的外交 +1。\n失去任选的 12 份凡人资源，与任选一个派系的外交 +1。",
+          "box": [
+            70,
+            635,
+            683,
+            861
+          ],
+          "light": true,
+          "masks": [
+            [
+              70,
+              635,
+              683,
+              861
+            ],
+            [
+              96,
+              627,
+              158,
+              635
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Negotiation."
+            ],
+            "zh": [
+              "交涉。"
+            ]
+          },
+          "icons": [
+            [
+              "城市",
+              "city"
+            ],
+            [
+              "阿尔戈号命运",
+              "argo-fate"
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "Establishing permanent diplomatic relations is a start.",
+        "zh": "建立长期的外交关系是第一步。",
+        "box": [
+          55,
+          232,
+          695,
+          275
+        ],
+        "light": true
+      }
+    },
+    "EA2774": {
+      "key": "cyclades commerce",
+      "image": "images/split_cards/89edc38337ff9085_face.jpg",
+      "title": {
+        "en": "Cyclades Commerce",
+        "zh": "基克拉泽斯商业"
+      },
+      "titleBox": [
+        130,
+        53,
+        620,
+        143
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Islandic Trade Routes",
+          "zh": "岛屿贸易路线",
+          "box": [
+            173,
+            311,
+            584,
+            345
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            244,
+            280,
+            514,
+            308
+          ]
+        },
+        {
+          "en": "[City] Negotiation. Gain +1 [Argo Fate] to exchange (up to 3 times):\n2 Atlantean Tekne » 1 Orichalcum Chunk\n3 Atlantean Tekne » 1 Liquid Aether\n1 Orichalcum Chunk » 2 Atlantean Tekne\n1 Liquid Aether » 3 Atlantean Tekne\n1 Hydradynamic Scales or 1 Photophobic Flesh » 3 Oxidized Ambrosia\n1 Amygdalan Extract or 1 Microwave Cell » 4 Oxidized Ambrosia\n3 Oxidized Ambrosia » 1 Hydradynamic Scales or 1 Photophobic Flesh\n4 Oxidized Ambrosia » 1 Amygdalan Extract or 1 Microwave Cell",
+          "zh": "城市交涉。阿尔戈号命运 +1，最多兑换 3 次：\n2 亚特兰提斯仪器 → 1 山铜块\n3 亚特兰提斯仪器 → 1 液态以太\n1 山铜块 → 2 亚特兰提斯仪器\n1 液态以太 → 3 亚特兰提斯仪器\n1 流线鳞片或 1 畏光怪肉 → 3 氧化神浆\n1 杏仁体提取物或 1 微波细胞 → 4 氧化神浆\n3 氧化神浆 → 1 流线鳞片或 1 畏光怪肉\n4 氧化神浆 → 1 杏仁体提取物或 1 微波细胞",
+          "box": [
+            74,
+            349,
+            677,
+            860
+          ],
+          "light": true,
+          "masks": [
+            [
+              66,
+              341,
+              683,
+              863
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Negotiation."
+            ],
+            "zh": [
+              "交涉。"
+            ]
+          },
+          "icons": [
+            [
+              "城市",
+              "city"
+            ],
+            [
+              "阿尔戈号命运",
+              "argo-fate"
+            ]
+          ]
+        },
+        {
+          "en": "Immediate. Add the Familiar Theban Trader card to the Exploration deck.",
+          "zh": "立即。将 熟识的底比斯商人 （Familiar Theban Trader） 加入探索牌堆。",
+          "box": [
+            73,
+            893,
+            681,
+            965
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Immediate."
+            ],
+            "zh": [
+              "立即。"
+            ]
+          },
+          "italics": {
+            "en": [
+              "Familiar Theban Trader"
+            ],
+            "zh": [
+              "熟识的底比斯商人",
+              "Familiar Theban Trader"
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "The Argo is in a unique position to serve as both cargo vessel and trading hub for the people of the Cyclades.",
+        "zh": "阿尔戈号得天独厚，既能为基克拉泽斯居民运货，也能充当贸易枢纽。",
+        "box": [
+          55,
+          211,
+          695,
+          277
+        ],
+        "light": true,
+        "masks": [
+          [
+            58,
+            208,
+            693,
+            280
+          ]
+        ]
+      }
+    },
+    "EA2775": {
+      "key": "cyclades information circulation",
+      "image": "images/split_cards/e3ddf23634af573f_face.jpg",
+      "title": {
+        "en": "Cyclades Information Circulation",
+        "zh": "基克拉泽斯信息传播"
+      },
+      "titleBox": [
+        130,
+        33,
+        620,
+        178
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Information Agora",
+          "zh": "信息广场",
+          "box": [
+            187,
+            740,
+            566,
+            774
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            242,
+            709,
+            512,
+            737
+          ]
+        },
+        {
+          "en": "[City] Negotiation. Gain +1 [Argo Fate] and +1 [Paranoia] to gain +1 [Progress] .",
+          "zh": "城市交涉。阿尔戈号命运 +1、猜忌 +1，进展 +1。",
+          "box": [
+            71,
+            784,
+            683,
+            858
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Negotiation."
+            ],
+            "zh": [
+              "交涉。"
+            ]
+          },
+          "icons": [
+            [
+              "城市",
+              "city"
+            ],
+            [
+              "阿尔戈号命运",
+              "argo-fate"
+            ],
+            [
+              "猜忌",
+              "paranoia"
+            ],
+            [
+              "进展",
+              "progress"
+            ]
+          ],
+          "masks": [
+            [
+              71,
+              774,
+              683,
+              863
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "Information is a good, especially if it is reliable.",
+        "zh": "情报也是一种商品，可靠的情报尤其有价值。",
+        "box": [
+          55,
+          233,
+          695,
+          275
+        ],
+        "light": true
+      }
+    },
+    "EA2776": {
+      "key": "underwater scouting",
+      "image": "images/split_cards/d0192bddeb3c3f3d_face.jpg",
+      "title": {
+        "en": "Underwater Scouting",
+        "zh": "水下侦察"
+      },
+      "titleBox": [
+        130,
+        53,
+        620,
+        143
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Scout Bathysphere",
+          "zh": "侦察深海球",
+          "box": [
+            194,
+            624,
+            561,
+            658
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            242,
+            593,
+            512,
+            621
+          ]
+        },
+        {
+          "en": "Gain +1 [Argo Fate] to see the underwater side of your current or adjacent Map tile. Alternatively, for free, roll a d10; on a 6+, see the underwater side of your current or adjacent Map tile.",
+          "zh": "阿尔戈号命运 +1，查看当前或相邻地图板块的水下侧。你也可以改为不支付代价，掷 1 颗 D10，结果为 6+ 时查看当前或相邻地图板块的水下侧。",
+          "box": [
+            71,
+            667,
+            683,
+            856
+          ],
+          "light": true,
+          "icons": [
+            [
+              "阿尔戈号命运",
+              "argo-fate"
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "Repurposed from Atlantean “elevators.”",
+        "zh": "由亚特兰蒂斯的“升降机”改造而成。",
+        "box": [
+          55,
+          232,
+          695,
+          275
+        ],
+        "light": true
+      }
+    },
+    "EA2777": {
+      "key": "improved submergence",
+      "image": "images/split_cards/de636abdfdaa86f2_face.jpg",
+      "title": {
+        "en": "Improved Submergence",
+        "zh": "改进潜航"
+      },
+      "titleBox": [
+        130,
+        53,
+        620,
+        143
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Oxygen Tanks",
+          "zh": "氧气罐",
+          "box": [
+            246,
+            742,
+            514,
+            777
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            273,
+            711,
+            487,
+            739
+          ]
+        },
+        {
+          "en": "Permanent. Argo Oxygen Limit: 2 (the Argo gains an additional Oxygen token).",
+          "zh": "永久。阿尔戈号氧气上限：2（阿尔戈号获得 1 个额外的氧气指示物）。",
+          "box": [
+            71,
+            781,
+            683,
+            860
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Permanent."
+            ],
+            "zh": [
+              "永久。"
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "Vacuum-sealed cargo holds are turned into oxygen tanks for longer sumbersion periods.",
+        "zh": "将真空密封的货舱改成氧气罐，即可延长潜航时间。",
+        "box": [
+          55,
+          232,
+          695,
+          308
+        ],
+        "light": true
+      }
+    },
+    "EA2778": {
+      "key": "tight-spaces navigation",
+      "image": "images/split_cards/0fde0ea67f40bdd6_face.jpg",
+      "title": {
+        "en": "Tight-spaces Navigation",
+        "zh": "狭窄空间航行"
+      },
+      "titleBox": [
+        130,
+        53,
+        620,
+        143
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Underwater Cave symbol",
+          "box": [
+            191,
+            565,
+            558,
+            598
+          ],
+          "light": true,
+          "kind": "original"
+        },
+        {
+          "en": "Nereidan Crow Nests",
+          "zh": "涅瑞伊得瞭望台",
+          "box": [
+            174,
+            666,
+            580,
+            704
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            242,
+            635,
+            512,
+            663
+          ]
+        },
+        {
+          "en": "Permanent. You can move through [Lock] waterways with [Underwater Cave] symbol.\nUnderwater [Underwater City] Negotiation. Gain +1 [Argo Fate] to flip 1 Aether token.",
+          "zh": "永久。你可以通过带水下洞穴图标的锁定水道。\n水下城市交涉。阿尔戈号命运 +1，翻转 1 个以太指示物。",
+          "box": [
+            70,
+            710,
+            687,
+            863
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Permanent.",
+              "Negotiation."
+            ],
+            "zh": [
+              "永久。",
+              "交涉。"
+            ]
+          },
+          "icons": [
+            [
+              "锁定",
+              "lock"
+            ],
+            [
+              "水下洞穴",
+              "underwater-cave"
+            ],
+            [
+              "水下城市",
+              "underwater-city"
+            ],
+            [
+              "阿尔戈号命运",
+              "argo-fate"
+            ]
+          ],
+          "masks": [
+            [
+              70,
+              710,
+              687,
+              868
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "A system of lookouts across the ship will allow for precise movement.",
+        "zh": "在船上各处安排瞭望岗，就能精确控制航向。",
+        "box": [
+          55,
+          232,
+          695,
+          308
+        ],
+        "light": true
+      }
+    },
+    "EA2779": {
+      "key": "superior submergence",
+      "image": "images/split_cards/413656a0807d781c_face.jpg",
+      "title": {
+        "en": "Superior Submergence",
+        "zh": "超级潜航"
+      },
+      "titleBox": [
+        130,
+        53,
+        620,
+        143
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Nereidan Oxygen Stations",
+          "zh": "涅瑞伊得氧气站",
+          "box": [
+            126,
+            569,
+            622,
+            603
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            239,
+            538,
+            509,
+            566
+          ]
+        },
+        {
+          "en": "Permanent. Argo Oxygen Limit: 3 (the Argo gains an additional Oxygen token).",
+          "zh": "永久。阿尔戈号氧气上限：3（阿尔戈号获得 1 个额外的氧气指示物）。",
+          "box": [
+            71,
+            612,
+            685,
+            691
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Permanent."
+            ],
+            "zh": [
+              "永久。"
+            ]
+          }
+        },
+        {
+          "en": "Depths Nymph’s Blessing",
+          "zh": "深海宁芙的祝福",
+          "box": [
+            151,
+            739,
+            607,
+            772
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            244,
+            708,
+            514,
+            736
+          ]
+        },
+        {
+          "en": "Use your Depths Nymph Summon Charge to immediately flip 1 Aether token.",
+          "zh": "消耗你的深海宁芙（Depths Nymph）的召唤充能，立即翻转 1 个以太指示物。",
+          "box": [
+            71,
+            780,
+            685,
+            856
+          ],
+          "light": true,
+          "masks": [
+            [
+              71,
+              780,
+              685,
+              862
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "Repurposed Atlantean tekne allows for limited reclying of used air.",
+        "zh": "改造后的亚特兰提斯仪器可以有限地循环利用废气。",
+        "box": [
+          55,
+          232,
+          695,
+          308
+        ],
+        "light": true
+      }
+    },
+    "EA2780": {
+      "key": "moirai rebellion",
+      "image": "images/split_cards/86466fcb1b16846b_face.jpg",
+      "title": {
+        "en": "Moirai Rebellion",
+        "zh": "摩伊赖叛乱"
+      },
+      "titleBox": [
+        130,
+        73,
+        620,
+        140
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Temple Debates",
+          "zh": "神庙辩论",
+          "box": [
+            227,
+            775,
+            518,
+            805
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            256,
+            744,
+            489,
+            772
+          ]
+        },
+        {
+          "en": "Underwater [Underwater City]  Negotiation. Lose -2 [Argo Fate] .",
+          "zh": "水下城市交涉。阿尔戈号命运 −2。",
+          "box": [
+            71,
+            812,
+            685,
+            857
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Negotiation."
+            ],
+            "zh": [
+              "交涉。"
+            ]
+          },
+          "icons": [
+            [
+              "水下城市",
+              "underwater-city"
+            ],
+            [
+              "阿尔戈号命运",
+              "argo-fate"
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "You invite the arguments, for scrutiny and testing are how progress is made.",
+        "zh": "你主动邀请他人质疑，因为进步离不开审查和检验。",
+        "box": [
+          55,
+          232,
+          695,
+          308
+        ],
+        "light": true
+      }
+    },
+    "EA2781": {
+      "key": "phobian psychology",
+      "image": "images/split_cards/c3204bdf7e4a16dc_face.jpg",
+      "title": {
+        "en": "Phobian Psychology",
+        "zh": "恐惧心理学"
+      },
+      "titleBox": [
+        130,
+        53,
+        620,
+        143
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Psychological Care",
+          "zh": "心理护理",
+          "box": [
+            163,
+            613,
+            592,
+            647
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            242,
+            582,
+            512,
+            610
+          ]
+        },
+        {
+          "en": "Lose -1 Priest to make one Argonaut lose any Phobia Affliction or gain 1 Fated Mnemos node.\n [City] Negotiation. Lose -2 Priests to gain 1 Echo of Recollection divine resource.",
+          "zh": "失去 1 名祭司，使 1 名阿尔戈英雄移除任意一项恐惧症苦痛，或获得 1 个宿命回忆节点。\n城市交涉。失去 2 名祭司，获得 1 份神性资源「记忆之回响」。",
+          "box": [
+            70,
+            655,
+            687,
+            857
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Negotiation."
+            ],
+            "zh": [
+              "交涉。"
+            ]
+          },
+          "icons": [
+            [
+              "城市",
+              "city"
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "Constant fear can lead to lasting anxiety, but so too can lasting help disperse it.",
+        "zh": "持续的恐惧会留下长久的焦虑，持续的帮助也能让焦虑慢慢消散。",
+        "box": [
+          55,
+          232,
+          695,
+          308
+        ],
+        "light": true
+      }
+    },
+    "EA2782": {
+      "key": "atlantean docking procedures",
+      "image": "images/split_cards/2b7cba2cf651215b_face.jpg",
+      "title": {
+        "en": "Atlantean Docking Procedures",
+        "zh": "亚特兰蒂斯对接程序"
+      },
+      "titleBox": [
+        130,
+        53,
+        620,
+        143
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Visiting Polis",
+          "zh": "访问城邦",
+          "box": [
+            241,
+            660,
+            509,
+            689
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            268,
+            629,
+            482,
+            657
+          ]
+        },
+        {
+          "en": "Permanent. As long as the Local Faction is not Aligned With Nemesis, each [Argo Fate] used to activate a Negotiation ability can be used to activate another Negotiation ability.",
+          "zh": "永久。只要当地派系未与涅墨西斯号结盟，每用 1 点阿尔戈号命运激活一项交涉能力，也可用这 1 点命运激活另一项交涉能力。",
+          "box": [
+            71,
+            696,
+            688,
+            852
+          ],
+          "light": true,
+          "masks": [
+            [
+              71,
+              696,
+              687,
+              852
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Permanent."
+            ],
+            "zh": [
+              "永久。"
+            ]
+          },
+          "icons": [
+            [
+              "阿尔戈号命运",
+              "argo-fate"
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "The Argo airbridge whose length runs the entirety of the hull will tremendously speed up embarking and disembarking.",
+        "zh": "阿尔戈号的气密廊桥贯穿整个船体，能大大加快人员上下船的速度。",
+        "box": [
+          55,
+          232,
+          695,
+          341
+        ],
+        "light": true
+      }
+    },
+    "EA2783": {
+      "key": "mortal alliance",
+      "image": "images/split_cards/af5923894c73547f_face.jpg",
+      "title": {
+        "en": "Mortal Alliance",
+        "zh": "凡人同盟"
+      },
+      "titleBox": [
+        130,
+        73,
+        620,
+        140
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Cyclades Cooperation",
+          "zh": "基克拉泽斯合作",
+          "box": [
+            163,
+            625,
+            591,
+            658
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            242,
+            594,
+            512,
+            622
+          ]
+        },
+        {
+          "en": "Permanent. When on a tile adjacent to a Map tile with a [City] , you may use a single [City] Negotiation ability as if you were on that tile. Place the Last Visited City token on that [City] Map tile.",
+          "zh": "永久。若你位于某个城市地图板块的相邻板块，可视同位于该城市板块，使用一项城市交涉能力。在该城市板块上放置最后到访城市指示物。",
+          "box": [
+            71,
+            670,
+            684,
+            856
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Permanent."
+            ],
+            "zh": [
+              "永久。"
+            ]
+          },
+          "icons": [
+            [
+              "城市",
+              "city"
+            ],
+            [
+              "城市",
+              "city",
+              2
+            ],
+            [
+              "城市",
+              "city",
+              3
+            ]
+          ],
+          "masks": [
+            [
+              71,
+              670,
+              684,
+              861
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "All are welcome on the Argo.",
+        "zh": "阿尔戈号欢迎所有人。",
+        "box": [
+          55,
+          232,
+          695,
+          275
+        ],
+        "light": true
+      }
+    },
+    "EA2784": {
+      "key": "atlantean maintenance procedures",
+      "image": "images/split_cards/047caab02750cb6e_face.jpg",
+      "title": {
+        "en": "Atlantean Maintenance Procedures",
+        "zh": "亚特兰蒂斯维护程序"
+      },
+      "titleBox": [
+        130,
+        33,
+        620,
+        178
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Port Maintenance",
+          "zh": "港口维护",
+          "box": [
+            202,
+            773,
+            548,
+            805
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            240,
+            742,
+            510,
+            770
+          ]
+        },
+        {
+          "en": "[City] Negotiation. Gain +1 [Argo Fate] to gain +1 [Hull] .",
+          "zh": "城市交涉。阿尔戈号命运 +1，船体 +1。",
+          "box": [
+            71,
+            812,
+            685,
+            857
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Negotiation."
+            ],
+            "zh": [
+              "交涉。"
+            ]
+          },
+          "icons": [
+            [
+              "城市",
+              "city"
+            ],
+            [
+              "阿尔戈号命运",
+              "argo-fate"
+            ],
+            [
+              "船体",
+              "hull"
+            ]
+          ],
+          "masks": [
+            [
+              71,
+              807,
+              685,
+              860
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "Though in state of great disrepair, some Atlantean maintenance facilities can still be found in Cycladean poleis; you need only restore them.",
+        "zh": "基克拉泽斯的城邦中还能找到一些破败不堪的亚特兰蒂斯维护设施，只要修复它们便可使用。",
+        "box": [
+          55,
+          233,
+          695,
+          341
+        ],
+        "light": true
+      }
+    },
+    "EA2785": {
+      "key": "ultimate titan breeding",
+      "image": "images/split_cards/93ab5e78dbfec5ba_face.jpg",
+      "title": {
+        "en": "Ultimate Titan Breeding",
+        "zh": "终极泰坦培育"
+      },
+      "titleBox": [
+        130,
+        53,
+        620,
+        143
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Persian Strains Breeding",
+          "zh": "波斯种属培育",
+          "box": [
+            141,
+            312,
+            604,
+            342
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            238,
+            285,
+            508,
+            309
+          ]
+        },
+        {
+          "en": "Lose 1 Dreamwalker Titan to note a Cloudsoarer, Wishender, or Lunarlander Event on the Timeline, 10 days from now, or a Shadowdancer Event, 14 days from now. When you resolve this event, gain one Titan of the corresponding class. You cannot use this ability again until you resolve this event.",
+          "zh": "失去 1 架梦行者泰坦，在时间线上 10 天后记录一个翔云者、终愿者或登月者事件，或在 14 天后记录一个影舞者事件。结算事件时获得 1 架对应型号的泰坦。结算前不能再次使用此能力。",
+          "box": [
+            69,
+            352,
+            688,
+            626
+          ],
+          "light": true,
+          "masks": [
+            [
+              69,
+              352,
+              687,
+              626
+            ]
+          ]
+        },
+        {
+          "en": "Accelerated Persian Breeding",
+          "zh": "加速波斯种属培育",
+          "box": [
+            98,
+            662,
+            653,
+            691
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            240,
+            635,
+            510,
+            659
+          ]
+        },
+        {
+          "en": "You may gain +1 [Argo Fate] to use Persian Strains Breeding with Cooldown: 12 days.\nIf you do, note the chosen Breeding event 5 days from now instead.",
+          "zh": "可使阿尔戈号命运 +1，使用波斯种属培育，冷却 12 天。若这样做，改为在时间线上 5 天后登记所选培育事件。",
+          "box": [
+            69,
+            704,
+            687,
+            854
+          ],
+          "light": true,
+          "icons": [
+            [
+              "阿尔戈号命运",
+              "argo-fate"
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "The world is yours now. And so is the responsibility.",
+        "zh": "如今，世界交到了你们手中，责任也一并交到了你们手中。",
+        "box": [
+          55,
+          232,
+          695,
+          275
+        ],
+        "light": true
+      }
+    },
+    "EA2786": {
+      "key": "new oikos",
+      "image": "images/split_cards/0967beb3d6f680c0_face.jpg",
+      "title": {
+        "en": "New Oikos",
+        "zh": "新家园"
+      },
+      "titleBox": [
+        130,
+        73,
+        620,
+        140
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Titan Reclaiming",
+          "zh": "泰坦回收",
+          "box": [
+            213,
+            694,
+            541,
+            727
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            246,
+            663,
+            508,
+            691
+          ]
+        },
+        {
+          "en": "[City] Negotiation. Gain +1 [Argo Fate] to gain +1 Titan.\nImmediate. Add the Reclaimed Titan Exploration card to the Exploration deck.",
+          "zh": "城市交涉。阿尔戈号命运 +1，泰坦 +1。\n立即。将 回收的泰坦 （Reclaimed Titan） 加入探索牌堆。",
+          "box": [
+            69,
+            740,
+            688,
+            856
+          ],
+          "light": true,
+          "masks": [
+            [
+              65,
+              728,
+              687,
+              860
+            ]
+          ],
+          "emphasis": {
+            "en": [
+              "Negotiation.",
+              "Immediate."
+            ],
+            "zh": [
+              "交涉。",
+              "立即。"
+            ]
+          },
+          "icons": [
+            [
+              "城市",
+              "city"
+            ],
+            [
+              "阿尔戈号命运",
+              "argo-fate"
+            ]
+          ],
+          "italics": {
+            "en": [
+              "Reclaimed Titan"
+            ],
+            "zh": [
+              "回收的泰坦",
+              "Reclaimed Titan"
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "The Titans of this age are docile and fall pray to mortal hunters. You will pay good money to take them off their hands and give them a better life... once all this is over.",
+        "zh": "这个时代的泰坦性情温顺，常沦为凡人猎手的猎物。等这一切结束，你愿意花大价钱从猎人手中把它们买下来，让它们过上好日子……",
+        "box": [
+          55,
+          232,
+          695,
+          341
+        ],
+        "light": true
+      }
+    },
+    "EA2787": {
+      "key": "gaia’s stepchildren",
+      "image": "images/split_cards/6b1561d91aaa6dc5_face.jpg",
+      "title": {
+        "en": "Gaia’s Stepchildren",
+        "zh": "盖亚的庶子"
+      },
+      "titleBox": [
+        130,
+        73,
+        620,
+        140
+      ],
+      "size": [
+        750,
+        1048
+      ],
+      "sections": [
+        {
+          "en": "Mortals Prevail",
+          "zh": "凡人胜出",
+          "box": [
+            216,
+            659,
+            540,
+            689
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            248,
+            628,
+            508,
+            656
+          ]
+        },
+        {
+          "en": "Permanent. You may use [City] or underwater [Underwater City] Negotiation abilities on spaces covered by Ruins. Place the appropriate Last Visited token on that Map tile.",
+          "zh": "永久。即使地图板块被废墟覆盖，你仍可在当地使用城市或水下城市交涉能力。将相应的最后到访指示物放在该地图板块上。",
+          "box": [
+            70,
+            699,
+            684,
+            855
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Permanent."
+            ],
+            "zh": [
+              "永久。"
+            ]
+          },
+          "icons": [
+            [
+              "城市",
+              "city"
+            ],
+            [
+              "水下城市",
+              "underwater-city"
+            ]
+          ],
+          "masks": [
+            [
+              70,
+              692,
+              684,
+              855
+            ]
+          ]
+        }
+      ],
+      "flavor": {
+        "en": "Life finds a way.",
+        "zh": "生命自有出路。",
+        "box": [
+          55,
+          232,
+          695,
+          275
+        ],
+        "light": true
+      }
+    },
+    "EA2788": {
+      "key": "mnestis training",
+      "image": "images/split_cards/c45_ea2788_back.jpg",
+      "title": {
+        "en": "Mnestis Training",
+        "zh": "记忆训练"
+      },
+      "titleBox": [
+        130,
+        73,
+        620,
+        140
+      ],
+      "size": [
+        750,
+        1050
+      ],
+      "sections": [
+        {
+          "en": "Mnestis Simulation",
+          "zh": "记忆模拟",
+          "box": [
+            193,
+            628,
+            561,
+            660
+          ],
+          "light": true,
+          "kind": "heading",
+          "caption": [
+            242,
+            597,
+            512,
+            625
+          ]
+        },
+        {
+          "en": "Permanent. You may gain +1 [Argo Fate] to add a Mnestis Simulation Battle to the Timeline, 1 day from now (See Mnestis Simulation Battles in the Storybook, p. 11), with Cooldown: 12 days.",
+          "zh": "永久。可使阿尔戈号命运 +1，在时间线上安排 1 天后的 记忆模拟战斗 （Mnestis Simulation Battle），见故事书第 11 页。冷却：12 天。",
+          "box": [
+            70,
+            669,
+            684,
+            859
+          ],
+          "light": true,
+          "emphasis": {
+            "en": [
+              "Permanent."
+            ],
+            "zh": [
+              "永久。"
+            ]
+          },
+          "icons": [
+            [
+              "阿尔戈号命运",
+              "argo-fate"
+            ]
+          ],
+          "italics": {
+            "en": [
+              "Mnestis Simulation Battle"
+            ],
+            "zh": [
+              "记忆模拟战斗",
+              "Mnestis Simulation Battle"
+            ]
+          }
+        }
+      ],
+      "flavor": {
+        "en": "The refined Mnestis tekne allows for on-the-fly combat simulations.",
+        "zh": "改良的忆识技艺能让你们随时开展模拟战斗。",
+        "box": [
+          55,
+          232,
+          695,
+          308
+        ],
+        "light": true
+      }
+    }
+  },
+  "iconAtlas": {
+    "image": "images/tech-rule-icons.png",
+    "sprites": {
+      "city": [
+        2,
+        2,
+        114,
+        114
+      ],
+      "oasis": [
+        130,
+        2,
+        114,
+        114
+      ],
+      "underwater-city": [
+        258,
+        2,
+        114,
+        114
+      ],
+      "silver-ruins": [
+        386,
+        2,
+        114,
+        115
+      ],
+      "reaction": [
+        514,
+        2,
+        111,
+        111
+      ],
+      "charge": [
+        642,
+        2,
+        108,
+        107
+      ],
+      "adversary": [
+        770,
+        2,
+        113,
+        113
+      ],
+      "combat-action": [
+        898,
+        2,
+        107,
+        107
+      ],
+      "movement-action": [
+        2,
+        130,
+        106,
+        106
+      ],
+      "argo-fate": [
+        130,
+        130,
+        110,
+        98
+      ],
+      "crew": [
+        258,
+        130,
+        106,
+        106
+      ],
+      "hull": [
+        386,
+        130,
+        106,
+        108
+      ],
+      "paranoia": [
+        514,
+        130,
+        107,
+        111
+      ],
+      "progress": [
+        642,
+        130,
+        96,
+        113
+      ],
+      "rage": [
+        770,
+        130,
+        110,
+        108
+      ],
+      "argo-knowledge": [
+        898,
+        130,
+        85,
+        107
+      ],
+      "doom": [
+        2,
+        258,
+        98,
+        110
+      ],
+      "lock": [
+        130,
+        258,
+        97,
+        105
+      ],
+      "underwater-cave": [
+        258,
+        258,
+        100,
+        104
+      ],
+      "siren": [
+        386,
+        258,
+        101,
+        94
+      ],
+      "fate": [
+        514,
+        258,
+        102,
+        98
+      ],
+      "potential": [
+        642,
+        258,
+        119,
+        104
+      ],
+      "evasion-reroll": [
+        770,
+        258,
+        88,
+        104
+      ],
+      "evasion-bonus": [
+        898,
+        258,
+        112,
+        97
+      ]
+    }
+  }
+}

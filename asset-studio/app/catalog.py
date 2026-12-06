@@ -506,7 +506,12 @@ class CatalogBuilder:
                 continue
             cycle = GEAR_CYCLES.get(number[:1].upper(), "other")
             name = entry.get("title") or number
-            result.append(CatalogItem(make_id(cycle, "gear", "cards", number, name), cycle, "装备卡", "装备卡", name, number, order, {"front": path}))
+            faces = {"front": path}
+            if entry.get("back"):
+                back = f"technology/{entry['back'].lstrip('/')}"
+                if back in paths:
+                    faces["back"] = back
+            result.append(CatalogItem(make_id(cycle, "gear", "cards", number, name), cycle, "装备卡", "装备卡", name, number, order, faces))
         return result
 
     def _technology(self, archive: zipfile.ZipFile) -> list[CatalogItem]:

@@ -1,0 +1,3715 @@
+{
+  "version": 1,
+  "cards": {
+    "DJ2225": {
+      "title": {
+        "en": "Suntanned Fists",
+        "zh": "晒黑拳头"
+      },
+      "rules": {
+        "en": "This item can be used as\na [One-handed] Weapon, with the following\nmodifiers: -1 [Attack die].",
+        "zh": "此物品可用作\n[[one-hand|单手]]武器。\n修正值为：−1 [[attack-die|命中骰]]。"
+      },
+      "printedId": "DJ2228",
+      "reverse": {
+        "title": {
+          "en": "Stock Cryptex",
+          "zh": "库存密码箱"
+        },
+        "rules": {
+          "en": "Frontlines. Titan Attachment. Restricted (Cryptex).",
+          "zh": "临场。附加于泰坦面板。受限（密码箱）。"
+        },
+        "traits": {
+          "en": "Argotech, Cryptex",
+          "zh": "阿尔戈科技、密码箱"
+        }
+      },
+      "traits": {
+        "en": "Flesh",
+        "zh": "血肉"
+      }
+    },
+    "DJ2229": {
+      "title": {
+        "en": "Eclipse Sword",
+        "zh": "日蚀之剑"
+      },
+      "rules": {
+        "en": "Black 1. Hope 1.\nSunbask 2: Gain +1 [Power].\n[Danger 6+] Power Re-roll 2.",
+        "zh": "黑火 1。希望 1。\n浴火 2：获得 +1 [[power|强度]]。\n［[[danger|危险 6+~6+]]］强度重投 2。"
+      },
+      "printedId": "DJ2230",
+      "traits": {
+        "en": "Sword, Eclipse, Sun, Stone",
+        "zh": "剑、日蚀、太阳、石头"
+      }
+    },
+    "DJ2231": {
+      "title": {
+        "en": "Feathermace",
+        "zh": "羽毛战锤"
+      },
+      "rules": {
+        "en": "Break 2. Opening 1.\nSunstarved: Vault.\n[Danger 6+] Pushback 2.",
+        "zh": "破甲 2。机会 1。\n残火：撑跳。\n［[[danger|危险 6+~6+]]］顶推 2。"
+      },
+      "printedId": "DJ2232",
+      "traits": {
+        "en": "Club, Feathers, Flammable, Bone, Primordial, Eclipse",
+        "zh": "棍棒、羽毛、易燃、骨头、始徒、日蚀"
+      }
+    },
+    "DJ2233": {
+      "title": {
+        "en": "Burnout Whip",
+        "zh": "燃尽之鞭"
+      },
+      "rules": {
+        "en": "Reach 2.\nOpening 1.\nAuto-black 1. Provoke.\nSunstarved: Spotlight.\nEach hit: Fire 1.\n[Danger 6+] [Charge] [+1 Fate] [Exhaust] Hermes Move 1.",
+        "zh": "延伸 2。\n机会 1。\n自动黑火 1。挑衅。\n残火：焦点。\n每次命中：火焰 1。\n［[[danger|危险 6+~6+]]］[[charge|［充能］]][[fate|［+1命运］]][[exhaust|［横置］]]赫尔墨斯机动 1。"
+      },
+      "printedId": "DJ2234",
+      "traits": {
+        "en": "Whip, Sun, Flammable, Eclipse, Primordial",
+        "zh": "鞭子、太阳、易燃、日蚀、始徒"
+      }
+    },
+    "DJ2235": {
+      "title": {
+        "en": "Descentaxe",
+        "zh": "下降战斧"
+      },
+      "rules": {
+        "en": "Black 2. Opening 1. Commit. Cumbersome.\nSunbask 1: Gain +2 Precision.\nSunbask 2: Deadly.\nFull Miss: Break 3.",
+        "zh": "黑火 2。机会 1。负命。沉重。\n浴火 1：获得 +2 精度。\n浴火 2：致命。\n完全失手：破甲 3。"
+      },
+      "printedId": "DJ2236",
+      "traits": {
+        "en": "Axe, Stone, Eclipse, Sun",
+        "zh": "斧头、石头、日蚀、太阳"
+      }
+    },
+    "DJ2237": {
+      "title": {
+        "en": "Duskedges",
+        "zh": "黄昏边缘"
+      },
+      "rules": {
+        "en": "Reposition 3. Black 1.\nEach miss: Opening 1.\nStart of Battle: Gain 1 Ambrosia token.\n*When you attack, you may discard a Fire token from the Kratos Pool\nto gain +1 [Attack die] (up to 3 times).\n[Danger 6+] Fire 1.",
+        "zh": "调位 3。黑火 1。\n每个失手：机会 1。\n战斗开始时：获得 1 枚神浆指示物。\n*攻击时，可弃置协力池内1枚火焰指示物，\n获得 +1 [[attack-die|命中骰]]（至多 3 次）。\n［[[danger|危险 6+~6+]]］火焰 1。"
+      },
+      "printedId": "DJ2238",
+      "traits": {
+        "en": "Knife, Stone, Eclipse, Sun",
+        "zh": "刀刃、石头、日蚀、太阳"
+      }
+    },
+    "DJ2239": {
+      "title": {
+        "en": "Ember Spear",
+        "zh": "余烬长矛"
+      },
+      "rules": {
+        "en": "Reach 2. Fire 2. Opening 2. Commit.\nSunstarved: [+1 Fate] Precise.\n*The Crit Die hit grants you [Black die] instead.\n[Danger 6+] Assist 2.",
+        "zh": "延伸 2。火焰 2。机会 2。负命。\n残火：[[fate|［+1命运］]]精准。\n*[[black-die|黑骰]]（关键骰命中改获1枚）。\n［[[danger|危险 6+~6+]]］援护 2。"
+      },
+      "printedId": "DJ2240",
+      "traits": {
+        "en": "Spear, Fire, Flammable, Sun, Eclipse, Stone",
+        "zh": "矛、火、易燃、太阳、日蚀、石头"
+      }
+    },
+    "DJ2241": {
+      "title": {
+        "en": "Withered Javelin",
+        "zh": "枯萎标枪"
+      },
+      "rules": {
+        "en": "Ranged 2–5. Reposition 1. Cumbersome.\nSunbask 2: Ranged 2–6 instead, Auto-break 2.\n[Danger 5+] Loses Cumbersome.",
+        "zh": "远程 2–5。调位 1。沉重。\n浴火 2：改为远程 2–6。自动破甲 2。\n［[[danger|危险 5+~5+]]］失去沉重。"
+      },
+      "printedId": "DJ2242",
+      "traits": {
+        "en": "Javelin, Bone, Primordial, Eclipse",
+        "zh": "标枪、骨头、始徒、日蚀"
+      }
+    },
+    "DJ2243": {
+      "title": {
+        "en": "Corona Discus",
+        "zh": "日冕碟环"
+      },
+      "rules": {
+        "en": "Ranged 2–3. Fire 2. Opening 1. Auto-break 1. Reposition 1. Cumbersome.\nSunstarved: Gain +1 [Power].\n[Danger 8+] Deadly.",
+        "zh": "远程 2–3。火焰 2。机会 1。自动破甲 1。调位 1。沉重。\n残火：获得 +1 [[power|强度]]。\n［[[danger|危险 8+~8+]]］致命。"
+      },
+      "printedId": "DJ2244",
+      "traits": {
+        "en": "Discus, Sun, Eclipse, Fire, Stone",
+        "zh": "碟环、太阳、日蚀、火、石头"
+      }
+    },
+    "DJ2245": {
+      "title": {
+        "en": "Accursed",
+        "zh": "诅咒附魔"
+      },
+      "rules": {
+        "en": "Attach to a Weapon or [Armor] with the Abyss Trait. That [Gear] becomes Accursed (becomes Power Level IV).\nIt loses the Abyss Trait and gains this Attachment’s Traits and Reposition 1.\n[Armor] gains [Fate][Fate][Fate][Discard] Wish Armor.\nEnd of Battle: Permanently lose this card and the [Gear] card it is attached to.\n[Danger 9+] Weapon gains Clutch.",
+        "zh": "附加到一件具有深渊特性的武器或[[armor|防具]]上。该[[gear|装备]]获得「被诅咒的」特性（强度等级变为 IV）。\n该装备失去深渊特性，并获得此附加件的特性与调位 1。\n[[armor|防具]]获得[[fate,fate,fate|［命运×3］]][[discard|［弃置］]]愿望护甲。\n战斗结束时：永久失去本卡及其所附加的[[gear|装备]]卡。\n［[[danger|危险 9+~9+]]］武器获得神力再催。"
+      },
+      "printedId": "DJ2248",
+      "traits": {
+        "en": "Accursed, Eclipse",
+        "zh": "被诅咒的、日蚀"
+      }
+    },
+    "DJ2249": {
+      "title": {
+        "en": "Sunkissed Kalasiris",
+        "zh": "沐浴阳光的卡拉西里斯"
+      },
+      "rules": {
+        "en": "Tumble.\n[Discard] Shaded.\n[Fire token] [+1 Fate] [Exhaust] Wish Armor.\n[Danger 5+] [Discard] Second Chance.",
+        "zh": "翻滚。\n[[discard|［弃置］]]遮阳。\n[[fire|［火焰指示物］]][[fate|［+1命运］]][[exhaust|［横置］]]愿望护甲。\n［[[danger|危险 5+~5+]]］[[discard|［弃置］]]二次机会。"
+      },
+      "printedId": "DJ2250",
+      "traits": {
+        "en": "Armor, Cloth, Flammable, Sun, Eclipse",
+        "zh": "盔甲、布料、易燃、太阳、日蚀"
+      }
+    },
+    "DJ2251": {
+      "title": {
+        "en": "Feather Cataphract",
+        "zh": "羽毛重装骑兵"
+      },
+      "rules": {
+        "en": "[+1 Fate] Reinforce 1.\nPushback, Knockback, Kickback Reduction 2.\n[+1 Fate] [Exhaust] When you are about to suffer Knockdown, Reposition 3 instead.\n[Danger 7+] [Reaction] [+1 Fate] [Exhaust] Pursuit 3.",
+        "zh": "[[fate|［+1命运］]]固防 1。\n顶推、击退、踢飞减低 2。\n[[fate|［+1命运］]][[exhaust|［横置］]]当你即将受到击倒时，改为调位 3。\n［[[danger|危险 7+~7+]]］[[reaction|［反应］]][[fate|［+1命运］]][[exhaust|［横置］]]追逐 3。"
+      },
+      "printedId": "DJ2252",
+      "traits": {
+        "en": "Armor, Feather, Primordial, Flammable, Eclipse",
+        "zh": "盔甲、羽毛、始徒、易燃、日蚀"
+      }
+    },
+    "DJ2253": {
+      "title": {
+        "en": "Eclipse Shield",
+        "zh": "日蚀之盾"
+      },
+      "rules": {
+        "en": "Opening 2. Auto-break 1.\n[+1 Fate] [Exhaust] Block 1.\nSunbask 2: Gain +1 [Evasion bonus].\n[Danger 4+] When you Block, immediately place 1 Opening token in the Kratos Pool.",
+        "zh": "机会 2。自动破甲 1。\n[[fate|［+1命运］]][[exhaust|［横置］]]格挡 1。\n浴火 2：获得 +1 [[evasion|闪避加成]]。\n［[[danger|危险 4+~4+]]］当你格挡时，立即将 1 枚机会指示物放入协力池。"
+      },
+      "printedId": "DJ2254",
+      "traits": {
+        "en": "Shield, Stone, Eclipse, Sun",
+        "zh": "盾牌、石头、日蚀、太阳"
+      }
+    },
+    "DJ2255": {
+      "title": {
+        "en": "Refracted Light Elixir",
+        "zh": "折射光灵药"
+      },
+      "rules": {
+        "en": "[Fire token] [Exhaust] Wish Dodge.\n[+1 Fate] [Discard] Unholy Alchemy.\n[Danger 7+] When you use this card’s Unholy Alchemy, place as many Black tokens in the Kratos Pool as Midas tokens you’ve turned.",
+        "zh": "[[fire|［火焰指示物］]][[exhaust|［横置］]]愿望躲避。\n[[fate|［+1命运］]][[discard|［弃置］]]不洁炼金。\n［[[danger|危险 7+~7+]]］当你使用本卡的不洁炼金时，每转化 1 枚迈达斯指示物，便将 1 枚黑火指示物放入协力池。"
+      },
+      "printedId": "DJ2256",
+      "traits": {
+        "en": "Eclipse, Sun, Divine, Elixir",
+        "zh": "日蚀、太阳、神圣、灵药"
+      }
+    },
+    "DJ2257": {
+      "title": {
+        "en": "Hermes Guard",
+        "zh": "赫尔墨斯守护者"
+      },
+      "rules": {
+        "en": "[Reaction] [+1 Fate] [Exhaust] Hermes Reflex.",
+        "zh": "[[reaction|［反应］]][[fate|［+1命运］]][[exhaust|［横置］]]赫尔墨斯反射。"
+      },
+      "printedId": "DJ2258",
+      "traits": {
+        "en": "Metal, Rope, Hook, Argotech, Flammable",
+        "zh": "金属、绳索、钩子、阿尔戈科技、易燃"
+      }
+    },
+    "DJ2259": {
+      "title": {
+        "en": "Kaleidoscope Module",
+        "zh": "万花筒模块"
+      },
+      "rules": {
+        "en": "[+1 Fate] [Exhaust] If the Kratos Pool is empty, immediately place 2 Opening and 2 Break tokens, or 2 Fire tokens there.\n[+1 Fate] [Exhaust] Immediately place 2 Opening or 2 Break tokens in the Kratos Pool.",
+        "zh": "[[fate|［+1命运］]][[exhaust|［横置］]]若协力池为空，立即放入 2 枚机会指示物和 2 枚破甲指示物，或放入 2 枚火焰指示物。\n[[fate|［+1命运］]][[exhaust|［横置］]]立即将 2 枚机会指示物或 2 枚破甲指示物放入协力池。"
+      },
+      "printedId": "DJ2260",
+      "traits": {
+        "en": "Sun, Primordial, Augment, Argotech",
+        "zh": "太阳、始徒、增幅、阿尔戈科技"
+      }
+    },
+    "DJ2261": {
+      "title": {
+        "en": "Hermes Grappling Hook",
+        "zh": "赫尔墨斯抓钩"
+      },
+      "rules": {
+        "en": "Titan Attachment. Restricted (Hermes Gear).\n[Movement Action] Hermes Move 1.\n[Movement Action] [+1 Fate] [Exhaust] Hermes Move 2.",
+        "zh": "附加于泰坦面板。受限（赫尔墨斯装备）。\n[[move|［移动行动］]]赫尔墨斯机动 1。\n[[move|［移动行动］]][[fate|［+1命运］]][[exhaust|［横置］]]赫尔墨斯机动 2。"
+      },
+      "printedId": "DJ2264",
+      "traits": {
+        "en": "Metal, Rope, Hook, Hermes Gear, Argotech, Flammable",
+        "zh": "金属、绳索、钩子、赫尔墨斯装备、阿尔戈科技、易燃"
+      }
+    },
+    "DJ2265": {
+      "title": {
+        "en": "Lamellar Preemptive Armor",
+        "zh": "层甲先发制人盔甲"
+      },
+      "rules": {
+        "en": "Strikeback 0.\n[+2 Fate][Exhaust] Wish Armor.\n[+1 Fate] [Exhaust] Stand up. You may use this ability while knocked down.\n[Danger 7+] You may use this card’s ability as [Reaction].",
+        "zh": "反击 0。\n[[fate,fate|［+2命运］]][[exhaust|［横置］]]愿望护甲。\n[[fate|［+1命运］]][[exhaust|［横置］]]站起。你可以在被击倒时使用此技能。\n［[[danger|危险 7+~7+]]］本卡技能可在此时机使用：[[reaction|［反应］]]"
+      },
+      "printedId": "DJ2266",
+      "traits": {
+        "en": "Empire, Gold, Metal",
+        "zh": "帝国的、金、金属"
+      }
+    },
+    "DJ2267": {
+      "title": {
+        "en": "Strikeback Dagger",
+        "zh": "反击匕首"
+      },
+      "rules": {
+        "en": "Strikeback 3. Reposition 3. Opening 2. Pushback 1.\n[+1 Fate] [Exhaust] Block 1.\nSunstarved: Place 1 Fire token in the Kratos Pool.\n[Danger 9+] 3 [Evasion re-rolls] instead.",
+        "zh": "反击 3。调位 3。机会 2。顶推 1。\n[[fate|［+1命运］]][[exhaust|［横置］]]格挡 1。\n残火：将 1 枚火焰指示物放入协力池。\n［[[danger|危险 9+~9+]]］改为 3 次[[evasion-reroll|闪避重投]]。"
+      },
+      "printedId": "DJ2268",
+      "traits": {
+        "en": "Empire, Gold, Metal, Knife",
+        "zh": "帝国的、金、金属、刀刃"
+      }
+    },
+    "DJ2269": {
+      "title": {
+        "en": "Persian Pillarmace",
+        "zh": "波斯柱状战锤"
+      },
+      "rules": {
+        "en": "Fire 2. Daze. Pushback 1.\nFull Hit: Diversion.\nFull Miss: Fire 2.\n[Danger 5+] [Discard] Place an Irem Tower Terrain tile on an adjacent space.",
+        "zh": "火焰 2。眩目。顶推 1。\n完全命中：扰乱。\n完全失手：火焰 2。\n［[[danger|危险 5+~5+]]］[[discard|［弃置］]]将 1 块伊雷姆塔地形板块放置在一个相邻格子上。"
+      },
+      "printedId": "DJ2270",
+      "traits": {
+        "en": "Empire, Gold, Relief, Fire, Club",
+        "zh": "帝国的、金、浮雕、火、棍棒"
+      }
+    },
+    "DJ2271": {
+      "title": {
+        "en": "Hunger Longknives",
+        "zh": "饥饿长刀"
+      },
+      "rules": {
+        "en": "Unique. Reposition 4. Power Re-roll 1.\nCrit Miss: Gain 1 Midas token.\nSunbask 1: Opening 2.\n*When you attack, gain 1 or 3 Midas tokens\nto gain +1 [Attack die] or +2 [Attack dice] respectively.\n[Danger 8+] Commit ([Midas token]).",
+        "zh": "独有。调位 4。强度重投 1。\n关键失手：获得 1 枚迈达斯指示物。\n浴火 1：机会 2。\n*当你攻击时，获得 1 枚或 3 枚迈达斯指示物，\n分别获得 +1 或 +2 [[attack-die|命中骰]]。\n［[[danger|危险 8+~8+]]］负命（[[midas-gain|迈达斯指示物]]）。"
+      },
+      "printedId": "DJ2271",
+      "traits": {
+        "en": "Empire, Gold, Metal, Knife",
+        "zh": "帝国的、金、金属、刀刃"
+      }
+    },
+    "DJ2272": {
+      "title": {
+        "en": "Imperial Bow",
+        "zh": "帝国弓"
+      },
+      "rules": {
+        "en": "Ranged 3–6. Fire 2. Reposition 1. Cumbersome. Commit.\nSunstarved: Opening 2.\n[Danger 4+] Power Re-roll 1.",
+        "zh": "远程 3–6。火焰 2。调位 1。沉重。负命。\n残火：机会 2。\n［[[danger|危险 4+~4+]]］强度重投 1。"
+      },
+      "printedId": "DJ2273",
+      "traits": {
+        "en": "Empire, Wood, Gold, Metal, Bow",
+        "zh": "帝国的、木材、金、金属、弓"
+      }
+    },
+    "DJ2274": {
+      "title": {
+        "en": "Paraguard",
+        "zh": "平行守护者"
+      },
+      "rules": {
+        "en": "[Discard] Lifeline.\n[+1 Fate] [Exhaust] Knockback Reduction 3.\n[+1 Fate] [Exhaust] Deflate. You may use this ability while floating.",
+        "zh": "[[discard|［弃置］]]救生绳。\n[[fate|［+1命运］]][[exhaust|［横置］]]击退减低 3。\n[[fate|［+1命运］]][[exhaust|［横置］]]泄气。你可以在浮空时使用此技能。"
+      },
+      "printedId": "DJ2275",
+      "traits": {
+        "en": "Empire, Argotech, Metal, Wood, Cloth",
+        "zh": "帝国的、阿尔戈科技、金属、木材、布料"
+      }
+    },
+    "DJ2276": {
+      "title": {
+        "en": "Alchemic Catalyst",
+        "zh": "炼金催化剂"
+      },
+      "rules": {
+        "en": "[+1 Fate] [Exhaust] Unholy Alchemy.\n[+1 Fate] [Exhaust] Reverse Unholy Alchemy.\n[+1 Fate] [Discard] Second Chance.",
+        "zh": "[[fate|［+1命运］]][[exhaust|［横置］]]不洁炼金。\n[[fate|［+1命运］]][[exhaust|［横置］]]逆向不洁炼金。\n[[fate|［+1命运］]][[discard|［弃置］]]二次机会。"
+      },
+      "printedId": "DJ2277",
+      "traits": {
+        "en": "Empire, Midas, Augment, Elixir, Alchemy",
+        "zh": "帝国的、迈达斯的、增幅、灵药、炼金术"
+      }
+    },
+    "DJ2278": {
+      "title": {
+        "en": "Greed Limiter",
+        "zh": "贪婪限制器"
+      },
+      "rules": {
+        "en": "[+1 Fate] [Exhaust] When you are about to gain Midas tokens, lower this gain by 1 (to a minimum of 1).\n[Danger 8+] [+1 Fate] [Discard] When you are about to gain Midas tokens, lower this gain to 1.",
+        "zh": "[[fate|［+1命运］]][[exhaust|［横置］]]当你即将获得迈达斯指示物时，使本次获得的数量减少 1（最低为 1）。\n［[[danger|危险 8+~8+]]］[[fate|［+1命运］]][[discard|［弃置］]]当你即将获得迈达斯指示物时，使本次获得的数量降为 1。"
+      },
+      "printedId": "DJ2279",
+      "traits": {
+        "en": "Empire, Midas, Augment, Argotech, Alchemy",
+        "zh": "帝国的、迈达斯的、增幅、阿尔戈科技、炼金术"
+      }
+    },
+    "DJ2280": {
+      "title": {
+        "en": "Glass Armor",
+        "zh": "玻璃盔甲"
+      },
+      "rules": {
+        "en": "[+1 Fate] [Exhaust] Wish Armor.\nCrit Evade Fail: [Discard] this card.",
+        "zh": "[[fate|［+1命运］]][[exhaust|［横置］]]愿望护甲。\n关键闪避失误：[[discard|［弃置］]]本卡。"
+      },
+      "printedId": "DJ2281",
+      "traits": {
+        "en": "Armor, Glass, Sun",
+        "zh": "盔甲、玻璃、太阳"
+      }
+    },
+    "DJ2282": {
+      "title": {
+        "en": "Golden Armor",
+        "zh": "黄金盔甲"
+      },
+      "rules": {
+        "en": "Knockback, Wish Away Reduction 1.\n[Midas Set 2+] [Midas token][Midas token] Wish Armor.",
+        "zh": "击退、许愿消失减低 1。\n［[[midas|迈达斯成套 2+~2+]]］[[midas-gain,midas-gain|［迈达斯指示物×2］]]愿望护甲。"
+      },
+      "printedId": "DJ2283",
+      "traits": {
+        "en": "Armor, Gold, Sun",
+        "zh": "盔甲、金、太阳"
+      }
+    },
+    "DJ2284": {
+      "title": {
+        "en": "Golden Discus Buckler",
+        "zh": "黄金碟环盾牌"
+      },
+      "rules": {
+        "en": "Ranged 2–4.\n[+1 Fate] [Exhaust] Block 1.\nOpening 2. Fire 1. Provoke. Commit. Cumbersome.\nSunbask 1: Discard 1 Midas token.",
+        "zh": "远程 2–4。\n[[fate|［+1命运］]][[exhaust|［横置］]]格挡 1。\n机会 2。火焰 1。挑衅。负命。沉重。\n浴火 1：弃置 1 枚迈达斯指示物。"
+      },
+      "printedId": "DJ2285",
+      "traits": {
+        "en": "Shield, Discus, Gold, Irem",
+        "zh": "盾牌、碟环、金、伊雷姆"
+      }
+    },
+    "DJ2286": {
+      "title": {
+        "en": "Statue Anchor",
+        "zh": "雕像锚"
+      },
+      "rules": {
+        "en": "[+1 Fate] [Exhaust] Knockback, Kickback, Pushback Reduction 2.\n[+1 Fate] [Exhaust] When you are about to suffer Airburst or Float, ignore it.\n[Danger 9+] [Discard] Clutch (don’t discard the active weapon).",
+        "zh": "[[fate|［+1命运］]][[exhaust|［横置］]]击退、踢飞、顶推减低 2。\n[[fate|［+1命运］]][[exhaust|［横置］]]当你即将受到空气爆或浮空时，忽略该效果。\n［[[danger|危险 9+~9+]]］[[discard|［弃置］]]神力再催（无需弃置启用武器）。"
+      },
+      "printedId": "DJ2287",
+      "traits": {
+        "en": "Metal, Rope, Chain, Relief",
+        "zh": "金属、绳索、链条、浮雕"
+      }
+    },
+    "DJ2288": {
+      "title": {
+        "en": "Hermes Gear Prototype",
+        "zh": "赫尔墨斯装备原型"
+      },
+      "rules": {
+        "en": "Titan Attachment. Restricted (Hermes Gear).\n[Movement Action] Hermes Move 2.\n[Movement Action] [+1 Fate] [Discard] Hermes Move 3.",
+        "zh": "附加于泰坦面板。受限（赫尔墨斯装备）。\n[[move|［移动行动］]]赫尔墨斯机动 2。\n[[move|［移动行动］]][[fate|［+1命运］]][[discard|［弃置］]]赫尔墨斯机动 3。"
+      },
+      "printedId": "DJ2289",
+      "traits": {
+        "en": "Metal, Rope, Hook, Hermes Gear, Argotech, Flammable",
+        "zh": "金属、绳索、钩子、赫尔墨斯装备、阿尔戈科技、易燃"
+      }
+    },
+    "DJ2290": {
+      "title": {
+        "en": "Auric Bank",
+        "zh": "金库"
+      },
+      "rules": {
+        "en": "Midas Immune.\n[+1 Fate] [Exhaust] Discard 1 Midas token from this card.\n[Danger 7+] [Discard] Discard all Midas tokens from this card.",
+        "zh": "迈达斯免疫。\n[[fate|［+1命运］]][[exhaust|［横置］]]弃置本卡上的 1 枚迈达斯指示物。\n［[[danger|危险 7+~7+]]］[[discard|［弃置］]]弃置本卡上的全部迈达斯指示物。"
+      },
+      "printedId": "DJ2291",
+      "traits": {
+        "en": "Empire, Gold, Metal",
+        "zh": "帝国的、金、金属"
+      }
+    },
+    "DJ2292": {
+      "title": {
+        "en": "Lampward",
+        "zh": "灯火守护者"
+      },
+      "rules": {
+        "en": "Light 1.\n[+1 Fate] [Exhaust] Wish Armor.\n[Danger 8+] If you exhausted this card to gain Wish Armor, [Discard] [Fate] to gain Advanced Wish Dodge.",
+        "zh": "光照 1。\n[[fate|［+1命运］]][[exhaust|［横置］]]愿望护甲。\n［[[danger|危险 8+~8+]]］若已横置本卡以获得愿望护甲，可[[discard|［弃置］]][[fate|［命运］]]获得高级愿望躲避。"
+      },
+      "printedId": "DJ2293",
+      "traits": {
+        "en": "Argotech, Wish, Lamp",
+        "zh": "阿尔戈科技、愿望、灯"
+      }
+    },
+    "DJ2294": {
+      "title": {
+        "en": "Wish Dampener",
+        "zh": "愿望抑制器"
+      },
+      "rules": {
+        "en": "[Exhaust] Gain +X [Fate] when you suffer Wish Away to reduce it by X.\n[Movement Action] [Discard] Wish Away 8 from the Primordial (even from within the Staircase).\n[Discard] Wish Armor.",
+        "zh": "[[exhaust|［横置］]]当你受到许愿消失时，可以获得 +X [[fate|命运]]，使许愿消失减低 X。\n[[move|［移动行动］]][[discard|［弃置］]]执行自始徒起算的许愿消失 8（即使你位于无尽阶梯内也可执行）。\n[[discard|［弃置］]]愿望护甲。"
+      },
+      "printedId": "DJ2295",
+      "traits": {
+        "en": "Argotech, Wish, Augment",
+        "zh": "阿尔戈科技、愿望、增幅"
+      }
+    },
+    "DJ2296": {
+      "title": {
+        "en": "Curse Mediator",
+        "zh": "诅咒调解者"
+      },
+      "rules": {
+        "en": "+1 Will.\n[+1 Fate] [Exhaust] Flip a Mind Condition card.\n[+1 Fate] [Discard] Solace.\n[Danger 8+] [Discard] When you are about to die from any Curse effect, draw an Obol instead.",
+        "zh": "+1 意志。\n[[fate|［+1命运］]][[exhaust|［横置］]]翻转 1 张心智状态卡。\n[[fate|［+1命运］]][[discard|［弃置］]]慰藉。\n［[[danger|危险 8+~8+]]］[[discard|［弃置］]]当你因任意诅咒效果即将死亡时，改为抽取 1 张硬币卡。"
+      },
+      "printedId": "DJ2297",
+      "traits": {
+        "en": "Argotech, Curse, Augment",
+        "zh": "阿尔戈科技、诅咒、增幅"
+      }
+    },
+    "DJ2298": {
+      "title": {
+        "en": "Phantom Spear",
+        "zh": "幻影长矛"
+      },
+      "rules": {
+        "en": "Unique. Strikeback 3. Reach 2. Black 1. Closing 3. Commit.\n[+2 Fate] Heartseeker.\nWhen you perform a Strikeback Attack, use the other side of this card.\n[Danger 9+] Clutch.",
+        "zh": "独有。反击 3。延伸 2。黑火 1。空挡 3。负命。\n[[fate,fate|［+2命运］]]穿心。\n当你进行反击攻击时，使用本卡的另一面。\n［[[danger|危险 9+~9+]]］神力再催。"
+      },
+      "printedId": "DJ2298",
+      "reverse": {
+        "title": {
+          "en": "Phantom Spear (Strikeback)",
+          "zh": "幻影长矛（反击）"
+        },
+        "rules": {
+          "en": "Unique. Reach 2. Auto-black 2. Closing 1. Commit.\n[+2 Fate] Heartseeker.\nUse this side only during a Strikeback Attack.\nTechnology: Dahaka Sighting.\n[Danger 7+] Clutch.",
+          "zh": "独有。延伸2。自动黑火2。空挡1。负命。\n[[fate,fate|［+2命运］]]穿心。\n仅在进行反击攻击时使用此面。\n科技：达哈卡目击。\n［[[danger|危险 7+~7+]]］神力再催。"
+        },
+        "traits": {
+          "en": "Argotech, Anemoi, Primordial, Alive",
+          "zh": "阿尔戈科技、风神、始徒、活的"
+        }
+      },
+      "traits": {
+        "en": "Argotech, Anemoi, Primordial, Alive",
+        "zh": "阿尔戈科技、风神、始徒、活的"
+      }
+    },
+    "DJ2299": {
+      "title": {
+        "en": "Igniter Sling",
+        "zh": "点火器投掷器"
+      },
+      "rules": {
+        "en": "Unique. Ranged 2–4.\nFire 3. Commit. Commit ([Charge]).\nCommit ([Fire token]). Cumbersome.\n[Danger 5+] Startup 2.",
+        "zh": "独有。远程 2–4。\n火焰 3。负命。负命（[[charge|充能]]）。\n负命（[[fire|火焰指示物]]）。沉重。\n［[[danger|危险 5+~5+]]］起手 2。"
+      },
+      "printedId": "DJ2299",
+      "traits": {
+        "en": "Argotech, Bow, Pistol, Fire, Ambrosia",
+        "zh": "阿尔戈科技、弓、手枪、火、神浆"
+      }
+    },
+    "DJ2300": {
+      "title": {
+        "en": "Stillsuit",
+        "zh": "蒸馏服"
+      },
+      "rules": {
+        "en": "Ascended.\nIgnore Drift Precision Penalty.\n[+1 Fate] [Exhaust] When resolving an Attack against you, if the Primordial Shadowsteps, Vanishes, Flickers or moves to the center of the Board, move up to 3 spaces (until adjacent) toward it.\n[Danger 9+] [Discard] Flip 1 Aether token.",
+        "zh": "登升。\n忽略漂移的精度减值。\n[[fate|［+1命运］]][[exhaust|［横置］]]结算针对你的攻击时，若始徒执行暗影步、消逝、暗隐或移至版图中心，朝它移动至多 3 格（到达相邻格时停止）。\n［[[danger|危险 9+~9+]]］[[discard|［弃置］]]翻转 1 枚以太指示物。"
+      },
+      "printedId": "DJ2301",
+      "traits": {
+        "en": "Argotech, Irem",
+        "zh": "阿尔戈科技、伊雷姆"
+      }
+    },
+    "DJ2302": {
+      "title": {
+        "en": "Solidifier",
+        "zh": "固化器"
+      },
+      "rules": {
+        "en": "Ascended.\n[+1 Fate] [Discard] When performing an Attack, treat your Attack as if it was an Interrupt.\n[+1 Fate] [Discard] Discard up to 2 Ambrosia tokens.",
+        "zh": "登升。\n[[fate|［+1命运］]][[discard|［弃置］]]进行攻击时，将本次攻击视为打断。\n[[fate|［+1命运］]][[discard|［弃置］]]弃置至多 2 枚神浆指示物。"
+      },
+      "printedId": "DJ2303",
+      "traits": {
+        "en": "Potion, Metal, Ambrosia, Anemoi, Primordial",
+        "zh": "药剂、金属、神浆、风神、始徒"
+      }
+    },
+    "DJ2304": {
+      "title": {
+        "en": "Glassword",
+        "zh": "玻璃之剑"
+      },
+      "rules": {
+        "en": "Strikeback 2. Hope 2. Startup 2.\n[+1 Fate] [Discard] Wish Armor.\nCrit Miss: After the Attack, discard this [Gear].",
+        "zh": "反击 2。希望 2。起手 2。\n[[fate|［+1命运］]][[discard|［弃置］]]愿望护甲。\n关键失手：攻击结束后，弃置此[[gear|装备]]。"
+      },
+      "printedId": "DJ2305",
+      "traits": {
+        "en": "Sword, Glass, Irem",
+        "zh": "剑、玻璃、伊雷姆"
+      }
+    },
+    "DJ2306": {
+      "title": {
+        "en": "Golden Sword",
+        "zh": "黄金之剑"
+      },
+      "rules": {
+        "en": "Fire 2. Opening 1. Power Re-roll 1.\nCrit Miss: Immediately fully miss the Attack and gain 1 Midas token.",
+        "zh": "火焰 2。机会 1。强度重投 1。\n关键失手：本次攻击立刻变为完全失手，并获得 1 枚迈达斯指示物。"
+      },
+      "printedId": "DJ2307",
+      "traits": {
+        "en": "Sword, Gold, Irem",
+        "zh": "剑、金、伊雷姆"
+      }
+    },
+    "DJ2308": {
+      "title": {
+        "en": "Gilded Axe",
+        "zh": "镀金战斧"
+      },
+      "rules": {
+        "en": "Unique. Commit. Closing 2. Fire 2.\nFull Miss: Fire 2.\nCrit Miss: Gain 1 Midas token.\nSunbask 1: Gain +2 Precision.\nSunbask 2: Deadly or Precise or +1 [Power].",
+        "zh": "独有。负命。空挡 2。火焰 2。\n完全失手：火焰 2。\n关键失手：获得 1 枚迈达斯指示物。\n浴火 1：获得 +2 精度。\n浴火 2：致命、精准或 +1 [[power|强度]]，任选其一。"
+      },
+      "printedId": "DJ2308",
+      "traits": {
+        "en": "Axe, Gold, Irem",
+        "zh": "斧头、金、伊雷姆"
+      }
+    },
+    "DJ2309": {
+      "title": {
+        "en": "Hermes Ballista Gun",
+        "zh": "赫尔墨斯弩炮"
+      },
+      "rules": {
+        "en": "Ranged 4–6. Commit. Cumbersome. Break 3. Closing 1.\n[Movement Action] Hermes Move 2.\n*+4 instead, if your Hermes Movement ended closer to the Primordial.",
+        "zh": "远程 4–6。负命。沉重。破甲 3。空挡 1。\n[[move|［移动行动］]]赫尔墨斯机动 2。\n*若你在赫尔墨斯机动结束时比机动前更靠近始徒，则改为 +4。"
+      },
+      "printedId": "DJ2310",
+      "traits": {
+        "en": "Bow, Wood, Flammable, Labyrinth, Argotech",
+        "zh": "弓、木材、易燃、迷宫、阿尔戈科技"
+      }
+    },
+    "DJ2311": {
+      "title": {
+        "en": "Silk Armor",
+        "zh": "丝绸盔甲"
+      },
+      "rules": {
+        "en": "Bypass.\n[Midas token] [+1 Fate] Dodge.\nKnockback, Wish Away Reduction 1.",
+        "zh": "穿身。\n[[midas-gain|［迈达斯指示物］]][[fate|［+1命运］]]躲避。\n击退、许愿消失减低 1。"
+      },
+      "printedId": "DJ2312",
+      "traits": {
+        "en": "Silk, Flammable, Primordial",
+        "zh": "丝绸、易燃、始徒"
+      }
+    },
+    "DJ2313": {
+      "title": {
+        "en": "Alchemist Armor",
+        "zh": "炼金术士盔甲"
+      },
+      "rules": {
+        "en": "Pass 1.\n[+1 Fate] Reinforce 2.\n[Ambrosia token] [Exhaust] Unholy Alchemy.\n[Midas token] [Exhaust] Reverse Unholy Alchemy.\n[Danger 5+] Pass 2 instead.",
+        "zh": "接力 1。\n[[fate|［+1命运］]]固防 2。\n[[ambrosia-gain|［神浆指示物］]][[exhaust|［横置］]]不洁炼金。\n[[midas-gain|［迈达斯指示物］]][[exhaust|［横置］]]逆向不洁炼金。\n［[[danger|危险 5+~5+]]］改为接力 2。"
+      },
+      "printedId": "DJ2314",
+      "traits": {
+        "en": "Gold, Ambrosia, Hephaestum, Orichalcum, Flesh, Primordial",
+        "zh": "金、神浆、赫菲斯托斯的、山铜、血肉、始徒"
+      }
+    },
+    "DJ2315": {
+      "title": {
+        "en": "Curse Translation Module",
+        "zh": "诅咒翻译模块"
+      },
+      "rules": {
+        "en": "[Charge] [+1 Fate] [Exhaust] Wishrod.\n[Danger 8+] [Discard] Second Chance.",
+        "zh": "[[charge|［充能］]][[fate|［+1命运］]][[exhaust|［横置］]]引愿针。\n［[[danger|危险 8+~8+]]］[[discard|［弃置］]]二次机会。"
+      },
+      "printedId": "DJ2316",
+      "traits": {
+        "en": "Argotech, Curse, Augment, Irem",
+        "zh": "阿尔戈科技、诅咒、增幅、伊雷姆"
+      }
+    },
+    "DJ2317": {
+      "title": {
+        "en": "Bloatpack",
+        "zh": "胀囊"
+      },
+      "rules": {
+        "en": "[+1 Fate] Skim: During voluntary movement, ignore Obstacle and Chasm Terrain tiles. You cannot end your movement on an Obstacle or Chasm.\n[+1 Fate] [Exhaust] When you are about to suffer Airburst or Float, ignore it.\n[Danger 8+] [Reaction] [Discard] Hermes Reflex.",
+        "zh": "[[fate|［+1命运］]]掠行：进行主动移动时，忽略障碍和沟壑地形板块。你不可在障碍或沟壑上结束移动。\n[[fate|［+1命运］]][[exhaust|［横置］]]当你即将受到空气爆或浮空时，忽略该效果。\n［[[danger|危险 8+~8+]]］[[reaction|［反应］]][[discard|［弃置］]]赫尔墨斯反射。"
+      },
+      "printedId": "DJ2318",
+      "traits": {
+        "en": "Flesh, Primordial, Gold, Flammable, Windcurse",
+        "zh": "血肉、始徒、金、易燃、风诅咒"
+      }
+    },
+    "DJ2319": {
+      "title": {
+        "en": "Hermes Gear Mk. I",
+        "zh": "赫尔墨斯装备I型"
+      },
+      "rules": {
+        "en": "Titan Attachment. Restricted (Hermes Gear).\n[Movement Action] Hermes Move 3.\n[Movement Action] [+1 Fate] [Discard] Hermes Move 4.",
+        "zh": "附加于泰坦面板。受限（赫尔墨斯装备）。\n[[move|［移动行动］]]赫尔墨斯机动 3。\n[[move|［移动行动］]][[fate|［+1命运］]][[discard|［弃置］]]赫尔墨斯机动 4。"
+      },
+      "printedId": "DJ2320",
+      "traits": {
+        "en": "Metal, Rope, Hook, Hermes Gear, Argotech, Flammable",
+        "zh": "金属、绳索、钩子、赫尔墨斯装备、阿尔戈科技、易燃"
+      }
+    },
+    "DJ2321": {
+      "title": {
+        "en": "Djinn Cryptex",
+        "zh": "迪精密码箱"
+      },
+      "rules": {
+        "en": "Unique. Titan Attachment. Restricted (Cryptex). Frontlines. Startup 2.\n[+1 Fate] Semi Sync: Gain a [Movement Action], then gain a [Movement Action] Fatigue token.\n[Reaction] [+1 Fate] [Exhaust] Advanced Hermes Reflex.",
+        "zh": "独有。附加于泰坦面板。受限（密码箱）。临场。起手 2。\n[[fate|［+1命运］]]半同步：获得 1 次[[move|移动行动]]，然后获得 1 枚[[move|移动行动]]透支指示物。\n[[reaction|［反应］]][[fate|［+1命运］]][[exhaust|［横置］]]高级赫尔墨斯反射。"
+      },
+      "printedId": "DJ2321",
+      "traits": {
+        "en": "Augment, Cryptex, Djinn, Wish, Accursed",
+        "zh": "增幅、密码箱、迪精、愿望、被诅咒的"
+      }
+    },
+    "DJ2322": {
+      "title": {
+        "en": "Liability Flail",
+        "zh": "责任鞭"
+      },
+      "rules": {
+        "en": "Unique. Break 3.\nCommit ([Midas token]).\n[Midas Set 1+] Provoke.\n[Midas Set 2+] Daze.\n[Midas Set 3+] Diversion.\n[Midas Set 4+] [+1 Fate] Wound: AI Suppress.\n[Danger 7+] Midas Immune.",
+        "zh": "独有。破甲 3。\n负命（[[midas-gain|迈达斯指示物]]）。\n［[[midas|迈达斯成套 1+~1+]]］挑衅。\n［[[midas|迈达斯成套 2+~2+]]］眩目。\n［[[midas|迈达斯成套 3+~3+]]］扰乱。\n［[[midas|迈达斯成套 4+~4+]]］[[fate|［+1命运］]]损伤：AI克制。\n［[[danger|危险 7+~7+]]］迈达斯免疫。"
+      },
+      "printedId": "DJ2322",
+      "traits": {
+        "en": "Club, Djinn, Obsidian, Gold",
+        "zh": "棍棒、迪精、黑曜石、金"
+      }
+    },
+    "DJ2323": {
+      "title": {
+        "en": "Debtguard",
+        "zh": "债务守护者"
+      },
+      "rules": {
+        "en": "Unique. Hope 2. Closing 2. Assist 2.\n[Reaction] [Midas token] [Exhaust] Hermes Reflex.\n[+2 Fate][Exhaust] Block 1.\n[Midas Set 3+] [Ambrosia token] [+1 Fate] When you are about to gain Midas tokens, lower this gain to 1.",
+        "zh": "独有。希望 2。空挡 2。援护 2。\n[[reaction|［反应］]][[midas-gain|［迈达斯指示物］]][[exhaust|［横置］]]赫尔墨斯反射。\n[[fate,fate|［+2命运］]][[exhaust|［横置］]]格挡 1。\n［[[midas|迈达斯成套 3+~3+]]］[[ambrosia-gain|［神浆指示物］]][[fate|［+1命运］]]当你即将获得迈达斯指示物时，使本次获得的数量降为 1。"
+      },
+      "printedId": "DJ2323",
+      "traits": {
+        "en": "Shield, Djinn, Obsidian, Gold",
+        "zh": "盾牌、迪精、黑曜石、金"
+      }
+    },
+    "DJ2324": {
+      "title": {
+        "en": "Walking Tools",
+        "zh": "步行工具"
+      },
+      "rules": {
+        "en": "Unique.\nPole Position.\nBlack 1. Assist 2.\nEach hit: Opening 1.\nEach hit: Ascent Check +1.\nStart of Battle: Gain 1 Midas token.\n*Gain +1 [Attack die] for each Midas token you have (up to +3).\n[Danger 6+] [Midas token] [+1 Fate] [Exhaust] Lifeline.",
+        "zh": "独有。\n贴身微步。\n黑火 1。援护 2。\n每次命中：机会 1。\n每次命中：登阶检定 +1。\n战斗开始时：获得 1 枚迈达斯指示物。\n*+1 [[attack-die|命中骰]]／枚迈达斯指示物（最多+3）。\n［[[danger|危险 6+~6+]]］[[midas-gain|［迈达斯指示物］]][[fate|［+1命运］]][[exhaust|［横置］]]救生绳。"
+      },
+      "printedId": "DJ2324",
+      "traits": {
+        "en": "Axes, Hammers, Djinn, Obsidian, Gold",
+        "zh": "斧头、锤子、迪精、黑曜石、金"
+      }
+    },
+    "DJ2325": {
+      "title": {
+        "en": "Golden Dawn",
+        "zh": "金色黎明"
+      },
+      "rules": {
+        "en": "Unique. Ranged 5–10. Fire 4.\nCommit ([Charge]). Cumbersome.\nCrit Miss: Gain the Greed-crazed Condition card.",
+        "zh": "独有。远程 5–10。火焰 4。\n负命（[[charge|充能]]）。沉重。\n关键失手：获得「贪婪」状态卡。"
+      },
+      "printedId": "DJ2325",
+      "traits": {
+        "en": "Sun, Heaven, Fire, Eldertech, Old Babylon, Cursed",
+        "zh": "太阳、天堂、火、远古科技、旧巴比伦、被诅咒的"
+      }
+    },
+    "DJ2326": {
+      "title": {
+        "en": "Gnostic Pneumas",
+        "zh": "诺斯替灵"
+      },
+      "rules": {
+        "en": "Unique. Closing 3. Black 1.\nCumbersome. Commit. Commit ([Charge]).\n[+2 Fate][Exhaust] Block 1.\nPneuma: Gain +1 [Power] against the Babelian Lunacy.\nCrit Miss: Gain the Wishagog Condition card.",
+        "zh": "独有。空挡 3。黑火 1。\n沉重。负命。负命（[[charge|充能]]）。\n[[fate,fate|［+2命运］]][[exhaust|［横置］]]格挡 1。\n灵息：对抗巴比伦疯塔时，获得 +1 [[power|强度]]。\n关键失手：获得「愿望狂热」状态卡。"
+      },
+      "printedId": "DJ2326",
+      "traits": {
+        "en": "Cestus, Metal, Hephaestum, Ambrosia, Old Babylon, Cursed",
+        "zh": "拳套、金属、赫菲斯托斯的、神浆、旧巴比伦、被诅咒的"
+      }
+    },
+    "DJ2327": {
+      "title": {
+        "en": "Anemoi Bladeshield",
+        "zh": "风神刀盾"
+      },
+      "rules": {
+        "en": "Unique. Strikeback 0. Pushback 3. Startup 2. Opening 3. Commit.\nCommit ([Charge]). Cumbersome.\nCrit Miss: Wish Away 4.\n[Charge] [+1 Fate] [Exhaust] Block 1.\n[Danger 5+] Pole Position.",
+        "zh": "独有。反击 0。顶推 3。起手 2。机会 3。负命。\n负命（[[charge|充能]]）。沉重。\n关键失手：许愿消失 4。\n[[charge|［充能］]][[fate|［+1命运］]][[exhaust|［横置］]]格挡 1。\n［[[danger|危险 5+~5+]]］贴身微步。"
+      },
+      "printedId": "DJ2327",
+      "traits": {
+        "en": "Blade, Shield, Umbrella, Anemoi, Ambrosia, Old Babylon",
+        "zh": "刀刃、盾牌、雨伞、风神、神浆、旧巴比伦"
+      }
+    },
+    "DJ2328": {
+      "title": {
+        "en": "Nabuchobulldozer",
+        "zh": "纳布霍推土机"
+      },
+      "rules": {
+        "en": "Unique. Break 4. Daze. Pushback 3.\nFull Hit: Ignore Wound Responses.\nFull Miss: Break 3.\n[Danger 5+] [Discard] Place an Irem Tower Terrain tile on an adjacent space.",
+        "zh": "独有。破甲 4。眩目。顶推 3。\n完全命中：忽略损伤响应。\n完全失手：破甲 3。\n［[[danger|危险 5+~5+]]］[[discard|［弃置］]]将 1 块伊雷姆塔地形板块放置在一个相邻格子上。"
+      },
+      "printedId": "DJ2328",
+      "traits": {
+        "en": "Empire, Gold, Relief, Fire, Club",
+        "zh": "帝国的、金、浮雕、火、棍棒"
+      }
+    },
+    "DJ2329": {
+      "title": {
+        "en": "Sword Of Molten Wealth",
+        "zh": "熔融财富之剑"
+      },
+      "rules": {
+        "en": "Unique. Fire 2. Closing 2. Power Re-roll 1. Strikeback 0. Midas Immune.\nStart of Battle: Gain 1 Midas token.\nCrit Miss: Gain 1 Midas token.\n*Gain +1 Attack die for every 2 Midas tokens you have (up to +3).\n[Danger 5+] Gain 1 Midas token.",
+        "zh": "独有。火焰2。空挡2。强度重投1。反击0。迈达斯免疫。\n战斗开始时：获得1个迈达斯指示物。\n关键失手：获得1个迈达斯指示物。\n*+1 [[attack-die|命中骰]]（每2个迈达斯指示物，最多+3）。\n［[[danger|危险5+~5+]]］获得1个迈达斯指示物。"
+      },
+      "printedId": "DJ2329",
+      "traits": {
+        "en": "Empire, Gold, Fire, Stone, Blade, Whip",
+        "zh": "帝国的、金、火、石头、刀刃、鞭子"
+      },
+      "stats": {
+        "en": "Midas Resistant 1",
+        "zh": "迈达斯抗性1"
+      }
+    },
+    "DJ2330": {
+      "title": {
+        "en": "Scales Great Bow",
+        "zh": "鳞片巨弓"
+      },
+      "rules": {
+        "en": "Unique. Ranged 3–6. Fire 3. Closing 1. Commit. Cumbersome.\nWound: BP Suppress.\nSunbask 1: Opening 2.\nSunbask 3: Opening 4.\n[Danger 6+] Auto-break 2.",
+        "zh": "独有。远程3–6。火焰3。空挡1。负命。沉重。\n造成损伤时：BP克制。\n浴火1：机会2。\n浴火3：机会4。\n［[[danger|危险6+~6+]]］自动破甲2。"
+      },
+      "printedId": "DJ2330",
+      "traits": {
+        "en": "Empire, Wood, Gold, Metal, Bow",
+        "zh": "帝国的、木材、金、金属、弓"
+      }
+    },
+    "DJ2331": {
+      "title": {
+        "en": "Antiwish Armor",
+        "zh": "反愿望盔甲"
+      },
+      "rules": {
+        "en": "Inspire 1. Wish Away Reduction 2.\n[+1 Fate] Wish Armor.\n[+1 Fate, exhaust] Wish Armor and Wish Dodge.\n[Danger 8+, discard] Wishrod.",
+        "zh": "振奋1。许愿消失减低2。\n[[fate|［+1命运］]]愿望护甲。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］愿望护甲和愿望躲避。\n［[[danger|危险8+~8+]]，[[discard|弃置本卡]]］引愿针。"
+      },
+      "printedId": "DJ2332",
+      "traits": {
+        "en": "Armor, Accursed, Djinn, Primordial",
+        "zh": "盔甲、被诅咒的、迪精、始徒"
+      }
+    },
+    "DJ2333": {
+      "title": {
+        "en": "Tornado Cape",
+        "zh": "龙卷风斗篷"
+      },
+      "rules": {
+        "en": "Bypass. Pole Position. +1 Speed.\n[Reaction, +1 Fate, exhaust] Advanced Hermes Reflex.\n[Danger 7+, +1 Fate, discard] Fly: Use during voluntary movement to ignore all Terrain tiles during this movement. You cannot end your movement on an Obstacle or Chasm.",
+        "zh": "穿身。贴身微步。移速+1。\n［[[reaction|反应]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］高级赫尔墨斯反射。\n［[[danger|危险7+~7+]]，[[fate|+1命运]]，[[discard|弃置本卡]]］飞行：在自愿移动期间使用，本次移动无视所有地形板块。移动不能在障碍或沟壑上结束。"
+      },
+      "printedId": "DJ2334",
+      "traits": {
+        "en": "Anemoi, Djinn, Primordial, Cape, Alive",
+        "zh": "风神、迪精、始徒、斗篷、活的"
+      }
+    },
+    "DJ2335": {
+      "title": {
+        "en": "Basilisk Belcher",
+        "zh": "蛇怪吞噬者"
+      },
+      "rules": {
+        "en": "Unique. Ranged 2–3. Fire 2. Startup 2. Commit. Cumbersome.\n[Gain 1 Midas token] Ignore Rapid Adaptation.\nFull Hit: During the second ability window, place 1 negative AT [AT] token in the Kratos Pool.\n[Midas Set 1+] Crit Miss: Turn all your Midas tokens into Ambrosia tokens.",
+        "zh": "独有。远程2–3。火焰2。起手2。负命。沉重。\n[[midas-gain|［获得1个迈达斯指示物］]]无视极速适应。\n完全命中：在第二技能窗口中，向协力池放入1枚负值 AT [[at|指示物~指示物]]。\n［[[midas|迈达斯成套1+~1+]]］关键失手：将你所有的迈达斯指示物转化为神浆指示物。"
+      },
+      "printedId": "DJ2335",
+      "traits": {
+        "en": "Acidthrower, Fire, Flammable, Babylonian, Metal",
+        "zh": "酸液发射器、火、易燃、巴比伦的、金属"
+      }
+    },
+    "DJ2336": {
+      "title": {
+        "en": "Bahamut Blade",
+        "zh": "巴哈姆特之刃"
+      },
+      "rules": {
+        "en": "Unique. Strikeback 1. Commit. Provoke. Cursed.\nStart of Battle: Gain the Wishkeen Condition card.\nCrit Miss: Gain the Wishkeen Condition card.\n[Fate 8+] Succor.",
+        "zh": "独有。反击1。负命。挑衅。受诅咒。\n战斗开始时：获得「愿望热情」状态卡。\n关键失手：获得「愿望热情」状态卡。\n［[[fate|命运8+~8+]]］助力。"
+      },
+      "printedId": "DJ2336",
+      "traits": {
+        "en": "Sword, Accursed, Wish, Meteoric Iron, Djinn",
+        "zh": "剑、被诅咒的、愿望、陨铁、迪精"
+      }
+    },
+    "DJ2337": {
+      "title": {
+        "en": "Sarcophagus Greatrod",
+        "zh": "石棺巨杖"
+      },
+      "rules": {
+        "en": "Unique. Black 2. Pushback 2. Commit. Cumbersome.\nSunstarved: [+1 Fate, exhaust] Superior Chance.\nEach hit: Break 1.\nFull Miss: Rouse 1.\n[Danger 5+, Reaction, discard] Place an Irem Tower Terrain tile on an adjacent space.",
+        "zh": "独有。黑火2。顶推2。负命。沉重。\n残火：［[[fate|+1命运]]，[[exhaust|横置本卡]]］超级机会。\n每次命中：破甲1。\n完全失手：激昂1。\n［[[danger|危险5+~5+]]，[[reaction|反应]]，[[discard|弃置本卡]]］在相邻一格放置1块伊雷姆塔地形板块。"
+      },
+      "printedId": "DJ2337",
+      "traits": {
+        "en": "Slabsword, Rod, Relief, Babylonian, Dead",
+        "zh": "板剑、杖、浮雕、巴比伦的、死的"
+      },
+      "stats": {
+        "en": "[Danger 6+] +1 raw Power.",
+        "zh": "［危险6+］强度+1。"
+      }
+    },
+    "DJ2338": {
+      "title": {
+        "en": "Wingblade",
+        "zh": "羽刃"
+      },
+      "rules": {
+        "en": "Unique. Opening 2. Closing 2. Motivate 1. Midas Immune. Ascent Check +1.\n*Gain +1 raw Power for each empty Gear slot (up to +2).\n[Danger 5+, Reaction, discard] Hermes Reflex.",
+        "zh": "独有。机会2。空挡2。激励1。迈达斯免疫。登阶检定+1。\n*每有1个空闲装备槽，强度+1（最多+2）。\n［[[danger|危险5+~5+]]，[[reaction|反应]]，[[discard|弃置本卡]]］赫尔墨斯反射。"
+      },
+      "printedId": "DJ2338",
+      "traits": {
+        "en": "Sword, Primordial, Gold, Flesh",
+        "zh": "剑、始徒、金、血肉"
+      }
+    },
+    "DJ2339": {
+      "title": {
+        "en": "Alchemic Lance",
+        "zh": "炼金长矛"
+      },
+      "rules": {
+        "en": "Unique. Reach 2. Break 2. Commit. Cumbersome. Provoke.\nStart of Battle: Gain 1 Ambrosia token or 1 Midas token.\n[+2 Fate, exhaust] Reverse Unholy Alchemy.\nWhen you attack, you may gain 1 or 3 Ambrosia tokens to gain +1 or +2 raw Power respectively.\n[Danger 6+] When on a VP, you gain +1 raw Power.",
+        "zh": "独有。延伸2。破甲2。负命。沉重。挑衅。\n战斗开始时：获得1个神浆指示物或1个迈达斯指示物。\n［[[fate,fate|+2命运]]，[[exhaust|横置本卡]]］逆向不洁炼金。\n攻击时，你可以获得1个或3个神浆指示物，分别使强度+1或+2。\n［[[danger|危险6+~6+]]］在攀爬点上时，强度+1。"
+      },
+      "printedId": "DJ2339",
+      "traits": {
+        "en": "Lance, Metal, Djinn, Primordial",
+        "zh": "长矛、金属、迪精、始徒"
+      }
+    },
+    "DJ2340": {
+      "title": {
+        "en": "Midagun",
+        "zh": "迈达斯枪"
+      },
+      "rules": {
+        "en": "Unique. Ranged 2–4. Opening 3. Assist 2. Cumbersome.\nCommit. Commit (Midas).\nHermes Reposition 1. Reposition 2.\nCrit Miss: Gain 1 Midas token.\n[Midas Set 6+] Auto-break 1.",
+        "zh": "独有。远程2–4。机会3。援护2。沉重。\n负命。负命（迈达斯）。\n赫尔墨斯调位1。调位2。\n关键失手：获得1个迈达斯指示物。\n［[[midas|迈达斯成套6+~6+]]］自动破甲1。"
+      },
+      "printedId": "DJ2340",
+      "traits": {
+        "en": "Bow, Pistol, Argotech, Gold, Metal, Accursed",
+        "zh": "弓、手枪、阿尔戈科技、金、金属、被诅咒的"
+      }
+    },
+    "DJ2341": {
+      "title": {
+        "en": "Garden Activator",
+        "zh": "花园启动器"
+      },
+      "rules": {
+        "en": "[Spend 1 Charge, +1 Fate, exhaust] Discard up to 2 Midas tokens.\n[Danger 9+, discard] Superior Chance.",
+        "zh": "［[[charge|花费1个充能指示物]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］弃置至多2个迈达斯指示物。\n［[[danger|危险9+~9+]]，[[discard|弃置本卡]]］超级机会。"
+      },
+      "printedId": "DJ2342",
+      "traits": {
+        "en": "Argotech, Gaia, Augment, Flammable, Babylonian",
+        "zh": "阿尔戈科技、盖亚、增幅、易燃、巴比伦的"
+      },
+      "stats": {
+        "en": "Charges: 2",
+        "zh": "充能2"
+      }
+    },
+    "DJ2343": {
+      "title": {
+        "en": "Hermes Gear MK. II",
+        "zh": "赫尔墨斯装备II型"
+      },
+      "rules": {
+        "en": "Titan Attachment. Restricted (Hermes Gear).\n[Movement Action] Hermes Move 4.\n[Movement Action, +1 Fate, discard] Hermes Move 5.",
+        "zh": "附加于泰坦面板。受限（赫尔墨斯装备）。\n[[move|［移动行动］]]赫尔墨斯机动4。\n［[[move|移动行动]]，[[fate|+1命运]]，[[discard|弃置本卡]]］赫尔墨斯机动5。"
+      },
+      "printedId": "DJ2343",
+      "traits": {
+        "en": "Metal, Rope, Hook, Hermes Gear, Argotech",
+        "zh": "金属、绳索、钩子、赫尔墨斯装备、阿尔戈科技"
+      }
+    },
+    "DJ2345": {
+      "title": {
+        "en": "Seeds Of Tomorrow",
+        "zh": "明日种子"
+      },
+      "rules": {
+        "en": "+1 Will. Hope 1. Inspire 1. Motivate 1. Ascent Check +1.\n[+1 Fate, discard] BP or AI Suppress.\n[Midas Set 7+, discard] Discard up to 2 Midas tokens.",
+        "zh": "意志+1。希望1。振奋1。激励1。登阶检定+1。\n［[[fate|+1命运]]，[[discard|弃置本卡]]］BP克制或AI克制。\n［[[midas|迈达斯成套7+~7+]]，[[discard|弃置本卡]]］弃置至多2个迈达斯指示物。"
+      },
+      "printedId": "DJ2346",
+      "traits": {
+        "en": "Eldertech, Gaia, Augment, Life, Flammable",
+        "zh": "远古科技、盖亚、增幅、生命、易燃"
+      }
+    },
+    "DJ2347": {
+      "title": {
+        "en": "Pandoran Cryptex",
+        "zh": "潘多拉密码箱"
+      },
+      "rules": {
+        "en": "Unique. Titan Attachment. Restricted (Cryptex). Frontlines. Auto-hope 1.\n[+1 Fate] Full Sync: Gain a Combat Action, then gain a Combat Action Fatigue token.\n[Danger 8+, Reaction, +1 Fate, exhaust] Hermes Reflex.",
+        "zh": "独有。附加于泰坦面板。受限（密码箱）。临场。自动希望1。\n[[fate|［+1命运］]]完全同步：获得1次战斗行动，然后获得1个战斗行动透支指示物。\n［[[danger|危险8+~8+]]，[[reaction|反应]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］赫尔墨斯反射。"
+      },
+      "printedId": "DJ2347",
+      "traits": {
+        "en": "Argotech, Augment, Cryptex, Pandoran",
+        "zh": "阿尔戈科技、增幅、密码箱、潘多拉的"
+      }
+    },
+    "DJ2348": {
+      "title": {
+        "en": "Everchanging Whip",
+        "zh": "变化之鞭"
+      },
+      "rules": {
+        "en": "Unique. Reach 2. Closing 3. Provoke. Commit. Wishcursed.\nCrit Miss: Gain the Wishkeen Condition card.\n[Wishkeen, +1 Fate] Spotlight.",
+        "zh": "独有。延伸2。空挡3。挑衅。负命。愿望诅咒。\n关键失手：获得「愿望热情」状态卡。\n［[[condition|愿望热情~愿望热情]]，[[fate|+1命运]]］焦点。"
+      },
+      "printedId": "DJ2348",
+      "traits": {
+        "en": "Whip, Accursed, Wish, Djinn",
+        "zh": "鞭子、被诅咒的、愿望、迪精"
+      },
+      "stats": {
+        "en": "Power by number of hits: 1 hit — red. 2 hits — red and black. 3 hits — red, white and black. 4 hits — red, white and black, plus 1 raw Power.",
+        "zh": "按命中次数计强度：1次为红骰。2次为红骰和黑骰。3次为红骰、白骰和黑骰。4次为红骰、白骰、黑骰，另加1强度。"
+      }
+    },
+    "DJ2349": {
+      "title": {
+        "en": "Wondertide Gauntlets",
+        "zh": "奇迹潮拳套"
+      },
+      "rules": {
+        "en": "Unique. Daze. Break 3. Closing 1. Pushback 2. Commit. Wishcursed.\nCrit Miss: Gain the Covetous Condition card.\n*X is equal to the number of Midas tokens you have.\n[Greed-crazed] Power Re-roll 2.",
+        "zh": "独有。眩目。破甲3。空挡1。顶推2。负命。愿望诅咒。\n关键失手：获得「强欲」状态卡。\n*X等于你拥有的迈达斯指示物数量。\n［[[condition|贪婪~贪婪]]］强度重投2。"
+      },
+      "printedId": "DJ2349",
+      "traits": {
+        "en": "Cestus, Accursed, Wish, Djinn",
+        "zh": "拳套、被诅咒的、愿望、迪精"
+      },
+      "stats": {
+        "en": "Precision +X",
+        "zh": "精度+X"
+      }
+    },
+    "DJ2350": {
+      "title": {
+        "en": "Neverending Spear",
+        "zh": "无尽长矛"
+      },
+      "rules": {
+        "en": "Unique. Reach 2. Startup 2. Closing 1. Wishcursed.\nEach hit: Opening 2.\nNeverending: When you attack, gain +X Fate to gain +X to Reach.\nCrit Miss: Gain the Wishkeen Condition card.\n[Wishagog] Precise.",
+        "zh": "独有。延伸2。起手2。空挡1。愿望诅咒。\n每次命中：机会2。\n无尽：攻击时，获得X点命运，使延伸+X。\n关键失手：获得「愿望热情」状态卡。\n［[[condition|愿望狂热~愿望狂热]]］精准。"
+      },
+      "printedId": "DJ2350",
+      "traits": {
+        "en": "Cestus, Accursed, Spear, Djinn",
+        "zh": "拳套、被诅咒的、矛、迪精"
+      }
+    },
+    "DJ2351": {
+      "title": {
+        "en": "Jarmor",
+        "zh": "杰尔摩"
+      },
+      "rules": {
+        "en": "[+1 Fate, exhaust] Roll Out.\n[+1 Fate, gain 1 Midas token] Wish Armor.\n[+1 Fate, exhaust] When you are about to gain Midas tokens, lower this gain by 1 (to a minimum of 1).\n[Danger 7+, discard] Second Chance.",
+        "zh": "［[[fate|+1命运]]，[[exhaust|横置本卡]]］卸力。\n［[[fate|+1命运]]，[[midas-gain|获得1个迈达斯指示物]]］愿望护甲。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］当你即将获得迈达斯指示物时，少获得1个（至少获得1个）。\n［[[danger|危险7+~7+]]，[[discard|弃置本卡]]］二次机会。"
+      },
+      "printedId": "DJ2352",
+      "traits": {
+        "en": "Relief, Primordial, Armor, Pandoran",
+        "zh": "浮雕、始徒、盔甲、潘多拉的"
+      },
+      "stats": {
+        "en": "Midas Resistant 1",
+        "zh": "迈达斯抗性1"
+      }
+    },
+    "DJ2353": {
+      "title": {
+        "en": "Anticurse Armor",
+        "zh": "反诅咒盔甲"
+      },
+      "rules": {
+        "en": "Ascent Check +3.\n[+1 Fate, exhaust] Choose a Condition card. You may ignore its effects until the end of this Round. May be used as a Reaction.\n[Reaction, +1 Fate, exhaust] Hermes Reflex.\n[Discard] Superior Chance.\n[Danger 7+, discard] Discard a Condition card.",
+        "zh": "登阶检定+3。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］选择1张状态卡。你可以无视该卡效果，直到本轮结束。可以用作反应。\n［[[reaction|反应]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］赫尔墨斯反射。\n[[discard|［弃置本卡］]]超级机会。\n［[[danger|危险7+~7+]]，[[discard|弃置本卡]]］弃置1张状态卡。"
+      },
+      "printedId": "DJ2354",
+      "traits": {
+        "en": "Argotech, Primordial, Armor, Pandoran",
+        "zh": "阿尔戈科技、始徒、盔甲、潘多拉的"
+      }
+    },
+    "DJ2355": {
+      "title": {
+        "en": "Salt Blade",
+        "zh": "盐刃"
+      },
+      "rules": {
+        "en": "Unique. Spiral 2. Strikeback 2. Startup 2. Rouse 1.\nCrit Chance: Auto-hope 1.\n*X is equal to the number of Sow marks minus Reap marks.\n[Danger 7+] If there is a Wish or Curse Attack on the top of the AI discard pile, you gain Auto-break 2.",
+        "zh": "独有。回旋2。反击2。起手2。激昂1。\n关键机会：自动希望1。\n*X等于播种标记数量减去收割标记数量。\n［[[danger|危险7+~7+]]］如果AI 弃牌堆顶是愿望攻击或诅咒攻击，你获得自动破甲2。"
+      },
+      "printedId": "DJ2355",
+      "traits": {
+        "en": "Sword, Salt, Irem, Wish, Siren",
+        "zh": "剑、盐、伊雷姆、愿望、塞壬"
+      },
+      "stats": {
+        "en": "Precision +X",
+        "zh": "精度+X"
+      }
+    },
+    "DJ2356": {
+      "title": {
+        "en": "The Open Wound",
+        "zh": "开放性伤口"
+      },
+      "rules": {
+        "en": "Unique. Fire 3. Daze. Commit. Cumbersome. Provoke.\nDouble Commit instead to gain +1 [Power].\nSunbask 3: Ignore Wound Responses.\nCrit Miss: [Adversary Activation].\n[Danger 6+] Wound: AI Suppress.",
+        "zh": "独有。火焰3。眩目。负命。沉重。挑衅。\n可改用双重负命，使[[power|强度]]+1。\n浴火3：无视损伤响应。\n关键失手：[[adversary|［仇敌激活］]]。\n［[[danger|危险6+~6+]]］造成损伤时：AI克制。"
+      },
+      "printedId": "DJ2356",
+      "traits": {
+        "en": "Babylonian, Relief, Glass, Club, Hammer",
+        "zh": "巴比伦的、浮雕、玻璃、棍棒、锤子"
+      }
+    },
+    "DJ2357": {
+      "title": {
+        "en": "Babelian Lance",
+        "zh": "巴别塔长矛"
+      },
+      "rules": {
+        "en": "Unique. Reach 2. Commit. Cumbersome.\nSunstarved: Break 4.\nFull Miss or Crit Miss: Gain the Wishkeen Condition card.\n*Gain +2 Precision for each Condition card and Curse Affliction you have.\n[Danger 5+] When on a VP, you gain +1 raw Power.",
+        "zh": "独有。延伸2。负命。沉重。\n残火：破甲4。\n完全失手或关键失手：获得「愿望热情」状态卡。\n*每有1张状态卡或1个诅咒苦痛，精度+2。\n［[[danger|危险5+~5+]]］在攀爬点上时，强度+1。"
+      },
+      "printedId": "DJ2357",
+      "traits": {
+        "en": "Babylonian, Gold, Relief, Lance",
+        "zh": "巴比伦的、金、浮雕、长矛"
+      },
+      "stats": {
+        "en": "Base Precision +0",
+        "zh": "基础精度+0"
+      }
+    },
+    "DJ2358": {
+      "title": {
+        "en": "Auric Cloak",
+        "zh": "金光斗篷"
+      },
+      "rules": {
+        "en": "Unique.\nIgnore Imperial Impetus.\n[Danger 6+] Full Evade: Perform Hermes Move 1.",
+        "zh": "独有。\n无视帝国冲击。\n［[[danger|危险6+~6+]]］完全闪避：执行赫尔墨斯机动1。"
+      },
+      "printedId": "DJ2358",
+      "traits": {
+        "en": "Primordial, Cloth, Flesh, Gold, Curse",
+        "zh": "始徒、布料、血肉、金、诅咒"
+      },
+      "stats": {
+        "en": "Midas Resistant 1",
+        "zh": "迈达斯抗性1"
+      }
+    },
+    "DJ2359": {
+      "title": {
+        "en": "Golden Harp",
+        "zh": "黄金竖琴"
+      },
+      "rules": {
+        "en": "Unique. +1 Courage. +1 Endurance.\n[+1 Fate, exhaust] Defy 1 (ignore 1 hit from a Judgement).\n[Midas Set 4+, discard] When a Curse Attack is about to affect you, ignore that Curse Attack (others remain affected).",
+        "zh": "独有。勇气+1。耐力+1。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］违抗1（无视定断造成的1次命中）。\n［[[midas|迈达斯成套4+~4+]]，[[discard|弃置本卡]]］当诅咒攻击即将影响你时，无视该诅咒攻击（其他角色仍受影响）。"
+      },
+      "printedId": "DJ2359",
+      "traits": {
+        "en": "Primordial, Flesh, Gold, Harp, Curse",
+        "zh": "始徒、血肉、金、竖琴、诅咒"
+      }
+    },
+    "DJ2360": {
+      "title": {
+        "en": "Bihorn Lance",
+        "zh": "双角长矛"
+      },
+      "rules": {
+        "en": "Unique. Reach 2. Fire 2. Commit.\nCommit (Midas). Cumbersome.\nSunstarved: Fire 4 instead.\nCrit Miss: Gain 1 Midas token.\n[Midas Set 5+] When on a VP, you gain +1 raw Power.",
+        "zh": "独有。延伸2。火焰2。负命。\n负命（迈达斯）。沉重。\n残火：改为火焰4。\n关键失手：获得1个迈达斯指示物。\n［[[midas|迈达斯成套5+~5+]]］在攀爬点上时，强度+1。"
+      },
+      "printedId": "DJ2360",
+      "traits": {
+        "en": "Primordial, Bone, Flesh, Gold, Curse, Lance",
+        "zh": "始徒、骨头、血肉、金、诅咒、长矛"
+      }
+    },
+    "DJ2361": {
+      "title": {
+        "en": "Wishblade",
+        "zh": "愿望之刃"
+      },
+      "rules": {
+        "en": "Unique. Black 2. Opening 2. Commit. Wishcursed. Strikeback 0.\nWhen you attack, you may gain the Wishkeen Condition card to gain +1 raw Power.\nCrit Miss: Gain the Wishkeen Condition card.\n[Rage 6+] Gain the Wishkeen Condition card.",
+        "zh": "独有。黑火2。机会2。负命。愿望诅咒。反击0。\n攻击时，你可以获得「愿望热情」状态卡，使强度+1。\n关键失手：获得「愿望热情」状态卡。\n［[[rage|怒气6+~6+]]］获得「愿望热情」状态卡。"
+      },
+      "printedId": "DJ2361",
+      "traits": {
+        "en": "Sword, Accursed, Wish, Primordial, Djinn",
+        "zh": "剑、被诅咒的、愿望、始徒、迪精"
+      }
+    },
+    "DJ2362": {
+      "title": {
+        "en": "Djinn Cloak",
+        "zh": "迪精斗篷"
+      },
+      "rules": {
+        "en": "Unique. Pole Position. Temporal Reflex.\n[+1 Fate, exhaust] Wish Armor.\nGain +1 Evasion bonus for Wish Attacks.\nCrit Evade Fail: Doomed.\n[Wishkeen] Full Evade: Perform Hermes Move 2.",
+        "zh": "独有。贴身微步。霎时反射。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］愿望护甲。\n应对愿望攻击时，闪避加成+1。\n关键闪避失误：厄运。\n［[[condition|愿望热情~愿望热情]]］完全闪避：执行赫尔墨斯机动2。"
+      },
+      "printedId": "DJ2362",
+      "traits": {
+        "en": "Cloak, Wish, Primordial, Djinn, Divine",
+        "zh": "斗篷、愿望、始徒、迪精、神圣"
+      }
+    },
+    "DJ2363": {
+      "title": {
+        "en": "Pocket Wishlamp",
+        "zh": "口袋许愿灯"
+      },
+      "rules": {
+        "en": "Unique. Closing 3. Ranged 2–5. Commit. Cumbersome.\nCrit Miss: Gain the Wishkeen Condition card.\n*X is equal to your Range.\n[Wishagog] Ranged 2–7 instead.",
+        "zh": "独有。空挡3。远程2–5。负命。沉重。\n关键失手：获得「愿望热情」状态卡。\n*X等于你的射程。\n［[[condition|愿望狂热~愿望狂热]]］改为远程2–7。"
+      },
+      "printedId": "DJ2363",
+      "traits": {
+        "en": "Bow, Pistol, Argotech, Djinn, Wish, Curse",
+        "zh": "弓、手枪、阿尔戈科技、迪精、愿望、诅咒"
+      },
+      "stats": {
+        "en": "Precision +X",
+        "zh": "精度+X"
+      }
+    },
+    "DJ2364": {
+      "title": {
+        "en": "Dahaka Blade",
+        "zh": "达哈卡之刃"
+      },
+      "rules": {
+        "en": "Unique. Deadly. Black 2. Closing 2. Commit.\n[+1 Fate] Precise.\nWhen you're on a Cloud Terrain or in the Blindspot, flip this card.\nCrit Miss: This Titan will die during the Battle Aftermath.\n[Rage 7+] Immediately gain +3 [Rage].",
+        "zh": "独有。致命。黑火2。空挡2。负命。\n[[fate|［+1命运］]]精准。\n当你位于云层地形上或处于盲点时，翻转本卡。\n关键失手：这个泰坦会在战斗后果阶段死亡。\n［[[rage|怒气7+~7+]]］立即获得3点[[rage|怒气]]。"
+      },
+      "printedId": "DJ2364",
+      "reverse": {
+        "title": {
+          "en": "Dahaka Blade (Blindspot/Cloud)",
+          "zh": "达哈卡之刃（盲点／云层）"
+        },
+        "rules": {
+          "en": "Unique. Deadly. Black 3. Closing 3. Commit.\n[+1 Fate] Heartseeker.\n[+1 Fate] Precise.\nWhen you’re not on a Cloud Terrain or in the Blindspot, flip this card.\nCrit Miss: This Titan will die during the Battle Aftermath.\n[Rage 7+] Immediately gain +3 [Rage].",
+          "zh": "独有。致命。黑火3。空挡3。负命。\n[[fate|［+1命运］]]穿心。\n[[fate|［+1命运］]]精准。\n当你既未位于云层地形上，也未处于盲点时，翻转本卡。\n关键失手：这个泰坦会在战斗后果阶段死亡。\n［[[rage|怒气7+~7+]]］立即获得3点[[rage|怒气]]。"
+        },
+        "traits": {
+          "en": "Moirai, Ambrosia, Primordial, Flesh, Sword",
+          "zh": "摩伊赖、神浆、始徒、血肉、剑"
+        }
+      },
+      "traits": {
+        "en": "Moirai, Ambrosia, Primordial, Flesh, Sword",
+        "zh": "摩伊赖、神浆、始徒、血肉、剑"
+      }
+    },
+    "DJ2365": {
+      "title": {
+        "en": "Dahaka Mask",
+        "zh": "达哈卡面具"
+      },
+      "rules": {
+        "en": "Unique. Immune to the Fear Condition card.\nIf the BP card has 2 or more AT values, you always use the lower one.\nDisable the Shackles of Regret Trait.\nStart of your turn: Gain 1 Ambrosia token.\n[Danger 8+, discard] Second Chance.",
+        "zh": "独有。免疫「恐慌」状态卡。\n如果BP 卡有2个或更多AT 值，你始终使用较低的值。\n禁用「悔恨的镣铐」特质。\n你的回合开始时：获得1个神浆指示物。\n［[[danger|危险8+~8+]]，[[discard|弃置本卡]]］二次机会。"
+      },
+      "printedId": "DJ2365",
+      "traits": {
+        "en": "Moirai, Ambrosia, Primordial, Flesh, Mask",
+        "zh": "摩伊赖、神浆、始徒、血肉、面具"
+      }
+    },
+    "DJ2366": {
+      "title": {
+        "en": "Shadowcleaver",
+        "zh": "暗影切割者"
+      },
+      "rules": {
+        "en": "Unique. Deadly. Black 2. Opening 2. Startup 2. Commit. Cumbersome.\nCrit Miss: A random Titan that participated in this Battle will die during the Battle Aftermath.\n[Fate 9+] Loses Cumbersome and Commit.",
+        "zh": "独有。致命。黑火2。机会2。起手2。负命。沉重。\n关键失手：随机1个参与本次战斗的泰坦会在战斗后果阶段死亡。\n［[[fate|命运9+~9+]]］失去沉重和负命。"
+      },
+      "printedId": "DJ2366",
+      "traits": {
+        "en": "Moirai, Ambrosia, Primordial, Flesh, Axe",
+        "zh": "摩伊赖、神浆、始徒、血肉、斧头"
+      }
+    },
+    "DJ2367": {
+      "title": {
+        "en": "Molten Gold Kalasiris",
+        "zh": "熔金卡拉西里斯"
+      },
+      "rules": {
+        "en": "Unique. Midas Immune.\n[+1 Fate, exhaust] When you are about to gain Midas tokens, lower this gain by 1 (to a minimum of 1).\n[Fate 8+, discard] When you are about to die from an Instant Death effect, draw an Obol instead.",
+        "zh": "独有。迈达斯免疫。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］当你即将获得迈达斯指示物时，少获得1个（至少获得1个）。\n［[[fate|命运8+~8+]]，[[discard|弃置本卡]]］当你即将因即死效果死亡时，改为抽取1枚硬币。"
+      },
+      "printedId": "DJ2367",
+      "traits": {
+        "en": "Gold, Cloak, Primordial, Curse",
+        "zh": "金、斗篷、始徒、诅咒"
+      },
+      "stats": {
+        "en": "Midas Resistant 1",
+        "zh": "迈达斯抗性1"
+      }
+    },
+    "DJ2368": {
+      "title": {
+        "en": "Outrigger Bodysuit",
+        "zh": "支架紧身衣"
+      },
+      "rules": {
+        "en": "Unique. Rocksteady. Knockback and Wish Away Reduction 3.\n[+1 Fate, exhaust] Ascent Check +3.\n[Danger 7+, Reaction, +1 Fate, exhaust] Hermes Reflex.",
+        "zh": "独有。稳定。击退和许愿消失减低3。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］登阶检定+3。\n［[[danger|危险7+~7+]]，[[reaction|反应]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］赫尔墨斯反射。"
+      },
+      "printedId": "DJ2368",
+      "traits": {
+        "en": "Stone, Exosuit, Primordial, Curse, Ambrosia",
+        "zh": "石头、外骨骼、始徒、诅咒、神浆"
+      }
+    },
+    "DJ2369": {
+      "title": {
+        "en": "Bailout",
+        "zh": "紧急脱险"
+      },
+      "rules": {
+        "en": "Unique. Fire 3. Inspire 2. Commit. Cumbersome. Provoke.\n−1 Speed. −1 Hermes Move.\nSunstarved: Fire 5 instead.\nCrit Miss: [Adversary Activation].\n*You may destroy the closest empty Irem Tower Terrain tile to gain an additional +1 raw Power.\n[Danger 7+] Wound: BP Suppress.",
+        "zh": "独有。火焰3。振奋2。负命。沉重。挑衅。\n移速−1。赫尔墨斯机动−1。\n残火：改为火焰5。\n关键失手：[[adversary|［仇敌激活］]]。\n*你可以摧毁最近的一块空置伊雷姆塔地形板块，使强度额外+1。\n［[[danger|危险7+~7+]]］造成损伤时：BP克制。"
+      },
+      "printedId": "DJ2369",
+      "traits": {
+        "en": "Sword, Club, Primordial, Curse, Ambrosia",
+        "zh": "剑、棍棒、始徒、诅咒、神浆"
+      }
+    },
+    "DJ2370": {
+      "title": {
+        "en": "Auric Kalaharis",
+        "zh": "金光卡拉哈里斯"
+      },
+      "rules": {
+        "en": "Unique. Midas Immune. Tumble. Vault. Ignore Imperial Impetus.\n[Danger 6+, Reaction, +1 Fate, exhaust] Hermes Reflex.",
+        "zh": "独有。迈达斯免疫。翻滚。撑跳。无视帝国冲击。\n［[[danger|危险6+~6+]]，[[reaction|反应]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］赫尔墨斯反射。"
+      },
+      "printedId": "DJ2370",
+      "traits": {
+        "en": "Primordial, Cloth, Flesh, Gold, Curse",
+        "zh": "始徒、布料、血肉、金、诅咒"
+      }
+    },
+    "DJ2371": {
+      "title": {
+        "en": "Trihorn Lance",
+        "zh": "三叉长矛"
+      },
+      "rules": {
+        "en": "Unique. Reach 3. Fire 3. Closing 3. Commit.\nCommit (Midas). Cumbersome.\nGain +1 raw Power when on a VP.\n[Midas Set 5+, +1 Fate, gain 1 Midas token] When attacking a BP card with a Death Blow Crit effect, gain a Crit Chance.",
+        "zh": "独有。延伸3。火焰3。空挡3。负命。\n负命（迈达斯）。沉重。\n在攀爬点上时，强度+1。\n［[[midas|迈达斯成套5+~5+]]，[[fate|+1命运]]，[[midas-gain|获得1个迈达斯指示物]]］攻击拥有「致死一击」关键效果的BP 卡时，获得1次关键机会。"
+      },
+      "printedId": "DJ2371",
+      "traits": {
+        "en": "Primordial, Bone, Flesh, Gold, Curse, Lance",
+        "zh": "始徒、骨头、血肉、金、诅咒、长矛"
+      }
+    },
+    "DJ2372": {
+      "title": {
+        "en": "Curseblade",
+        "zh": "诅咒之刃"
+      },
+      "rules": {
+        "en": "Unique. Fire 3. Strikeback 1. Commit. Cursed. Wishcursed.\nCrit Miss: Gain the Wishkeen Condition card.\n*When you attack, gain 1 or 3 Midas tokens\nto gain +1 Attack die or +2 Attack dice respectively.\n[Rage 8+] The Primordial immediately performs Signature against you (once).",
+        "zh": "独有。火焰3。反击1。负命。受诅咒。愿望诅咒。\n关键失手：获得「愿望热情」状态卡。\n*攻击时，获得1个或3个迈达斯指示物，\n分别获得 +1 或 +2 命中骰。\n［[[rage|怒气8+~8+]]］始徒立即对你执行「标志」一次。"
+      },
+      "printedId": "DJ2372",
+      "traits": {
+        "en": "Sword, Accursed, Wish, Primordial, Djinn",
+        "zh": "剑、被诅咒的、愿望、始徒、迪精"
+      }
+    },
+    "DJ2373": {
+      "title": {
+        "en": "Djinn Exoskeleton",
+        "zh": "迪精外骨骼"
+      },
+      "rules": {
+        "en": "Unique. Rocksteady. Knockback and Wish Away Reduction 2.\n[+1 Fate] Reinforce 2.\n[+1 Fate] Wish Armor.\n[Wishkeen] Ascent Check +2.",
+        "zh": "独有。稳定。击退和许愿消失减低2。\n[[fate|［+1命运］]]固防2。\n[[fate|［+1命运］]]愿望护甲。\n［[[condition|愿望热情~愿望热情]]］登阶检定+2。"
+      },
+      "printedId": "DJ2373",
+      "traits": {
+        "en": "Exosuit, Primordial, Wish, Flesh, Curse",
+        "zh": "外骨骼、始徒、愿望、血肉、诅咒"
+      }
+    },
+    "DJ2374": {
+      "title": {
+        "en": "Dahakandys",
+        "zh": "达哈卡糖果"
+      },
+      "rules": {
+        "en": "Unique. Pole Position.\n[Movement Action] Hermes Move 2.\nAscent Check +2.\n[Danger 6+, Reaction, +1 Fate, exhaust] Hermes Reflex.",
+        "zh": "独有。贴身微步。\n[[move|［移动行动］]]赫尔墨斯机动2。\n登阶检定+2。\n［[[danger|危险6+~6+]]，[[reaction|反应]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］赫尔墨斯反射。"
+      },
+      "printedId": "DJ2374",
+      "traits": {
+        "en": "Cloak, Ambrosia, Primordial, Irem",
+        "zh": "斗篷、神浆、始徒、伊雷姆"
+      }
+    },
+    "DJ2375": {
+      "title": {
+        "en": "Immortal Armor",
+        "zh": "不死盔甲"
+      },
+      "rules": {
+        "en": "Ascended. Unique.\nYou have 1 additional Support slot.\n[Danger 9+, +1 Fate, exhaust] Superior Chance.",
+        "zh": "登升。独有。\n你额外获得1个助具槽。\n［[[danger|危险9+~9+]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］超级机会。"
+      },
+      "printedId": "DJ2375",
+      "traits": {
+        "en": "Bronze, Immortal, Primordial, Empire",
+        "zh": "青铜、不朽的、始徒、帝国的"
+      }
+    },
+    "DJ2376": {
+      "title": {
+        "en": "Immortal Cestus",
+        "zh": "不死拳套"
+      },
+      "rules": {
+        "en": "Unique. Hope 3. Closing 1. Pushback 3. Commit.\n[+1 Fate, exhaust] Block 1 or Defy 1.\nCrit Miss: [Adversary Activation].\n[Any Condition] Power Re-roll 2.",
+        "zh": "独有。希望3。空挡1。顶推3。负命。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］格挡1或违抗1。\n关键失手：[[adversary|［仇敌激活］]]。\n［[[condition|任意状态~任意状态]]］强度重投2。"
+      },
+      "printedId": "DJ2376",
+      "traits": {
+        "en": "Cestus, Immortal, Wish, Djinn",
+        "zh": "拳套、不朽的、愿望、迪精"
+      },
+      "stats": {
+        "en": "Danger 7+: +1 raw Power",
+        "zh": "危险7+：强度+1"
+      }
+    },
+    "DJ2377": {
+      "title": {
+        "en": "Dahaka Predestinator",
+        "zh": "达哈卡预言者"
+      },
+      "rules": {
+        "en": "Ascended. Unique.\n[Reaction, +1 Fate, exhaust] Pursuit 5.\n[Reaction, +1 Fate, exhaust] Advanced Hermes Reflex.",
+        "zh": "登升。独有。\n［[[reaction|反应]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］追逐5。\n［[[reaction|反应]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］高级赫尔墨斯反射。"
+      },
+      "printedId": "DJ2377",
+      "traits": {
+        "en": "Argotech, Augment, Primordial, Moirai",
+        "zh": "阿尔戈科技、增幅、始徒、摩伊赖"
+      }
+    },
+    "DJ2378": {
+      "title": {
+        "en": "Willblade",
+        "zh": "意志之刃"
+      },
+      "rules": {
+        "en": "Unique. Hope 3. Double Commit. Clutch. Strikeback 4. Provoke.\nCrit Chance: Lose 1 Fate.\nCrit Miss: [Adversary Activation].\n[Danger 6+, +1 Fate, discard] Superior Chance.",
+        "zh": "独有。希望3。双重负命。神力再催。反击4。挑衅。\n关键机会：失去1点命运。\n关键失手：[[adversary|［仇敌激活］]]。\n［[[danger|危险6+~6+]]，[[fate|+1命运]]，[[discard|弃置本卡]]］超级机会。"
+      },
+      "printedId": "DJ2378",
+      "traits": {
+        "en": "Sword, Will, Primordial, Djinn",
+        "zh": "剑、意志、始徒、迪精"
+      }
+    },
+    "DJ2379": {
+      "title": {
+        "en": "Cursebreaker",
+        "zh": "诅咒破坏者"
+      },
+      "rules": {
+        "en": "Unique. Double Commit. Black 4. Wishcursed. Cursed.\nCrit Chance: Lose any 1 Curse Affliction.\nCrit Miss: Gain the Wishkeen Condition card.\n*When you attack, you may gain the Wishkeen Condition card to gain +1 raw Power.\n[Danger 9+, +1 Fate] Clutch.",
+        "zh": "独有。双重负命。黑火4。愿望诅咒。受诅咒。\n关键机会：移除任意1个诅咒苦痛。\n关键失手：获得「愿望热情」状态卡。\n*攻击时，你可以获得「愿望热情」状态卡，使强度+1。\n［[[danger|危险9+~9+]]，[[fate|+1命运]]］神力再催。"
+      },
+      "printedId": "DJ2379",
+      "traits": {
+        "en": "Club, Hammer, Accursed, Wish, Primordial, Djinn",
+        "zh": "棍棒、锤子、被诅咒的、愿望、始徒、迪精"
+      }
+    },
+    "DJ2380": {
+      "title": {
+        "en": "Regret",
+        "zh": "悔恨"
+      },
+      "rules": {
+        "en": "Unique. Hope 3. Midas Immune. Wishcursed. Cursed.\nRegret: Each time you deal a Wound, place 1 Generic token on this card. You gain −1 raw Power per token on this card.\n[Moiros] Auto-black 3.",
+        "zh": "独有。希望3。迈达斯免疫。愿望诅咒。受诅咒。\n悔恨：每次你造成损伤时，在本卡放置1个通用指示物。本卡每有1个该指示物，你的强度−1。\n［[[condition|劫数~劫数]]］自动黑火3。"
+      },
+      "printedId": "DJ2380",
+      "traits": {
+        "en": "Sword, Babylonian, Moirai, Gold",
+        "zh": "剑、巴比伦的、摩伊赖、金"
+      }
+    },
+    "DJ2381": {
+      "title": {
+        "en": "The Capital",
+        "zh": "都城"
+      },
+      "rules": {
+        "en": "Unique. Closing 3.\nEach hit: Turn 1 Midas token into Break 1.\nCrit Miss: Gain a Crit Chance.\n*Additional +1 Precision for every 2 Babelian Debt.\n[Danger 9+] Revolution: After you resolve your Attack, perform a Bonus Attack. Then discard this card and kill a random Titan (you cannot save that Titan in any way).",
+        "zh": "独有。空挡3。\n每次命中：将1个迈达斯指示物转化为破甲1。\n关键失手：获得1次关键机会。\n*每有2点巴比伦债务，精度额外+1。\n［[[danger|危险9+~9+]]］革命：结算你的攻击后，执行1次额外攻击。然后弃置本卡并随机杀死1个泰坦（无法以任何方式救下该泰坦）。"
+      },
+      "printedId": "DJ2381",
+      "traits": {
+        "en": "Slabsword, Rod, Relief, Babylonian, Dead",
+        "zh": "板剑、杖、浮雕、巴比伦的、死的"
+      },
+      "stats": {
+        "en": "Base Precision +0",
+        "zh": "基础精度+0"
+      }
+    },
+    "DJ2382": {
+      "title": {
+        "en": "Godhand",
+        "zh": "神之手"
+      },
+      "rules": {
+        "en": "Ascended. Ranged 3–6. Fire 4. Black 1. Auto-black 1. Commit.\nCommit (Charge). Cumbersome.\nYou are never considered to be on a Shaded space.\nCrit Miss: Attack fails, gain +3 Danger, [Adversary Activation].\nFull Evade: If you evaded a Laser Attack, Strikeback 0.",
+        "zh": "登升。远程3–6。火焰4。黑火1。自动黑火1。负命。\n负命（充能）。沉重。\n你的所在格始终视为未遮阳。\n关键失手：攻击失败，获得3点危险，[[adversary|［仇敌激活］]]。\n完全闪避：若你闪避了光束攻击，反击0。"
+      },
+      "printedId": "DJ2382",
+      "traits": {
+        "en": "Bow, Pistol, Fire, Flesh, Divine, Sun",
+        "zh": "弓、手枪、火、血肉、神圣、太阳"
+      },
+      "stats": {
+        "en": "Charges: 3",
+        "zh": "充能3"
+      }
+    },
+    "DJ2383": {
+      "title": {
+        "en": "Luminous Beacon",
+        "zh": "发光信标"
+      },
+      "rules": {
+        "en": "Unique. Ascended. Light 4.\n[+1 Fate, exhaust] Provoke.\nAt the end of your turn, suffer Burn.",
+        "zh": "独有。登升。光照4。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］挑衅。\n你的回合结束时，受到燃烧。"
+      },
+      "printedId": "DJ2383",
+      "traits": {
+        "en": "Divine, Light, Heart, Flesh, Metal",
+        "zh": "神圣、光、心、血肉、金属"
+      }
+    },
+    "DJ2384": {
+      "title": {
+        "en": "Divine Lure",
+        "zh": "神圣诱饵"
+      },
+      "rules": {
+        "en": "Unique. Ascended.\nStart of Battle: Gain 1 Aether token.\nHusk: You cannot Awaken.\n[+1 Fate, discard 1 Aether token, exhaust] Place the bottom BP card on the top of the BP deck.",
+        "zh": "独有。登升。\n战斗开始时：获得1个以太指示物。\n空壳：你无法觉醒。\n［[[fate|+1命运]]，[[aether|弃置1个以太指示物]]，[[exhaust|横置本卡]]］将BP 牌堆底的一张卡放到BP 牌堆顶。"
+      },
+      "printedId": "DJ2384",
+      "traits": {
+        "en": "Divine, Taint, Flesh",
+        "zh": "神圣、污秽、血肉"
+      }
+    },
+    "DJ2385": {
+      "title": {
+        "en": "Airsac Mine",
+        "zh": "气囊矿"
+      },
+      "rules": {
+        "en": "Unique. Ascended.\n[Rage 4+, +1 Fate, discard] Place an Airsac Mine token on your space. If the Midascore ever moves through this space, remove the token. It gains 1 permanent negative AT token for the rest of the Battle.",
+        "zh": "独有。登升。\n［[[rage|怒气4+~4+]]，[[fate|+1命运]]，[[discard|弃置本卡]]］在你所在格放置1个气囊矿指示物。若迈达狮移动经过此格，移除该指示物。它获得1枚永久负值 AT 指示物，持续至战斗结束。"
+      },
+      "printedId": "DJ2385",
+      "traits": {
+        "en": "Flesh, Primordial, Gold, Flammable, Windcurse, Bomb",
+        "zh": "血肉、始徒、金、易燃、风诅咒、炸弹"
+      }
+    },
+    "DJ2386": {
+      "title": {
+        "en": "Lesser Saphos",
+        "zh": "小萨福斯"
+      },
+      "rules": {
+        "en": "Unique. Evolving. Opening 3.\nSuper Smart Delivery: (See Cycle IV Rules).\nEvolution: Score a Critical Wound on the Aurified Sapling BP card.\nReward: Greater Saphos Gear card (see back).\n*X is equal to the number of Sow marks minus Reap marks.\n[Danger 5+] Ascent Check +X, where X is the number of Hope tokens in the Kratos Pool when you attacked.",
+        "zh": "独有。进化。机会3。\n超级智能投送：（见循环IV 规则）。\n进化：在镀金树苗BP 卡上造成1次关键损伤。\n奖励：「大萨福斯」装备卡（见背面）。\n*X等于播种标记数量减去收割标记数量。\n［[[danger|危险5+~5+]]］登阶检定+X。X等于你攻击时协力池内的希望指示物数量。"
+      },
+      "printedId": "DJ2386",
+      "reverse": {
+        "title": {
+          "en": "Greater Saphos",
+          "zh": "大萨福斯"
+        },
+        "rules": {
+          "en": "Unique. Evolved. Opening 4. Masterwork.\nSuper Smart Delivery: (See Cycle IV Rules).\n*X is equal to the number of Sow marks minus Reap marks.\n[Danger 3+] Ascent Check +X, where X is the number of Hope tokens in the Kratos Pool when you attacked.",
+          "zh": "独有。已进化。机会4。精制。\n超级智能投送：（见循环IV 规则）。\n*X等于播种标记数量减去收割标记数量。\n［[[danger|危险3+~3+]]］登阶检定+X。X等于你攻击时协力池内的希望指示物数量。"
+        },
+        "traits": {
+          "en": "Sword, Wood, Tree, Life, Elder, Gaia",
+          "zh": "剑、木材、树、生命、古老的、盖亚"
+        },
+        "stats": {
+          "en": "Precision +X",
+          "zh": "精度+X"
+        }
+      },
+      "traits": {
+        "en": "Sword, Wood, Tree, Life, Elder, Gaia",
+        "zh": "剑、木材、树、生命、古老的、盖亚"
+      },
+      "stats": {
+        "en": "Precision +X",
+        "zh": "精度+X"
+      }
+    },
+    "DJ9991": {
+      "title": {
+        "en": "A Head of Time",
+        "zh": "超前一步"
+      },
+      "traits": {
+        "en": "Stone, Primordial, Helm, Atemporal",
+        "zh": "石头、始徒、头盔、时无"
+      },
+      "reference": {
+        "url": "https://aedanthornton.github.io/ATCC/card/DJ9991",
+        "en": "Unique Ascended armor that provides 2 Evasion re-rolls. It lets you equip Paradox gear in any Cycle. With Fate of at least 9, exhaust the card to use Superior Chance.",
+        "zh": "登升。独有。闪避重投2。无论当前处于哪个循环，你都可以装备悖论装备。\n［命运9+，横置本卡］超级机会。"
+      }
+    },
+    "DJ9992": {
+      "title": {
+        "en": "Doomsday Clock",
+        "zh": "末日时钟"
+      },
+      "traits": {
+        "en": "Stone, Primordial, Atemporal, Shield",
+        "zh": "石头、始徒、时无、盾牌"
+      },
+      "reference": {
+        "url": "https://aedanthornton.github.io/ATCC/card/DJ9992",
+        "en": "Unique Ascended one-handed shield. Attack: 4 dice, +4 Precision, one red Power die per hit and one bonus raw Power. Defense: one red and one black Armor die, plus a 1 Sun icon.\nApply the Time’s Woe Momentum Trait to the Titan. Rewind can be used as a reaction for +2 Fate. Re-establish the Time Anchor with +1 Fate as a free action or when your turn ends.",
+        "zh": "登升。独有。单手。命中骰4，精度+4。每次命中计1颗红色强度骰，另加1点强度。护甲骰为红、黑各1颗，另有1个太阳图标。\n你的泰坦使用「Time’s Woe Momentum」特质。［+2命运］回溯，可用作反应。［+1命运］重新建立你的宙锚，可以作为自由行动，或在你的回合结束时使用。"
+      }
+    },
+    "EJ2391": {
+      "title": {
+        "en": "Oxygen Destroyer",
+        "zh": "氧气破坏者"
+      },
+      "traits": {
+        "en": "Sword, Fire, Argotech, Metal, Symmachy, Rhodian",
+        "zh": "剑、火、阿尔戈科技、金属、同盟、罗得岛的"
+      },
+      "rules": {
+        "en": "Fire 2.\nHope 2. Closing 2.\nPower Re-roll 2.\n[+1 Fate, discard 1 Oxygen token] Heartseeker.\n[Rage 3+, discard 1 Oxygen token] Gain +1 [Power].",
+        "zh": "火焰2。\n希望2。空挡2。\n强度重投2。\n［[[fate|+1命运]]，[[oxygen|弃置1枚氧气指示物]]］穿心。\n［[[rage|怒气3+~3+]]，[[oxygen|弃置1枚氧气指示物]]］获得+1[[power|强度]]。"
+      }
+    },
+    "EJ2534": {
+      "title": {
+        "en": "Heir Apparent",
+        "zh": "继承人"
+      },
+      "traits": {
+        "en": "Divine, Nemesistech, Argotech, Hephaestum, Helmet",
+        "zh": "神圣、复仇女神科技、阿尔戈科技、赫菲斯托斯的、头盔"
+      },
+      "rules": {
+        "en": "Unique.\n[Gain 1 Pain token, gain 1 Despair token] Once per turn, you may turn your [Movement Action] into a [Combat Action] or vice versa.\n[Rage 6+] Gain the Hatred and Fear Condition cards.",
+        "zh": "独有。\n［[[pain-gain|获得1枚痛苦指示物]]，[[despair-gain|获得1枚绝望指示物]]］每回合一次，你可以将你的[[move|移动行动]]转为[[combat|战斗行动]]，或反过来转换。\n［[[rage|怒气6+~6+]]］获得「憎恨」和「恐慌」状态卡。"
+      }
+    },
+    "EJ2791": {
+      "title": {
+        "en": "Microwave Shieldscale",
+        "zh": "微波护盾鳞片"
+      },
+      "traits": {
+        "en": "Primordial, Flesh, Fire, Stone, Shield",
+        "zh": "始徒、血肉、火、石头、盾牌"
+      },
+      "rules": {
+        "en": "Unique. Overbreak 2. Ignore Burn.\n[+1 Fate, exhaust] Block 1.",
+        "zh": "独有。超破2。无视燃烧。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］格挡1。"
+      },
+      "printedId": "EJ2971"
+    },
+    "EJ2795": {
+      "title": {
+        "en": "Ambrosia Sword",
+        "zh": "神浆之剑"
+      },
+      "traits": {
+        "en": "Sword, Ambrosia, Liquid, Babelian",
+        "zh": "剑、神浆、液体、巴比伦的"
+      },
+      "rules": {
+        "en": "Black 2.\n[Despair Set 2+] Power Re-roll 1.\n[Ambrosia Set 3+] Pole Position.\n[Danger 4+] Liquid Edge (You may attack diagonally).",
+        "zh": "黑火2。\n［[[despair|绝望成套2+~2+]]］强度重投1。\n［[[ambrosia|神浆成套3+~3+]]］贴身微步。\n［[[danger|危险4+~4+]]］流刃（你可以向斜向格子攻击）。"
+      },
+      "printedId": "EJ2796"
+    },
+    "EJ2797": {
+      "title": {
+        "en": "Towerclub",
+        "zh": "塔状棍棒"
+      },
+      "traits": {
+        "en": "Club, Stone, Bone, Primordial, Babelian",
+        "zh": "棍棒、石头、骨头、始徒、巴比伦的"
+      },
+      "rules": {
+        "en": "Reach 2. Break 3. Pushback 1. Cumbersome.\nFinite Growth: [Discard 1 Aether token, discard] Place an Irem Pillar Terrain tile on an adjacent space.",
+        "zh": "延伸2。破甲3。顶推1。沉重。\n有限生长：［[[aether|弃置1枚以太指示物]]，[[discard|弃置本卡]]］在一个相邻格子上放置一块伊雷姆塔地形板块。"
+      },
+      "printedId": "EJ2798"
+    },
+    "EJ2799": {
+      "title": {
+        "en": "Ambrosia Whip",
+        "zh": "神浆之鞭"
+      },
+      "traits": {
+        "en": "Whip, Liquid, Ambrosia, Primordial, Babelian",
+        "zh": "鞭子、液体、神浆、始徒、巴比伦的"
+      },
+      "rules": {
+        "en": "Auto-black 1. Pull 2. Provoke.\nEach hit: Black 1.\n[Ambrosia Set 1+] Reach 2.\n[Ambrosia Set 2+] Diversion.\n[Ambrosia Set 3+] Reach 3 instead.\n[Negative Condition] Spotlight.",
+        "zh": "自动黑火1。拉近2。挑衅。\n每次命中：黑火1。\n［[[ambrosia|神浆成套1+~1+]]］延伸2。\n［[[ambrosia|神浆成套2+~2+]]］扰乱。\n［[[ambrosia|神浆成套3+~3+]]］改为延伸3。\n［[[condition|负面状态~负面状态]]］焦点。"
+      },
+      "printedId": "EJ2800"
+    },
+    "EJ2801": {
+      "title": {
+        "en": "Lunar Blade",
+        "zh": "月刃"
+      },
+      "traits": {
+        "en": "Blade, Metal, Stone, Selenian, Ambrosia",
+        "zh": "刀刃、金属、石头、塞勒涅的、神浆"
+      },
+      "rules": {
+        "en": "Break 1. Closing 2. Cumbersome. Stuck.\nCrit Miss: Gain 1 Ambrosia token.\nPrecision +2*. *+4 instead, if you have no Light X keyword.\n[Despair Set 2+] Deadly.\n[Aether Set 2+] Light 1.",
+        "zh": "破甲1。空挡2。沉重。驻地。\n关键失手：获得1枚神浆指示物。\n精度+2*。*如果你没有「光照X」关键词，改为+4。\n［[[despair|绝望成套2+~2+]]］致命。\n［[[aether|以太成套2+~2+]]］光照1。"
+      },
+      "printedId": "EJ2802"
+    },
+    "EJ2803": {
+      "title": {
+        "en": "Slabspear",
+        "zh": "石板矛"
+      },
+      "traits": {
+        "en": "Spear, Hammer, Stone, Babelian",
+        "zh": "矛、锤子、石头、巴比伦的"
+      },
+      "rules": {
+        "en": "Reposition 2. Hope 1.\nEach miss: Closing 1.\n[Despair Set 2+] Bypass.\n[Danger 6+, reaction, +1 Fate, exhaust] Terrain Vault.",
+        "zh": "调位2。希望1。\n每次未命中：空挡1。\n［[[despair|绝望成套2+~2+]]］穿身。\n［[[danger|危险6+~6+]]，[[reaction|反应]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］地形撑跳。"
+      },
+      "printedId": "EJ2804"
+    },
+    "EJ2806": {
+      "title": {
+        "en": "Liquid Bow",
+        "zh": "液体弓"
+      },
+      "traits": {
+        "en": "Bow, Liquid, Ambrosia, Babelian",
+        "zh": "弓、液体、神浆、巴比伦的"
+      },
+      "rules": {
+        "en": "Ranged 3–4. Reposition 1. Black 2. Opening 1. Commit. Cumbersome.\n[Despair Set 2+] Attack Re-roll 1.\n[Rage 5+] Liquid Edge.",
+        "zh": "远程3–4。调位1。黑火2。机会1。负命。沉重。\n［[[despair|绝望成套2+~2+]]］命中重投1。\n［[[rage|怒气5+~5+]]］流刃。"
+      }
+    },
+    "EJ2807": {
+      "title": {
+        "en": "Congealed Harpoon",
+        "zh": "凝固鱼叉"
+      },
+      "traits": {
+        "en": "Harpoon, Bone, Primordial, Babelian",
+        "zh": "鱼叉、骨头、始徒、巴比伦的"
+      },
+      "rules": {
+        "en": "Ranged 2–5. Pull 2. Black 1. Opening 2. Cumbersome.\nWhen you attack with this weapon at its maximum effective range, gain +1 Power.\n[Despair Set 2+] Loses Cumbersome.\n[Ambrosia Set 4+] Can be treated as a Melee Weapon.",
+        "zh": "远程2–5。拉近2。黑火1。机会2。沉重。\n当你在此武器的最大有效射程处使用它攻击时，获得+1强度。\n［[[despair|绝望成套2+~2+]]］失去「沉重」。\n［[[ambrosia|神浆成套4+~4+]]］可以视为近战武器。"
+      },
+      "printedId": "EJ2808"
+    },
+    "EJ2809": {
+      "title": {
+        "en": "Splinterdarts",
+        "zh": "碎片飞镖"
+      },
+      "traits": {
+        "en": "Throwing Knife, Stone, Primordial, Babelian, Selenian",
+        "zh": "飞刀、石头、始徒、巴比伦的、塞勒涅的"
+      },
+      "rules": {
+        "en": "Ranged 3. Reposition 3. Commit.\nEach 2 misses: Opening 1.\nEach 2 hits: Break 1.\nFull Hit: Gain +1 Power.\n[Danger 8+] Deadly.",
+        "zh": "远程3。调位3。负命。\n每2次未命中：机会1。\n每2次命中：破甲1。\n完全命中：获得+1强度。\n［[[danger|危险8+~8+]]］致命。"
+      },
+      "printedId": "EJ2810"
+    },
+    "EJ2811": {
+      "title": {
+        "en": "Blackburned",
+        "zh": "焦黑附魔"
+      },
+      "traits": {
+        "en": "Blackburned, Ambrosia",
+        "zh": "烧焦的、神浆"
+      },
+      "rules": {
+        "en": "Attach to a Weapon or Armor with the Sun Trait. That Gear becomes Blackburned (becomes Power Level V).\nIt loses the Sun Trait and gains this Attachment’s Traits. Weapon Gear gains Black 1. Armor gains Light 1.\nEnd of Battle: Permanently lose this card and the Gear card it is attached to.\n[Danger 6+] Weapon Gear gains Assist 3. Armor gains Despair Resilience 1.",
+        "zh": "附加到一件具有「太阳」特质的武器或防具。该装备成为「烧焦的」（强度等级变为V）。\n该装备失去「太阳」特质，并获得此附件的特质。武器装备获得「黑火1」。防具获得「光照1」。\n战斗结束时：永久失去本卡及其所附加的装备卡。\n［[[danger|危险6+~6+]]］武器装备获得「援护3」。防具获得「绝望抗性1」。"
+      },
+      "printedId": "EJ2814"
+    },
+    "EJ2815": {
+      "title": {
+        "en": "Lunaticape",
+        "zh": "月之斗篷"
+      },
+      "traits": {
+        "en": "Armor, Ambrosia, Selenian, Liquid, Alive, Flammable",
+        "zh": "盔甲、神浆、塞勒涅的、液体、活的、易燃"
+      },
+      "rules": {
+        "en": "Tumble.\n[Despair Set 2+] Bypass.\n[Aether Set 1+] Light 1.\n[Any Condition] Vault.\n[Danger 5+, reaction, +1 Fate, exhaust] Pursuit 3.",
+        "zh": "翻滚。\n［[[despair|绝望成套2+~2+]]］穿身。\n［[[aether|以太成套1+~1+]]］光照1。\n［[[condition|任意状态~任意状态]]］撑跳。\n［[[danger|危险5+~5+]]，[[reaction|反应]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］追逐3。"
+      },
+      "printedId": "EJ2816"
+    },
+    "EJ2817": {
+      "title": {
+        "en": "Spire Panoply",
+        "zh": "尖塔全甲"
+      },
+      "traits": {
+        "en": "Armor, Stone, Primordial, Babelian",
+        "zh": "盔甲、石头、始徒、巴比伦的"
+      },
+      "rules": {
+        "en": "Inspire 1.\n[+1 Fate, exhaust] Roll Out.\n[+1 Fate, exhaust] Motivate 1.\n[Danger 7+, discard] Second Chance.",
+        "zh": "振奋1。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］卸力。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］激励1。\n［[[danger|危险7+~7+]]，[[discard|弃置本卡]]］二次机会。"
+      },
+      "printedId": "EJ2818"
+    },
+    "EJ2819": {
+      "title": {
+        "en": "Panoptic Buckler",
+        "zh": "全景盾牌"
+      },
+      "traits": {
+        "en": "Shield, Stone, Primordial, Babelian",
+        "zh": "盾牌、石头、始徒、巴比伦的"
+      },
+      "rules": {
+        "en": "Opening 2.\n[+1 Fate, exhaust] Block 1.\n[+1 Fate, exhaust] Rescan.\n[Despair Set 1+] Daze. Reposition 2.\n[Danger 7+, discard] When the Primordial becomes adjacent to you, immediately face it.",
+        "zh": "机会2。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］格挡1。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］重扫描。\n［[[despair|绝望成套1+~1+]]］眩目。调位2。\n［[[danger|危险7+~7+]]，[[discard|弃置本卡]]］当始徒与你变为相邻时，立即转向面对它。"
+      },
+      "printedId": "EJ2820"
+    },
+    "EJ2821": {
+      "title": {
+        "en": "Trapped Moonlight",
+        "zh": "禁锢月光"
+      },
+      "traits": {
+        "en": "Primordial, Selenian, Babelian, Stone",
+        "zh": "始徒、塞勒涅的、巴比伦的、石头"
+      },
+      "rules": {
+        "en": "Closing 2. Light 1.\n[+1 Fate, exhaust] Rescan.\n[Danger 5+] Light 2 instead.",
+        "zh": "空挡2。光照1。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］重扫描。\n［[[danger|危险5+~5+]]］改为光照2。"
+      },
+      "printedId": "EJ2822"
+    },
+    "EJ2823": {
+      "title": {
+        "en": "Moonflame",
+        "zh": "月焰"
+      },
+      "traits": {
+        "en": "Primordial, Astral, Babelian, Stone",
+        "zh": "始徒、星界的、巴比伦的、石头"
+      },
+      "rules": {
+        "en": "[+1 Fate, discard] Rescan.\n[+1 Fate, exhaust] When another Titan deals a Wound, Advanced Reflex.\n[Danger 9+, discard] Grant Second Chance to another Titan.",
+        "zh": "［[[fate|+1命运]]，[[discard|弃置本卡]]］重扫描。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］当另一架泰坦造成损伤时，执行「高级反射」。\n［[[danger|危险9+~9+]]，[[discard|弃置本卡]]］将「二次机会」授予另一架泰坦。"
+      },
+      "printedId": "EJ2824"
+    },
+    "EJ2825": {
+      "title": {
+        "en": "Restart Module",
+        "zh": "重启模块"
+      },
+      "traits": {
+        "en": "Augment, Metal, Argotech",
+        "zh": "增幅、金属、阿尔戈科技"
+      },
+      "rules": {
+        "en": "[+1 Fate, exhaust] If the Kratos Pool is empty, immediately place 4 Opening tokens there.\n[+1 Fate, exhaust] Immediately place 2 Opening or 2 Break tokens in the Kratos Pool.\n[Danger 5+, +1 Fate, exhaust] Stand up. You may use this ability while knocked down.",
+        "zh": "［[[fate|+1命运]]，[[exhaust|横置本卡]]］如果协力池为空，立即向其中放入4枚机会指示物。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］立即向协力池中放入2枚机会指示物或2枚破甲指示物。\n［[[danger|危险5+~5+]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］站起。你可以在击倒状态下使用此技能。"
+      },
+      "printedId": "EJ2826"
+    },
+    "EJ2827": {
+      "title": {
+        "en": "Bloatank",
+        "zh": "胀囊坦克"
+      },
+      "traits": {
+        "en": "Air, Argotech, Skin, Primordial, Flammable",
+        "zh": "空气、阿尔戈科技、皮肤、始徒、易燃"
+      },
+      "rules": {
+        "en": "Start of Battle: Gain 1 Oxygen token.\n[Danger 7+, discard 1 Oxygen token, discard] Second Chance.",
+        "zh": "战斗开始时：获得1枚氧气指示物。\n［[[danger|危险7+~7+]]，[[oxygen|弃置1枚氧气指示物]]，[[discard|弃置本卡]]］二次机会。"
+      },
+      "printedId": "EJ2828"
+    },
+    "EJ2829": {
+      "title": {
+        "en": "Abyss Wetsuit",
+        "zh": "深渊潜水服"
+      },
+      "traits": {
+        "en": "Argotech, Skin, Ambrosia",
+        "zh": "阿尔戈科技、皮肤、神浆"
+      },
+      "rules": {
+        "en": "Tumble.\n[Reaction, +1 Fate, exhaust] Reflex.\n[+1 Fate, exhaust] Terrain Vault.\n[Danger 6+, reaction, +1 Fate, discard] Superior Reflex.",
+        "zh": "翻滚。\n［[[reaction|反应]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］反射。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］地形撑跳。\n［[[danger|危险6+~6+]]，[[reaction|反应]]，[[fate|+1命运]]，[[discard|弃置本卡]]］超级反射。"
+      },
+      "printedId": "EJ2830"
+    },
+    "EJ2831": {
+      "title": {
+        "en": "Babel Hardsuit",
+        "zh": "巴别塔硬质服"
+      },
+      "traits": {
+        "en": "Argotech, Stone, Babelian, Alive",
+        "zh": "阿尔戈科技、石头、巴比伦的、活的"
+      },
+      "rules": {
+        "en": "[+1 Fate] Reinforce X, where X is the number of Aether tokens you have.\n[+1 Fate, discard 1 Aether token] Rocksteady.",
+        "zh": "[[fate|［+1命运］]]固防X，X为你拥有的以太指示物数量。\n［[[fate|+1命运]]，[[aether|弃置1枚以太指示物]]］稳定。"
+      },
+      "printedId": "EJ2832"
+    },
+    "EJ2833": {
+      "title": {
+        "en": "Turtle Pavise",
+        "zh": "龟形盾牌"
+      },
+      "traits": {
+        "en": "Bone, Carapace, Shield",
+        "zh": "骨头、甲壳、盾牌"
+      },
+      "rules": {
+        "en": "−1 Speed. Pushback X. Opening X.\nX is the number of Attack dice you hit with.\n[Danger 3+, +1 Fate, discard] When you are the Target of a Dragon of Phobos Attack, ignore the Pale Grin of Doom Trait.",
+        "zh": "−1移速。顶推X。机会X。\nX等于你掷出命中的命中骰数。\n［[[danger|危险3+~3+]]，[[fate|+1命运]]，[[discard|弃置本卡]]］当深海惧龙以你为攻击目标时，无视「噩运的隐约笑面」特质。"
+      },
+      "printedId": "EJ2834"
+    },
+    "EJ2835": {
+      "title": {
+        "en": "Abyssaxe",
+        "zh": "深渊战斧"
+      },
+      "traits": {
+        "en": "Ambrosia, Liquid, Babelian, Axe",
+        "zh": "神浆、液体、巴比伦的、斧头"
+      },
+      "rules": {
+        "en": "Deadly. Black 2.\nStuck. Commit (Ambrosia).\n[Ambrosia Set 2+] Loses Stuck.",
+        "zh": "致命。黑火2。\n驻地。负命（神浆）。\n［[[ambrosia|神浆成套2+~2+]]］失去「驻地」。"
+      },
+      "printedId": "EJ2836"
+    },
+    "EJ2837": {
+      "title": {
+        "en": "Gutting Skewer",
+        "zh": "掏空尖刺"
+      },
+      "traits": {
+        "en": "Knife, Reclaimed, Atlantean, Telchines",
+        "zh": "刀刃、回收的、亚特兰蒂斯的、特耳奇内斯人"
+      },
+      "rules": {
+        "en": "Unique. Carving 1. Closing 3. Spiral 1. Cumbersome. Stuck.\nCrit Miss: Gain 1 Pain token.\n[Ambrosia Set 3+, +2 Fate] Tilt.\n[Danger 4+] Immediately gain 2 Pain tokens.",
+        "zh": "独有。剥取1。空挡3。回旋1。沉重。驻地。\n关键失手：获得1枚痛苦指示物。\n［[[ambrosia|神浆成套3+~3+]]，[[fate,fate|+2命运]]］偏斜击。\n［[[danger|危险4+~4+]]］立即获得2枚痛苦指示物。"
+      }
+    },
+    "EJ2838": {
+      "title": {
+        "en": "Shard Harpoon",
+        "zh": "碎片鱼叉"
+      },
+      "traits": {
+        "en": "Argotech, Metal, Harpoon, Stone",
+        "zh": "阿尔戈科技、金属、鱼叉、石头"
+      },
+      "rules": {
+        "en": "Ranged 3–8. Pull 3. Closing 3. Carving 1. Unwieldy. Commit. Cumbersome.\n[Danger 4+] Harpooned.",
+        "zh": "远程3–8。拉近3。空挡3。剥取1。迟钝。负命。沉重。\n［[[danger|危险4+~4+]]］捕鲸叉。"
+      },
+      "printedId": "EJ2839"
+    },
+    "EJ2840": {
+      "title": {
+        "en": "Iapetus Warning System",
+        "zh": "伊阿珀托斯预警系统"
+      },
+      "traits": {
+        "en": "Augment, Metal, Argotech",
+        "zh": "增幅、金属、阿尔戈科技"
+      },
+      "rules": {
+        "en": "Light 1.\n[Reaction, +1 Fate, exhaust] Grant Advanced Reflex to another Titan.",
+        "zh": "光照1。\n［[[reaction|反应]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］将「高级反射」授予另一架泰坦。"
+      },
+      "printedId": "EJ2841"
+    },
+    "EJ2842": {
+      "title": {
+        "en": "Water-Resistant Beacon",
+        "zh": "防水信标"
+      },
+      "traits": {
+        "en": "Fire, Beacon, Argotech, Skin",
+        "zh": "火、信标、阿尔戈科技、皮肤"
+      },
+      "rules": {
+        "en": "[+1 Fate] Motivate 1.\n[+1 Fate, exhaust] Inspire 1.\n[+2 Fate, exhaust] Motivate 1. Motivate 1.\n[Danger 5+, +1 Fate, discard] Immediately place 2 Hope tokens in the Kratos Pool.",
+        "zh": "[[fate|［+1命运］]]激励1。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］振奋1。\n［[[fate,fate|+2命运]]，[[exhaust|横置本卡]]］激励1。激励1。\n［[[danger|危险5+~5+]]，[[fate|+1命运]]，[[discard|弃置本卡]]］立即向协力池中放入2枚希望指示物。"
+      },
+      "printedId": "EJ2843"
+    },
+    "EJ2844": {
+      "title": {
+        "en": "Argotorch",
+        "zh": "阿尔戈火把"
+      },
+      "traits": {
+        "en": "Argotech, Torch, Metal, Fire, Flammable",
+        "zh": "阿尔戈科技、火把、金属、火、易燃"
+      },
+      "rules": {
+        "en": "2 charges.\nFire 2. Light 1.\n[+1 Fate, discard 1 charge] During a Light Check, Light 2 instead.",
+        "zh": "2枚充能。\n火焰2。光照1。\n［[[fate|+1命运]]，[[charge|弃置1枚充能]]］进行光照检定时，改为光照2。"
+      },
+      "printedId": "EJ2845"
+    },
+    "EJ2846": {
+      "title": {
+        "en": "Phos-Conductive Depthsuit",
+        "zh": "光导潜水服"
+      },
+      "rules": {
+        "en": "Light 1. Despair Limit +1.\n[Danger 9+, discard] Superior Chance.",
+        "zh": "光照1。绝望耐限+1。\n［[[danger|危险9+~9+]]，[[discard|弃置本卡]]］超级机会。"
+      },
+      "printedId": "EJ2847",
+      "traits": {
+        "en": "Metal, Phos, Reclaimed, Suit, Atlantean",
+        "zh": "金属、光、回收的、套装、亚特兰蒂斯的"
+      }
+    },
+    "EJ2848": {
+      "title": {
+        "en": "Heavy Reclaimed Depthsuit",
+        "zh": "重型回收潜水服"
+      },
+      "rules": {
+        "en": "Stalwart. Ambrosia Limit +1.\n[Danger 5+, discard] Block 1.",
+        "zh": "不移。神浆耐限+1。\n［[[danger|危险5+~5+]]，[[discard|弃置本卡]]］格挡1。"
+      },
+      "printedId": "EJ2848",
+      "traits": {
+        "en": "Metal, Orichalcum, Reclaimed, Suit, Atlantean",
+        "zh": "金属、山铜、回收的、套装、亚特兰蒂斯的"
+      }
+    },
+    "EJ2850": {
+      "title": {
+        "en": "Refractor Shield",
+        "zh": "折射盾牌"
+      },
+      "rules": {
+        "en": "[+1 Fate, exhaust] Block 1.\nGain Light X equal to half (rounding up) of Light X of an adjacent light source.",
+        "zh": "［[[fate|+1命运]]，[[exhaust|横置本卡]]］格挡1。\n获得光照X。X等于一个相邻光源的光照值的一半，向上取整。"
+      },
+      "printedId": "EJ2850",
+      "traits": {
+        "en": "Shield, Glass, Reclaimed, Atlantean",
+        "zh": "盾牌、玻璃、回收的、亚特兰蒂斯的"
+      },
+      "stats": {
+        "en": "[Danger 6+] +1 raw Power.",
+        "zh": "［危险6+］强度+1。"
+      }
+    },
+    "EJ2852": {
+      "title": {
+        "en": "Wrist Harpoon Chaser",
+        "zh": "腕部鱼叉追踪器"
+      },
+      "rules": {
+        "en": "Pull 1.\n[+1 Fate, exhaust] When the Primordial is about to Vanish, reduce that Vanish by 1.\n[Danger 7+, +1 Fate, exhaust] When the Primordial is about to Vanish, reduce that Vanish by up to 2.",
+        "zh": "拉近1。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］当始徒即将消逝时，将该次消逝的数值减低1。\n［[[danger|危险7+~7+]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］当始徒即将消逝时，将该次消逝的数值减低至多2。"
+      },
+      "printedId": "EJ2853",
+      "traits": {
+        "en": "Metal, Rope, Chain, Argotech",
+        "zh": "金属、绳索、链条、阿尔戈科技"
+      }
+    },
+    "EJ2854": {
+      "title": {
+        "en": "Eyes of the Argo",
+        "zh": "阿尔戈之眼"
+      },
+      "rules": {
+        "en": "Provoke. +1 Courage. Ignore the Pale Grin of Doom Trait.\n[Danger 6+, +1 Fate, discard] When you are the Target of a Dragon of Phobos Attack, ignore the Pale Grin of Death Trait.",
+        "zh": "挑衅。勇气+1。无视「噩运的隐约笑面」特质。\n［[[danger|危险6+~6+]]，[[fate|+1命运]]，[[discard|弃置本卡]]］当深海惧龙以你为攻击目标时，无视「死亡的隐约笑面」特质。"
+      },
+      "printedId": "EJ2855",
+      "traits": {
+        "en": "Metal, Helm, Argotech, Primordial",
+        "zh": "金属、头盔、阿尔戈科技、始徒"
+      }
+    },
+    "EJ2856": {
+      "title": {
+        "en": "Anxiety Regulator",
+        "zh": "焦虑调节器"
+      },
+      "rules": {
+        "en": "+1 Will.\n[+1 Fate, exhaust] You may ignore the effects of a Fear, Dread, Terror or Holy Terror Condition card until the end of this Round.\n[+1 Fate, exhaust] Flip a Mind Condition card.\n[+1 Fate, discard] Solace.\n[Danger 5+] Solace gains Reaction.",
+        "zh": "意志+1。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］你可以无视1张「恐慌」「恐惧」「恐怖」或「大恐怖」状态卡的效果，直至本轮结束。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］翻面1张心智状态卡。\n［[[fate|+1命运]]，[[discard|弃置本卡]]］慰藉。\n［[[danger|危险5+~5+]]］慰藉可作为反应使用。"
+      },
+      "printedId": "EJ2857",
+      "traits": {
+        "en": "Helm, Argotech, Augment",
+        "zh": "头盔、阿尔戈科技、增幅"
+      }
+    },
+    "EJ2858": {
+      "title": {
+        "en": "Magnesium Flashbang",
+        "zh": "镁闪光弹"
+      },
+      "rules": {
+        "en": "Light 1. Ranged 1–4.\n[Rage 3+, +1 Fate, discard] If in Range, ignore Vanish, Fade In or Black March, or perform a Scan on any Petrified Vent in Range. Then place 3 Fire tokens in the Kratos Pool.",
+        "zh": "光照1。远程1–4。\n［[[rage|怒气3+~3+]]，[[fate|+1命运]]，[[discard|弃置本卡]]］若在射程内，无视消逝、暗现或黑暗进军，或扫描射程内任意一个石化烟囱。然后在协力池中放置3个火焰指示物。"
+      },
+      "printedId": "EJ2859",
+      "traits": {
+        "en": "Flammable, Argotech, Augment, Apparatus",
+        "zh": "易燃的、阿尔戈科技、增幅、装置"
+      }
+    },
+    "EJ2860": {
+      "title": {
+        "en": "Nereidan Sonar",
+        "zh": "涅瑞伊得声呐"
+      },
+      "rules": {
+        "en": "Remote Scan.\n[+1 Fate] Rescan.\n[Reaction, +1 Fate, exhaust] Advanced Reflex.\n[Danger 7+, +1 Fate, exhaust] Ignore Skitter you have just triggered.",
+        "zh": "远程扫描。\n[[fate|［+1命运］]]重扫描。\n［[[reaction|反应]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］高级反射。\n［[[danger|危险7+~7+]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］无视你刚刚触发的嗖遁。"
+      },
+      "printedId": "EJ2861",
+      "traits": {
+        "en": "Argotech, Augment, Lamp",
+        "zh": "阿尔戈科技、增幅、灯"
+      }
+    },
+    "EJ2862": {
+      "title": {
+        "en": "Aether Extinguisher",
+        "zh": "以太熄灭器"
+      },
+      "rules": {
+        "en": "[+1 Fate, exhaust] When you, or an adjacent Titan, are about to suffer Burn, ignore it. If it was another Titan, gain the Bravery Condition card.\n[Danger 8+, discard 1 Aether token, discard] Second Chance.",
+        "zh": "［[[fate|+1命运]]，[[exhaust|横置本卡]]］当你或相邻的泰坦即将受到燃烧时，无视该次燃烧。若是另一个泰坦，你获得「英勇」状态卡。\n［[[danger|危险8+~8+]]，[[aether|弃置1个以太指示物]]，[[discard|弃置本卡]]］二次机会。"
+      },
+      "printedId": "EJ2863",
+      "traits": {
+        "en": "Argotech, Aether, Primordial",
+        "zh": "阿尔戈科技、以太、始徒"
+      }
+    },
+    "EJ2864": {
+      "title": {
+        "en": "Ambrosia Filter",
+        "zh": "神浆过滤器"
+      },
+      "rules": {
+        "en": "[+1 Fate, exhaust] Discard 1 Ambrosia token.\n[Danger 8+, discard 1 Aether token, discard] When you are about to gain Ambrosia tokens, ignore this gain.",
+        "zh": "［[[fate|+1命运]]，[[exhaust|横置本卡]]］弃置1个神浆指示物。\n［[[danger|危险8+~8+]]，[[aether|弃置1个以太指示物]]，[[discard|弃置本卡]]］当你即将获得神浆指示物时，无视此次获得。"
+      },
+      "printedId": "EJ2865",
+      "traits": {
+        "en": "Argotech, Aether, Primordial, Ambrosia",
+        "zh": "阿尔戈科技、以太、始徒、神浆"
+      }
+    },
+    "EJ2866": {
+      "title": {
+        "en": "Eggtank",
+        "zh": "蛋形坦克"
+      },
+      "rules": {
+        "en": "[+1 Fate, exhaust] Stand up. You may use this ability while knocked down.\nStart of Battle: Gain 1 Oxygen token.\n[Danger 7+, discard 1 Aether token, discard] Second Chance.",
+        "zh": "［[[fate|+1命运]]，[[exhaust|横置本卡]]］站起。被击倒时也可使用此技能。\n战斗开始时：获得1个氧气指示物。\n［[[danger|危险7+~7+]]，[[aether|弃置1个以太指示物]]，[[discard|弃置本卡]]］二次机会。"
+      },
+      "printedId": "EJ2867",
+      "traits": {
+        "en": "Air, Skin, Egg, Primordial",
+        "zh": "空气、皮肤、蛋、始徒"
+      }
+    },
+    "EJ2868": {
+      "title": {
+        "en": "X-Iphos",
+        "zh": "X型短剑"
+      },
+      "rules": {
+        "en": "Strikeback 1. Hope 1. Closing 3.\n[+2 Fate] Precise.\nCrit Miss: Gain 1 Pain token.\n[Danger 9+] Clutch.",
+        "zh": "反击1。希望1。空挡3。\n[[fate,fate|［+2命运］]]精准。\n关键失手：获得1个痛苦指示物。\n［[[danger|危险9+~9+]]］神力再催。"
+      },
+      "printedId": "EJ2869",
+      "traits": {
+        "en": "Argotech, Reverse-Engineered, Sword",
+        "zh": "阿尔戈科技、反向工程的、剑"
+      }
+    },
+    "EJ2870": {
+      "title": {
+        "en": "Needleknives",
+        "zh": "针刺匕首"
+      },
+      "rules": {
+        "en": "Reposition 2.\nCommit ([Pain]).\nEach hit: Closing 1.\n[Pain Set 3+, +2 Fate] Tilt.\n[Rage 5+, gain 2 Pain tokens] Assist 2.",
+        "zh": "调位2。\n负命（[[pain|痛苦]]）。\n每次命中：空挡1。\n［[[pain|痛苦成套3+~3+]]，[[fate,fate|+2命运]]］偏斜击。\n［[[rage|怒气5+~5+]]，[[pain-gain,pain-gain|获得2个痛苦指示物]]］援护2。"
+      },
+      "printedId": "EJ2871",
+      "traits": {
+        "en": "Argotech, Reverse-Engineered, Knife, Pain",
+        "zh": "阿尔戈科技、反向工程的、刀刃、痛苦"
+      }
+    },
+    "EJ2872": {
+      "title": {
+        "en": "Bladedance Armor",
+        "zh": "刀舞盔甲"
+      },
+      "rules": {
+        "en": "Bypass. Vault. +1 Movement.\n[Reaction, +1 Fate, exhaust] Advanced Reflex.\n[Danger 5+, +1 Fate, exhaust] Acrobatics.",
+        "zh": "穿身。撑跳。移动+1。\n［[[reaction|反应]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］高级反射。\n［[[danger|危险5+~5+]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］杂技。"
+      },
+      "printedId": "EJ2873",
+      "traits": {
+        "en": "Argotech, Reverse-Engineered, Cloth",
+        "zh": "阿尔戈科技、反向工程的、布料"
+      }
+    },
+    "EJ2874": {
+      "title": {
+        "en": "Pain Fuse",
+        "zh": "痛苦保险丝"
+      },
+      "rules": {
+        "en": "[+2 Fate, exhaust] When you are about to gain more than 1 Pain token, lower this gain to 1.",
+        "zh": "［[[fate,fate|+2命运]]，[[exhaust|横置本卡]]］当你即将获得多于1个痛苦指示物时，改为获得1个。"
+      },
+      "printedId": "EJ2875",
+      "traits": {
+        "en": "Argotech, Reverse-Engineered, Augment",
+        "zh": "阿尔戈科技、反向工程的、增幅"
+      }
+    },
+    "EJ2876": {
+      "title": {
+        "en": "Atlantean Spada",
+        "zh": "亚特兰蒂斯剑"
+      },
+      "rules": {
+        "en": "Strikeback 1. Opening 2. Break 2.\n[+2 Fate] Tilt.\nCrit Miss: Gain 1 Despair token.\n[Despair Set 2+, +1 Fate] Heartseeker.",
+        "zh": "反击1。机会2。破甲2。\n[[fate,fate|［+2命运］]]偏斜击。\n关键失手：获得1个绝望指示物。\n［[[despair|绝望成套2+~2+]]，[[fate|+1命运]]］穿心。"
+      },
+      "printedId": "EJ2877",
+      "traits": {
+        "en": "Sword, Orichalcum, Atlantean",
+        "zh": "剑、山铜、亚特兰蒂斯的"
+      }
+    },
+    "EJ2878": {
+      "title": {
+        "en": "Oscillating Spear",
+        "zh": "振荡长矛"
+      },
+      "rules": {
+        "en": "Black 1. Power Re-roll 1.\nEach Hit: Opening 1.\nCrit Miss: Gain 1 Despair token.\n[Despair Set 2+, +1 Fate, discard 1 Aether token] Your Weapon gains +1 Attack die. For the purpose of gathering your Power Pool, ignore any hits that exceed your Weapon's regular Attack dice value.",
+        "zh": "黑火1。强度重投1。\n每次命中：机会1。\n关键失手：获得1个绝望指示物。\n［[[despair|绝望成套2+~2+]]，[[fate|+1命运]]，[[aether|弃置1个以太指示物]]］武器获得 +1 [[attack-die|命中骰]]。强度池仅计入武器原有[[attack-die|命中骰]]数内的命中。"
+      },
+      "printedId": "EJ2879",
+      "traits": {
+        "en": "Spear, Orichalcum, Atlantean",
+        "zh": "矛、山铜、亚特兰蒂斯的"
+      }
+    },
+    "EJ2880": {
+      "title": {
+        "en": "Lightwall Shield",
+        "zh": "光墙盾牌"
+      },
+      "rules": {
+        "en": "Closing 2. Break 1. Light 2.\nFull Miss: Diversion.\nCrit Miss: Gain 1 Ambrosia token.\n[Danger 7+, +1 Fate, discard 1 Aether token, discard] Place a 1×1 Lightwall Terrain tile on an adjacent space.",
+        "zh": "空挡2。破甲1。光照2。\n完全失手：扰乱。\n关键失手：获得1个神浆指示物。\n［[[danger|危险7+~7+]]，[[fate|+1命运]]，[[aether|弃置1个以太指示物]]，[[discard|弃置本卡]]］在相邻一格放置1块1×1光墙地形板块。"
+      },
+      "printedId": "EJ2881",
+      "traits": {
+        "en": "Shield, Phos, Orichalcum, Atlantean",
+        "zh": "盾牌、光、山铜、亚特兰蒂斯的"
+      }
+    },
+    "EJ2882": {
+      "title": {
+        "en": "Subreme Harpoon",
+        "zh": "潜航鱼叉"
+      },
+      "rules": {
+        "en": "+1 Movement.\nRanged 2–5. Unwieldy. Cumbersome. Pull 3. Black 3. Opening 2.\n[Despair Set 3+, +1 Fate, discard 1 Aether token] Succor.",
+        "zh": "移动+1。\n远程2–5。迟钝。沉重。拉近3。黑火3。机会2。\n［[[despair|绝望成套3+~3+]]，[[fate|+1命运]]，[[aether|弃置1个以太指示物]]］助力。"
+      },
+      "printedId": "EJ2883",
+      "traits": {
+        "en": "Harpoon, Orichalcum, Atlantean",
+        "zh": "鱼叉、山铜、亚特兰蒂斯的"
+      }
+    },
+    "EJ2884": {
+      "title": {
+        "en": "Skylight Breastplate",
+        "zh": "天窗胸甲"
+      },
+      "rules": {
+        "en": "Light 2.\nWhen you gain Ambrosia tokens, additionally gain 1 Despair token.\n[Danger 9+, +1 Fate, discard] Armor Re-roll 1.",
+        "zh": "光照2。\n当你获得神浆指示物时，额外获得1个绝望指示物。\n［[[danger|危险9+~9+]]，[[fate|+1命运]]，[[discard|弃置本卡]]］护甲重投1。"
+      },
+      "printedId": "EJ2885",
+      "traits": {
+        "en": "Light, Primordial, Orichalcum, Stone, Telchines",
+        "zh": "光、始徒、山铜、石头、特耳奇内斯人"
+      }
+    },
+    "EJ2886": {
+      "title": {
+        "en": "Black Vent Camouflage",
+        "zh": "黑色通风口伪装"
+      },
+      "rules": {
+        "en": "Start of Battle: Move up to 5 spaces and Hide.\n[+1 Fate, discard 1 Oxygen token] Place an Inkblot Terrain tile on your space.\n[+1 Fate, exhaust] Hide.\n*+1 Evasion bonus on an Inkblot or Ambrosia Cloud Terrain tile.\n[Danger 6+, +1 Fate, discard] Perform a Scan on an adjacent space, adding +2 to the result.",
+        "zh": "战斗开始时：移动至多5格并隐藏。\n［[[fate|+1命运]]，[[oxygen|弃置1个氧气指示物]]］在你所在格放置1块墨团地形板块。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］隐藏。\n*在墨团或神浆云地形板块上时，闪避加成+1。\n［[[danger|危险6+~6+]]，[[fate|+1命运]]，[[discard|弃置本卡]]］扫描相邻一格，结果+2。"
+      },
+      "printedId": "EJ2887",
+      "traits": {
+        "en": "Camo, Stone, Ambrosia, Smoke",
+        "zh": "伪装、石头、神浆、烟雾"
+      }
+    },
+    "EJ2888": {
+      "title": {
+        "en": "Colar Armor",
+        "zh": "珊瑚盔甲"
+      },
+      "rules": {
+        "en": "Fearless.\n[+1 Fate, exhaust] Defy 1.\n[Reaction, +1 Fate, exhaust] Reflex.\n[Discard] Discard a Fear or Dread Condition card to Dare.",
+        "zh": "无惧。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］违抗1。\n［[[reaction|反应]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］反射。\n[[discard|［弃置本卡］]]弃置1张「恐慌」或「恐惧」状态卡以发动胆色。"
+      },
+      "printedId": "EJ2889",
+      "traits": {
+        "en": "Flesh, Primordial, Stone",
+        "zh": "血肉、始徒、石头"
+      }
+    },
+    "EJ2890": {
+      "title": {
+        "en": "Anxiety Ventilator",
+        "zh": "焦虑通风器"
+      },
+      "rules": {
+        "en": "[Exhaust] When you gain a Condition card, flip an Aether token.",
+        "zh": "[[exhaust|［横置本卡］]]当你获得状态卡时，翻面1个以太指示物。"
+      },
+      "printedId": "EJ2891",
+      "traits": {
+        "en": "Flesh, Primordial, Argotech, Apparatus",
+        "zh": "血肉、始徒、阿尔戈科技、装置"
+      }
+    },
+    "EJ2892": {
+      "title": {
+        "en": "Atlantean Rebreather",
+        "zh": "亚特兰蒂斯呼吸器"
+      },
+      "rules": {
+        "en": "[Gain 1 Despair token, +1 Fate, exhaust] Flip an Aether token.\n[Despair Set 2+, discard] Second Chance.",
+        "zh": "［[[despair-gain|获得1个绝望指示物]]，[[fate|+1命运]]，[[exhaust|横置本卡]]］翻面1个以太指示物。\n［[[despair|绝望成套2+~2+]]，[[discard|弃置本卡]]］二次机会。"
+      },
+      "printedId": "EJ2893",
+      "traits": {
+        "en": "Tekne, Augment, Orichalcum, Atlantean",
+        "zh": "科技、增幅、山铜、亚特兰蒂斯的"
+      }
+    },
+    "EJ2894": {
+      "title": {
+        "en": "Portable Hardlight Generator",
+        "zh": "便携式硬光发生器"
+      },
+      "rules": {
+        "en": "Light 2.\n[+1 Fate, exhaust] Discard 1 Despair token from yourself or an adjacent Titan.\n[Danger 7+, +1 Fate, discard] Place a 1×1 Lightwall Terrain tile on an adjacent space.",
+        "zh": "光照2。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］弃置你或一个相邻泰坦的1个绝望指示物。\n［[[danger|危险7+~7+]]，[[fate|+1命运]]，[[discard|弃置本卡]]］在相邻一格放置1块1×1光墙地形板块。"
+      },
+      "printedId": "EJ2895",
+      "traits": {
+        "en": "Tekne, Argotech, Orichalcum, Atlantean",
+        "zh": "科技、阿尔戈科技、山铜、亚特兰蒂斯的"
+      }
+    },
+    "EJ2896": {
+      "title": {
+        "en": "Phos Helm",
+        "zh": "光辉头盔"
+      },
+      "rules": {
+        "en": "Light 1. Inspire 1.\n[Despair Set 2+, discard 1 Aether token, discard] Grant Second Chance to an adjacent Titan.",
+        "zh": "光照1。振奋1。\n［[[despair|绝望成套2+~2+]]，[[aether|弃置1个以太指示物]]，[[discard|弃置本卡]]］给予一个相邻的泰坦二次机会。"
+      },
+      "printedId": "EJ2897",
+      "traits": {
+        "en": "Tekne, Argotech, Orichalcum, Atlantean, Helmet",
+        "zh": "科技、阿尔戈科技、山铜、亚特兰蒂斯的、头盔"
+      }
+    },
+    "EJ2898": {
+      "title": {
+        "en": "Darklight Wiring",
+        "zh": "暗光线路"
+      },
+      "rules": {
+        "en": "[+1 Fate, exhaust] Move all Ambrosia tokens from all of your [Gear] cards to your Titan Sheet.\n[Despair Set 3+, discard 1 Aether token] Gain Light X until the end of your turn, where X is the number of Ambrosia tokens you have.",
+        "zh": "［[[fate|+1命运]]，[[exhaust|横置本卡]]］将你所有装备卡上的神浆指示物移至泰坦面板。\n［[[despair|绝望成套3+~3+]]，[[aether|弃置1个以太指示物]]］获得光照X，直至你的回合结束。X等于你当前拥有的神浆指示物数量。"
+      },
+      "printedId": "EJ2899",
+      "traits": {
+        "en": "Tekne, Augment, Orichalcum, Atlantean, Paracausal",
+        "zh": "科技、增幅、山铜、亚特兰蒂斯的、超因果的"
+      }
+    },
+    "EJ2900": {
+      "title": {
+        "en": "Fire-Resistant Suit",
+        "zh": "防火服"
+      },
+      "rules": {
+        "en": "[+1 Fate, exhaust] When you are about to suffer Burn, ignore that effect.",
+        "zh": "［[[fate|+1命运]]，[[exhaust|横置本卡]]］当你即将受到燃烧时，无视该效果。"
+      },
+      "printedId": "EJ2901",
+      "traits": {
+        "en": "Flesh, Primordial, Orichalcum, Suit",
+        "zh": "血肉、始徒、山铜、套装"
+      }
+    },
+    "EJ2902": {
+      "printedId": "EJ2903",
+      "title": {
+        "en": "Protomachus Diving Amphora",
+        "zh": "普罗托马库斯潜水双耳瓶"
+      },
+      "rules": {
+        "en": "−2 [Speed].\nYou have 1 additional [Support] slot. Knockback, Pushback, Kickback, Pull Reduction 2.\n[Danger 7+] [Discard this card] Superior Chance.",
+        "zh": "[[speed|移速]] −2。\n你额外拥有 1 个[[support|［助具］]]槽位。击退减低、顶推减低、踢飞减低、拉近减低各 2。\n［[[danger|危险7+~7+]]］[[discard|［弃置本卡］]]超级机会。"
+      },
+      "traits": {
+        "en": "Flesh, Primordial, Orichalcum, Argotech, Suit",
+        "zh": "血肉、始徒、山铜、阿尔戈科技、套装"
+      }
+    },
+    "EJ2904": {
+      "printedId": "EJ2905",
+      "title": {
+        "en": "Infrared Module",
+        "zh": "红外模块"
+      },
+      "rules": {
+        "en": "Light 1. Remote Scan.\n[+1 Fate] Rescan.\n[!] [+1 Fate] [Exhaust] Advanced Reflex.\n[Danger 7+] [Discard this card] Superior Chance.",
+        "zh": "光照 1。远程扫描。\n[[fate|［+1命运］]]重扫描。\n[[reaction|［反应］]][[fate|［+1命运］]][[exhaust|［横置本卡］]]高级反射。\n［[[danger|危险7+~7+]]］[[discard|［弃置本卡］]]超级机会。"
+      },
+      "traits": {
+        "en": "Argotech, Augment",
+        "zh": "阿尔戈科技、增幅"
+      }
+    },
+    "EJ2906": {
+      "printedId": "EJ2907",
+      "title": {
+        "en": "Eys-Onmes",
+        "zh": "众目睽睽"
+      },
+      "rules": {
+        "en": "Light X. X is the current Primordial Round number.\n[Rage 2+] [Discard 1 Aether token] [Discard this card] Gain the [Priority Target] Priority Target token and ignore Vanish, Fade In, or Black March, or perform a Scan on any Petrified Vent.",
+        "zh": "光照 X。X 为当前始徒轮数。\n［[[rage|怒气2+~2+]]］[[aether|［弃置 1 枚以太指示物］]][[discard|［弃置本卡］]]获得[[priority-target|首要目标指示物~首要目标指示物]]，并忽略消逝、暗现或黑暗进军，或对任一石化烟囱执行扫描。"
+      },
+      "traits": {
+        "en": "Light, Argotech, Orichalcum, Primordial",
+        "zh": "光、阿尔戈科技、山铜、始徒"
+      }
+    },
+    "EJ2908": {
+      "printedId": "EJ2909",
+      "title": {
+        "en": "Chain Kusarigama",
+        "zh": "链镰"
+      },
+      "rules": {
+        "en": "Reach 3. Black 3. Pull 3.\n[+1 Fate] Tilt.\nEach Hit: Closing 1. You may gain 1 Pain token.\n*As many [red Power Dice] as half the number of Pain tokens you have (rounding down) instead.\n[Pain Set 4+] Deny.",
+        "zh": "延伸 3。黑火 3。拉近 3。\n[[fate|［+1命运］]]偏斜击。\n每次命中：空挡 1。你可以获得 1 枚痛苦指示物。\n*改掷[[red-die|红色强度骰]]（数量为你持有的痛苦指示物数的一半，向下取整）。\n［[[pain|痛苦成套4+~4+]]］拦截。"
+      },
+      "traits": {
+        "en": "Kusarigama, Rope, Areté, Moirai, Metal",
+        "zh": "链镰、绳索、阿瑞特、摩伊赖、金属"
+      }
+    },
+    "EJ2910": {
+      "printedId": "EJ2911",
+      "title": {
+        "en": "Transcendance Wreath",
+        "zh": "超越花环"
+      },
+      "rules": {
+        "en": "Burden 1.\n[Gain 1 Pain token] [Exhaust] Place the top BP card at the bottom of the deck.\n[Pain Set 3+] [Discard this card] Dare.",
+        "zh": "担重 1。\n[[pain-gain|［获得 1 枚痛苦指示物］]][[exhaust|［横置本卡］]]将 BP 牌组顶牌置于牌组底部。\n［[[pain|痛苦成套3+~3+]]］[[discard|［弃置本卡］]]胆色。"
+      },
+      "traits": {
+        "en": "Wreath, Areté, Moirai, Bone",
+        "zh": "花环、阿瑞特、摩伊赖、骨头"
+      }
+    },
+    "EJ2912": {
+      "printedId": "EJ2913",
+      "title": {
+        "en": "Penitent Whip",
+        "zh": "忏悔之鞭"
+      },
+      "rules": {
+        "en": "Reach 2. Auto-black 2. Pushback 2. Provoke. Each Miss: Gain 1 Pain token. *Additional +1 for each Pain token you have.\n[Pain Set 4+] Spotlight.",
+        "zh": "延伸 2。自动黑火 2。顶推 2。挑衅。每次未命中：获得 1 枚痛苦指示物。*你每拥有 1 枚痛苦指示物，精度额外 +1。\n［[[pain|痛苦成套4+~4+]]］焦点。"
+      },
+      "traits": {
+        "en": "Whip, Areté, Moirai, Metal",
+        "zh": "鞭子、阿瑞特、摩伊赖、金属"
+      }
+    },
+    "EJ2914": {
+      "printedId": "EJ2915",
+      "title": {
+        "en": "Faith Kopis",
+        "zh": "信仰弯刀"
+      },
+      "rules": {
+        "en": "Auto-black 2. Burden 1. Sacrifice. Start of Battle: Gain the Fear Condition card.\n[+1 Fate] Tilt.\n*X is your current [Fate].\n[Fate 5+] Deny.",
+        "zh": "自动黑火 2。担重 1。牲祭。战斗开始时：获得「恐慌」状态卡。\n[[fate|［+1命运］]]偏斜击。\n*X 为你当前的[[fate|命运]]。\n［[[fate|命运5+~5+]]］拦截。"
+      },
+      "traits": {
+        "en": "Knife, Iron, Metal, Divine",
+        "zh": "刀刃、铁、金属、神圣"
+      }
+    },
+    "EJ2916": {
+      "printedId": "EJ2917",
+      "title": {
+        "en": "Cowl Of Shame",
+        "zh": "羞耻头巾"
+      },
+      "rules": {
+        "en": "Fate Armor. Inspire 1. You have 1 additional [Support] slot. Kneel: During your turn, as a free action, you may voluntarily suffer Knockdown.\n[Fate 5+] When you are about to draw a Moiros card, you are drowned instead (die).",
+        "zh": "命运护甲。振奋 1。你额外拥有 1 个[[support|［助具］]]槽位。跪伏：在你的回合中，你可以通过一次自由行动主动受到击倒。\n［[[fate|命运5+~5+]]］当你即将抽取劫数卡时，改为溺毙（死亡）。"
+      },
+      "traits": {
+        "en": "Cloth, Atlantean, Divine, Metal",
+        "zh": "布料、亚特兰蒂斯的、神圣、金属"
+      }
+    },
+    "EJ2918": {
+      "printedId": "EJ2919",
+      "title": {
+        "en": "Consecrated Lance",
+        "zh": "神圣长矛"
+      },
+      "rules": {
+        "en": "Reach 3. Black 2. Closing 2. Unwieldy. Commit. Cumbersome.\n[Combat Action] [Movement Action] Improved Rush. When you attack from a VP, gain +1 [Power].\n[Rage 4+] Immediately gain 1 Oxygen token (once per Battle).",
+        "zh": "延伸 3。黑火 2。空挡 2。迟钝。负命。沉重。\n[[combat|［战斗行动］]][[move|［移动行动］]]高级冲锋。从攀爬点发动攻击时，获得 +1[[power|［强度］]]。\n［[[rage|怒气4+~4+]]］立即获得 1 枚氧气指示物（每场战斗限一次）。"
+      },
+      "traits": {
+        "en": "Primordial, Bone, Flesh, Divine, Lance",
+        "zh": "始徒、骨头、血肉、神圣、长矛"
+      }
+    },
+    "EJ2920": {
+      "printedId": "EJ2921",
+      "title": {
+        "en": "Illuminating Blinder",
+        "zh": "照明眩光弹"
+      },
+      "rules": {
+        "en": "Ambrosia Limit +1. Your active Weapon gains Stuck. When you are about to die from gaining a Condition card, discard that card without effect instead.\n[Ambrosia Set 2+] [+1 Fate] [Discard this card] When you are about to die from an Instant Death effect, draw an Obol instead.",
+        "zh": "神浆耐限 +1。你当前使用的武器获得驻地。当你即将因获得状态卡而死亡时，改为弃置该状态卡且不结算效果。\n［[[ambrosia|神浆成套2+~2+]]］[[fate|［+1命运］]][[discard|［弃置本卡］]]当你即将因即死效果而死亡时，改为抽取 1 枚硬币。"
+      },
+      "traits": {
+        "en": "Mythic, Divine, Elder, Glass",
+        "zh": "神话、神圣、古老的、玻璃"
+      }
+    },
+    "EJ2922": {
+      "printedId": "EJ2923",
+      "title": {
+        "en": "Veristus",
+        "zh": "维里斯图斯"
+      },
+      "rules": {
+        "en": "Daze. Closing 2. Pushback 3. Commit. Each 2 Misses: Discard 1 Aether token. Each Hit: Break 1. If you have at least 1 Aether token, gain +1 [Power]. *X is equal to [Suspicion].\n[Aether Set 2+] [+1 Fate] [Exhaust] BP Suppress.",
+        "zh": "眩目。空挡 2。顶推 3。负命。每 2 次未命中：弃置 1 枚以太指示物。每次命中：破甲 1。若你拥有至少 1 枚以太指示物，获得 +1[[power|［强度］]]。*X 等于[[suspicion|［猜忌］]]。\n［[[aether|以太成套2+~2+]]］[[fate|［+1命运］]][[exhaust|［横置本卡］]]BP克制。"
+      },
+      "traits": {
+        "en": "Cestus, Metal, Elder",
+        "zh": "拳套、金属、古老的"
+      }
+    },
+    "EJ2924": {
+      "printedId": "EJ2925",
+      "title": {
+        "en": "Olympian Harpoon",
+        "zh": "奥林匹斯鱼叉"
+      },
+      "rules": {
+        "en": "Ranged 4–6. Pull 4. Light 1. Unwieldy. Cumbersome. Harpooned.\n[+1 Fate] Tilt.\nStart of Battle: Gain the Terror Condition card.\nEach hit: Hope 1. Opening 1.\n[Rage 3+] Immediately gain 1 Aether token (once per Battle).",
+        "zh": "远程 4–6。拉近 4。光照 1。迟钝。沉重。捕鲸叉。\n[[fate|［+1命运］]]偏斜击。\n战斗开始时：获得「恐怖」状态卡。\n每次命中：希望 1。机会 1。\n［[[rage|怒气3+~3+]]］立即获得 1 枚以太指示物（每场战斗限一次）。"
+      },
+      "traits": {
+        "en": "Primordial, Mythic, Divine, Elder, Glass, Harpoon",
+        "zh": "始徒、神话、神圣、古老的、玻璃、鱼叉"
+      }
+    },
+    "EJ2926": {
+      "printedId": "EJ2927",
+      "title": {
+        "en": "Pearlstalk Mace",
+        "zh": "珍珠茎战锤"
+      },
+      "rules": {
+        "en": "Spiral 1. Overbreak 3. Daze. Cumbersome. Stuck.\n[+1 Fate] Liquid Edge.\nFull Miss: Break 3.\nCrit Miss: Gain 1 Despair token.\n[Despair Set 2+] Deny.",
+        "zh": "回旋 1。超破 3。眩目。沉重。驻地。\n[[fate|［+1命运］]]流刃。\n完全失手：破甲 3。\n关键失手：获得 1 枚绝望指示物。\n［[[despair|绝望成套2+~2+]]］拦截。"
+      },
+      "traits": {
+        "en": "Siren, Orichalcum, Quicksilver, Club",
+        "zh": "塞壬、山铜、水银、棍棒"
+      }
+    },
+    "EJ2928": {
+      "printedId": "EJ2929",
+      "title": {
+        "en": "Quicksilver Bow",
+        "zh": "水银弓"
+      },
+      "rules": {
+        "en": "Ranged 3–4. Spiral 3. Opening 2. Hope 2. Cumbersome.\n[+1 Fate] Liquid Edge.\n[+1 Fate] Tilt.\nCrit Miss: Gain the Fear Condition card.\n[Despair Set 2+] Succor.",
+        "zh": "远程 3–4。回旋 3。机会 2。希望 2。沉重。\n[[fate|［+1命运］]]流刃。\n[[fate|［+1命运］]]偏斜击。\n关键失手：获得「恐慌」状态卡。\n［[[despair|绝望成套2+~2+]]］助力。"
+      },
+      "traits": {
+        "en": "Bow, Liquid, Siren, Quicksilver",
+        "zh": "弓、液体、塞壬、水银"
+      },
+      "stats": {
+        "en": "[Danger 5+] +1 [Power].",
+        "zh": "［危险5+］+1［强度］。"
+      }
+    },
+    "EJ2930": {
+      "printedId": "EJ2931",
+      "title": {
+        "en": "Squirming Knives",
+        "zh": "扭动匕首"
+      },
+      "rules": {
+        "en": "Spiral 6.\n[+1 Fate] Liquid Edge.\nEach hit: Opening 1 and Reposition 1.\nCrit Miss: Gain 1 Despair token.\n[Danger 6+] [Discard 1 Oxygen token] Heartseeker.",
+        "zh": "回旋 6。\n[[fate|［+1命运］]]流刃。\n每次命中：机会 1 和调位 1。\n关键失手：获得 1 枚绝望指示物。\n［[[danger|危险6+~6+]]］[[oxygen|［弃置 1 枚氧气指示物］]]穿心。"
+      },
+      "traits": {
+        "en": "Knife, Liquid, Siren, Quicksilver",
+        "zh": "刀刃、液体、塞壬、水银"
+      },
+      "stats": {
+        "en": "[Despair Set 2+] −1 [Power].",
+        "zh": "［绝望成套2+］−1［强度］。"
+      }
+    },
+    "EJ2932": {
+      "printedId": "EJ2933",
+      "title": {
+        "en": "Trench Khopesh",
+        "zh": "战壕弯刀"
+      },
+      "rules": {
+        "en": "Spiral 2. *X is equal to the number of Despair tokens on all Titans.\n[Despair Set 3+] One [white Power Die] becomes [Mortal Die].",
+        "zh": "回旋 2。*X 等于所有泰坦拥有的绝望指示物总数。\n［[[despair|绝望成套3+~3+]]］将1枚[[white-die|白色强度骰]]换成[[mortal-die|凡性骰]]。"
+      },
+      "traits": {
+        "en": "Siren, Primordial, Khopesh, Atlantean, Bone",
+        "zh": "塞壬、始徒、弯刀、亚特兰蒂斯的、骨头"
+      }
+    },
+    "EJ2934": {
+      "printedId": "EJ2935",
+      "title": {
+        "en": "Trench Kusarigama",
+        "zh": "战壕链镰"
+      },
+      "rules": {
+        "en": "Reach 3. Opening 2. Pull 2.\n[+1 Fate] Tilt.\nEach Hit: Hope 1.\nFull Hit: Immediately place a Diversion token in the Kratos Pool.\n[Danger 6+] Deny. After you resolve the Deny Attack, discard this card.",
+        "zh": "延伸 3。机会 2。拉近 2。\n[[fate|［+1命运］]]偏斜击。\n每次命中：希望 1。\n完全命中：立即在协力池中放入 1 枚扰乱指示物。\n［[[danger|危险6+~6+]]］拦截。结算拦截攻击后，弃置本卡。"
+      },
+      "traits": {
+        "en": "Kusarigama, Rope, Primordial, Atlantean, Argotech, Metal",
+        "zh": "链镰、绳索、始徒、亚特兰蒂斯的、阿尔戈科技、金属"
+      }
+    },
+    "EJ2936": {
+      "printedId": "EJ2937",
+      "title": {
+        "en": "Clawhorn Harpoon",
+        "zh": "爪角鱼叉"
+      },
+      "rules": {
+        "en": "Ranged 4–6. Overbreak 2. Closing 3. Cumbersome. Pull 4. Light 1. Full Hit: Your highest tier Power Die becomes one tier higher for this Attack.\n[Danger 4+] Harpooned.",
+        "zh": "远程 4–6。超破 2。空挡 3。沉重。拉近 4。光照 1。完全命中：本次攻击中，你等级最高的强度骰提升一级。\n［[[danger|危险4+~4+]]］捕鲸叉。"
+      },
+      "traits": {
+        "en": "Harpoon, Primordial, Atlantean, Argotech, Metal",
+        "zh": "鱼叉、始徒、亚特兰蒂斯的、阿尔戈科技、金属"
+      }
+    },
+    "EJ2938": {
+      "printedId": "EJ2939",
+      "title": {
+        "en": "Spiral Visor",
+        "zh": "螺旋面罩"
+      },
+      "rules": {
+        "en": "Spiral 1.\n[+1 Fate] Rescan.\n[!] [Discard 1 Aether token] [Exhaust] Superior Reflex.\n[Rage 5+] [Discard this card] Gain the Dread Condition card to reveal the top BP card.",
+        "zh": "回旋 1。\n[[fate|［+1命运］]]重扫描。\n[[reaction|［反应］]][[aether|［弃置 1 枚以太指示物］]][[exhaust|［横置本卡］]]超级反射。\n［[[rage|怒气5+~5+]]］[[discard|［弃置本卡］]]获得「恐惧」状态卡，以展示 BP 牌组顶牌。"
+      },
+      "traits": {
+        "en": "Siren, Quicksilver, Primordial",
+        "zh": "塞壬、水银、始徒"
+      }
+    },
+    "EJ2940": {
+      "printedId": "EJ2941",
+      "title": {
+        "en": "Silver Rebreather",
+        "zh": "银色呼吸器"
+      },
+      "rules": {
+        "en": "[Gain 1 Pain token] [+1 Fate] [Exhaust] Flip an Aether token. Crit Evade Fail: Gain 1 Pain token.\n[Pain Set 2+] [Discard this card] Superior Chance.",
+        "zh": "[[pain-gain|［获得 1 枚痛苦指示物］]][[fate|［+1命运］]][[exhaust|［横置本卡］]]翻转 1 枚以太指示物。关键闪避失误：获得 1 枚痛苦指示物。\n［[[pain|痛苦成套2+~2+]]］[[discard|［弃置本卡］]]超级机会。"
+      },
+      "traits": {
+        "en": "Siren, Quicksilver, Primordial",
+        "zh": "塞壬、水银、始徒"
+      }
+    },
+    "EJ2942": {
+      "printedId": "EJ2943",
+      "title": {
+        "en": "Ephemeral Pearl",
+        "zh": "短暂珍珠"
+      },
+      "rules": {
+        "en": "[+1 Fate] [Exhaust] Turn 1 Ambrosia or Pain token into 1 Despair token.\n[Despair Set 2+] Gain the Dread Condition card to Dare.",
+        "zh": "[[fate|［+1命运］]][[exhaust|［横置本卡］]]将 1 枚神浆或痛苦指示物变为 1 枚绝望指示物。\n［[[despair|绝望成套2+~2+]]］获得「恐惧」状态卡，以执行胆色。"
+      },
+      "traits": {
+        "en": "Siren, Quicksilver, Primordial, Shell",
+        "zh": "塞壬、水银、始徒、贝壳"
+      }
+    },
+    "EJ2944": {
+      "printedId": "EJ2945",
+      "title": {
+        "en": "Silverlight Amulet",
+        "zh": "月光护符"
+      },
+      "rules": {
+        "en": "Light 3. Start of Battle: Gain 1 Aether token.\n[Despair Set 2+] [+1 Fate] [Gain 1 Ambrosia token] Gain the Fear Condition card to BP Suppress.",
+        "zh": "光照 3。战斗开始时：获得 1 枚以太指示物。\n［[[despair|绝望成套2+~2+]]］[[fate|［+1命运］]][[ambrosia-gain|［获得 1 枚神浆指示物］]]获得「恐慌」状态卡，以执行 BP克制。"
+      },
+      "traits": {
+        "en": "Eldertech, Gaia, Augment",
+        "zh": "远古科技、盖亚、增幅"
+      }
+    },
+    "EJ2946": {
+      "printedId": "EJ2947",
+      "title": {
+        "en": "Medusian Wavegun",
+        "zh": "美杜莎波动枪"
+      },
+      "rules": {
+        "en": "Fire 4. Ranged 2–3. Commit. Reposition 2. Cumbersome.\n[Rage 4+] Deny. After you resolve the Deny Attack, discard this card.",
+        "zh": "火焰 4。远程 2–3。负命。调位 2。沉重。\n［[[rage|怒气4+~4+]]］拦截。结算拦截攻击后，弃置本卡。"
+      },
+      "traits": {
+        "en": "Bow, Pistol, Argotech, Fire, Primordial, Flesh",
+        "zh": "弓、手枪、阿尔戈科技、火、始徒、血肉"
+      }
+    },
+    "EJ2948": {
+      "printedId": "EJ2949",
+      "title": {
+        "en": "Heatsword",
+        "zh": "热剑"
+      },
+      "rules": {
+        "en": "Light 1. Fire 3. Closing 2. Power Re-roll 2.\n[+1 Fate] [Discard 1 Oxygen token] Heartseeker.\n[+1 Fate] [Exhaust] Discard 2 Bleeding tokens.\nCrit Miss: Suffer Burn.\n[Danger 7+] Liquid Edge.",
+        "zh": "光照 1。火焰 3。空挡 2。强度重投 2。\n[[fate|［+1命运］]][[oxygen|［弃置 1 枚氧气指示物］]]穿心。\n[[fate|［+1命运］]][[exhaust|［横置本卡］]]弃置 2 枚出血指示物。\n关键失手：受到燃烧。\n［[[danger|危险7+~7+]]］流刃。"
+      },
+      "traits": {
+        "en": "Slabsword, Fire, Primordial, Flesh",
+        "zh": "板剑、火、始徒、血肉"
+      }
+    },
+    "EJ2950": {
+      "printedId": "EJ2951",
+      "title": {
+        "en": "Fireraiser Shield",
+        "zh": "纵火者之盾"
+      },
+      "rules": {
+        "en": "Fire 3. Pushback 2.\n[+1 Fate] [Exhaust] Defy 1 or Block 1.\n[+1 Fate] Tilt.\nCrit Evade: Discard 1 Ambrosia token.\n[Rage 5+] [Discard 1 Aether token] [Discard this card] Dare.",
+        "zh": "火焰 3。顶推 2。\n[[fate|［+1命运］]][[exhaust|［横置本卡］]]违抗 1 或格挡 1。\n[[fate|［+1命运］]]偏斜击。\n关键闪避：弃置 1 枚神浆指示物。\n［[[rage|怒气5+~5+]]］[[aether|［弃置 1 枚以太指示物］]][[discard|［弃置本卡］]]胆色。"
+      },
+      "traits": {
+        "en": "Shield, Fire, Primordial, Flesh, Stone",
+        "zh": "盾牌、火、始徒、血肉、石头"
+      }
+    },
+    "EJ2952": {
+      "printedId": "EJ2953",
+      "title": {
+        "en": "Infrared Signaler",
+        "zh": "红外信号器"
+      },
+      "rules": {
+        "en": "Ranged 1–6. Fire 3.\n[+1 Fate] [Exhaust] Defy 1.\n[Rage 3+] [+1 Fate] [Discard this card] If in Range, ignore Vanish, Fade In, or Black March, or perform a Scan on any Petrified Vent in Range.",
+        "zh": "远程 1–6。火焰 3。\n[[fate|［+1命运］]][[exhaust|［横置本卡］]]违抗 1。\n［[[rage|怒气3+~3+]]］[[fate|［+1命运］]][[discard|［弃置本卡］]]若在射程内，忽略消逝、暗现或黑暗进军，或对射程内任一石化烟囱执行扫描。"
+      },
+      "traits": {
+        "en": "Pistol, Fire, Primordial, Argotech, Apparatus",
+        "zh": "手枪、火、始徒、阿尔戈科技、装置"
+      }
+    },
+    "EJ2954": {
+      "printedId": "EJ2955",
+      "title": {
+        "en": "Future Spirathorax",
+        "zh": "未来螺旋胸甲"
+      },
+      "rules": {
+        "en": "Evasion Spiral 3. Armor Re-roll 2.\nStart of Battle: Gain 1 Oxygen token.\n[+2 Fate] Mortal Reinforce 1.\n[+1 Fate] [Exhaust] Stand up. You may use this ability while knocked down.\n[Despair Set 3+] [Discard this card] Discard all Ambrosia tokens.",
+        "zh": "闪避回旋 3。护甲重投 2。\n战斗开始时：获得 1 枚氧气指示物。\n[[fate,fate|［+2命运］]]凡性固防 1。\n[[fate|［+1命运］]][[exhaust|［横置本卡］]]起身。你可以在倒地时使用此技能。\n［[[despair|绝望成套3+~3+]]］[[discard|［弃置本卡］]]弃置所有神浆指示物。"
+      },
+      "traits": {
+        "en": "Siren, Primordial, Shell",
+        "zh": "塞壬、始徒、贝壳"
+      }
+    },
+    "EJ2956": {
+      "printedId": "EJ2957",
+      "title": {
+        "en": "Silverskin",
+        "zh": "银色皮肤"
+      },
+      "rules": {
+        "en": "+1 [Speed]. Light 2. Bypass. Vault. Tumble. Ambrosia Limit +1.\n[Despair Set 3+] [Discard this card] Superior Chance.",
+        "zh": "[[speed|移速]] +1。光照 2。穿身。撑跳。翻滚。神浆耐限 +1。\n［[[despair|绝望成套3+~3+]]］[[discard|［弃置本卡］]]超级机会。"
+      },
+      "traits": {
+        "en": "Siren, Primordial, Flesh, Robes",
+        "zh": "塞壬、始徒、血肉、长袍"
+      }
+    },
+    "EJ2958": {
+      "printedId": "EJ2958",
+      "title": {
+        "en": "Mercurial Cryptex",
+        "zh": "水银密码箱"
+      },
+      "rules": {
+        "en": "Unique. Titan Attachment. Restricted (Cryptex). +2 Precision. Frontlines.\nFuture Sync: [+1 Fate] [Combat Action] Gain a Combat Action token.\n[Danger 7+] [!] [Discard 1 Aether token] [Exhaust] Advanced Reflex.",
+        "zh": "独有。附加于泰坦面板。受限（密码箱）。精度 +2。临场。\n未来同步：[[fate|［+1命运］]][[combat|［战斗行动］]]获得 1 枚战斗行动指示物。\n［[[danger|危险7+~7+]]］[[reaction|［反应］]][[aether|［弃置 1 枚以太指示物］]][[exhaust|［横置本卡］]]高级反射。"
+      },
+      "traits": {
+        "en": "Argotech, Augment, Cryptex, Siren",
+        "zh": "阿尔戈科技、增幅、密码箱、塞壬"
+      }
+    },
+    "EJ2959": {
+      "printedId": "EJ2960",
+      "title": {
+        "en": "Moonlung",
+        "zh": "月之肺"
+      },
+      "rules": {
+        "en": "Titan Attachment. You start the Battle with 1 Oxygen token and you cannot gain Oxygen. Start of your turn: Gain 1 Pain token and flip 1 Aether token.\n[Rage 5+] [Discard this card] Draw an Obol to ignore Vanish, Fade In, or Black March, or perform a Scan on any Petrified Vent.",
+        "zh": "附加于泰坦面板。战斗开始时，你拥有 1 枚氧气指示物，且你无法获得氧气。你的回合开始时：获得 1 枚痛苦指示物并翻转 1 枚以太指示物。\n［[[rage|怒气5+~5+]]］[[discard|［弃置本卡］]]抽取 1 枚硬币，以忽略消逝、暗现或黑暗进军，或对任一石化烟囱执行扫描。"
+      },
+      "traits": {
+        "en": "Primordial, Astral, Alive, Virus",
+        "zh": "始徒、星界的、活的、病毒"
+      }
+    },
+    "EJ2961": {
+      "printedId": "EJ2961",
+      "title": {
+        "en": "Argocryptex Delta",
+        "zh": "阿尔戈密码箱δ"
+      },
+      "rules": {
+        "en": "Unique. Titan Attachment. Restricted (Cryptex). Light 1. Frontlines.\nFuture Semi Sync: [+1 Fate] [Movement Action] Gain a Movement Action token.\n[Danger 8+] [!] [Discard 1 Oxygen token] [Exhaust] Advanced Reflex.",
+        "zh": "独有。附加于泰坦面板。受限（密码箱）。光照 1。临场。\n未来半同步：[[fate|［+1命运］]][[move|［移动行动］]]获得 1 枚移动行动指示物。\n［[[danger|危险8+~8+]]］[[reaction|［反应］]][[oxygen|［弃置 1 枚氧气指示物］]][[exhaust|［横置本卡］]]高级反射。"
+      },
+      "traits": {
+        "en": "Argotech, Augment, Cryptex, Pandoran",
+        "zh": "阿尔戈科技、增幅、密码箱、潘多拉的"
+      }
+    },
+    "EJ2962": {
+      "printedId": "EJ2962",
+      "title": {
+        "en": "Self-Inflicted",
+        "zh": "自作自受"
+      },
+      "rules": {
+        "en": "Unique. Startup X. Auto-break X. Strikeback 2.\nBreak 2. Closing 1. Commit ([Pain]).\nX is equal to the number of Pain tokens you have.\n[Pain Set 4+] [Discard 1 Oxygen token] Roll for Awakening, adding +2 to the roll. If you don't Awaken, you die (once per Battle).",
+        "zh": "独有。起手 X。自动破甲 X。反击 2。\n破甲 2。空挡 1。负命（[[pain-gain|痛苦]]）。\nX 等于你拥有的痛苦指示物数量。\n［[[pain|痛苦成套4+~4+]]］[[oxygen|［弃置 1 枚氧气指示物］]]进行觉醒投掷，结果 +2。若未觉醒，你死亡（每场战斗限一次）。"
+      },
+      "traits": {
+        "en": "Sword, Atlantean, Areté, Pain, Elder",
+        "zh": "剑、亚特兰蒂斯的、阿瑞特、痛苦、古老的"
+      }
+    },
+    "EJ2963": {
+      "printedId": "EJ2963",
+      "title": {
+        "en": "Light Of Eos",
+        "zh": "厄俄斯之光"
+      },
+      "rules": {
+        "en": "Unique. Reach 2. Overbreak X. Commit.\nYou have Light Y, where Y is the number of Despair tokens you have.\n[Combat Action] [Movement Action] Piercing Rush: Perform Rush, X is the amount of spaces you move.\nCrit Chance: Tilt.",
+        "zh": "独有。延伸 2。超破 X。负命。\n你拥有光照 Y，Y 等于你拥有的绝望指示物数量。\n[[combat|［战斗行动］]][[move|［移动行动］]]贯穿冲锋：执行冲锋，X 为你移动的格数。\n关键机会：偏斜击。"
+      },
+      "traits": {
+        "en": "Spear, Ship, Metal, Hepheastum",
+        "zh": "矛、船、金属、赫菲斯托斯的"
+      }
+    },
+    "EJ2964": {
+      "printedId": "EJ2964",
+      "title": {
+        "en": "Eternal Vow",
+        "zh": "永恒誓言"
+      },
+      "rules": {
+        "en": "Unique. Spiral 1. Truth X. Daze. Commit. Stuck. Start of Battle: You may gain 1 Despair token. *X is equal to 1 plus the number of Despair tokens you have.\n[Despair Set 3+] [+1 Fate] [Discard 1 Aether token] BP Suppress.",
+        "zh": "独有。回旋 1。真相 X。眩目。负命。驻地。战斗开始时：你可以获得 1 枚绝望指示物。*X 等于 1 加上你拥有的绝望指示物数量。\n［[[despair|绝望成套3+~3+]]］[[fate|［+1命运］]][[aether|［弃置 1 枚以太指示物］]]BP克制。"
+      },
+      "traits": {
+        "en": "Atlantean, Orichalcum, Relief, Hammer",
+        "zh": "亚特兰蒂斯的、山铜、浮雕、锤子"
+      }
+    },
+    "EJ2965": {
+      "printedId": "EJ2965",
+      "title": {
+        "en": "Will Anthropos",
+        "zh": "人类意志"
+      },
+      "rules": {
+        "en": "Unique. Startup 4. Strikeback 0. Deadly. Elation 1.\n[+1 Fate] Tilt.\nAt the start of the Battle and each time you draw a You Live! Obol, gain the Bravery Condition card.\n[Bravery]: [Discard 1 Oxygen token] Deny.",
+        "zh": "独有。起手 4。反击 0。致命。鼓舞 1。\n[[fate|［+1命运］]]偏斜击。\n战斗开始时，以及每次抽到「你活下来了！」硬币时，获得「英勇」状态卡。\n［[[condition|英勇~英勇]]］：[[oxygen|［弃置 1 枚氧气指示物］]]拦截。"
+      },
+      "traits": {
+        "en": "Mortal, Mythical, Hepheastum, Orichalcum, Alloy",
+        "zh": "凡人、神话、赫菲斯托斯的、山铜、合金"
+      }
+    },
+    "EJ2966": {
+      "printedId": "EJ2966",
+      "title": {
+        "en": "Claw Cracker",
+        "zh": "爪裂器"
+      },
+      "rules": {
+        "en": "Unique. Overbreak 3. Elation 1. Armor-piercing.\n[+1 Fate] [Exhaust] Stand up. You may use this ability while knocked down.\n*X is equal to twice the number of Despair tokens you have.\n[Danger 6+] [!] [+1 Fate] [Exhaust] Vault.",
+        "zh": "独有。超破 3。鼓舞 1。穿甲。\n[[fate|［+1命运］]][[exhaust|［横置本卡］]]起身。你可以在倒地时使用此技能。\n*X 等于你拥有的绝望指示物数量的两倍。\n［[[danger|危险6+~6+]]］[[reaction|［反应］]][[fate|［+1命运］]][[exhaust|［横置本卡］]]撑跳。"
+      },
+      "traits": {
+        "en": "Primordial, Chitin, Flesh, Claw, Cestus",
+        "zh": "始徒、几丁质、血肉、爪子、拳套"
+      }
+    },
+    "EJ2967": {
+      "printedId": "EJ2967",
+      "title": {
+        "en": "Phobos Whip",
+        "zh": "恐惧之鞭"
+      },
+      "rules": {
+        "en": "Unique. Reach 2. Light 1. Provoke. Gain +1 to your Crit Chance range for each Generic token on this card.\nWound: Place a Generic token on this card.\nCrit Chance: Discard all Generic tokens from this card.\n[Rage 1+] Double the number of Kratos tokens you place from your Kratos Table abilities.",
+        "zh": "独有。延伸 2。光照 1。挑衅。本卡上每有 1 枚通用指示物，你的关键机会范围 +1。\n损伤：在本卡上放置 1 枚通用指示物。\n关键机会：弃置本卡上的所有通用指示物。\n［[[rage|怒气1+~1+]]］你的技力量表技能放置的协力指示物数量翻倍。"
+      },
+      "traits": {
+        "en": "Primordial, Flesh, Whip, Selenian",
+        "zh": "始徒、血肉、鞭子、塞勒涅的"
+      }
+    },
+    "EJ2968": {
+      "printedId": "EJ2968",
+      "title": {
+        "en": "Grinmask",
+        "zh": "狞笑面具"
+      },
+      "rules": {
+        "en": "Unique. Fearless. Crit Chance: Gain 1 Aether token.\n[Despair Set 1+] Ignore the Pale Grin of Death and Pale Grin of Doom Traits.",
+        "zh": "独有。无惧。关键机会：获得 1 枚以太指示物。\n［[[despair|绝望成套1+~1+]]］忽略「死亡的隐约笑面」和「噩运的隐约笑面」特质。"
+      },
+      "traits": {
+        "en": "Primordial, Flesh, Mask",
+        "zh": "始徒、血肉、面具"
+      }
+    },
+    "EJ2969": {
+      "printedId": "EJ2969",
+      "title": {
+        "en": "Oculus Headlamp",
+        "zh": "透镜头灯"
+      },
+      "rules": {
+        "en": "Unique. Light 3. During a Scan you may redraw the Major Trauma cards X times, where X is the number of Aether tokens you have.",
+        "zh": "独有。光照 3。进行扫描时，你可以重抽重度创伤卡 X 次，X 等于你拥有的以太指示物数量。"
+      },
+      "traits": {
+        "en": "Primordial, Flesh, Selenian, Argotech",
+        "zh": "始徒、血肉、塞勒涅的、阿尔戈科技"
+      }
+    },
+    "EJ2970": {
+      "printedId": "EJ2970",
+      "title": {
+        "en": "Veilwrappings",
+        "zh": "面纱包裹"
+      },
+      "rules": {
+        "en": "Unique. Bypass. Ignore Skitter.\n[+1 Fate] [Exhaust] Hide. When Hidden, gain +2 [Speed].\n[Aether Set 2+] Primordial Bypass.",
+        "zh": "独有。穿身。忽略嗖遁。\n[[fate|［+1命运］]][[exhaust|［横置本卡］]]隐藏。处于隐藏状态时，[[speed|移速]] +2。\n［[[aether|以太成套2+~2+]]］始徒穿身。"
+      },
+      "traits": {
+        "en": "Primordial, Flesh, Cloth, Cloak, Void",
+        "zh": "始徒、血肉、布料、斗篷、虚无"
+      }
+    },
+    "EJ2972": {
+      "printedId": "EJ2972",
+      "title": {
+        "en": "Pilfered Blade",
+        "zh": "偷来的刀刃"
+      },
+      "rules": {
+        "en": "Unique. Strikeback 1. Deadly. Disable the Toying Trait.\n[Gain 1 Pain token] Heartseeker.\n[Gain 1 Pain token] Liquid Edge.\n[Pain Set 3+] [Discard 1 Oxygen token] Roll for Awakening, adding +2 to the roll. If you don't Awaken, you die (once per Battle).",
+        "zh": "独有。反击 1。致命。禁用「玩弄」特质。\n[[pain-gain|［获得 1 枚痛苦指示物］]]穿心。\n[[pain-gain|［获得 1 枚痛苦指示物］]]流刃。\n［[[pain|痛苦成套3+~3+]]］[[oxygen|［弃置 1 枚氧气指示物］]]进行觉醒投掷，结果 +2。若未觉醒，你死亡（每场战斗限一次）。"
+      },
+      "traits": {
+        "en": "Argotech, Atlantean, Aether, Blade, Hephaestum",
+        "zh": "阿尔戈科技、亚特兰蒂斯的、以太、刀刃、赫菲斯托斯的"
+      }
+    },
+    "EJ2973": {
+      "printedId": "EJ2973",
+      "title": {
+        "en": "Synergic Armor",
+        "zh": "协同盔甲"
+      },
+      "rules": {
+        "en": "Unique. Light 1.\n[+1 Fate] [Gain 1 Pain token] Dodge.\nCrit Evade Fail: Gain 1 Pain token. Disable the Toying Trait.\n[Rage 5−] [+1 Fate] [Discard this card] Superior Chance.",
+        "zh": "独有。光照 1。\n[[fate|［+1命运］]][[pain-gain|［获得 1 枚痛苦指示物］]]躲避。\n关键闪避失误：获得 1 枚痛苦指示物。禁用「玩弄」特质。\n［[[rage|怒气5−~5−]]］[[fate|［+1命运］]][[discard|［弃置本卡］]]超级机会。"
+      },
+      "traits": {
+        "en": "Argotech, Atlantean, Aether, Hephaestum",
+        "zh": "阿尔戈科技、亚特兰蒂斯的、以太、赫菲斯托斯的"
+      },
+      "stats": {
+        "en": "Evasion bonus +1. Pain Resilience 1.",
+        "zh": "闪避加成+1。痛苦耐受1。"
+      }
+    },
+    "EJ2974": {
+      "printedId": "EJ2974",
+      "title": {
+        "en": "Iapetus Helm",
+        "zh": "伊阿珀托斯头盔"
+      },
+      "rules": {
+        "en": "Unique. Ignore Status Feints.\n[+1 Fate] Rescan.\n[!] [+1 Fate] [Exhaust] Superior Reflex.\nDisable the Toying Trait.",
+        "zh": "独有。忽略状态变招。\n[[fate|［+1命运］]]重扫描。\n[[reaction|［反应］]][[fate|［+1命运］]][[exhaust|［横置本卡］]]超级反射。\n禁用「玩弄」特质。"
+      },
+      "traits": {
+        "en": "Argotech, Atlantean, Aether, Augment, Helm",
+        "zh": "阿尔戈科技、亚特兰蒂斯的、以太、增幅、头盔"
+      }
+    },
+    "EJ2975": {
+      "printedId": "EJ2975",
+      "title": {
+        "en": "Flame-Hardened Plate",
+        "zh": "火焰硬化板甲"
+      },
+      "rules": {
+        "en": "Unique. Ignore Burn. Start of Battle: Gain 1 Aether token.\n[Fate 6+] Immediately discard this card.",
+        "zh": "独有。忽略燃烧。战斗开始时：获得 1 枚以太指示物。\n［[[fate|命运6+~6+]]］立即弃置本卡。"
+      },
+      "traits": {
+        "en": "Mnestis, Aether, Ceramic, Imaginary",
+        "zh": "记忆、以太、陶瓷、虚构的"
+      }
+    },
+    "EJ2976": {
+      "printedId": "EJ2976",
+      "title": {
+        "en": "Strungstring",
+        "zh": "弦线"
+      },
+      "rules": {
+        "en": "Unique. Stuck. Liquid Edge. Non-euclidean: You can only attack diagonally. Crit Chance: Your highest tier Power Die becomes one tier higher for this Attack.\n[Fate 6+] Immediately discard this card.",
+        "zh": "独有。驻地。流刃。非欧几里得：你只能沿斜角攻击。关键机会：本次攻击中，你等级最高的强度骰提升一级。\n［[[fate|命运6+~6+]]］立即弃置本卡。"
+      },
+      "traits": {
+        "en": "Mnestis, Aether, Imaginary, Sword, Vorpal",
+        "zh": "记忆、以太、虚构的、剑、无坚不摧的"
+      }
+    },
+    "EJ2977": {
+      "printedId": "EJ2977",
+      "title": {
+        "en": "Headdress Of The Deep",
+        "zh": "深海头饰"
+      },
+      "rules": {
+        "en": "Unique.\nHusk: You cannot Awaken.\nYou cannot die from Despair.\n[Gain 2 Ambrosia tokens] Abysswalk.\nCrit Miss: [Adversary Activation].",
+        "zh": "独有。\n空壳：你无法觉醒。\n你不会因绝望而死亡。\n[[ambrosia-gain,ambrosia-gain|［获得 2 枚神浆指示物］]]深渊漫步。\n关键失手：[[adversary|［仇敌激活］]]。"
+      },
+      "traits": {
+        "en": "Primordial, Ambrosia, Olympian",
+        "zh": "始徒、神浆、奥林匹斯的"
+      }
+    },
+    "EJ2978": {
+      "printedId": "EJ2978",
+      "title": {
+        "en": "Dark Exemplar",
+        "zh": "黑暗典范"
+      },
+      "rules": {
+        "en": "Unique. Immune to Fear and Dread Condition cards. Crit Chance: Gain 1 Aether token.\n[Despair Set 1+] Ignore the Pale Grin of Death and Pale Grin of Doom Traits.",
+        "zh": "独有。免疫「恐慌」和「恐惧」状态卡。关键机会：获得 1 枚以太指示物。\n［[[despair|绝望成套1+~1+]]］忽略「死亡的隐约笑面」和「噩运的隐约笑面」特质。"
+      },
+      "traits": {
+        "en": "Primordial, Flesh, Mask, Selenian",
+        "zh": "始徒、血肉、面具、塞勒涅的"
+      }
+    },
+    "EJ2979": {
+      "printedId": "EJ2979",
+      "title": {
+        "en": "Phobos Urumi",
+        "zh": "恐惧乌鲁米"
+      },
+      "rules": {
+        "en": "Unique. Reach 2. Deadly. Gain +1 to your Crit Chance range for each Generic token on this card.\nWound: Place a Generic token on this card.\nCrit Chance: Discard all Generic tokens from this card and gain 1 Pain token.\n[Rage 1+] Double the number of Kratos tokens you place from your Kratos Table abilities.",
+        "zh": "独有。延伸 2。致命。本卡上每有 1 枚通用指示物，你的关键机会范围 +1。\n损伤：在本卡上放置 1 枚通用指示物。\n关键机会：弃置本卡上的所有通用指示物，并获得 1 枚痛苦指示物。\n［[[rage|怒气1+~1+]]］你的技力量表技能放置的协力指示物数量翻倍。"
+      },
+      "traits": {
+        "en": "Primordial, Flesh, Whip, Sword, Selenian",
+        "zh": "始徒、血肉、鞭子、剑、塞勒涅的"
+      }
+    },
+    "EJ2980": {
+      "printedId": "EJ2980",
+      "title": {
+        "en": "Oculus Lance",
+        "zh": "透镜长矛"
+      },
+      "rules": {
+        "en": "Unique. Reach 3. Light 3. Opening 5.\n[Aether Set 1+] Tilt.\n[Aether Set 2+] +1 [Power].\n[Aether Set 3+] Precise.\n[Aether Set 4+] +1 [Power].\n[Rage 3+] [+1 Fate] Deny.",
+        "zh": "独有。延伸 3。光照 3。机会 5。\n［[[aether|以太成套1+~1+]]］偏斜击。\n［[[aether|以太成套2+~2+]]］+1[[power|［强度］]]。\n［[[aether|以太成套3+~3+]]］精准。\n［[[aether|以太成套4+~4+]]］+1[[power|［强度］]]。\n［[[rage|怒气3+~3+]]］[[fate|［+1命运］]]拦截。"
+      },
+      "traits": {
+        "en": "Primordial, Flesh, Selenian, Argotech, Lance",
+        "zh": "始徒、血肉、塞勒涅的、阿尔戈科技、长矛"
+      }
+    },
+    "EJ2981": {
+      "printedId": "EJ2981",
+      "title": {
+        "en": "Crown Of The Trench",
+        "zh": "战壕王冠"
+      },
+      "rules": {
+        "en": "Unique. Stalwart. Husk: You cannot Awaken. You cannot die from Despair.\n[Gain 2 Ambrosia tokens] Abysswalk.\nCrit Miss: Your highest tier Power Die\nbecomes [Mortal Die].\n[Rage 5+] [Discard 1 Oxygen token] [Discard this card] Dare.",
+        "zh": "独有。不移。空壳：你无法觉醒。你不会因绝望而死亡。\n[[ambrosia-gain,ambrosia-gain|［获得 2 枚神浆指示物］]]深渊漫步。\n关键失手：你等级最高的强度骰\n换成[[mortal-die|凡性骰]]。\n［[[rage|怒气5+~5+]]］[[oxygen|［弃置 1 枚氧气指示物］]][[discard|［弃置本卡］]]胆色。"
+      },
+      "traits": {
+        "en": "Primordial, Ambrosia, Olympian, Mortal",
+        "zh": "始徒、神浆、奥林匹斯的、凡人的"
+      }
+    },
+    "EJ2982": {
+      "printedId": "EJ2983",
+      "title": {
+        "en": "Hermes Highway",
+        "zh": "赫尔墨斯高速路"
+      },
+      "rules": {
+        "en": "Titan Attachment. Restricted (Hermes Gear). Other Titans may treat you like an Elevated Terrain tile for purposes of Hermes Movement. They may end such movement on a space adjacent to you (but they cannot end it on your space).",
+        "zh": "附加于泰坦面板。受限（赫尔墨斯装备）。其他泰坦进行赫尔墨斯机动时，可以将你视为一块高地地形板块。该次机动可结束在与你相邻的格子（不能结束在你所在的格子）。"
+      },
+      "traits": {
+        "en": "Hermes, Argotech, Metal",
+        "zh": "赫尔墨斯的、阿尔戈科技、金属"
+      }
+    },
+    "EJ2984": {
+      "printedId": "EJ2985",
+      "title": {
+        "en": "Executioner Armor",
+        "zh": "行刑者盔甲"
+      },
+      "rules": {
+        "en": "Bypass. +1 [Speed].\n[+1 Fate] [Exhaust] Acrobatics.\n[!] [+1 Fate] [Exhaust] Advanced Reflex.\n[Danger 9+] [Discard 1 Aether token] [Exhaust] Superior Chance.",
+        "zh": "穿身。[[speed|移速]] +1。\n[[fate|［+1命运］]][[exhaust|［横置本卡］]]杂技。\n[[reaction|［反应］]][[fate|［+1命运］]][[exhaust|［横置本卡］]]高级反射。\n［[[danger|危险9+~9+]]］[[aether|［弃置 1 枚以太指示物］]][[exhaust|［横置本卡］]]超级机会。"
+      },
+      "traits": {
+        "en": "Atlantean, Nemesistech, Aether, Hephaestum",
+        "zh": "亚特兰蒂斯的、复仇女神科技、以太、赫菲斯托斯的"
+      }
+    },
+    "EJ2986": {
+      "printedId": "EJ2987",
+      "title": {
+        "en": "Executioner Shortswords",
+        "zh": "行刑者短剑"
+      },
+      "rules": {
+        "en": "Pole Position. Each hit: Closing 1. Each 2 hits: Hope 1. Full Hit: Crit Chance. Crit Chance: Precise.\n[Danger 6+] [+1 Fate] [Discard 1 Aether token] Clutch.",
+        "zh": "贴身微步。每次命中：空挡 1。每 2 次命中：希望 1。完全命中：关键机会。关键机会：精准。\n［[[danger|危险6+~6+]]］[[fate|［+1命运］]][[aether|［弃置 1 枚以太指示物］]]神力再催。"
+      },
+      "traits": {
+        "en": "Atlantean, Nemesistech, Aether, Hephaestum, Knife",
+        "zh": "亚特兰蒂斯的、复仇女神科技、以太、赫菲斯托斯的、刀刃"
+      }
+    },
+    "EJ2988": {
+      "printedId": "EJ2989",
+      "title": {
+        "en": "Executioner Helm",
+        "zh": "行刑者头盔"
+      },
+      "rules": {
+        "en": "Rocksteady. Fearless.\n[+1 Fate] [Exhaust] Heartseeker.\n[Danger 6+] [!] [+1 Fate] [Exhaust] Grant Superior Reflex to another Titan.",
+        "zh": "稳定。无惧。\n[[fate|［+1命运］]][[exhaust|［横置本卡］]]穿心。\n［[[danger|危险6+~6+]]］[[reaction|［反应］]][[fate|［+1命运］]][[exhaust|［横置本卡］]]赋予另一名泰坦超级反射。"
+      },
+      "traits": {
+        "en": "Atlantean, Nemesistech, Hephaestum, Helm, Augment",
+        "zh": "亚特兰蒂斯的、复仇女神科技、赫菲斯托斯的、头盔、增幅"
+      }
+    },
+    "EJ2990": {
+      "printedId": "EJ2990",
+      "title": {
+        "en": "Oculus Lighthouse",
+        "zh": "透镜灯塔"
+      },
+      "rules": {
+        "en": "Unique. Light X. Inspire X. Motivate X.\n[+1 Fate] [Exhaust] Provoke.\nWhen you Provoke or Crit Chance, gain 1 Aether token.\nX is equal to the number of Aether tokens you have.\n[Rage 5+] [Discard this card] Ignore Vanish, Fade In, or Black March, or perform a Scan on any Petrified Vent.",
+        "zh": "独有。光照 X。振奋 X。激励 X。\n[[fate|［+1命运］]][[exhaust|［横置本卡］]]挑衅。\n当你执行挑衅或获得关键机会时，获得 1 枚以太指示物。\nX 等于你拥有的以太指示物数量。\n［[[rage|怒气5+~5+]]］[[discard|［弃置本卡］]]忽略消逝、暗现或黑暗进军，或对任一石化烟囱执行扫描。"
+      },
+      "traits": {
+        "en": "Primordial, Flesh, Selenian, Argotech, Void",
+        "zh": "始徒、血肉、塞勒涅的、阿尔戈科技、虚无"
+      }
+    },
+    "EJ2991": {
+      "printedId": "EJ2991",
+      "title": {
+        "en": "Deadalive Spear",
+        "zh": "死而复生之矛"
+      },
+      "rules": {
+        "en": "Unique. Reach 2. Vault. Opening X.\n[Gain 1 Ambrosia token] Abysswalk.\nCrit Miss: Your highest tier Power Die\nbecomes [Mortal Die].\n[Ambrosia Set 2+] *X is equal to the amount of Obol cards in the Obol deck.",
+        "zh": "独有。延伸 2。撑跳。机会 X。\n[[ambrosia-gain|［获得 1 枚神浆指示物］]]深渊漫步。\n关键失手：你等级最高的强度骰\n换成[[mortal-die|凡性骰]]。\n［[[ambrosia|神浆成套2+~2+]]］*X 等于硬币牌组中的硬币卡数量。"
+      },
+      "traits": {
+        "en": "Spear, Primordial, Olympian, Flesh, Alive",
+        "zh": "矛、始徒、奥林匹斯的、血肉、活的"
+      }
+    },
+    "EJ2992": {
+      "printedId": "EJ2992",
+      "title": {
+        "en": "Typhonic Cryptex",
+        "zh": "台风密码箱"
+      },
+      "rules": {
+        "en": "Unique. Titan Attachment. Restricted (Cryptex). Precision +2. Frontlines.\nEnslave: [+1 Fate] [Exhaust] Each other Titan gains 1 Pain token and moves up to 3 spaces. This is considered involuntary movement.\n[!] [Discard 1 Aether token] [Exhaust] Grant Superior Reflex to another Titan. That Titan gains 1 Pain token.",
+        "zh": "独有。附加于泰坦面板。受限（密码箱）。精度 +2。临场。\n奴役：[[fate|［+1命运］]][[exhaust|［横置本卡］]]每名其他泰坦各获得 1 枚痛苦指示物并移动至多 3 格。此移动视为受迫移动。\n[[reaction|［反应］]][[aether|［弃置 1 枚以太指示物］]][[exhaust|［横置本卡］]]赋予另一名泰坦超级反射。该泰坦获得 1 枚痛苦指示物。"
+      },
+      "traits": {
+        "en": "Augment, Cryptex, Typhonic, Divine, Eldertech",
+        "zh": "增幅、密码箱、台风的、神圣、远古科技"
+      }
+    },
+    "EJ2993": {
+      "printedId": "EJ2993",
+      "title": {
+        "en": "Dodona Cryptex",
+        "zh": "多朵纳密码箱"
+      },
+      "rules": {
+        "en": "Unique. Titan Attachment. Restricted (Cryptex). Light 1. Frontlines.\nHerd Sync: [+1 Fate] Move [Combat Action] or [Movement Action] Fatigue token from another Titan's sheet to your sheet. You may use this ability during another Titan's turn.\n[!] [Discard 1 Aether token] [Exhaust] Advanced Reflex.",
+        "zh": "独有。附加于泰坦面板。受限（密码箱）。光照 1。临场。\n群体同步：[[fate|［+1命运］]]将 1 枚[[combat|［战斗行动］]]或[[move|［移动行动］]]透支指示物从另一名泰坦的面板移到你的面板上。你可以在另一名泰坦的回合使用此技能。\n[[reaction|［反应］]][[aether|［弃置 1 枚以太指示物］]][[exhaust|［横置本卡］]]高级反射。"
+      },
+      "traits": {
+        "en": "Argotech, Augment, Cryptex, Typhonic",
+        "zh": "阿尔戈科技、增幅、密码箱、台风的"
+      }
+    },
+    "EJ2994": {
+      "printedId": "EJ2994",
+      "title": {
+        "en": "Hunter Killer",
+        "zh": "猎杀者"
+      },
+      "rules": {
+        "en": "Unique. +1 [Speed]. Ranged 3–6. Unwieldy. Cumbersome. Pull 3. Black 3.\n[Danger 5+] Harpooned.",
+        "zh": "独有。[[speed|移速]] +1。远程 3–6。迟钝。沉重。拉近 3。黑火 3。\n［[[danger|危险5+~5+]]］捕鲸叉。"
+      },
+      "traits": {
+        "en": "Harpoon, Orichalcum, Atlantean",
+        "zh": "鱼叉、山铜、亚特兰蒂斯的"
+      }
+    },
+    "EJ2995": {
+      "printedId": "EJ2995",
+      "title": {
+        "en": "Big Boy Mazey",
+        "zh": "大块头迷仔"
+      },
+      "rules": {
+        "en": "Ascended. Unique. Titan Attachment. +1 to Judgement Tests.\n[Discard this card] When you are about to die from the Fear or Dread Condition cards, ignore this death.\n[Discard this card] During an Awakening Roll add +1 to the result.",
+        "zh": "登升。独有。附加于泰坦面板。定断检定结果+1。\n[[discard|［弃置本卡］]]当你即将因「恐慌」或「恐惧」状态卡而死亡时，忽略这次死亡。\n[[discard|［弃置本卡］]]进行觉醒投掷时，结果 +1。"
+      },
+      "traits": {
+        "en": "Dog, Labyrinth, Pug, Cherished Companion",
+        "zh": "狗、迷宫、巴哥犬、珍爱的伙伴"
+      }
+    },
+    "EJ9978": {
+      "title": {
+        "en": "Ember of Guilt",
+        "zh": "罪恶余烬"
+      },
+      "traits": {
+        "en": "Atlantean, Orichalcum, Badge, Primordial",
+        "zh": "亚特兰蒂斯的、山铜、徽章、始徒"
+      },
+      "reference": {
+        "url": "https://aedanthornton.github.io/ATCC/card/EJ9978",
+        "en": "Unique Titan attachment with the Badge keyword. Once per battle, you can substitute Fear for Dread or Terror for Holy Terror when gaining the relevant Condition. Mark the use with a Condition token.\nOn a critical failure to evade, discard the attachment and draw an Obol.",
+        "zh": "独有。徽章。附加于泰坦面板。每场战斗限一次，即将获得「恐惧」或「大恐怖」状态卡时，可以分别改为获得「恐慌」或「恐怖」，并在本卡上放置1枚状态指示物作为提醒。\n关键闪避失误：弃置本卡并抽取1枚硬币。"
+      }
+    },
+    "EJ9979": {
+      "title": {
+        "en": "Baleen Cloak",
+        "zh": "须鲸斗篷"
+      },
+      "traits": {
+        "en": "Cloth, Cloak, Primordial",
+        "zh": "布料、斗篷、始徒"
+      },
+      "reference": {
+        "url": "https://aedanthornton.github.io/ATCC/card/EJ9979",
+        "en": "Unique armor that gives +1 Evasion, has Bypass, and lets you ignore Crash. Use Stanch (Ambrosia) by taking +1 Fate and exhausting the cloak. With Danger of at least 9, the same cost enables Dodge during the Evasion Roll.",
+        "zh": "独有。闪避+1。穿身。无视冲撞。\n［+1命运，横置本卡］Stanch（神浆）。\n［危险9+，+1命运，横置本卡］闪避投掷时，可发动躲避。"
+      }
+    },
+    "EJ9980": {
+      "title": {
+        "en": "Nemesis Harpoon",
+        "zh": "复仇女神鱼叉"
+      },
+      "traits": {
+        "en": "Divine, Nemesistech, Hephaestum, Glass, Harpoon",
+        "zh": "神圣、复仇女神科技、赫菲斯托斯的、玻璃、鱼叉"
+      },
+      "reference": {
+        "url": "https://aedanthornton.github.io/ATCC/card/EJ9980",
+        "en": "Unique two-handed weapon with 3 Attack dice, +0 Precision and 2 red Power dice per hit. Its range is 2–4. It has Pull 4, Hope 1 and Opening 3. Gain an Aether token as battle starts. Use Harpooned during a Titan Attack for +1 Fate.\nA critical miss activates the Adversary at Rage 2 or above. An Aether Set of at least 3 grants +3 Precision.",
+        "zh": "独有。双手。命中骰3，精度+0，每次命中计2颗红色强度骰。远程2–4。拉近4。希望1。机会3。\n战斗开始时获得1枚以太指示物。［+1命运］泰坦攻击期间可发动捕鲸叉。\n［怒气2+］关键失手：仇敌激活。［以太成套3+］精度+3。"
+      }
+    },
+    "EJ9981": {
+      "title": {
+        "en": "Harpoon Ballista Gun",
+        "zh": "鱼叉弩炮"
+      },
+      "traits": {
+        "en": "Harpoon, Bow, Metal, Wood, Rope",
+        "zh": "鱼叉、弓、金属、木材、绳索"
+      },
+      "reference": {
+        "url": "https://aedanthornton.github.io/ATCC/card/EJ9981",
+        "en": "Unique three-handed weapon with 2 Attack dice and +1 Precision. Each hit gives one red and one black Power die, with one bonus black die for the attack. Its range is 4–8. It has Unwieldy, Cumbersome, Commit, Pull 6 and Armor-piercing. Ignore the Microwave Shield Trait.\nHarpooned becomes available during a Titan Attack at Danger 4 or above.",
+        "zh": "独有。三手。命中骰2，精度+1，每次命中计1颗红色和1颗黑色强度骰，发动攻击时另计1颗黑色强度骰。远程4–8。迟钝。沉重。负命。拉近6。穿甲。无视「微波护盾」特质。\n［危险4+］泰坦攻击期间可发动捕鲸叉。"
+      }
+    },
+    "ZJ2570": {
+      "title": {
+        "en": "First Blade (Wished)",
+        "zh": "最初之刃(许愿)"
+      },
+      "rules": {
+        "en": "Wished. Unique. Auto-fire 2. Opening 3. Pushback 1.\nThe Spark: When resolving your Attack, do not discard Fire tokens from the Kratos Pool. If you would run out of Fire tokens to place, discard the First Blade.\nThe Mark: If you start your turn adjacent to another Titan, they die.\n*This Weapon occupies all Weapon slots.\n[Danger 7+, +1 Fate] Heartseeker.",
+        "zh": "许愿装备。独有。自动火焰2。机会3。顶推1。\n火种：结算你的攻击时，协力池里的火焰指示物保留。如果你将无火焰指示物可放置，则弃置「最初之刃」。\n印记：如果你的回合开始时与另一个泰坦相邻，那个泰坦死亡。\n*这件武器占用所有武器槽。\n［[[danger|危险7+~7+]]，[[fate|+1命运]]］穿心。"
+      },
+      "printedId": "ZJ2570",
+      "traits": {
+        "en": "Blade, Stone, Flint, Mythic",
+        "zh": "刀刃、石头、燧石、神话"
+      }
+    },
+    "ZJ2571": {
+      "title": {
+        "en": "Slushbane (Wished)",
+        "zh": "泥浆克星(许愿)"
+      },
+      "rules": {
+        "en": "Wished. Unique. Black 2. Burden 1. Elation 1. Succor. Unholy Alchemy. Ambrosia Limit 3. Ignore the Curse Carapace Trait.\n[Ambrosia Set 1+] One red Power die becomes a black Power die.\n[Ambrosia Set 2+] Reach 2.\n[Ambrosia Set 3+] Another red Power die becomes a black Power die. Elation 1.\n[Danger 6+] Hope 1.",
+        "zh": "许愿装备。独有。黑火2。担重1。鼓舞1。助力。不洁炼金。神浆耐限3。无视「诅咒甲壳」特质。\n［[[ambrosia|神浆成套1+~1+]]］将1[[red-die|红色强度骰]]转换为[[black-die|黑色强度骰]]。\n［[[ambrosia|神浆成套2+~2+]]］延伸2。\n［[[ambrosia|神浆成套3+~3+]]］再将1[[red-die|红色强度骰]]转换为[[black-die|黑色强度骰]]。鼓舞1。\n［[[danger|危险6+~6+]]］希望1。"
+      },
+      "printedId": "ZJ2571",
+      "traits": {
+        "en": "Club, Sword, Ambrosia, Mud",
+        "zh": "棍棒、剑、神浆、泥浆"
+      }
+    },
+    "ZJ2572": {
+      "title": {
+        "en": "Midashield (Wished)",
+        "zh": "迈达斯之盾(许愿)"
+      },
+      "rules": {
+        "en": "Wished. Unique.\nStart of your turn: Gain 1 Midas token.\nTo attack with this Weapon, discard 1 Midas token.\n[+1 Fate, exhaust] Block 1.\n[Discard] Block 2.\n*Power of Greed (Raw Power): +X [Power], where X is equal to the number of Midas tokens you have. You cannot lose Midas tokens in any way other than attacking.",
+        "zh": "许愿装备。独有。\n你的回合开始时：获得1个迈达斯指示物。\n使用这件武器攻击时，弃置1个迈达斯指示物。\n［[[fate|+1命运]]，[[exhaust|横置本卡]]］格挡1。\n[[discard|［弃置本卡］]]格挡2。\n*贪欲之力（原始强度）：[[power|强度]]+X。X等于你拥有的迈达斯指示物数量。只能通过攻击失去迈达斯指示物。"
+      },
+      "printedId": "ZJ2572",
+      "traits": {
+        "en": "Shield, Metal, Gold, Divine",
+        "zh": "盾牌、金属、黄金、神圣"
+      },
+      "stats": {
+        "en": "Laser Resistance 2",
+        "zh": "光束抗性2"
+      }
+    },
+    "ZJ2573": {
+      "title": {
+        "en": "Gaiaegis (Wished)",
+        "zh": "盖亚神盾(许愿)"
+      },
+      "rules": {
+        "en": "Wished. Unique. Assist 2. Opening 2. Hope 2. Ambrosia Limit +1. Pushback, Knockback, Pull Reduction 3.\n[Discard] Shaded.\nCannot use Burden. Cannot equip if you have Gear with Gold, Sun or Divine Traits equipped.\n[Rage 7+] Immediately discard all Ambrosia tokens (only once per Battle).",
+        "zh": "许愿装备。独有。援护2。机会2。希望2。神浆耐限+1。顶推、击退和拉近减低3。\n[[discard|［弃置本卡］]]遮阳。\n无法使用担重。若已装备带有「黄金」「太阳」或「神圣」特质的装备，则无法装备本卡。\n［[[rage|怒气7+~7+]]］立即弃置全部神浆指示物（每场战斗限一次）。"
+      },
+      "printedId": "ZJ2573",
+      "traits": {
+        "en": "Shield, Wood, Tree, Life, Alive, Elder, Gaia",
+        "zh": "盾牌、木材、树、生命、活体、古老、盖亚"
+      }
+    },
+    "ZJ2574": {
+      "title": {
+        "en": "Blades of Rage (Wished)",
+        "zh": "愤怒之刃(许愿)"
+      },
+      "rules": {
+        "en": "Wished. Unique. Auto-fire 1. Black 1. Opening 2. Succor. Provoke. Reach 2. Vault. Pull 3.\n[Movement Action] Hermes Move 2.\nWhen attacking, gain +2 Rage instead.\nAnger Issues: If you don't attack during your turn, you die.\n[+2 Fate] Successfully climb a VP or an Elevated Terrain.\n[Danger 9+] If you gain Rage above 9, instead of dying, draw an Obol.",
+        "zh": "许愿装备。独有。自动火焰1。黑火1。机会2。助力。挑衅。延伸2。撑跳。拉近3。\n[[move|［移动行动］]]赫尔墨斯机动2。\n攻击时，改为获得2点怒气。\n怒火难抑：若你在自己的回合里没有攻击，你死亡。\n[[fate,fate|［+2命运］]]成功攀上攀爬点或高地地形。\n［[[danger|危险9+~9+]]］如果你的怒气超过9，改为抽取1枚硬币。"
+      },
+      "printedId": "ZJ2574",
+      "traits": {
+        "en": "Knife, Whip, Metal, Mythical",
+        "zh": "刀刃、鞭子、金属、神话"
+      }
+    },
+    "ZJ2996": {
+      "printedId": "ZJ2996",
+      "title": {
+        "en": "Bow of Artemis",
+        "zh": "阿尔忒弥斯之弓"
+      },
+      "rules": {
+        "en": "Mnestis-generated. Unique. Cumbersome. Range 3–7. Reposition 2. Opening 2. Fire 2. Assist 2.\nOne [Attack Die] (non-Crit one) always hits.\nOlympian Prey: If you don't attack with this Weapon during your turn, draw an Obol.\n[Rage 4+] [+1 Fate] Precise.",
+        "zh": "剧场生成。独有。沉重。射程 3–7。调位 2。机会 2。火焰 2。援护 2。\n1 枚[[attack-die|命中骰]]（非关键骰）必定命中。\n奥林匹斯猎物：若你在自己的回合未使用本武器攻击，抽取 1 枚硬币。\n［[[rage|怒气4+~4+]]］[[fate|［+1命运］]]精准。"
+      },
+      "traits": {
+        "en": "Bow, Divine, Wood",
+        "zh": "弓、神圣、木材"
+      }
+    },
+    "ZJ2997": {
+      "printedId": "ZJ2997",
+      "title": {
+        "en": "Damocles Crown",
+        "zh": "达摩克利斯之冠"
+      },
+      "rules": {
+        "en": "Mnestis-generated. Unique. Motivate 1. Motivate 1. Motivate 1. Inspire 1. Rouse 1. Heavy is the Head: Ignore Instant Death effects. Always perform an Obol Draw from two Obols. Always perform an Obol Draw instead of a Trauma Draw. And the Sword is Sharp: When you are hit by a Primordial's AI, place 1 temporary negative [AT] token in the Kratos Pool.\n[Danger 7+] Gain the Marked for Death Major Trauma card. Ignore the death effect of the Fear and Dread Condition cards.",
+        "zh": "剧场生成。独有。激励 1。激励 1。激励 1。振奋 1。激昂 1。王冠沉重：忽略即死效果。抽取硬币时，始终从两枚硬币中抽取。每次应抽取创伤时，改为抽取硬币。利剑锋锐：当你被始徒的 AI 攻击命中时，在协力池中放入 1 枚临时负[[at|［AT］]]指示物。\n［[[danger|危险7+~7+]]］获得「死亡标记」重度创伤卡。忽略「恐慌」和「恐惧」状态卡的死亡效果。"
+      },
+      "traits": {
+        "en": "Helm, Iron, Hephaestum, Mythical",
+        "zh": "头盔、铁、赫菲斯托斯的、神话"
+      }
+    },
+    "ZJ2998": {
+      "printedId": "ZJ2998",
+      "title": {
+        "en": "Atlantean Gun",
+        "zh": "亚特兰蒂斯炮"
+      },
+      "rules": {
+        "en": "Mnestis-generated. Unique. Ranged 4–6. Auto-break 1. Fire 4.\nWound Trick. Commit. Commit ([Charge]).\n[Charge] Wound: Unlock a Primordial VP.\nWhen you Wound Trick, regain 1 [Charge].",
+        "zh": "剧场生成。独有。远程 4–6。自动破甲 1。火焰 4。\n损伤诡变。负命。负命（[[charge|充能]]）。\n[[charge|［充能］]]损伤：解锁 1 个始徒攀爬点。\n执行损伤诡变时，恢复 1 点[[charge|［充能］]]。"
+      },
+      "traits": {
+        "en": "Gun, Atlantean, Iron, Metal",
+        "zh": "枪、亚特兰蒂斯的、铁、金属"
+      },
+      "stats": {
+        "en": "Charges: 2",
+        "zh": "充能2"
+      }
+    },
+    "ZJ2999": {
+      "printedId": "ZJ2999",
+      "title": {
+        "en": "Poseidonis",
+        "zh": "波塞冬神殿"
+      },
+      "rules": {
+        "en": "Mnestis-generated. Unique. Ranged 1–4. Auto-hope 1. Auto-black 1. Elation 2. Vault. Pull 1.\nStart of your turn: Gain 1 Ambrosia token.\nWound: You may discard 1 Condition token.\n[Fate 6+] Gain +1 [Power] against [GT]. [Discard this card] to discard all Ambrosia tokens from any Titan.",
+        "zh": "剧场生成。独有。远程 1–4。自动希望 1。自动黑火 1。鼓舞 2。撑跳。拉近 1。\n你的回合开始时：获得 1 枚神浆指示物。\n损伤：你可以弃置 1 枚状态指示物。\n［[[fate|命运6+~6+]]］对抗[[gt|［神之力场（GT）］]]时获得 +1[[power|［强度］]]。[[discard|［弃置本卡］]]以弃置任一泰坦的所有神浆指示物。"
+      },
+      "traits": {
+        "en": "Trident, Spear, Divine, Hephaestum",
+        "zh": "三叉戟、矛、神圣、赫菲斯托斯的"
+      }
+    },
+    "ZJ3000": {
+      "printedId": "ZJ3000",
+      "title": {
+        "en": "Pantheon",
+        "zh": "万神殿"
+      },
+      "rules": {
+        "en": "−2 [Speed].\nMnestis-generated. Unique. Hope 3. Opening 3. Pushback 2. Cumbersome. Commit.\nIgnore the Lumbering Trait. If used with less hands than 3, lose −2 Precision and −1 [Power] per missing hand.\n[Rage 2+] Aeon Transgress: At the start of your turn, make an Awakening Roll, adding [Rage] to your roll. If you Awaken, treat it as if had Awakened from an Obol (you die at the end).",
+        "zh": "[[speed|移速]] −2。\n剧场生成。独有。希望 3。机会 3。顶推 2。沉重。负命。\n忽略「笨重」特质。若使用本武器的手少于 3 只，每少 1 只手，精度 −2、[[power|强度]] −1。\n［[[rage|怒气2+~2+]]］僭越永劫：你的回合开始时，进行觉醒投掷，将你的[[rage|［怒气］]]加到投掷结果中。若你觉醒，视为由硬币触发的觉醒（结束时你死亡）。"
+      },
+      "traits": {
+        "en": "Slabsword, Club, Relief, Divine",
+        "zh": "厚板剑、棍棒、岩雕、神圣"
+      }
+    }
+  }
+}

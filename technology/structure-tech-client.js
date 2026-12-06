@@ -366,6 +366,7 @@
       for (const source of sources) {
         const label = source.sourceLabel || source.title || source.techKey;
         const figure = doc.createElement('figure');
+        cardDialogImages.appendChild(figure);
         const caption = doc.createElement('figcaption');
         caption.textContent = label;
         figure.appendChild(caption);
@@ -375,12 +376,12 @@
           img.src = baseUrl ? new URL(`technology/${image}`, baseUrl).href : `/technology/${image}`;
           img.alt = `${label}科技卡`;
           figure.appendChild(img);
+          void root.ATOTechCardLocalization?.mount(img);
         } else {
           const note = doc.createElement('p');
           note.textContent = '暂无科技卡图。';
           figure.appendChild(note);
         }
-        cardDialogImages.appendChild(figure);
       }
       if (!cardDialog.open) cardDialog.showModal();
     }
@@ -1052,6 +1053,7 @@
                 if (!source.image) continue;
                 const image = doc.createElement('img'); image.src = baseUrl ? new URL(`technology/${source.image}`, baseUrl).href : `/technology/${source.image}`;
                 image.alt = source.title; image.style.cssText = 'max-width:240px;width:100%;height:auto'; details.appendChild(image);
+                void root.ATOTechCardLocalization?.mount(image);
               }
               box.appendChild(details);
             }

@@ -71,6 +71,7 @@ BGM_MEDIA_SUFFIXES = (
 # 或手动放置安装，不进便携版 / Docker / APK。这一目录里没有随包发布的程序代码
 # （BGM 那边还有 bgm.js / manifest.js 要留着），所以连清单一起整目录排除。
 ICON_MEDIA_DIR = "assets/icons"
+TECH_RULE_ICON_ATLAS = "technology/images/tech-rule-icons.png"
 
 # 密语字形（巴别语／塞壬语）：同样是使用者自备的素材，通过 asset-studio 的资料包
 # （crypticFiles 段）分发，不进便携版 / Docker / APK。目录里的 glyph-catalog.js 是程序代码、
@@ -112,9 +113,9 @@ def is_bgm_media(relative: Path) -> bool:
 
 
 def is_icon_media(relative: Path) -> bool:
-    """assets/icons/ 下的字形（含清单）：整目录都由资料包通道分发。"""
+    """界面字形与科技规则图集由资料包分发。"""
     parts = [part.lower() for part in relative.parts]
-    return len(parts) >= 2 and parts[0] == "assets" and parts[1] == "icons"
+    return parts[:2] == ["assets", "icons"] or "/".join(parts) == TECH_RULE_ICON_ATLAS
 
 
 def is_cryptic_media(relative: Path) -> bool:

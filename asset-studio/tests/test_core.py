@@ -143,6 +143,20 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(95, len(ordinary))
         self.assertIn("+shared-card-backs-20261019", payload["source"]["catalog_version"])
 
+    def test_fixed_catalog_links_all_playable_gear_reverses_to_their_fronts(self):
+        catalog = fixed_catalog_payload()
+        directory = "technology/images/gear_cards/"
+        for stem in ("dj2225", "dj2298", "dj2364", "dj2386"):
+            front = f"{directory}{stem}.jpg"
+            back = f"{directory}{stem}-back.jpg"
+            items = [item for item in catalog["items"] if item["faces"].get("front") == front]
+            self.assertEqual(1, len(items), stem)
+            self.assertEqual(back, items[0]["faces"].get("back"))
+            if stem == "dj2364":
+                self.assertEqual("剧场", items[0]["module"])
+            self.assertEqual(1, sum(back in item["faces"].values() for item in catalog["items"]))
+        self.assertIn("+arsenal-gear-reverse-faces-", catalog["source"]["catalog_version"])
+
     def test_ai_bp_catalog_uses_one_mapping_and_preserves_dragon_effect_backs(self):
         mapping = card_back_paths()
         payload = fixed_catalog_payload()
@@ -699,16 +713,18 @@ class CoreTests(unittest.TestCase):
         # + 437 个混排素材（1 份映射表 + 436 张裁图，随 mixedMediaFiles 段分发）
         # + 76 张剧场奖励卡图，另有 23 张复用已登记的装备卡图。
         # + 28 张军械库装备卡图。
+        # + 4 张可翻面的装备背图，以及 1 张科技规则图标图集。
         bgm_paths = {path for path in fixed_paths if path.startswith("assets/bgm/")}
         cryptic_paths = {path for path in fixed_paths if path.startswith("story/assets/cryptic/glyphs/")}
         mixed_media_paths = {
             path for path in fixed_paths if path.startswith("story/assets/mixed-media/")
         }
-        self.assertEqual(3766, len(fixed_paths - bgm_paths - cryptic_paths - mixed_media_paths))
+        self.assertIn("technology/images/tech-rule-icons.png", fixed_paths)
+        self.assertEqual(3771, len(fixed_paths - bgm_paths - cryptic_paths - mixed_media_paths))
         self.assertEqual(19, len(bgm_paths))
         self.assertEqual(84, len(cryptic_paths))
         self.assertEqual(437, len(mixed_media_paths))
-        self.assertEqual(4306, len(fixed_paths))
+        self.assertEqual(4311, len(fixed_paths))
         self.assertFalse(any(path.startswith("aibp/ps/other/resouce/") for path in fixed_paths))
         self.assertNotIn("aibp/ps/other/token/Ambrosia .png", fixed_paths)
         self.assertNotIn("aibp/ps/other/token/GF.jpg", fixed_paths)
