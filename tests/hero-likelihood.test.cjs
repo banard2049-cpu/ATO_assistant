@@ -25,6 +25,7 @@ const vm = require('node:vm');
 
 const root = path.join(__dirname, '..');
 const heroSource = fs.readFileSync(path.join(root, 'hero/index.html'), 'utf8').replace(/\r\n/g, '\n');
+const { MNEMOS, FATED_MNEMOS, fatedSkills } = require('../hero/hero-skills.js');
 
 function extractFunction(name) {
   const pattern = new RegExp('^( *)(?:async )?function ' + name + '\\([^]*?^\\1}', 'm');
@@ -56,7 +57,6 @@ const CYCLES = vm.runInNewContext(`(${extractLiteral('CYCLES')})`, {});
 // 归在「隐藏」组）。判据函数遍历的就是这个列表，沙箱必须跟着建一份。
 const EXTRA_CYCLES = vm.runInNewContext(`(${extractLiteral('EXTRA_CYCLES')})`, {});
 const MNEMOS_GROUPS = CYCLES.concat(EXTRA_CYCLES);
-const MNEMOS = vm.runInNewContext(`(${extractLiteral('MNEMOS')})`, {});
 const TRACK_LENGTH = 10;   // 轨道固定 1–10 格
 
 // 判据还会引用模块级常量（轨道长度上限），一并按名字取出来。
@@ -66,7 +66,7 @@ function extractConst(name) {
   return match[1];
 }
 
-const FUNCTIONS = ['mnemosTrackLength', 'fatedSkills', 'heroMnemosCardCount', 'heroMnemosTrackCount', 'heroMnemosRankCompare', 'computeLikelihood'];
+const FUNCTIONS = ['mnemosTrackLength', 'heroMnemosCardCount', 'heroMnemosTrackCount', 'heroMnemosRankCompare', 'computeLikelihood'];
 const CONSTANTS = { MNEMOS_TRACK_LENGTH: extractConst('MNEMOS_TRACK_LENGTH') };
 
 function makeEnv(heroes) {
@@ -74,6 +74,7 @@ function makeEnv(heroes) {
     CYCLES,
     MNEMOS_GROUPS,
     MNEMOS,
+    fatedSkills,
     state: { heroes, activeHeroId: heroes.length ? heroes[0].id : '', graveyard: [] },
   };
   vm.createContext(sandbox);
@@ -370,8 +371,7 @@ test('hero 页的卡组列表 = CYCLES + EXTRA_CYCLES，且例外组里那张宿
   );
   assert.deepEqual([...EXTRA_CYCLES], ['count'], 'EXTRA_CYCLES 目前只应有「count」组');
 
-  const fated = vm.runInNewContext(`(${extractLiteral('FATED_MNEMOS')})`, {});
-  const sowed = (fated.count || []).find(card => card.id === 'fm_sowed');
+  const sowed = (FATED_MNEMOS.count || []).find(card => card.id === 'fm_sowed');
   assert.ok(sowed, 'FATED_MNEMOS.count 里缺 fm_sowed');
   assert.equal(sowed.card, 'CF1269', 'fm_sowed 的卡号应为官方表里的 CF1269');
   // 实体卡面 CF1269「播下种子 / SOWED」：WILL −1 与 WISDOM −1 两项，
@@ -390,9 +390,8 @@ test('宿命回忆技能：单项 skill 与多项 skills 都归一成数组', ()
   assert.deepEqual([...env.fatedSkills({ skills: ['will', 'wisdom'] })], ['will', 'wisdom'], '多项写法');
   assert.deepEqual([...env.fatedSkills({})], [], '两项都没有时返回空数组');
 
-  const fated = vm.runInNewContext(`(${extractLiteral('FATED_MNEMOS')})`, {});
   const multi = [];
-  for (const [cycle, cards] of Object.entries(fated)) {
+  for (const [cycle, cards] of Object.entries(FATED_MNEMOS)) {
     for (const card of cards) {
       const skills = env.fatedSkills(card);
       if (skills.length !== 1) multi.push(`${cycle}/${card.id}: ${JSON.stringify(skills)}`);

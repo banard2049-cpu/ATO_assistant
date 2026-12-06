@@ -367,7 +367,6 @@ test('exploration follow-up links open precise story entries only while the even
 
   const cases = [
     ['c1:6437', { strangers: 2 }, [], 'c1-3-19', '0014'],
-    ['c2:13634', {}, [], 'c2-10-7', '突然醒来-rude-awakening'],
     ['c3:13541', { paradox: 2, fate: 5 }, ['sunheirs'], 'c3-10-6', 'tomorrow-s-edge'],
     ['c4:9334', { babelianDebt: 2 }, [], 'c4-10-7', '短缺-shortages'],
     ['c5:10314', { paranoia: 2 }, [], 'c5-supplement-裂痕-fractures', '裂痕-fractures'],
@@ -376,14 +375,10 @@ test('exploration follow-up links open precise story entries only while the even
     cycle = id.split(':')[0];
     const card = ctx.window.ATO_EXPLORATION_CARD_RESOURCES.cards[id];
     const condition = { stats, mapKnown: true, mapFactions, cycleId: cycle, conditionRules };
-    const item = cycle === 'c2'
-      ? rules.combineManualReminders(card, rules.describe(card, condition, resourceRules), condition)[0]
-      : conditionRules.simpleConditionalEffects(card, condition)[0];
+    const item = conditionRules.simpleConditionalEffects(card, condition)[0];
     const effectState = { manual: {}, skipped: {}, applied: {}, choices: {} };
-    if (cycle !== 'c2') {
-      assert.equal(ctx.explorationStoryLink(card, item, effectState), null, 'apply the base effect first');
-      effectState.applied[item.id] = {};
-    }
+    assert.equal(ctx.explorationStoryLink(card, item, effectState), null, 'apply the base effect first');
+    effectState.applied[item.id] = {};
     const link = ctx.explorationStoryLink(card, item, effectState);
     assert.ok(link, id);
     const url = new URL(link.href, 'http://example.test/');
@@ -401,5 +396,16 @@ test('exploration follow-up links open precise story entries only while the even
     effectState.manual[item.id] = true;
     assert.equal(ctx.explorationStoryLink(card, item, effectState), null);
   }
+
+  cycle = 'c2';
+  const assassination = ctx.window.ATO_EXPLORATION_CARD_RESOURCES.cards['c2:13634'];
+  const context = { stats: {}, cycleId: cycle, conditionRules };
+  const [assassinationReminder] = rules.combineManualReminders(
+    assassination, rules.describe(assassination, context, resourceRules), context,
+  );
+  assert.match(assassinationReminder.remainder, /Rude Awakening/i);
+  assert.equal(ctx.explorationStoryLink(assassination, assassinationReminder, {
+    manual: {}, skipped: {}, applied: {}, choices: {},
+  }), null);
   assert.match(fn(html, 'createExplorationEffectList'), /controls\.appendChild\(storyLink\)/);
 });

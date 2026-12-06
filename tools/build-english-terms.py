@@ -99,8 +99,8 @@ def build(lang: str, tts: dict | None = None, english_lang: str = '') -> tuple[d
 
     for filename in ['technology/ato_gear_production.json', 'technology/tech_card_dictionary.min.json']:
         walk(json.loads((ROOT / filename).read_text(encoding='utf-8-sig')), filename)
-    # These literal zh/en pairs already appear in the record and hero pages.
-    for filename in ['record/index.html', 'hero/index.html', 'aibp/index.html', 'index.html']:
+    # These literal zh/en pairs appear in the pages and shared hero catalog.
+    for filename in ['record/index.html', 'hero/index.html', 'hero/argonaut-portraits.js', 'hero/hero-skills.js', 'aibp/index.html', 'index.html']:
         source = (ROOT / filename).read_text(encoding='utf-8')
         # Adventure rows preserve [Chinese title, original English title].
         # Some add a third layout option after the title pair.
