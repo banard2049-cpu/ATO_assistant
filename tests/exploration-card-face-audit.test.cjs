@@ -11,6 +11,28 @@ const dataContext = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../assets/exploration-card-resources.js'), 'utf8'), dataContext);
 const cards = dataContext.window.ATO_EXPLORATION_CARD_RESOURCES.cards;
 
+test('exploration card text uses the shared assets without duplicating icon labels', () => {
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../assets/exploration-card-translations.js'), 'utf8'), dataContext);
+  const { iconParts } = dataContext.window.ATO_EXPLORATION_TRANSLATION_PREVIEW;
+  for (const [sentence, prefix, label, asset] of [
+    ['每名阿尔戈英雄 +2 英雄命运（Ψ）。', '每名阿尔戈英雄 +2 ', '英雄命运', '/tri_fate.png'],
+    ['每名阿尔戈英雄获得+2 危险（Λ）。', '每名阿尔戈英雄获得+2 ', '危险', '/tri_danger.png'],
+    ['获得1枚灾祸指示物。', '获得1枚', '灾祸指示物', '/doom.png'],
+    ['获得1点阿尔戈号命运。', '获得1点', '阿尔戈号命运', '/argo-fate.svg'],
+    ['获得1名船员。', '获得1名', '船员', '/crew.svg'],
+    ['获得1个山铜块资源。', '获得1个', '山铜块', '/resource-icons/'],
+  ]) {
+    const [before, icon, after] = iconParts(sentence, 'c5');
+    assert.equal(before, prefix);
+    assert.equal(icon.name, label);
+    assert.ok(icon.src.includes(asset), icon.src);
+    assert.equal(after, '。');
+  }
+  const [, faction, after] = iconParts('若位于云贼地图板块则触发。', 'c4');
+  assert.match(faction.src, /CLOUDTHIEVES/);
+  assert.equal(after, '地图板块则触发。');
+});
+
 test('card-face audit uses the verified counters instead of the reused OCR glyph names', () => {
   // Ground truth checked on the original card faces, including both Hull and
   // Titan variants of Ancient Repository and the mixed Vanguard glyph rows.

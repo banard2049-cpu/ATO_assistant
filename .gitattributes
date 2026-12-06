@@ -1,6 +1,10 @@
 # Store Windows launchers with literal CRLF so GitHub source ZIP downloads work too.
 *.bat -text whitespace=cr-at-eol
 *.cmd -text whitespace=cr-at-eol
+# Equipment manifests keep the generator's existing Windows line endings.
+technology/ato_gear_production.json whitespace=cr-at-eol
+technology/tools/ato_gear_production.json whitespace=cr-at-eol
+technology/gear_card_images.json whitespace=cr-at-eol
 *.command text eol=lf
 *.sh text eol=lf
 # Map artwork manifests pin the generator inputs by their exact bytes.

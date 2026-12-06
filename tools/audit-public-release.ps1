@@ -68,6 +68,8 @@ $allowedPaths = @(
   'assets/exploration-card-resources.js',
   'assets/exploration-card-tags.js',
   'assets/exploration-card-translations-data.js',
+  'assets/exploration-card-layouts.js',
+  'assets/exploration-card-overlay.js',
   'assets/exploration-card-translations.js',
   'assets/exploration-card-translations.css',
   'assets/jsave-import.js',

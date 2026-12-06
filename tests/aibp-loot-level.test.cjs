@@ -25,6 +25,7 @@ function harness(apostle = 'HEKATON') {
   };
   const ctx = vm.createContext({
     console, currentApostle: apostle, apostleLevelOverrides: {}, recordApostleLevels: {},
+    theatreBattle: null, theatreLevelOverride: null,
     fixedLevelOneApostles: new Set(), maxApostleLevel: 9,
     piles: { [apostle]: { BP: {
       deck: [{ type: 'BP', level: 'III', index: 1 }], discard: [],
@@ -156,6 +157,48 @@ test('opening and reopening loot fetches the latest record level; manual edits s
   assert.equal(reads, 2);
   assert.equal(input.value, '4');
   assert.match(dialog.querySelector('.loot-summary').innerHTML, /倍率来源：记录表/);
+});
+
+test('Pursuer loot displays and locks ×1 despite record and theatre levels', async () => {
+  const apostle = 'HERMESIAN_PURSUER';
+  const ctx = harness(apostle);
+  ctx.fixedLevelOneApostles.add(apostle);
+  ctx.recordApostleLevels[apostle] = 4;
+  ctx.theatreBattle = { boss: apostle, level: 2 };
+  let reads = 0;
+  ctx.fetch = async () => {
+    reads++;
+    return recordResponse({ cycle: 'c1', enemies: { 'nemesis:pursuer:4-3': true } });
+  };
+  assert.equal(vm.runInContext('currentApostleLevel()', ctx), 2);
+  assert.equal(ctx.AIBP_calculateBpLoot().multiplier, 1);
+
+  await ctx.AIBP_showBpLootDialog();
+  const dialog = lootDialog(ctx), input = dialog.querySelector('.loot-multiplier-input');
+  assert.deepEqual(ctx.alerts, []);
+  assert.equal(reads, 0);
+  assert.equal(input.value, '1');
+  assert.equal(input.disabled, true);
+  assert.match(dialog.querySelector('.loot-summary').innerHTML, /倍率：×1/);
+  assert.match(dialog.querySelector('.loot-summary').innerHTML, /倍率来源：固定倍率/);
+
+  const scene = dialog.querySelector('.loot-scene-input');
+  scene.value = 'pursuers-end';
+  scene.classList.contains = name => name === 'loot-scene-input';
+  input.value = '4';
+  dialog.querySelector('.loot-toolbar').listeners.change({ target: scene });
+  assert.equal(input.value, '1');
+  assert.equal(input.disabled, true);
+  assert.match(dialog.querySelector('.loot-summary').innerHTML, /倍率：×1/);
+  assert.deepEqual(ctx.alerts, []);
+
+  const toolbarSelector = '.loot-toolbar input, .loot-toolbar select, .loot-toolbar button';
+  dialog.querySelectorAll = selector => selector === toolbarSelector ? [input, scene] : [];
+  ctx.fetch = async () => { throw new Error('offline'); };
+  await dialog.querySelector('.loot-record-button').listeners.click();
+  assert.match(ctx.alerts.at(-1), /未确认入账/);
+  assert.equal(input.disabled, true);
+  assert.equal(scene.disabled, false);
 });
 
 test('offline automatic loot uses the locally saved record level', async () => {
