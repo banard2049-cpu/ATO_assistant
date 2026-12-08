@@ -68,3 +68,29 @@ for (const [cycle, start] of Object.entries(starts)) {
     assert.equal(state.cardTracks.inwardOdyssey.progress, 0);
   });
 }
+
+test('未结束的探索抽卡会阻止推进故事卡，避免旧探索卡跨阶段残留', () => {
+  const dashboard = dashboardContext();
+  const tracks = dashboard.normalizeCardTracks({ story: { position: 2, progress: 2 } }, {}, false, 'c1');
+  const alerts = [];
+  dashboard.ensureCardTracks = () => tracks;
+  dashboard.currentCycleConfig = () => ({ id: 'c1' });
+  dashboard.window = { alert: message => alerts.push(message) };
+  dashboard.state = {
+    exploration: {
+      drawStateByCycle: {
+        c1: { activePiles: [[{ id: 'exploration-active' }], []] },
+      },
+    },
+  };
+
+  dashboard.advanceCardTrack('story');
+  assert.equal(tracks.story.position, 2, '待结算探索卡存在时故事位置不能推进');
+  assert.equal(tracks.story.progress, 2, '被阻止时也不应清空进展');
+  assert.match(alerts[0], /1 张探索卡未结束结算/);
+
+  dashboard.state.exploration.drawStateByCycle.c1.activePiles = [[], []];
+  dashboard.advanceCardTrack('story');
+  assert.equal(tracks.story.position, 3);
+  assert.equal(tracks.story.progress, 0);
+});

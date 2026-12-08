@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ATO 地图模块</title>
-  <link rel="stylesheet" href="./styles.css?v=20261110-mark-explored-black">
+  <link rel="stylesheet" href="./styles.css?v=20261208-cloud-dock6">
   <link rel="stylesheet" href="../api/cycle-theme.css">
   <link rel="stylesheet" href="./map.css?v=20261001-square-selection">
   <script src="../story/data/english-source-data.js?v=20261011-english4"></script>
@@ -130,9 +130,33 @@
     </section>
     </div>
 
+    <details id="cloudChasePanel" class="chase-panel" hidden open>
+      <summary class="chase-summary" title="点击收起 / 展开">
+        <span class="chase-badge">STORY 2B</span>
+        <strong class="chase-title">云端追逐</strong>
+        <span id="cloudChaseStatus" class="chase-status">读取中…</span>
+        <span class="chase-chevron" aria-hidden="true"></span>
+      </summary>
+      <div id="cloudChaseBody" class="chase-body"></div>
+    </details>
+
     <section class="tile-grid-viewport" aria-label="地图显示区域">
       <section id="tileGrid" class="tile-grid" aria-label="地图板块"></section>
     </section>
+
+    <dialog id="cloudChasePreviewDialog" class="note-dialog chase-preview-dialog">
+      <div class="note-card">
+        <div class="note-card-header">
+          <strong id="cloudChasePreviewTitle">云端追逐</strong>
+          <button id="cloudChasePreviewClose" type="button" class="icon-button" aria-label="关闭">×</button>
+        </div>
+        <img id="cloudChasePreviewImage" class="chase-preview-image" alt="">
+        <p id="cloudChasePreviewText" class="chase-preview-text"></p>
+        <div class="note-actions">
+          <button id="cloudChasePreviewFlip" type="button" class="secondary">翻到背面</button>
+        </div>
+      </div>
+    </dialog>
 
     <dialog id="tileNoteDialog" class="note-dialog">
       <form method="dialog" class="note-card">
@@ -156,11 +180,15 @@
   <script src="./c5-heading-data.js?v=20261024-c5-split-colors"></script>
   <script src="./tile-artwork.js?v=20261026-dual-map-masks1"></script>
   <script src="./map-tile-tags.js?v=20261016-icon-scope"></script>
+  <script src="../assets/clues/clue-data.js?v=20261208-translation-audit1"></script>
+  <script src="../assets/clues/clue-card-localization.js?v=20261208-source-tail6"></script>
+  <script src="./c4-cloud-chase.js?v=20261208-cloud-map2"></script>
+  <script src="../assets/story-doom-card-data.js?v=20261014-card-face-audit2"></script>
   <script src="../assets/cycle-symbols.js?v=20261115-module-logo"></script>
   <script src="../assets/campaign-session.js?v=20260917"></script>
   <script src="./nemesis-path.js?v=20260924-shared"></script>
   <script src="./nemesis-battle.js?v=20261003-record"></script>
-  <script src="./app.js?v=20261123-map-undo"></script>
+  <script src="./app.js?v=20261208-cloud-dock6"></script>
   <script src="../assets/ato-terms.js?v=20261110-loop-terms"></script>
   <script src="../assets/english-terms.js?v=20261011-english4"></script>
   <script src="../assets/english-ui.js?v=20261011-english4"></script>

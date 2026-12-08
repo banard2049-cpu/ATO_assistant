@@ -796,6 +796,50 @@ window.ATO_STORY_DOOM_DATA = {
   const makeRule = (allowed, limits = [], note = "", behavior = {}) => ({ allowed, limits: [...limits], note, ...behavior });
   const noProgressNote = "当前卡面不累积进展，可将进展放置到内蕴奥德赛。";
   const missingRule = () => makeRule(false, [], "请先选择当前卡面。");
+  const storySpecialTokensByCard = {
+    c2: {
+      "3A": [{
+        type: "blockade",
+        label: "封锁",
+        shape: "circle",
+        sourceWidth: 2560,
+        sourceHeight: 1754,
+        crop: { x: 2292, y: 1387, width: 162, height: 162 },
+        defaultX: 50,
+        defaultY: 76,
+        widthPercent: 6.2,
+      }],
+      "4B": [{
+        type: "edge-marker",
+        label: "边缘标记",
+        shape: "circle",
+        sourceWidth: 2560,
+        sourceHeight: 1762,
+        crop: { x: 2068, y: 660, width: 124, height: 124 },
+        defaultX: 4.5,
+        defaultY: 12,
+        widthPercent: 5.6,
+      }, {
+        type: "time-marker",
+        label: "时间标记",
+        shape: "circle",
+        sourceWidth: 2560,
+        sourceHeight: 1762,
+        crop: { x: 2300, y: 660, width: 124, height: 128 },
+        defaultX: 4.5,
+        defaultY: 16,
+        widthPercent: 5.6,
+      }, {
+        type: "support",
+        label: "支援指示物",
+        shape: "circle",
+        image: "./map/tokens/generic_token_ico.png",
+        defaultX: 50,
+        defaultY: 78,
+        widthPercent: 5.6,
+      }],
+    },
+  };
 
   data.tokenRules = {};
   for (const [cycleId, cycle] of Object.entries(data.cycles)) {
@@ -809,6 +853,11 @@ window.ATO_STORY_DOOM_DATA = {
             ? { gainMode: "remove", gainCondition: "lastVisitedCity" } : {}),
         doom: makeRule(false, [], "故事卡面没有放置灾祸的规则。"),
       };
+      const specialTokens = storySpecialTokensByCard[cycleId]?.[step.label];
+      if (specialTokens) step.specialTokens = specialTokens.map(token => ({
+        ...token,
+        ...(token.crop ? { crop: { ...token.crop } } : {}),
+      }));
       rules.story[step.label] = step.tokenRules;
     }
     for (const [index, step] of cycle.doomSteps.entries()) {

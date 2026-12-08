@@ -44,6 +44,8 @@ public final class AtopackImportHarness {
   private static final String MIXED_MAPPING = "story/assets/mixed-media/mapping.js";
   private static final String MIXED_PNG = "story/assets/mixed-media/images/c1/c1-p001-block.png";
   private static final String MIXED_SVG = "story/assets/mixed-media/images/c5/c5-p001-inline.svg";
+  private static final String CLUE = "assets/clues/c1/c1-AC0053.png";
+  private static final String CLUE_BACK = "assets/clues/c1/c1-AC0053-back.png";
   private final File directory;
   private final Context context;
   private AtopackStore store;
@@ -576,7 +578,7 @@ public final class AtopackImportHarness {
     for (String[] segment : new String[][] {
         {"resourceFiles", "story/data/storybook-official-data.js"},
         {"bgmFiles", "assets/bgm/test.mp3"}, {"iconFiles", "assets/icons/test.svg"},
-        {"crypticFiles", GLYPH}, {"mixedMediaFiles", MIXED_PNG},
+        {"crypticFiles", GLYPH}, {"mixedMediaFiles", MIXED_PNG}, {"clueFiles", CLUE},
         {"storyFiles", "story/entity-index.json"}}) {
       byte[] payload = bytes("{\"entities\":[{\"id\":\"one\"}]}");
       JSONObject declaration = resource(segment[1], payload).put("bytes", payload.length + 1).put("kind", "entity-index");
@@ -584,14 +586,14 @@ public final class AtopackImportHarness {
       payloads.add(new Member(segment[1], payload));
     }
     JSONObject skipped = install(pack(segments, payloads.toArray(Member[]::new))).toJson();
-    check(skipped.getInt("skipped") == 6, "All segments must validate bytes");
+    check(skipped.getInt("skipped") == 7, "All segments must validate bytes");
     check(skipped.getInt("cryptic_skipped") == 1, "Invalid glyph missing separate count");
     check(skipped.getJSONArray("cryptic_warnings").getJSONObject(0).getString("target").equals(GLYPH), "Glyph warning lacks target");
     check(!skipped.getJSONArray("cryptic_warnings").getJSONObject(0).getString("reason").isEmpty(), "Glyph warning lacks reason");
     check(skipped.getInt("mixed_media_skipped") == 1, "Invalid mixed-media entry missing separate count");
     check(skipped.getJSONArray("mixed_media_warnings").getJSONObject(0).getString("target").equals(MIXED_PNG), "Mixed-media warning lacks target");
     check(!skipped.getJSONArray("mixed_media_warnings").getJSONObject(0).getString("reason").isEmpty(), "Mixed-media warning lacks reason");
-    for (String section : new String[] {"resourceFiles", "bgmFiles", "iconFiles", "crypticFiles", "mixedMediaFiles", "storyFiles"}) {
+    for (String section : new String[] {"resourceFiles", "bgmFiles", "iconFiles", "crypticFiles", "mixedMediaFiles", "clueFiles", "storyFiles"}) {
       JSONObject declaration = segments.getJSONArray(section).getJSONObject(0);
       declaration.put("bytes", payloads.stream().filter(member -> member.name.equals(declaration.getString("member"))).findFirst().orElseThrow().bytes.length);
     }
@@ -657,6 +659,43 @@ public final class AtopackImportHarness {
     JSONArray oversizedMixedList = new JSONArray();
     for (int index = 0; index < 2050; index++) oversizedMixedList.put(JSONObject.NULL);
     reject(pack(manifest().put("mixedMediaFiles", oversizedMixedList)));
+
+    // 线索卡（clueFiles）：目标必须是 assets/clues/c[1-5]/ 下、且目录名与文件名前缀同一个
+    // 循环的 PNG。白名单外的路径、程序数据（clue-data.js）、成员/目标不一致只跳过不落地。
+    byte[] clueArt = bytes("clue-art");
+    String wrongCycle = "assets/clues/c1/c2-AC0053.png";
+    String clueOutsideCycle = "assets/clues/c6/c6-AC0053.png";
+    String clueData = "assets/clues/clue-data.js";
+    String clueSvg = "assets/clues/c1/c1-AC0053.svg";
+    JSONObject clues = manifest().put("clueFiles", new JSONArray()
+        .put(resource(CLUE, clueArt))
+        .put(resource(CLUE_BACK, clueArt))
+        .put(resource(wrongCycle, clueArt))
+        .put(resource(clueOutsideCycle, clueArt))
+        .put(resource(clueData, clueArt))
+        .put(resource(clueSvg, clueArt))
+        .put(new JSONObject().put("target", CLUE).put("member", CLUE_BACK)
+            .put("sha256", sha(clueArt)).put("bytes", clueArt.length)));
+    AtopackStore.ImportResult clueResult = install(pack(clues,
+        new Member(CLUE, clueArt), new Member(CLUE_BACK, clueArt), new Member(wrongCycle, clueArt),
+        new Member(clueOutsideCycle, clueArt), new Member(clueData, clueArt), new Member(clueSvg, clueArt)));
+    check(clueResult.skipped == 5, "Illegal clue declarations must be skipped, got " + clueResult.skipped);
+    check("clue-art".equals(open(CLUE)), "Clue front did not land");
+    check("clue-art".equals(open(CLUE_BACK)), "Clue back did not land");
+    check(open(wrongCycle) == null, "Clue whose folder and file prefix disagree was indexed");
+    check(open(clueOutsideCycle) == null, "Clue outside c1..c5 was indexed");
+    check(open(clueData) == null, "Clue program data must never be imported from a pack");
+    check(open(clueSvg) == null, "Clue declaration outside .png was indexed");
+
+    // 单张上限 8MB、总数上限 512：超限一律不改动任何状态。
+    File oversizedClue = pack(
+        manifest().put("clueFiles", new JSONArray().put(resource(CLUE, clueArt))),
+        new Member(CLUE, clueArt));
+    patchCentralSizes(oversizedClue, 8L * 1024 * 1024 + 1);
+    check(install(oversizedClue).skipped == 1, "Oversized clue card must be skipped");
+    JSONArray oversizedClueList = new JSONArray();
+    for (int index = 0; index < 514; index++) oversizedClueList.put(JSONObject.NULL);
+    reject(pack(manifest().put("clueFiles", oversizedClueList)));
 
     // Old packs used one name twice: identical content and reencoded/original glyphs.
     for (byte[] catalogGlyph : new byte[][] {glyph, bytes("reencoded-glyph"), bytes("ORIGINAL-GLYPH")}) {

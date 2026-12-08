@@ -1194,6 +1194,11 @@
       cursor: pointer;
     }
     .exploration-effect-controls button:disabled { opacity: .55; cursor: default; }
+    /* 打开交易窗口等主按钮：与「生成宿敌」一致，绿色实底、无边框、紧凑尺寸。 */
+    .exploration-effect-controls button.step-action-button {
+      border: 0;
+      padding: 0 10px;
+    }
     .exploration-story-link {
       display: inline-block;
       padding: 3px 7px;
@@ -1719,8 +1724,32 @@
     }
 
     .card-track-dialog[data-group="story"] .card-track-body {
-      grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+      /* 左列故事卡跨两行；右列自上而下：内蕴奥德赛（紧凑块）、线索卡。
+         线索卡不再单独占一整行，右列自己滚动，故事卡因此不会被顶出弹窗。 */
+      grid-template-columns: minmax(0, 1fr) clamp(240px, 32%, 360px);
+      grid-template-areas:
+        "story odyssey"
+        "story clues";
+      grid-template-rows: auto minmax(0, 1fr);
       align-items: start;
+    }
+
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="story"] {
+      grid-area: story;
+      /* 标题 / 卡面 / 进展控件三行：卡面吃掉全部剩余高度，控件贴着面板底边。
+         右列线索卡比卡面高时，多出来的高度落在卡面上下（居中），
+         不再整块堆在故事卡下面。 */
+      align-self: stretch;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      align-content: stretch;
+      min-height: 0;
+    }
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="inwardOdyssey"] { grid-area: odyssey; }
+    .card-track-dialog[data-group="story"] .card-track-item.clue-panel {
+      grid-area: clues;
+      align-self: stretch;
+      min-height: 0;
+      overflow: auto;
     }
 
     .card-track-dialog[data-group="story"] .card-track-item {
@@ -1731,8 +1760,118 @@
     /* 按可用高度缩放卡面，为标题、进展和推进/回退操作预留空间。 */
     .card-track-dialog[data-group="story"] .card-track-face,
     .card-track-dialog[data-group="story"] .card-track-empty {
-      width: min(100%, 896px, max(252px, calc(140vh - 392px)));
-      width: min(100%, 896px, max(252px, calc(140dvh - 392px)));
+      width: min(100%, 896px, max(252px, calc(145vh - 470px)));
+      width: min(100%, 896px, max(252px, calc(145dvh - 470px)));
+    }
+
+    /* 卡面比整行矮时（右列线索多、窗口又小），让它在中间呼吸，
+       而不是把空白全丢在卡面和控制条之间。 */
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="story"] > .card-track-face,
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="story"] > .card-track-empty {
+      align-self: center;
+    }
+
+    /* ── 内蕴奥德赛收成窄栏里的紧凑块 ──────────────────────────────
+       原来 180px 高的知识板 + 52px 数字占了右列大半高度，线索卡只能另起一行。
+       这里把知识值压成一行（图标 + 数字 + 说明），控件压到 30px 高，
+       标题右侧的状态与下面的知识值重复，一并省掉。 */
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="inwardOdyssey"] {
+      gap: 8px;
+      padding: 8px;
+    }
+
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="inwardOdyssey"] .card-track-title {
+      font-size: 12.5px;
+      gap: 4px;
+    }
+
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="inwardOdyssey"] .card-track-status {
+      display: none;
+    }
+
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="inwardOdyssey"] .card-track-knowledge {
+      min-height: 0;
+      grid-template-columns: auto minmax(0, 1fr);
+      place-items: center start;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 5px;
+      text-align: left;
+    }
+
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="inwardOdyssey"] .card-track-knowledge-value {
+      gap: 5px;
+      font-size: 24px;
+    }
+
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="inwardOdyssey"] .card-track-knowledge-icon {
+      width: 16px;
+      height: 21px;
+    }
+
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="inwardOdyssey"] .card-track-knowledge-label {
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    /* 进展计数与回退／推进挤在同一行：窄栏里这样能省一整行高度。
+       宽度实在不够时 flex 会自动折行，退回两行，不会把按钮挤出面板。 */
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="inwardOdyssey"] .card-track-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="inwardOdyssey"] .card-track-controls > div:first-child {
+      flex: 1 1 132px;
+      min-width: 0;
+    }
+
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="inwardOdyssey"] .card-track-progress {
+      grid-template-columns: auto 28px minmax(34px, 1fr) 28px;
+      gap: 4px;
+    }
+
+    /* 「上限 1」与下面说明行重复，计数行只留「进展」两字，保证一行放得下。 */
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="inwardOdyssey"] .card-track-progress .card-track-counter-label br,
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="inwardOdyssey"] .card-track-progress .card-track-counter-label small {
+      display: none;
+    }
+
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="inwardOdyssey"] .card-track-step-actions {
+      flex: 0 0 auto;
+      display: flex;
+      gap: 4px;
+    }
+
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="inwardOdyssey"] .card-track-step-actions button {
+      flex: 0 0 auto;
+      width: auto;
+      padding: 0 9px;
+    }
+
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="inwardOdyssey"] .card-track-progress button,
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="inwardOdyssey"] .card-track-advance,
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="inwardOdyssey"] .card-track-retreat {
+      min-height: 30px;
+      font-size: 12px;
+    }
+
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="inwardOdyssey"] .card-track-progress input {
+      height: 30px;
+      padding: 2px 6px;
+    }
+
+    /* 说明文字最多两行，完整内容在 title 属性里。 */
+    .card-track-dialog[data-group="story"] .card-track-item[data-track-key="inwardOdyssey"] .card-track-meta {
+      flex: 1 1 100%;
+      font-size: 11px;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .card-track-dialog[data-group="doom"] .card-track-body {
@@ -1798,7 +1937,7 @@
       box-shadow: 0 8px 18px rgba(28, 38, 34, 0.12);
     }
 
-    .card-track-face img {
+    .card-track-face > img {
       width: auto;
       max-width: 100%;
       height: auto;
@@ -1809,8 +1948,184 @@
       object-fit: contain;
     }
 
+    .card-special-token-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .card-special-token {
+      position: absolute;
+      width: clamp(38px, var(--special-token-width, 6.2%), 72px);
+      aspect-ratio: var(--special-token-ratio, 1);
+      transform: translate(-50%, -50%);
+      border-radius: var(--special-token-radius, 50%);
+      pointer-events: auto;
+      cursor: grab;
+      touch-action: none;
+      filter: drop-shadow(0 3px 5px rgba(20, 15, 12, 0.4));
+      outline: none;
+    }
+
+    .card-special-token:hover,
+    .card-special-token:focus-visible {
+      filter: drop-shadow(0 4px 8px rgba(20, 15, 12, 0.55)) brightness(1.08);
+    }
+
+    .card-special-token:focus-visible {
+      box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--accent);
+    }
+
+    .card-special-token.dragging {
+      cursor: grabbing;
+      z-index: 5;
+      filter: drop-shadow(0 7px 11px rgba(20, 15, 12, 0.6)) brightness(1.06);
+    }
+
+    .card-special-token-art {
+      position: absolute;
+      inset: 0;
+      display: block;
+      overflow: hidden;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .card-special-token-art img {
+      position: absolute;
+      max-width: none;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .card-special-token-remove {
+      position: absolute;
+      top: -7px;
+      right: -7px;
+      width: 22px;
+      height: 22px;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      padding: 0;
+      background: var(--danger);
+      color: #fff;
+      font-size: 15px;
+      line-height: 1;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 120ms ease;
+    }
+
+    .card-special-token:hover .card-special-token-remove,
+    .card-special-token:focus .card-special-token-remove,
+    .card-special-token:focus-within .card-special-token-remove,
+    .card-special-token-remove:focus-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .card-special-token-tools {
+      min-width: 0;
+      display: grid;
+      gap: 7px;
+      padding: 8px 0 0;
+      border: 0;
+      border-top: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .card-special-token-tools-head {
+      min-width: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px 12px;
+      align-items: center;
+    }
+
+    .card-special-token-tools-title {
+      display: inline-flex;
+      flex: 0 0 auto;
+      gap: 6px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .card-special-token-tools-title::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      flex: none;
+      background: var(--accent);
+    }
+
+    .card-special-token-tools-actions {
+      min-width: 0;
+      display: flex;
+      flex: 1 1 auto;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .card-special-token-tools .card-special-token-add {
+      min-height: 32px;
+      display: inline-flex;
+      gap: 7px;
+      align-items: center;
+      padding: 3px 9px 3px 4px;
+      border-color: var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .card-special-token-tools .card-special-token-add:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+    }
+
+    .card-special-token-tools-preview {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex: 0 0 24px;
+      display: block;
+      overflow: hidden;
+      border-radius: var(--special-token-radius, 50%) !important;
+      background: var(--bg);
+    }
+
+    .card-special-token-tools-count {
+      min-width: 18px;
+      height: 18px;
+      display: inline-grid;
+      place-items: center;
+      margin-left: 1px;
+      padding: 0 4px;
+      background: color-mix(in srgb, var(--accent) 13%, transparent);
+      color: var(--accent-strong);
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
     .card-track-progress-badge {
       position: absolute;
+      z-index: 4;
       right: 8px;
       bottom: 8px;
       min-height: 26px;
@@ -1827,6 +2142,7 @@
 
     .card-track-side-badge {
       position: absolute;
+      z-index: 4;
       left: 8px;
       top: 8px;
       min-height: 30px;
@@ -1843,6 +2159,7 @@
 
     .card-track-preview-badge {
       position: absolute;
+      z-index: 4;
       left: 8px;
       bottom: 8px;
       min-height: 26px;
@@ -1987,6 +2304,963 @@
       font-size: 12px;
       font-weight: 750;
       line-height: 1.4;
+    }
+
+    /* ── 线索卡面板（故事模块内，内蕴奥德赛正下方） ────────────────────
+       右列只有 280–360px，面板按单列紧凑排：常驻的只有编号输入和已获得；
+       本阶段可执行仅在门到时有内容才渲染，后续阶段与特殊卡折进 <details>。 */
+    .clue-panel {
+      display: grid;
+      gap: 8px;
+      align-content: start;
+      min-width: 0;
+      padding: 8px;
+    }
+
+    /* 输入框是常驻功能：面板自己滚动时把它钉在顶部。 */
+    .clue-head {
+      position: sticky;
+      top: -8px;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 6px;
+      margin: -8px -8px 0;
+      padding: 8px 8px 7px;
+      background: #fff;
+    }
+
+    .clue-head .card-track-title {
+      flex: none;
+      min-width: 0;
+      font-size: 12.5px;
+    }
+
+    .clue-head .clue-acquire {
+      min-width: 0;
+    }
+
+    .clue-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      align-items: start;
+    }
+
+    .clue-side {
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+
+    .clue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 6px;
+    }
+
+    /* 展示区 = 常驻卡面网格 + 折叠区。 */
+    .clue-owned {
+      display: grid;
+      gap: 6px;
+    }
+
+    .clue-owned > .clue-grid {
+      align-content: start;
+    }
+
+    .clue-acquire {
+      position: relative;
+      display: flex;
+      gap: 5px;
+    }
+
+    .clue-acquire input {
+      flex: 1;
+      min-width: 0;
+      min-height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0 8px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .clue-acquire input::placeholder {
+      text-transform: none;
+      letter-spacing: normal;
+      color: #98a29c;
+      font-weight: 700;
+    }
+
+    .clue-acquire button {
+      flex: none;
+      min-height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+
+    /* 搜索候选：输入框下方浮一层，点一条直接获得。 */
+    .clue-suggest {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      z-index: 6;
+      display: grid;
+      max-height: 260px;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 14px 30px rgba(24, 36, 31, 0.18);
+      padding: 3px;
+    }
+
+    .clue-suggest[hidden] {
+      display: none;
+    }
+
+    .clue-suggest-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 2px 6px;
+      padding: 5px 6px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      text-align: left;
+      font-size: 11.5px;
+      line-height: 1.3;
+      min-height: 0;
+    }
+
+    .clue-suggest-row:hover:not(:disabled),
+    .clue-suggest-row:focus-visible {
+      background: rgba(31, 108, 87, 0.1);
+    }
+
+    .clue-suggest-row:disabled {
+      opacity: 0.55;
+    }
+
+    .clue-suggest-row img {
+      grid-row: span 2;
+      width: 26px;
+      height: 38px;
+      object-fit: cover;
+      border-radius: 3px;
+    }
+
+    .clue-suggest-code {
+      color: var(--accent);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .clue-suggest-code em {
+      margin-left: 4px;
+      padding: 0 3px;
+      border-radius: 3px;
+      background: rgba(24, 36, 31, 0.08);
+      color: var(--muted);
+      font-size: 9.5px;
+      font-style: normal;
+      letter-spacing: 0;
+    }
+
+    .clue-suggest-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .clue-suggest-meta {
+      grid-column: 2;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .clue-suggest-empty {
+      margin: 0;
+      padding: 7px 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    /* 段落命中牌堆时，滚到那一组闪一下。 */
+    .clue-action[data-flash="true"] {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      transition: outline-color 0.3s ease;
+    }
+
+    /* 折起来的「后续阶段」「特殊卡」：平时只占一行。 */
+    .clue-fold {
+      display: grid;
+      gap: 6px;
+      border-top: 1px dashed var(--line);
+      padding-top: 6px;
+    }
+
+    .clue-fold > summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+
+    .clue-fold[open] > summary {
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .clue-notice {
+      min-height: 0;
+      margin: 0;
+      padding: 7px 9px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.035);
+      font-size: 12px;
+      font-weight: 750;
+      line-height: 1.5;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .clue-notice[data-tone="ok"] {
+      border-color: rgba(112, 84, 38, 0.28);
+      color: var(--accent);
+      background: rgba(112, 84, 38, 0.07);
+    }
+    .clue-notice[data-tone="warn"] {
+      border-color: rgba(157, 75, 19, 0.28);
+      color: #9d4b13;
+      background: rgba(157, 75, 19, 0.08);
+    }
+    .clue-notice[data-tone="error"] {
+      border-color: rgba(163, 43, 43, 0.28);
+      color: var(--danger);
+      background: rgba(163, 43, 43, 0.07);
+    }
+
+    .clue-section {
+      display: grid;
+      gap: 7px;
+    }
+
+    .clue-section h3 {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+    }
+
+    .clue-action-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .clue-action {
+      display: grid;
+      gap: 6px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 8px 9px;
+      background: #fbfcfa;
+    }
+
+    .clue-action[data-locked="true"] {
+      background: #f6f7f5;
+      opacity: 0.9;
+    }
+
+    .clue-action-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .clue-label {
+      font-weight: 950;
+      letter-spacing: 0.02em;
+    }
+
+    .clue-tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 18px;
+      border-radius: 999px;
+      padding: 0 7px;
+      background: rgba(22, 103, 91, 0.12);
+      color: var(--accent);
+      font-size: 10.5px;
+      font-weight: 900;
+    }
+
+    /* 抽到后去向：归档（移出游戏）／留板块／临时，跟「随机／牌堆」区分开颜色。 */
+    .clue-tag.is-draw {
+      background: rgba(122, 96, 40, 0.14);
+      color: #7a6028;
+    }
+
+    .clue-tag.is-chase {
+      background: rgba(62, 96, 124, 0.14);
+      color: #315f82;
+    }
+
+    .clue-pick {
+      display: inline-flex;
+      align-items: center;
+      min-height: 18px;
+      border-radius: 999px;
+      padding: 0 7px;
+      background: rgba(166, 109, 29, 0.14);
+      color: var(--gold);
+      font-size: 10.5px;
+      font-weight: 900;
+    }
+
+    .clue-count {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .clue-action-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      display: -webkit-box;
+      /* 组牌规则是三句话起步（放一边 / 移除 / 洗回），两行会被截断，放宽到 3 行。 */
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .clue-expired {
+      margin: 0;
+      padding: 7px 8px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.045);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .clue-action-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .clue-action-actions button {
+      min-height: 32px;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+
+    .clue-action-actions button.secondary,
+    .clue-done button.secondary {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--accent);
+    }
+
+    .clue-action-actions button.secondary:hover,
+    .clue-done button.secondary:hover {
+      border-color: var(--accent);
+    }
+
+    .clue-action-actions button:disabled,
+    .clue-chip:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .clue-done {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* 按板块择一：当前板块给一条主按钮，其余收进折叠区。 */
+    .clue-tile-now {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .clue-tile-now strong {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #e6efeb;
+      color: var(--accent);
+    }
+
+    .clue-tile-now button {
+      min-height: 32px;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+
+    .clue-tile-others {
+      margin-top: 6px;
+    }
+
+    .clue-tile-others summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .clue-tile-picks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .clue-tile-picks button {
+      min-height: 30px;
+      padding: 0 9px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .clue-tile-picks button:hover {
+      border-color: var(--accent);
+    }
+
+    .clue-deck {
+      display: grid;
+      gap: 7px;
+    }
+
+    .clue-deck-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .clue-deck-drawn {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .clue-deck-meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .clue-deck-on-map {
+      padding: 8px 9px;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      background: rgba(112, 84, 38, 0.05);
+    }
+
+    .clue-map-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .clue-map-link:hover {
+      background: var(--accent-strong);
+    }
+
+    .clue-deck-scope {
+      margin: 0;
+      padding: 7px 8px;
+      border-radius: 8px;
+      background: rgba(157, 75, 19, 0.1);
+      color: #8a4314;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .clue-last-event {
+      display: grid;
+      gap: 3px;
+      padding: 7px 8px;
+      border-left: 3px solid var(--accent);
+      border-radius: 7px;
+      background: rgba(112, 84, 38, 0.08);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .clue-last-event strong {
+      font-size: 11.5px;
+    }
+
+    .clue-last-event.is-trigger {
+      border-left-color: #9d4b13;
+      background: rgba(157, 75, 19, 0.09);
+    }
+
+    .clue-progress-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 8px;
+      border-radius: 8px;
+      background: rgba(172, 128, 43, 0.12);
+      font-size: 11px;
+    }
+
+    .clue-progress-trigger > strong {
+      color: var(--accent);
+    }
+
+    .clue-progress-trigger button {
+      min-height: 30px;
+      padding: 0 9px;
+      font-size: 11px;
+    }
+
+    .clue-card-effect {
+      display: block;
+      margin-top: 5px;
+      padding: 7px 8px;
+      border-radius: 8px;
+      background: rgba(112, 84, 38, 0.08);
+      line-height: 1.5;
+    }
+
+    .clue-card-effect b {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--accent);
+      font-size: 11px;
+    }
+
+    .clue-deck-setup {
+      display: grid;
+      gap: 6px;
+    }
+
+    .clue-deck-param {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .clue-deck-param input {
+      width: 52px;
+      padding: 4px 6px;
+      border-radius: 7px;
+      border: 1px solid var(--line, rgba(0, 0, 0, 0.15));
+      background: var(--surface, #fff);
+      color: inherit;
+      font: inherit;
+      text-align: center;
+    }
+
+    .clue-deck-pending {
+      display: grid;
+      gap: 6px;
+      padding: 7px;
+      border-radius: 9px;
+      background: var(--accent-soft, #f0ece1);
+    }
+
+    .clue-deck-pending-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .clue-deck-pending-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .clue-deck-pick {
+      display: grid;
+      gap: 2px;
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--line, rgba(0, 0, 0, 0.12));
+      background: var(--surface, #fff);
+      cursor: pointer;
+      font-size: 10.5px;
+      font-weight: 900;
+    }
+
+    .clue-deck-pick:hover {
+      border-color: var(--accent);
+    }
+
+    .clue-deck-pick img {
+      width: 100%;
+      border-radius: 5px;
+      display: block;
+    }
+
+    .clue-deck-pick .clue-tag {
+      justify-self: start;
+    }
+
+    .clue-rules summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .clue-rules p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    /* 「适用范围 / 抽到后 / 另可」小标签：让两段规则一眼分得开。 */
+    .clue-rules-key {
+      display: inline-block;
+      min-width: 40px;
+      margin-right: 4px;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: rgba(22, 103, 91, 0.1);
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 900;
+      vertical-align: 1px;
+    }
+
+    .clue-rules-note {
+      color: var(--gold);
+    }
+
+    /* 归档／留板块／已解决的小图列表，默认折叠在牌堆下面。 */
+    .clue-deck-archived summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .clue-deck-archived-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    .clue-deck-archived-cards .clue-deck-pick {
+      padding: 3px;
+      opacity: 0.82;
+    }
+
+    .clue-upcoming {
+      display: grid;
+      gap: 5px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .clue-upcoming li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 750;
+      color: var(--ink);
+      padding-bottom: 5px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .clue-upcoming li em {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 11px;
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .clue-special-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .clue-chip {
+      min-height: 28px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0 9px;
+      background: #fff;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .clue-chip:hover {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .clue-grid .clue-empty {
+      grid-column: 1 / -1;
+    }
+
+    .clue-empty {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .clue-card {
+      position: relative;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .clue-card-open {
+      display: block;
+      width: 100%;
+      min-height: 0;
+      padding: 0;
+      border-radius: 0;
+      background: #edf1ee;
+      cursor: zoom-in;
+    }
+
+    .clue-card-open img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .clue-card-open:hover,
+    .clue-card-open:focus-visible {
+      background: #e3e9e5;
+    }
+
+    /* 折叠的卡只在折叠区里出现，压暗一档表示「已经收起来」。 */
+    .clue-card[data-clue-hidden="fold"] img {
+      opacity: 0.7;
+    }
+
+    .clue-fold .clue-grid {
+      margin-top: 6px;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    }
+
+    .clue-preview-dialog {
+      width: min(1120px, calc(100vw - 24px));
+      max-height: calc(100vh - 24px);
+      max-height: calc(100dvh - 24px);
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+
+    .clue-preview-dialog::backdrop {
+      background: rgba(20, 26, 24, 0.62);
+    }
+
+    .clue-preview-shell {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto auto;
+      height: min(940px, calc(100vh - 26px));
+      height: min(940px, calc(100dvh - 26px));
+      max-height: calc(100vh - 26px);
+      max-height: calc(100dvh - 26px);
+    }
+
+    .clue-preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .clue-preview-head h2 {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    /* 关闭按钮对齐装备卡方形 tool-btn，去掉全局圆角。 */
+    .clue-preview-head .card-track-close {
+      border-radius: 0;
+      width: 30px;
+      min-height: 30px;
+      font-size: 18px;
+    }
+
+    .clue-preview-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 0.72fr);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .clue-preview-dialog:not([data-has-translation="true"]) .clue-preview-content {
+      grid-template-columns: 1fr;
+    }
+
+    .clue-preview-body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      min-height: 0;
+      overflow: auto;
+      padding: 14px;
+      background: #e8ece9;
+    }
+
+    .clue-preview-body img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 6px;
+      box-shadow: 0 8px 20px rgba(28, 38, 34, 0.18);
+    }
+
+    .clue-preview-meta {
+      display: grid;
+      gap: 2px;
+      padding: 8px 14px 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .clue-preview-meta strong {
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .clue-preview-meta em {
+      color: var(--accent);
+      font-style: normal;
+      font-weight: 800;
+    }
+
+    .clue-preview-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+      padding: 10px 12px 11px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* 按钮对齐主线主题：方形紧凑、实底 accent，与装备卡 tool-btn 一致。 */
+    .clue-preview-actions button {
+      min-height: 30px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 0;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .clue-preview-actions button:hover {
+      background: var(--accent-strong);
+    }
+
+    /* 次要动作（翻面/折叠/归档）降一档：细边框、面板底、accent 字。 */
+    .clue-preview-actions button.clue-preview-secondary {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--accent-strong);
+    }
+
+    .clue-preview-actions button.clue-preview-secondary:hover {
+      border-color: var(--accent);
+      background: #f4f7f5;
+    }
+
+    .clue-preview-actions button.clue-preview-danger {
+      border: 0;
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .clue-preview-actions button.clue-preview-danger:hover {
+      background: #8a2c26;
     }
 
     .step-actions {
@@ -2399,6 +3673,12 @@
         min-width: 0;
         grid-template-columns: 1fr;
       }
+
+      /* 线索面板已是单列紧凑版（右栏 280–360px），中等宽度下只需把已获得
+         的缩略图放到更小一档，避免横向只剩两列。 */
+      .clue-grid {
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+      }
     }
 
     @media (max-width: 780px) {
@@ -2501,6 +3781,40 @@
         grid-template-columns: minmax(0, 1fr);
       }
 
+      .card-track-dialog[data-group="story"] .card-track-body {
+        grid-template-areas: none;
+        grid-template-rows: none;
+      }
+
+      .card-track-dialog[data-group="story"] .card-track-item[data-track-key],
+      .card-track-dialog[data-group="story"] .card-track-item.clue-panel {
+        grid-area: auto;
+      }
+
+      /* 单列时没有左右两列要对齐，故事卡回到「标题—卡面—控件」的紧凑排列。 */
+      .card-track-dialog[data-group="story"] .card-track-item[data-track-key="story"] {
+        grid-template-rows: none;
+        align-self: start;
+        align-content: start;
+        /* 两列时留的 min-height: 0 会让单列的行按 0 收缩，卡片会压到下一块上。 */
+        min-height: auto;
+      }
+
+      .card-track-dialog[data-group="story"] .card-track-item[data-track-key="story"] > .card-track-face,
+      .card-track-dialog[data-group="story"] .card-track-item[data-track-key="story"] > .card-track-empty {
+        align-self: start;
+      }
+
+      /* 单列时线索面板回到整幅宽度，卡片大一点、面板也不自己滚。 */
+      .card-track-dialog[data-group="story"] .card-track-item.clue-panel {
+        align-self: auto;
+        overflow: visible;
+      }
+
+      .clue-grid {
+        grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+      }
+
       .card-track-dialog {
         width: calc(100vw - 14px);
         max-height: calc(100vh - 14px);
@@ -2558,6 +3872,7 @@
   <link rel="stylesheet" href="./assets/update/update-check.css?v=2">
   <link rel="stylesheet" href="./assets/card-art.css?v=20261017-fan-fringe5">
   <link rel="stylesheet" href="./assets/exploration-card-translations.css?v=8">
+  <link rel="stylesheet" href="./assets/clues/clue-card-localization.css?v=20261208-clue-mixed1">
   <script src="./assets/fan-card-trims-data.js?v=20261020-fan-scan3" defer></script>
   <script src="./assets/fan-card-trims.js?v=20261205-exploration" defer></script>
   <script src="./assets/card-art.js?v=20261020-title-guard1" defer></script>
@@ -2583,7 +3898,7 @@
       <form id="authForm" class="auth-form">
         <label>
           账号
-          <input id="authUsername" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_-]+">
+          <input id="authUsername" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_\-]+">
         </label>
         <label>
           密码
@@ -2864,6 +4179,33 @@
     </div>
   </dialog>
 
+  <dialog id="cluePreviewDialog" class="clue-preview-dialog" aria-labelledby="cluePreviewTitle">
+    <div class="clue-preview-shell">
+      <div class="clue-preview-head">
+        <h2 id="cluePreviewTitle">线索卡</h2>
+        <button id="cluePreviewClose" class="card-track-close" type="button" aria-label="关闭" data-dashboard-readonly-allowed>×</button>
+      </div>
+      <div class="clue-preview-content">
+        <div class="clue-preview-body"><img id="cluePreviewImage" alt=""></div>
+        <aside id="cluePreviewTranslationPanel" class="clue-preview-translation" aria-labelledby="cluePreviewTranslationTitle" hidden>
+          <div class="clue-preview-translation-head">
+            <span>中文译文</span>
+            <h3 id="cluePreviewTranslationTitle">译文对照</h3>
+          </div>
+          <div id="cluePreviewTranslationBody" class="clue-preview-translation-body" aria-live="polite"></div>
+        </aside>
+      </div>
+      <div class="clue-preview-meta" id="cluePreviewMeta"></div>
+      <div class="clue-preview-actions">
+        <button id="cluePreviewTranslation" type="button" class="clue-preview-secondary" data-dashboard-readonly-allowed hidden>显示中文</button>
+        <button id="cluePreviewFlip" type="button" class="clue-preview-secondary" data-dashboard-readonly-allowed>翻到背面</button>
+        <button id="cluePreviewFold" type="button" class="clue-preview-secondary" data-dashboard-readonly-allowed>折叠</button>
+        <button id="cluePreviewRemove" type="button" class="clue-preview-danger" data-dashboard-readonly-allowed>删除</button>
+        <button id="cluePreviewCloseAction" type="button" class="clue-preview-secondary" data-dashboard-readonly-allowed>关闭</button>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="theatreRestoreDialog" class="card-track-dialog" aria-labelledby="theatreRestoreTitle" aria-describedby="theatreRestoreDescription">
     <form method="dialog">
       <h2 id="theatreRestoreTitle">导入幻忆剧场进度</h2>
@@ -2891,6 +4233,9 @@
 
   <script src="./assets/page-focus-router.js?v=20261113-theatre"></script>
   <script src="./assets/story-doom-card-data.js?v=20261014-card-face-audit2"></script>
+  <script src="./assets/clues/clue-data.js?v=20261208-translation-audit1"></script>
+  <script src="./assets/clues/clue-card-localization.js?v=20261208-source-tail6"></script>
+  <script src="./map/c4-cloud-chase.js?v=20261208-cloud-map2"></script>
   <script src="./assets/exploration-card-tags.js?v=20261018-card-audit1"></script>
   <script src="./assets/exploration-card-rules.js?v=20261018-card-audit1"></script>
   <script src="./assets/exploration-card-resource-rules.js?v=20261013-automation5"></script>
@@ -2900,13 +4245,13 @@
   <script src="./assets/exploration-card-choices.js?v=20261013-next-choices12"></script>
   <script src="./assets/exploration-card-delays.js?v=20261013-automation5"></script>
   <script src="./assets/exploration-card-resources.js?v=20261018-card-audit1"></script>
-  <script src="./assets/exploration-card-translations-data.js?v=6"></script>
+  <script src="./assets/exploration-card-translations-data.js?v=7"></script>
   <script src="./assets/exploration-card-layouts.js?v=3"></script>
   <script src="./technology/gear-card-overlay.js?v=20261206-exploration"></script>
-  <script src="./assets/exploration-card-overlay.js?v=8"></script>
-  <script src="./aibp/boss-search.js?v=20261011-boss-language1"></script>
+  <script src="./assets/exploration-card-overlay.js?v=9"></script>
+  <script src="./aibp/boss-search.js?v=20261206-glossary"></script>
   <script src="./theatre/terms.js?v=6"></script>
-  <script src="./assets/exploration-card-translations.js?v=14"></script>
+  <script src="./assets/exploration-card-translations.js?v=15"></script>
   <script src="./technology/negotiation-rules.js?v=20261117-resource-types1"></script>
   <script src="./technology/voyage-action-rules.js?v=20261110-chronosail"></script>
   <script src="./technology/exploration-tech-rules.js?v=20261017-automation-audit4"></script>
@@ -3939,11 +5284,13 @@
       constantToolsOpen: {},
       exploration: null,
       cardTracks: {
-        story: { position: 0, progress: 0 },
-        doom: { position: 0, progress: 0, doom: 0 },
-        inwardOdyssey: { position: 0, progress: 0 },
+        story: { position: 0, progress: 0, tokenPlacements: {} },
+        doom: { position: 0, progress: 0, doom: 0, tokenPlacements: {} },
+        inwardOdyssey: { position: 0, progress: 0, tokenPlacements: {} },
       },
       cardTracksVersion: 2,
+      // 线索卡：acquisition 记录已获得的卡；decks 记录已组好的线索牌堆；randoms 记录随机组已抽结果。
+      clues: { acquired: [], decks: {}, randoms: {} },
       unlockedTech: null,
       events: [],
       nextBattleTerrain: null,
@@ -3992,6 +5339,15 @@
       cardTrackTitle: document.querySelector("#cardTrackTitle"),
       cardTrackBody: document.querySelector("#cardTrackBody"),
       cardTrackClose: document.querySelector("#cardTrackClose"),
+      cluePreviewDialog: document.querySelector("#cluePreviewDialog"),
+      cluePreviewTitle: document.querySelector("#cluePreviewTitle"),
+      cluePreviewImage: document.querySelector("#cluePreviewImage"),
+      cluePreviewMeta: document.querySelector("#cluePreviewMeta"),
+      cluePreviewFlip: document.querySelector("#cluePreviewFlip"),
+      cluePreviewFold: document.querySelector("#cluePreviewFold"),
+      cluePreviewRemove: document.querySelector("#cluePreviewRemove"),
+      cluePreviewClose: document.querySelector("#cluePreviewClose"),
+      cluePreviewCloseAction: document.querySelector("#cluePreviewCloseAction"),
       exportButton: document.querySelector("#exportButton"),
       importButton: document.querySelector("#importButton"),
       importInput: document.querySelector("#importInput"),
@@ -5110,10 +6466,53 @@
 
     function normalizeCardTrackEntry(value = {}, legacyPosition = 0, physicalCardToStep = false) {
       const position = normalizeCounterValue(value.position ?? legacyPosition);
+      const tokenPlacements = {};
+      if (value.tokenPlacements && typeof value.tokenPlacements === "object"
+          && !Array.isArray(value.tokenPlacements)) {
+        Object.entries(value.tokenPlacements).forEach(([rawKey, rawPlacement]) => {
+          const key = String(rawKey || "").trim();
+          if (!key || ["__proto__", "prototype", "constructor"].includes(key)
+              || !rawPlacement || typeof rawPlacement !== "object" || Array.isArray(rawPlacement)) return;
+          const progress = normalizeCounterValue(rawPlacement.progress);
+          const doom = normalizeCounterValue(rawPlacement.doom);
+          if (progress || doom) tokenPlacements[key] = { progress, doom };
+        });
+      }
+      const specialTokens = {};
+      if (value.specialTokens && typeof value.specialTokens === "object"
+          && !Array.isArray(value.specialTokens)) {
+        Object.entries(value.specialTokens).forEach(([rawCardKey, rawTokens]) => {
+          const cardKey = String(rawCardKey || "").trim();
+          if (!cardKey || ["__proto__", "prototype", "constructor"].includes(cardKey)
+              || !Array.isArray(rawTokens)) return;
+          const seenIds = new Set();
+          const tokens = rawTokens.flatMap((rawToken, index) => {
+            if (!rawToken || typeof rawToken !== "object" || Array.isArray(rawToken)) return [];
+            const type = String(rawToken.type || "").trim().slice(0, 40);
+            if (!/^[a-z0-9_-]+$/i.test(type)) return [];
+            const fallbackId = `${type}-${index}`;
+            const id = String(rawToken.id || fallbackId).trim().replace(/[^a-z0-9:_-]/gi, "").slice(0, 80)
+              || fallbackId;
+            if (seenIds.has(id)) return [];
+            seenIds.add(id);
+            const x = Number(rawToken.x);
+            const y = Number(rawToken.y);
+            return [{
+              id,
+              type,
+              x: Number.isFinite(x) ? Math.round(Math.max(0, Math.min(100, x)) * 1000) / 1000 : 50,
+              y: Number.isFinite(y) ? Math.round(Math.max(0, Math.min(100, y)) * 1000) / 1000 : 50,
+            }];
+          });
+          if (tokens.length) specialTokens[cardKey] = tokens;
+        });
+      }
       return {
         position: physicalCardToStep && position > 0 ? (position - 1) * 2 + 1 : position,
         progress: normalizeCounterValue(value.progress),
         doom: normalizeCounterValue(value.doom),
+        ...(Object.keys(tokenPlacements).length ? { tokenPlacements } : {}),
+        ...(Object.keys(specialTokens).length ? { specialTokens } : {}),
       };
     }
 
@@ -5218,11 +6617,125 @@
         exploration: normalizeExploration(value.exploration),
         cardTracks: normalizeCardTracks(value.cardTracks, legacyCardCounters, value.cardTracks && value.cardTracksVersion !== 2, cycleId),
         cardTracksVersion: 2,
+        clues: normalizeClues(value.clues, cycleId),
         unlockedTech: isPlainObject(value.unlockedTech) ? value.unlockedTech : null,
         events: Array.isArray(value.events) ? cloneJson(value.events) : [],
         nextBattleTerrain: normalizeNextBattleTerrain(value.nextBattleTerrain),
         completed: isPlainObject(value.completed) ? cloneJson(value.completed) : {},
       };
+    }
+
+    // 线索卡状态只保留「当前循环、且数据表里真实存在」的编号：换循环、换存档或
+    // 重装资料包后，牌堆里不会留下幽灵卡。decks 里的卡一旦已获得就从牌堆剔除。
+    function normalizeClues(value = {}, cycleId = "c1") {
+      const cards = Array.isArray(window.ATO_CLUE_DATA?.cards) ? window.ATO_CLUE_DATA.cards : [];
+      const groups = Array.isArray(window.ATO_CLUE_DATA?.groups) ? window.ATO_CLUE_DATA.groups : [];
+      const validCodes = new Set(cards.filter(card => card.cycle === cycleId).map(card => card.code));
+      const validGroups = new Set(groups.filter(group => group.cycle === cycleId).map(group => group.id));
+      // 只有「组成牌堆」的组才允许存牌堆状态：C5 2B 由牌堆改为按板块择一后，
+      // 旧存档里残留的牌堆要在这里丢掉，否则面板不显示但数据一直跟着走。
+      const deckGroups = new Set(groups
+        .filter(group => group.cycle === cycleId && group.action === "deck")
+        .map(group => group.id));
+      const seen = new Set();
+      const acquired = [];
+      (Array.isArray(value?.acquired) ? value.acquired : []).forEach((entry) => {
+        const code = String(entry?.code || "").toUpperCase();
+        if (!validCodes.has(code) || seen.has(code)) return;
+        seen.add(code);
+        const card = cards.find(item => item.code === code);
+        acquired.push({
+          code,
+          groupId: validGroups.has(String(entry?.groupId)) ? String(entry.groupId) : (card?.groupId || ""),
+          via: ["direct", "random", "deck", "tile", "chase"].includes(entry?.via) ? entry.via : "direct",
+          at: typeof entry?.at === "string" ? entry.at : "",
+          day: normalizeCounterValue(entry?.day),
+          // 展示区只放卡面；折叠状态会保留。旧存档的 archive 标记直接视为常驻。
+          hidden: entry?.hidden === "fold" ? "fold" : "",
+        });
+      });
+      const decks = {};
+      const cleanDeckCodes = (list, excludeOwned, allowedCodes = null) => [...new Set((Array.isArray(list) ? list : [])
+        .map(code => String(code).toUpperCase())
+        .filter(code => validCodes.has(code)
+          && (!allowedCodes || allowedCodes.has(code))
+          && (!excludeOwned || !seen.has(code))))];
+      Object.entries(isPlainObject(value?.decks) ? value.decks : {}).forEach(([groupId, deck]) => {
+        if (!deckGroups.has(groupId)) return;
+        const group = groups.find(item => item.id === groupId);
+        const allowedCodes = groupId === globalThis.ATO_C4_CLOUD_CHASE?.GROUP_ID && Array.isArray(group?.codes)
+          ? new Set(group.codes)
+          : null;
+        const codes = cleanDeckCodes(deck?.codes, true, allowedCodes);
+        // 「2 选 1」模式会先把顶牌移进 pending，此时 codes 可能已空，牌堆不能因此被丢掉。
+        const pending = cleanDeckCodes(deck?.pending, true, allowedCodes).filter(code => !codes.includes(code));
+        // drawn 是「从牌堆抽出过」的历史：即使之后把卡从已获得里删掉也保留，
+        // 避免同一张卡被重复放回牌堆抽取。
+        const drawn = cleanDeckCodes(deck?.drawn, false, allowedCodes);
+        // archived 是「结算后移出游戏／留在地图板块／解决后放一边」的卡（不算已获得）；
+        // discarded 是弃牌堆（2／5 ➤ 揭示弃顶、☩ 不看弃 1 张）。
+        const archived = cleanDeckCodes(deck?.archived, true, allowedCodes);
+        const savedDiscarded = cleanDeckCodes(deck?.discarded, true, allowedCodes);
+        // 旧版本会把 AC0068／AC0069 直接留在弃牌堆。读档时按卡面把它们迁回牌堆，
+        // 但真正的“另一张”弃牌继续留在 discarded，避免旧存档永久少一张神庙牌。
+        const returnedDiscarded = savedDiscarded.filter(code => clueCardEffect(code)?.returnToDeck);
+        const discarded = savedDiscarded.filter(code => !returnedDiscarded.includes(code));
+        returnedDiscarded.forEach((code) => {
+          if (!codes.includes(code)) codes.push(code);
+        });
+        if (returnedDiscarded.length) codes.splice(0, codes.length, ...shuffleClueCodes(codes));
+        // 抽空或只剩弃牌记录的牌堆也要留着：后续规则可能要求洗回或把触发卡返回牌堆。
+        if (!codes.length && !pending.length && !drawn.length && !archived.length && !discarded.length) return;
+        const lastDrawCode = String(deck?.lastDraw?.code || "").toUpperCase();
+        const lastDraw = validCodes.has(lastDrawCode) ? {
+          code: lastDrawCode,
+          mode: ["acquire", "archive", "board", "temp"].includes(deck.lastDraw?.mode) ? deck.lastDraw.mode : "acquire",
+          at: typeof deck.lastDraw?.at === "string" ? deck.lastDraw.at : "",
+          note: typeof deck.lastDraw?.note === "string" ? deck.lastDraw.note : "",
+          direction: clueCloudChaseMeta(lastDrawCode)?.printedDirection || "",
+        } : null;
+        const lastDiscard = isPlainObject(deck?.lastDiscard) ? {
+          requested: Math.max(0, Number(deck.lastDiscard.requested) || 0),
+          discarded: cleanDeckCodes(deck.lastDiscard.discarded, true, allowedCodes),
+          returned: cleanDeckCodes(deck.lastDiscard.returned, false, allowedCodes),
+          note: typeof deck.lastDiscard.note === "string" ? deck.lastDiscard.note : "",
+        } : null;
+        const progressUsed = [...new Set((Array.isArray(deck?.progressUsed) ? deck.progressUsed : [])
+          .map(value => String(value || ""))
+          .filter(value => /^\d+:(?:draw|discard)$/.test(value)))];
+        const usedTiles = [...new Set((Array.isArray(deck?.usedTiles) ? deck.usedTiles : [])
+          .map(value => String(value || "").replace(/[^0-9A-Za-z]/g, ""))
+          .filter(Boolean))];
+        decks[groupId] = {
+          codes,
+          pending,
+          drawn,
+          archived,
+          discarded,
+          // removed / aside 是「构建牌堆时排除掉的卡」（放回盒 / 放一边），不算已获得。
+          removed: cleanDeckCodes(deck?.removed, true, allowedCodes),
+          aside: cleanDeckCodes(deck?.aside, true, allowedCodes),
+          params: isPlainObject(deck?.params) ? { ...deck.params } : {},
+          builtAt: typeof deck?.builtAt === "string" ? deck.builtAt : "",
+          triggered: cleanDeckCodes(deck?.triggered, false, allowedCodes),
+          progressUsed,
+          usedTiles,
+          mapDeckId: typeof deck?.mapDeckId === "string" ? deck.mapDeckId : "",
+          mapStartedAt: typeof deck?.mapStartedAt === "string" ? deck.mapStartedAt : "",
+          ...(lastDraw ? { lastDraw } : {}),
+          ...(lastDiscard ? { lastDiscard } : {}),
+        };
+      });
+      const randoms = {};
+      Object.entries(isPlainObject(value?.randoms) ? value.randoms : {}).forEach(([groupId, entry]) => {
+        const code = String(entry?.code || "").toUpperCase();
+        if (!validGroups.has(groupId) || !validCodes.has(code) || !seen.has(code)) return;
+        randoms[groupId] = {
+          code,
+          at: typeof entry?.at === "string" ? entry.at : "",
+        };
+      });
+      return { acquired, decks, randoms };
     }
 
     function normalizeExploration(value = {}) {
@@ -6164,6 +7677,13 @@
           explorationEntries: isPlainObject(saved.explorationEntries) ? saved.explorationEntries : {},
           tileNotes: isPlainObject(saved.tileNotes) ? saved.tileNotes : {},
           tileVariants: isPlainObject(saved.tileVariants) ? saved.tileVariants : {},
+          cloudChase: globalThis.ATO_C4_CLOUD_CHASE?.normalizeState(saved.cloudChase) || {
+            version: 1,
+            deckId: "",
+            placements: {},
+            consumedCodes: [],
+            resolved: [],
+          },
           // 宿敌是否已由本循环的特殊事件引入：主控台的地图命令整体重写地图分区时不能丢，
           // 否则打完一场宿敌战斗后追踪标记又会被当成“尚未登场”。
           adversaryIntroduced: Boolean(saved.adversaryIntroduced),
@@ -6360,6 +7880,7 @@
         currentTileHasLastCityMarker: Boolean(markers[cycleState.currentTile]?.last_city),
         currentTileHasLastOasisMarker: Boolean(markers[cycleState.currentTile]?.last_oasis),
         currentTileHasLastSilverRuinMarker: Boolean(markers[cycleState.currentTile]?.last_silver_ruin),
+        cloudChase: globalThis.ATO_C4_CLOUD_CHASE?.snapshot(cycleState) || null,
         lastCityTileId,
         lastCityTileLabel: tileLabel(lastCityTileId),
         lastOasisTileId,
@@ -6470,6 +7991,7 @@
         if (command === "move-argo") {
           const targetId = mapDirectionalTarget(cycle, cycleState, value);
           const newlyExplored = !cycleState.explored[targetId] && !cycleState.previewRevealed?.[targetId];
+          if (newlyExplored) globalThis.ATO_C4_CLOUD_CHASE?.resolveTile(cycleState, targetId);
           if (cycleId === "c5") inheritCycleFiveMapCommandFace(cycleState, targetId);
           syncMapCommandLandmarks(cycleId, cycleState, targetId);
           cycleState.currentTile = targetId;
@@ -6506,6 +8028,7 @@
           const targets = currentC3SpecialTargets(cycle, cycleState);
           if (!targets.includes(value)) throw new Error("当前板块没有通向该板块的特殊连接。");
           const newlyExplored = !cycleState.explored[value] && !cycleState.previewRevealed?.[value];
+          if (newlyExplored) globalThis.ATO_C4_CLOUD_CHASE?.resolveTile(cycleState, value);
           syncMapCommandLandmarks(cycleId, cycleState, value);
           cycleState.currentTile = value;
           cycleState.tokens.AG = value;
@@ -6940,6 +8463,196 @@
         exceeded.length ? `已超过 ${exceeded.join(" / ")}` : ""].filter(Boolean).join("；");
     }
 
+    function cardTrackTokenCardKey(def, track, cycleData) {
+      if (!def || def.fixed) return "";
+      const card = cardTrackCard(def, track, cycleData);
+      return card?.id ? String(card.id) : "";
+    }
+
+    function rememberCardTrackTokenPlacement(key, tracks = ensureCardTracks()) {
+      const def = [...cardTrackGroups.story.tracks, ...cardTrackGroups.doom.tracks].find(value => value.key === key);
+      const track = tracks?.[key];
+      const cardKey = def && track ? cardTrackTokenCardKey(def, track, activeStoryDoomData()) : "";
+      if (!cardKey) return "";
+      const progress = normalizeCounterValue(track.progress);
+      const doom = normalizeCounterValue(track.doom);
+      let placements = isPlainObject(track.tokenPlacements) ? track.tokenPlacements : null;
+      if (progress || doom) {
+        if (!placements) placements = track.tokenPlacements = {};
+        placements[cardKey] = { progress, doom };
+      } else if (placements) {
+        delete placements[cardKey];
+        if (!Object.keys(placements).length) delete track.tokenPlacements;
+      }
+      return cardKey;
+    }
+
+    function restoreCardTrackTokenPlacement(key, tracks = ensureCardTracks()) {
+      const def = [...cardTrackGroups.story.tracks, ...cardTrackGroups.doom.tracks].find(value => value.key === key);
+      const track = tracks?.[key];
+      const cardKey = def && track ? cardTrackTokenCardKey(def, track, activeStoryDoomData()) : "";
+      if (!cardKey) return false;
+      const saved = track.tokenPlacements?.[cardKey] || {};
+      track.progress = normalizeCounterValue(saved.progress);
+      track.doom = normalizeCounterValue(saved.doom);
+      return true;
+    }
+
+    function cardTrackSpecialTokenDefinitions(def, track, cycleData) {
+      if (!def || def.fixed) return [];
+      const card = cardTrackCard(def, track, cycleData);
+      if (!Array.isArray(card?.specialTokens)) return [];
+      const seen = new Set();
+      return card.specialTokens.filter((token) => {
+        const type = String(token?.type || "");
+        if (!/^[a-z0-9_-]+$/i.test(type) || seen.has(type)) return false;
+        seen.add(type);
+        return true;
+      });
+    }
+
+    function cardTrackSpecialTokens(def, track, cycleData, card = cardTrackCard(def, track, cycleData)) {
+      if (!def || def.fixed || !card?.id) return [];
+      const tokenMap = track?.specialTokens;
+      return tokenMap && typeof tokenMap === "object" && Array.isArray(tokenMap[card.id])
+        ? tokenMap[card.id]
+        : [];
+    }
+
+    function cardSpecialTokenArtHtml(tokenDefinition, card) {
+      const crop = tokenDefinition?.crop || {};
+      const source = tokenDefinition?.image || card.image;
+      if (!tokenDefinition?.image && (!crop.width || !crop.height)) {
+        return `<span class="card-special-token-art" aria-hidden="true"><img src="${escapeHtml(source)}" alt="" draggable="false" style="inset:0;width:100%;height:100%;object-fit:contain"></span>`;
+      }
+      if (tokenDefinition?.image) {
+        return `<span class="card-special-token-art" aria-hidden="true"><img src="${escapeHtml(source)}" alt="" draggable="false" style="inset:0;width:100%;height:100%;object-fit:contain"></span>`;
+      }
+      const sourceWidth = Math.max(1, Number(tokenDefinition?.sourceWidth) || 1);
+      const sourceHeight = Math.max(1, Number(tokenDefinition?.sourceHeight) || 1);
+      const cropX = Math.max(0, Number(crop.x) || 0);
+      const cropY = Math.max(0, Number(crop.y) || 0);
+      const cropWidth = Math.max(1, Number(crop.width) || 1);
+      const cropHeight = Math.max(1, Number(crop.height) || 1);
+      return `<span class="card-special-token-art" aria-hidden="true"><img src="${escapeHtml(source)}" alt="" draggable="false" style="width:${(sourceWidth / cropWidth * 100).toFixed(4)}%;height:${(sourceHeight / cropHeight * 100).toFixed(4)}%;left:${(-cropX / cropWidth * 100).toFixed(4)}%;top:${(-cropY / cropHeight * 100).toFixed(4)}%"></span>`;
+    }
+
+    function renderCardSpecialTokenOverlay(def, track, card) {
+      const cycleData = activeStoryDoomData();
+      const definitions = cardTrackSpecialTokenDefinitions(def, track, cycleData);
+      if (!card?.id || !definitions.length) return "";
+      const byType = new Map(definitions.map(definition => [definition.type, definition]));
+      const tokens = cardTrackSpecialTokens(def, track, cycleData, card)
+        .filter(token => byType.has(token.type));
+      return `<div class="card-special-token-layer" data-card-special-token-layer="${escapeHtml(card.id)}" data-card-special-token-track="${escapeHtml(def.key)}">
+        ${tokens.map((token) => {
+          const definition = byType.get(token.type);
+          const label = definition.label || token.type;
+          const crop = definition.crop || {};
+          const ratio = crop.width && crop.height ? Number(crop.width) / Number(crop.height) : 1;
+          const widthPercent = Number(definition.widthPercent) || 6.2;
+          const radius = definition.shape === "marker" ? "8px" : "50%";
+          return `<div class="card-special-token" role="img" tabindex="0" draggable="false" data-card-special-token-id="${escapeHtml(token.id)}" data-card-special-token-type="${escapeHtml(token.type)}" data-card-special-token-track="${escapeHtml(def.key)}" style="left:${token.x}%;top:${token.y}%;--special-token-width:${widthPercent}%;--special-token-ratio:${Number.isFinite(ratio) ? ratio : 1};--special-token-radius:${radius}" aria-label="${escapeHtml(`${label}，拖动可调整位置`)}" title="${escapeHtml(`${label}：拖动调整位置`)}">
+            ${cardSpecialTokenArtHtml(definition, card)}
+            <button type="button" class="card-special-token-remove" data-card-special-token-remove="${escapeHtml(token.id)}" data-card-special-token-track="${escapeHtml(def.key)}" aria-label="${escapeHtml(`移除这枚${label}指示物`)}">×</button>
+          </div>`;
+        }).join("")}
+      </div>`;
+    }
+
+    function renderCardSpecialTokenTools(def, track, card) {
+      const cycleData = activeStoryDoomData();
+      const definitions = cardTrackSpecialTokenDefinitions(def, track, cycleData);
+      if (!definitions.length) return "";
+      const tokens = cardTrackSpecialTokens(def, track, cycleData, card);
+      return `<div class="card-special-token-tools">
+        <div class="card-special-token-tools-head">
+          <span class="card-special-token-tools-title">卡面指示物</span>
+          <div class="card-special-token-tools-actions">
+            ${definitions.map((definition) => {
+              const count = tokens.filter(token => token.type === definition.type).length;
+              const crop = definition.crop || {};
+              const ratio = crop.width && crop.height ? Number(crop.width) / Number(crop.height) : 1;
+              const radius = definition.shape === "marker" ? "6px" : "50%";
+              return `<button type="button" class="secondary card-special-token-add" data-card-special-token-add="${escapeHtml(definition.type)}" data-card-special-token-track="${escapeHtml(def.key)}" aria-label="添加${escapeHtml(definition.label || definition.type)}${count ? `，当前 ${count} 枚` : ""}">
+                <span class="card-special-token-tools-preview" aria-hidden="true" style="--special-token-ratio:${Number.isFinite(ratio) ? ratio : 1};--special-token-radius:${radius}">${cardSpecialTokenArtHtml(definition, card)}</span>
+                <span>${escapeHtml(definition.label || definition.type)}</span>
+                <span class="card-special-token-tools-count">${count || "+"}</span>
+              </button>`;
+            }).join("")}
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function refreshCardSpecialTokenViews() {
+      saveState();
+      renderCardTrackDialog();
+    }
+
+    function addCardTrackSpecialToken(key, type, refresh = true) {
+      if (typeof ownsDashboardWriteLease === "function" && !ownsDashboardWriteLease()) return false;
+      const tracks = ensureCardTracks();
+      const def = [...cardTrackGroups.story.tracks, ...cardTrackGroups.doom.tracks].find(value => value.key === key);
+      const track = tracks?.[key];
+      const cycleData = activeStoryDoomData();
+      const definitions = cardTrackSpecialTokenDefinitions(def, track, cycleData);
+      const definition = definitions.find(value => value.type === type);
+      const card = def ? cardTrackCard(def, track, cycleData) : null;
+      if (!definition || !card?.id) return false;
+      const tokenMap = isPlainObject(track.specialTokens) ? track.specialTokens : (track.specialTokens = {});
+      const tokens = Array.isArray(tokenMap[card.id]) ? tokenMap[card.id] : (tokenMap[card.id] = []);
+      const index = tokens.filter(token => token.type === type).length;
+      const xOffsets = [0, -8, 8, -16, 16];
+      const x = Math.max(0, Math.min(100, Number(definition.defaultX ?? 50) + xOffsets[index % xOffsets.length]));
+      const y = Math.max(0, Math.min(100, Number(definition.defaultY ?? 76) + Math.floor(index / xOffsets.length) * 8));
+      tokens.push({
+        id: `${type}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`,
+        type,
+        x,
+        y,
+      });
+      if (refresh) refreshCardSpecialTokenViews();
+      return true;
+    }
+
+    function setCardTrackSpecialTokenPosition(key, id, x, y, persist = false) {
+      const tracks = ensureCardTracks();
+      const tokenMap = tracks?.[key]?.specialTokens;
+      if (!tokenMap || typeof tokenMap !== "object") return false;
+      const nextX = Number(x);
+      const nextY = Number(y);
+      if (!Number.isFinite(nextX) || !Number.isFinite(nextY)) return false;
+      for (const tokens of Object.values(tokenMap)) {
+        if (!Array.isArray(tokens)) continue;
+        const token = tokens.find(value => value?.id === id);
+        if (!token) continue;
+        token.x = Math.round(Math.max(0, Math.min(100, nextX)) * 1000) / 1000;
+        token.y = Math.round(Math.max(0, Math.min(100, nextY)) * 1000) / 1000;
+        if (persist) saveState();
+        return true;
+      }
+      return false;
+    }
+
+    function removeCardTrackSpecialToken(key, id, refresh = true) {
+      if (typeof ownsDashboardWriteLease === "function" && !ownsDashboardWriteLease()) return false;
+      const tracks = ensureCardTracks();
+      const tokenMap = tracks?.[key]?.specialTokens;
+      if (!tokenMap || typeof tokenMap !== "object") return false;
+      for (const [cardKey, tokens] of Object.entries(tokenMap)) {
+        if (!Array.isArray(tokens)) continue;
+        const index = tokens.findIndex(value => value?.id === id);
+        if (index < 0) continue;
+        tokens.splice(index, 1);
+        if (!tokens.length) delete tokenMap[cardKey];
+        if (!Object.keys(tokenMap).length) delete tracks[key].specialTokens;
+        if (refresh) refreshCardSpecialTokenViews();
+        return true;
+      }
+      return false;
+    }
+
     function cardTrackTokenState(key, field) {
       const tracks = ensureCardTracks();
       const def = [...cardTrackGroups.story.tracks, ...cardTrackGroups.doom.tracks].find(value => value.key === key);
@@ -6947,6 +8660,7 @@
       const cycleData = activeStoryDoomData();
       const card = def ? cardTrackCard(def, track, cycleData) : null;
       const preview = def ? cardTrackPreviewCard(def, track, cycleData) : null;
+      if (def && !def.fixed && card) rememberCardTrackTokenPlacement(key, tracks);
       const rule = storyDoomData.tokenRule?.(currentCycleConfig().id, key, card || preview, field)
         || { allowed: false, limits: [], note: "卡面规则未加载" };
       const active = Boolean(def && (def.fixed || card));
@@ -7003,7 +8717,9 @@
         && !window.confirm(`确认当前板块是“最后访问城市”标记所在的城市？确认后从${target.label}移除 ${amount} 枚进展（最低为 0）。`)) return false;
       const next = remove ? Math.max(0, target.count - amount) : target.count + amount;
       if (!Number.isSafeInteger(next)) return false;
-      ensureCardTracks()[key][field] = next;
+      const tracks = ensureCardTracks();
+      tracks[key][field] = next;
+      rememberCardTrackTokenPlacement(key, tracks);
       // Limits are reminders, never clamps or automatic story/knowledge settlement.
       if (refresh) refreshCardTokenViews();
       return true;
@@ -7014,7 +8730,9 @@
       if (!tracks[key]) return;
       const next = normalizeCounterValue(value);
       if (next > tracks[key].progress && !cardTrackTokenState(key, "progress").allowed) return;
-      ensureCardTracks()[key].progress = next;
+      const liveTracks = ensureCardTracks();
+      liveTracks[key].progress = next;
+      rememberCardTrackTokenPlacement(key, liveTracks);
       saveState();
       renderCardTrackDialog();
       renderFlow();
@@ -7031,7 +8749,9 @@
       if (!tracks[key] || field !== "doom") return;
       const next = normalizeCounterValue(value);
       if (next > tracks[key][field] && !cardTrackTokenState(key, field).allowed) return;
-      ensureCardTracks()[key][field] = next;
+      const liveTracks = ensureCardTracks();
+      liveTracks[key][field] = next;
+      rememberCardTrackTokenPlacement(key, liveTracks);
       saveState();
       renderCardTrackDialog();
       renderFlow();
@@ -7046,8 +8766,25 @@
     function advanceCardTrack(key) {
       const tracks = ensureCardTracks();
       if (!tracks[key]) return;
+      if (key === "story") {
+        const cycleId = currentCycleConfig().id;
+        const activeExploration = state.exploration?.drawStateByCycle?.[cycleId]?.activePiles;
+        const activeCount = Array.isArray(activeExploration)
+          ? activeExploration.flat().filter(Boolean).length
+          : 0;
+        if (activeCount) {
+          window.alert(`当前还有 ${activeCount} 张探索卡未结束结算。请先点“结算完毕”，再推进故事卡。`);
+          return;
+        }
+      }
+      if (typeof rememberCardTrackTokenPlacement === "function") {
+        rememberCardTrackTokenPlacement(key, tracks);
+      }
       tracks[key].position = normalizeCounterValue(Number(tracks[key].position || 0) + 1);
-      tracks[key].progress = 0;
+      if (typeof restoreCardTrackTokenPlacement !== "function" || !restoreCardTrackTokenPlacement(key, tracks)) {
+        tracks[key].progress = 0;
+        if (key === "doom") tracks[key].doom = 0;
+      }
       saveState();
       renderCardTrackDialog();
       if (typeof renderFlow === "function") renderFlow();
@@ -7057,11 +8794,1519 @@
       const tracks = ensureCardTracks();
       if (!tracks[key]) return;
       const minimum = key === "inwardOdyssey" ? argoKnowledgeStart(currentCycleConfig().id) : 0;
+      if (typeof rememberCardTrackTokenPlacement === "function") {
+        rememberCardTrackTokenPlacement(key, tracks);
+      }
       tracks[key].position = Math.max(minimum, normalizeCounterValue(Number(tracks[key].position || 0) - 1));
-      tracks[key].progress = 0;
+      if (typeof restoreCardTrackTokenPlacement !== "function" || !restoreCardTrackTokenPlacement(key, tracks)) {
+        tracks[key].progress = 0;
+        if (key === "doom") tracks[key].doom = 0;
+      }
       saveState();
       renderCardTrackDialog();
       if (typeof renderFlow === "function") renderFlow();
+    }
+
+    // ── 线索卡 ────────────────────────────────────────────────────────────
+    // 数据来自 assets/clues/clue-data.js（由 manifest.json + clue-groups.json 生成）。
+    // 三条获取路径：
+    //   1. 直接获得：输入编号随时可取（剧情指定获得 / 密文 / 特殊卡）；
+    //   2. 随机获得：故事推进到对应卡面后出现按钮，按组洗混抽 1；
+    //   3. 组成牌堆：到阶段后组牌堆，抽出的卡自动进入「已获得」。
+    //   4. 按板块择一：C5 2B 按当前地图板块只给对应的那 1 张（故事书段落 0577）。
+    const cluePanelNotice = { tone: "", text: "" };
+    let cluePreviewState = { code: "", side: "front" };
+
+    function clueData() {
+      return window.ATO_CLUE_DATA && typeof window.ATO_CLUE_DATA === "object"
+        ? window.ATO_CLUE_DATA
+        : { cards: [], groups: [] };
+    }
+
+    function clueCards() {
+      return Array.isArray(clueData().cards) ? clueData().cards : [];
+    }
+
+    function clueGroups() {
+      return Array.isArray(clueData().groups) ? clueData().groups : [];
+    }
+
+    function clueCardByCode(code) {
+      const value = String(code || "").toUpperCase();
+      return clueCards().find(card => card.code === value) || null;
+    }
+
+    function clueGroupById(groupId) {
+      return clueGroups().find(group => group.id === groupId) || null;
+    }
+
+    function clueCycleCards(cycleId = currentCycleConfig().id) {
+      return clueCards().filter(card => card.cycle === cycleId);
+    }
+
+    function clueCycleGroups(cycleId = currentCycleConfig().id) {
+      return clueGroups().filter(group => group.cycle === cycleId);
+    }
+
+    function ensureClues() {
+      const normalized = normalizeClues(state.clues, currentCycleConfig().id);
+      // 原地更新根对象：面板渲染里会多次调用，若整个替换对象，
+      // 先前拿到 state.clues 引用的函数（组牌堆 / 记随机结果）会写到旧对象上。
+      if (!isPlainObject(state.clues)) {
+        state.clues = normalized;
+      } else {
+        state.clues.acquired = normalized.acquired;
+        // decks 也原地合并：牌堆函数在 acquireClueCard（内部会调用本函数）之后
+        // 还要继续改 codes / drawn，整表替换会让它们写进失效的旧对象。
+        const decks = isPlainObject(state.clues.decks) ? state.clues.decks : {};
+        Object.keys(decks).forEach((groupId) => {
+          if (!normalized.decks[groupId]) delete decks[groupId];
+        });
+        Object.entries(normalized.decks).forEach(([groupId, deck]) => {
+          if (decks[groupId]) Object.assign(decks[groupId], deck);
+          else decks[groupId] = deck;
+        });
+        state.clues.decks = decks;
+        state.clues.randoms = normalized.randoms;
+      }
+      return state.clues;
+    }
+
+    function clueOwnedCodes() {
+      return new Set(ensureClues().acquired.map(entry => entry.code));
+    }
+
+    function clueTrackSteps(track = "story") {
+      const data = activeStoryDoomData();
+      const steps = track === "doom" ? data.doomSteps : data.storySteps;
+      return Array.isArray(steps) ? steps : [];
+    }
+
+    function clueCurrentStep(track = "story") {
+      const steps = clueTrackSteps(track);
+      const position = normalizeCounterValue(state.cardTracks?.[track]?.position);
+      return {
+        position,
+        progress: normalizeCounterValue(state.cardTracks?.[track]?.progress),
+        label: position > 0 ? steps[position - 1]?.label || "" : "",
+        index: position - 1,
+      };
+    }
+
+    function clueGateState(group) {
+      if (!group.gateStep) return { ready: true, reason: "" };
+      const track = group.gateTrack === "doom" ? "doom" : "story";
+      const steps = clueTrackSteps(track);
+      const targetIndex = steps.findIndex(step => step.label === group.gateStep);
+      const current = clueCurrentStep(track);
+      const trackName = track === "doom" ? "灾祸" : "故事";
+      if (targetIndex < 0) return { ready: false, reason: `数据表里没有${trackName} ${group.gateStep}` };
+      if (!current.position) return { ready: false, reason: `${trackName}卡尚未开始` };
+      if (current.index < targetIndex) return { ready: false, reason: `推进到${trackName} ${group.gateStep} 后可用` };
+      if (current.index === targetIndex && group.minProgress && current.progress < group.minProgress) {
+        return { ready: false, reason: `需在 ${group.gateStep} 上放第 ${group.minProgress} 枚进展（当前 ${current.progress}）` };
+      }
+      return { ready: true, reason: "" };
+    }
+
+    // 每组卡只在它自己那张故事／灾祸卡上生效：
+    //   current  —— 就停在门槛那张卡上，动作摊开；
+    //   upcoming —— 还没推进到，收进「后续阶段」；
+    //   passed   —— 已经翻过去了，收进「已过阶段」；即使牌堆曾建立，也不能再抽。
+    function clueStageState(group) {
+      if (!group.gateStep) return { phase: "open", reason: "" };
+      const track = group.gateTrack === "doom" ? "doom" : "story";
+      const steps = clueTrackSteps(track);
+      const targetIndex = steps.findIndex(step => step.label === group.gateStep);
+      const current = clueCurrentStep(track);
+      const trackName = track === "doom" ? "灾祸" : "故事";
+      if (targetIndex < 0) return { phase: "upcoming", reason: `数据表里没有${trackName} ${group.gateStep}` };
+      if (!current.position) return { phase: "upcoming", reason: `${trackName}卡尚未开始` };
+      if (current.index < targetIndex) return { phase: "upcoming", reason: `推进到${trackName} ${group.gateStep} 后可用` };
+      if (current.index > targetIndex) return { phase: "passed", reason: `${trackName} ${group.gateStep} 已过` };
+      if (group.minProgress && current.progress < group.minProgress) {
+        return { phase: "upcoming", reason: `需在 ${group.gateStep} 上放第 ${group.minProgress} 枚进展（当前 ${current.progress}）` };
+      }
+      return { phase: "current", reason: "" };
+    }
+
+    function clueGroupActionComplete(group) {
+      if (!group) return false;
+      const owned = clueOwnedCodes();
+      const clues = ensureClues();
+      if (group.action === "random" && !group.repeat) {
+        return Boolean(clues.randoms[group.id] || group.codes.some(code => owned.has(code)));
+      }
+      if (group.action === "tile") {
+        const initialTaken = group.codes.some(code => owned.has(code));
+        if (!initialTaken) return false;
+        const progressRandom = isPlainObject(clueDeckRule(group).progressRandom);
+        if (!progressRandom) return true;
+        const randomTaken = Boolean(clues.randoms[group.id]);
+        return randomTaken || clueStageState(group).phase === "passed";
+      }
+      return false;
+    }
+
+    function clueCardEffect(cardOrCode) {
+      const card = typeof cardOrCode === "string" ? clueCardByCode(cardOrCode) : cardOrCode;
+      return isPlainObject(card?.effect) ? card.effect : null;
+    }
+
+    function clueEffectTriggerLabel(trigger) {
+      return ({
+        onDraw: "抽到 / 揭示时",
+        onDiscard: "被弃置时",
+        onGain: "获得时",
+        onDismiss: "遣散时",
+        onResolve: "结算时",
+        onBoardReveal: "板块揭示时",
+        onSearch: "搜索时",
+        onMap: "位于指定板块时",
+        passive: "持有期间",
+        modeRule: "模式规则",
+        none: "无额外效果",
+      })[trigger] || "按卡面结算";
+    }
+
+    function clueCardEffectText(card) {
+      const effect = clueCardEffect(card);
+      return String(effect?.text || card?.resolution || "按卡面结算。");
+    }
+
+    // ── 搜索：编号 / 中英文卡名（模糊） / 故事书段落号 ─────────────────
+    function clueNorm(value) {
+      return String(value || "")
+        .replace(/[Ａ-Ｚａ-ｚ０-９]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
+        .toLowerCase()
+        .replace(/[^0-9a-z\u3400-\u9fff]/g, "");
+    }
+
+    function clueSubsequence(haystack, needle) {
+      if (!needle) return false;
+      let cursor = 0;
+      for (const ch of haystack) {
+        if (ch === needle[cursor]) cursor += 1;
+        if (cursor === needle.length) return true;
+      }
+      return false;
+    }
+
+    function clueParagraphKey(value) {
+      const digits = String(value || "").replace(/\D/g, "");
+      if (!digits || digits.length > 4) return "";
+      return digits.padStart(4, "0");
+    }
+
+    // score 越小越靠前：编号 > 段落 > 全名 > 前缀 > 包含 > 模糊
+    function clueMatchScore(haystack, needle) {
+      if (!haystack || !needle) return Infinity;
+      if (haystack === needle) return 0;
+      if (haystack.startsWith(needle)) return 1;
+      if (haystack.includes(needle)) return 2;
+      if (needle.length >= 2 && clueSubsequence(haystack, needle)) return 3;
+      return Infinity;
+    }
+
+    function clueSearch(query) {
+      const raw = String(query || "").trim();
+      const q = clueNorm(raw);
+      if (!q) return [];
+      // 全循环都参与匹配，但当前循环优先；跨循环的卡在提交时给出切换提示。
+      const cards = clueCards();
+      const cycleId = currentCycleConfig().id;
+      const groups = clueCycleGroups();
+      const hits = [];
+      const seen = new Set();
+      const add = (item) => {
+        if (seen.has(item.key)) return;
+        seen.add(item.key);
+        hits.push(item);
+      };
+      const paragraph = /^\d{1,4}$/.test(q) ? clueParagraphKey(q) : "";
+      cards.forEach((card) => {
+        const code = clueNorm(card.code);
+        const nameCn = clueNorm(card.name?.cn);
+        const nameEn = clueNorm(card.name?.en);
+        let score = Infinity;
+        if (code === q) score = 0;
+        else if (/^\d{3,5}$/.test(q) && code.endsWith(q)) score = 1;
+        else if (paragraph && card.cycle === cycleId && (card.paragraphs || []).includes(paragraph)) score = 2;
+        else {
+          const byName = Math.min(clueMatchScore(nameEn, q), clueMatchScore(nameCn, q));
+          if (byName < Infinity) score = 10 + byName;
+          else if (code.startsWith(q) && q.length >= 2) score = 20;
+        }
+        if (score < Infinity) add({ key: `card:${card.code}`, type: "card", card, score: card.cycle === cycleId ? score : score + 30 });
+      });
+      groups.forEach((group) => {
+        if (!paragraph || !(group.paragraphs || []).includes(paragraph)) return;
+        add({ key: `group:${group.id}`, type: "group", group, score: 2 });
+      });
+      return hits.sort((a, b) => a.score - b.score || String(a.card?.code || a.group?.label).localeCompare(String(b.card?.code || b.group?.label))).slice(0, 8);
+    }
+
+    function clueHitCaption(hit) {
+      if (hit.type === "card") {
+        const card = hit.card;
+        const name = card.name?.cn || card.name?.en || "";
+        const owned = clueOwnedCodes().has(card.code);
+        return `${escapeHtml(name || card.backLabel || "线索")}${owned ? " · 已获得" : ""}`;
+      }
+      const group = hit.group;
+      return `${escapeHtml(group.label)} · ${escapeHtml(group.kindLabel)}`;
+    }
+
+    function renderClueSuggestHtml(query) {
+      const hits = clueSearch(query);
+      if (!hits.length) {
+        return `<p class="clue-suggest-empty">没有匹配：编号（AC0053／0053）、中英文卡名、故事段落号都可以</p>`;
+      }
+      return hits.map((hit) => {
+        if (hit.type === "group") {
+          const paragraphs = (hit.group.paragraphs || []).join(" / ");
+          return `<button type="button" class="clue-suggest-row" data-clue-suggest-group="${escapeHtml(hit.group.id)}">
+            <span class="clue-suggest-code">段落 ${escapeHtml(paragraphs)}</span>
+            <span class="clue-suggest-name">${clueHitCaption(hit)}</span>
+            <span class="clue-suggest-meta">需要按牌堆／板块操作</span>
+          </button>`;
+        }
+        const card = hit.card;
+        const owned = clueOwnedCodes().has(card.code);
+        const paragraphs = (card.paragraphs || []).join(" / ");
+        const otherCycle = card.cycle !== currentCycleConfig().id ? `C${card.cycle.slice(1)}` : "";
+        const effect = clueCardEffect(card);
+        return `<button type="button" class="clue-suggest-row" data-clue-suggest-card="${escapeHtml(card.code)}"${owned ? " disabled" : ""}>
+          <img src="${escapeHtml(card.front)}" alt="" loading="lazy">
+          <span class="clue-suggest-code">${escapeHtml(card.code)}${otherCycle ? `<em>${escapeHtml(otherCycle)}</em>` : ""}</span>
+          <span class="clue-suggest-name">${clueHitCaption(hit)}</span>
+          ${paragraphs ? `<span class="clue-suggest-meta">段落 ${escapeHtml(paragraphs)}</span>` : ""}
+          ${effect ? `<span class="clue-suggest-meta">${escapeHtml(clueEffectTriggerLabel(effect.trigger))} · ${escapeHtml(effect.text)}</span>` : ""}
+          ${owned ? '<span class="clue-suggest-meta">已获得</span>' : ""}
+        </button>`;
+      }).join("");
+    }
+
+    function updateClueSuggestions(query) {
+      const box = elements.cardTrackBody?.querySelector("[data-clue-suggest]");
+      if (!box) return;
+      const value = String(query || "").trim();
+      box.hidden = !value;
+      box.innerHTML = value ? renderClueSuggestHtml(value) : "";
+    }
+
+    function clueGroupSortKey(group) {
+      if (!group.gateStep) return 900;
+      const track = group.gateTrack === "doom" ? "doom" : "story";
+      const index = clueTrackSteps(track).findIndex(step => step.label === group.gateStep);
+      return (index < 0 ? 800 : index) + (track === "doom" ? 50 : 0);
+    }
+
+    function setClueNotice(tone, text) {
+      cluePanelNotice.tone = tone;
+      cluePanelNotice.text = text;
+    }
+
+    function clueCommit(options = {}) {
+      saveState();
+      renderCardTrackDialog();
+      if (typeof renderFlow === "function") renderFlow();
+      if (options.preview) window.setTimeout(() => openCluePreview(options.preview), 0);
+      if (options.focusInput) {
+        window.setTimeout(() => elements.cardTrackBody?.querySelector("[data-clue-code]")?.focus(), 0);
+      }
+    }
+
+    function acquireClueCard(code, options = {}) {
+      const card = clueCardByCode(code);
+      if (!card) {
+        setClueNotice("error", `没有编号 ${code} 的线索卡`);
+        return false;
+      }
+      if (card.cycle !== currentCycleConfig().id) {
+        setClueNotice("error", `${card.code} 属于 Cycle ${card.cycle.slice(1)}，请先切换循环`);
+        return false;
+      }
+      const clues = ensureClues();
+      if (clues.acquired.some(entry => entry.code === card.code)) {
+        setClueNotice("warn", `${card.code} 已获得，无需重复`);
+        return false;
+      }
+      const group = clueGroupById(options.groupId || card.groupId);
+      clues.acquired.push({
+        code: card.code,
+        groupId: group?.id || "",
+        via: ["direct", "random", "deck", "tile", "chase"].includes(options.via) ? options.via : "direct",
+        at: clueCurrentStep("story").label,
+        day: normalizeCounterValue(state.day),
+        hidden: "",
+      });
+      // 已获得的卡不再留在牌堆里。
+      Object.values(clues.decks).forEach((deck) => {
+        deck.codes = deck.codes.filter(deckCode => deckCode !== card.code);
+      });
+      return true;
+    }
+
+    function submitClueCode(raw) {
+      const text = String(raw || "").trim();
+      if (!text) {
+        setClueNotice("warn", "输入编号、卡名或故事段落号，例如 AC0053 / 河口线索 / 0016");
+        clueCommit({ focusInput: true });
+        return;
+      }
+      const hits = clueSearch(text);
+      const cards = hits.filter(hit => hit.type === "card");
+      if (cards.length === 1 && cards[0].card.cycle !== currentCycleConfig().id) {
+        setClueNotice("error", `${cards[0].card.code} 属于 Cycle ${cards[0].card.cycle.slice(1)}，请先切换循环`);
+        clueCommit({ focusInput: true });
+        return;
+      }
+      if (cards.length === 1) {
+        const card = cards[0].card;
+        if (acquireClueCard(card.code, { via: "direct", groupId: card.groupId })) {
+          const name = card.name?.cn || card.name?.en || card.backLabel || "线索";
+          setClueNotice("ok", `已获得 ${card.code}（${name}）；${clueCardEffectText(card)}`);
+        }
+        clueCommit({ focusInput: true });
+        return;
+      }
+      if (cards.length > 1) {
+        const exact = cards.find(hit => clueNorm(hit.card.code) === clueNorm(text));
+        if (exact && exact.card.cycle === currentCycleConfig().id
+          && acquireClueCard(exact.card.code, { via: "direct", groupId: exact.card.groupId })) {
+          const name = exact.card.name?.cn || exact.card.name?.en || exact.card.backLabel || "线索";
+          setClueNotice("ok", `已获得 ${exact.card.code}（${name}）；${clueCardEffectText(exact.card)}`);
+          clueCommit({ focusInput: true });
+          return;
+        }
+        setClueNotice("info", `「${text}」匹配 ${cards.length} 张，从上方候选里选一张`);
+        clueCommit({ focusInput: true });
+        window.setTimeout(() => {
+          const input = elements.cardTrackBody?.querySelector("[data-clue-code]");
+          if (input) {
+            input.value = text;
+            updateClueSuggestions(text);
+          }
+        }, 0);
+        return;
+      }
+      const groupHits = hits.filter(hit => hit.type === "group");
+      if (groupHits.length) {
+        const group = groupHits[0].group;
+        const paragraphs = (group.paragraphs || []).join(" / ");
+        setClueNotice("info", `段落 ${paragraphs} 对应 ${group.label}：${group.kindLabel}，请用下方的卡片操作`);
+        clueCommit();
+        window.setTimeout(() => focusClueGroup(group.id), 0);
+        return;
+      }
+      // 段落号只在本循环里有意义：别的循环的同一号段不抢当前循环的解释权。
+      const paragraphKey = clueParagraphKey(text);
+      if (paragraphKey && /^\d{1,4}$/.test(text)) {
+        const elsewhere = clueCards().filter(card => (card.paragraphs || []).includes(paragraphKey));
+        if (elsewhere.length) {
+          const cycleName = `Cycle ${elsewhere[0].cycle.slice(1)}`;
+          setClueNotice("error", `段落 ${paragraphKey} 属于 ${cycleName}，请先切换循环`);
+          clueCommit({ focusInput: true });
+          return;
+        }
+      }
+      setClueNotice("error", `没找到「${text}」：可以试编号（AC0053）、中英文卡名、故事段落号（0016）`);
+      clueCommit({ focusInput: true });
+    }
+
+    // 段落命中的是牌堆／随机抽时，滚动到那一组的动作；没到阶段就把原因说清楚。
+    function focusClueGroup(groupId) {
+      const group = clueGroupById(groupId);
+      if (!group) return;
+      const findRow = () => elements.cardTrackBody?.querySelector(`[data-clue-group="${groupId}"]`);
+      let row = findRow();
+      if (!row) {
+        // 已过阶段的动作折在 details 里，展开再找一次。
+        const passedFold = elements.cardTrackBody?.querySelector('[data-clue-fold="passed"]');
+        if (passedFold) {
+          passedFold.open = true;
+          row = findRow();
+        }
+      }
+      if (row) {
+        // 行可能折在「已过阶段」里：把外层 details 打开再滚。
+        let node = row.parentElement;
+        while (node && node !== elements.cardTrackBody) {
+          if (node.tagName === "DETAILS") node.open = true;
+          node = node.parentElement;
+        }
+        row.scrollIntoView({ block: "center", behavior: "smooth" });
+        row.dataset.flash = "true";
+        window.setTimeout(() => { delete row.dataset.flash; }, 1600);
+        return;
+      }
+      const phase = clueStageState(group);
+      setClueNotice("info", `${group.label} 现在还不能操作：${phase.reason || "不在本阶段"}`);
+      clueCommit();
+    }
+
+
+    function removeClueCard(code) {
+      const clues = ensureClues();
+      const card = clueCardByCode(code);
+      const before = clues.acquired.length;
+      clues.acquired = clues.acquired.filter(entry => entry.code !== card?.code);
+      if (clues.acquired.length === before) return;
+      // 删掉随机抽到的卡时解除「已抽取」锁定，允许重抽。
+      Object.entries(clues.randoms).forEach(([groupId, entry]) => {
+        if (entry.code === card.code) delete clues.randoms[groupId];
+      });
+      setClueNotice("ok", `已删除 ${card.code}`);
+      clueCommit();
+    }
+
+    function drawRandomClue(groupId) {
+      const group = clueGroupById(groupId);
+      if (!group) return;
+      const stage = clueDeckStageAvailability(group);
+      if (!stage.ready) {
+        setClueNotice("warn", stage.reason);
+        clueCommit();
+        return;
+      }
+      const clues = ensureClues();
+      if (!group.repeat && clues.randoms[groupId]) {
+        setClueNotice("warn", `${group.label} 的随机线索已抽取过：${clues.randoms[groupId].code}`);
+        clueCommit();
+        return;
+      }
+      const owned = clueOwnedCodes();
+      const remaining = group.codes.filter(code => !owned.has(code));
+      if (!remaining.length) {
+        setClueNotice("warn", `${group.label} 的 ${group.codes.length} 张已全部获得`);
+        clueCommit();
+        return;
+      }
+      const pick = remaining[Math.floor(Math.random() * remaining.length)];
+      // 先入账，再登记随机结果：normalizeClues 要求 randoms 里的卡确实已获得。
+      if (!acquireClueCard(pick, { via: "random", groupId })) {
+        setClueNotice("warn", `${pick} 入账失败，请重试`);
+        clueCommit();
+        return;
+      }
+      ensureClues().randoms[groupId] = { code: pick, at: clueCurrentStep("story").label };
+      setClueNotice("ok", `随机抽到 ${pick}（${group.label}，${group.codes.length} 选 1）；${clueCardEffectText(pick)}`);
+      clueCommit({ preview: pick });
+    }
+
+    function shuffleClueCodes(codes) {
+      const list = [...codes];
+      for (let i = list.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+      return list;
+    }
+
+    function clueDeckRule(group) {
+      return isPlainObject(group?.rule) ? group.rule : {};
+    }
+
+    function clueDeckStageAvailability(group) {
+      const stage = clueStageState(group);
+      if (stage.phase === "current") return { ready: true, reason: "" };
+      if (stage.phase === "passed") {
+        return { ready: false, reason: `${group.label} 已随故事阶段结束，旧牌堆不能再抽或弃牌` };
+      }
+      return { ready: false, reason: stage.reason || `还没到 ${group.gateStep || "对应阶段"}` };
+    }
+
+    function clueDeckAvailability(group, deck, action = "draw", options = {}) {
+      const rule = clueDeckRule(group);
+      const spec = rule.availability;
+      if (!deck) return { ready: true, reason: "" };
+      const appliesTo = Array.isArray(spec?.appliesTo) ? spec.appliesTo : ["draw", "discard"];
+      const needsMapGate = Boolean(spec) && appliesTo.includes(action);
+      const needsUsedTileGate = action === "draw" && rule.oncePerTile && !options.ignoreOncePerTile;
+      if (!needsMapGate && !needsUsedTileGate) return { ready: true, reason: "" };
+      const snapshot = isPlainObject(state.mapSnapshot) ? state.mapSnapshot : null;
+      if (!snapshot || (snapshot.cycleId && snapshot.cycleId !== currentCycleConfig().id)) {
+        return { ready: false, reason: spec?.missingMap || "先在地图记录当前位置" };
+      }
+      const tileId = String(snapshot.currentTileId || "");
+      const snapshotTags = Array.isArray(snapshot.currentTileTags) ? snapshot.currentTileTags : [];
+      const legacyTags = Array.isArray(state.mapCurrentTileTags) ? state.mapCurrentTileTags : [];
+      const tags = new Set((snapshotTags.length ? snapshotTags : legacyTags).map(value => String(value || "")));
+      const required = Array.isArray(spec?.mapTags) ? spec.mapTags : [];
+      const requiredMarkers = Array.isArray(spec?.markerIds) ? spec.markerIds : [];
+      const markerHit = requiredMarkers.some(marker =>
+        (Array.isArray(snapshot.markers) ? snapshot.markers : [])
+          .some(value => String(value).startsWith(`${tileId}:${marker}`)));
+      if (!tileId) return { ready: false, reason: spec?.missingMap || "先在地图记录当前位置" };
+      if (needsMapGate && required.length && !required.some(tag => tags.has(tag)) && !markerHit) {
+        return { ready: false, reason: spec?.wrongTag || "当前板块不满足这张牌堆的抽取条件" };
+      }
+      if (needsUsedTileGate && deck.usedTiles?.includes(tileId)) {
+        return { ready: false, reason: `板块 ${tileId} 已经结算过这张牌堆，本板块不能再次抽取` };
+      }
+      return { ready: true, reason: "" };
+    }
+
+    function clueProgressActionKey(entry) {
+      return `${Math.max(1, Number(entry?.at) || 1)}:${entry?.action === "draw" ? "draw" : "discard"}`;
+    }
+
+    function clueProgressActionState(group, deck) {
+      const actions = Array.isArray(clueDeckRule(group).progressActions)
+        ? clueDeckRule(group).progressActions
+          .filter(entry => entry && Number(entry.at) > 0 && ["draw", "discard"].includes(entry.action))
+          .sort((a, b) => Number(a.at) - Number(b.at))
+        : [];
+      if (!actions.length || !deck) return { next: null, pending: [], reason: "" };
+      const used = new Set(Array.isArray(deck.progressUsed) ? deck.progressUsed : []);
+      const pending = actions.filter(entry => !used.has(clueProgressActionKey(entry)));
+      if (!pending.length) return { next: null, pending, reason: "本阶段的进展触发已全部结算" };
+      const current = clueCurrentStep(group.gateTrack === "doom" ? "doom" : "story");
+      if (!group.gateStep || current.label !== group.gateStep) {
+        return { next: null, pending, reason: `只有停留在 ${group.gateStep} 时才能结算这些进展触发` };
+      }
+      const next = pending.find(entry => current.progress >= Number(entry.at)) || pending[0];
+      if (current.progress < Number(next.at)) {
+        return { next: null, pending, reason: `在 ${group.gateStep} 放第 ${next.at} 枚进展后可用` };
+      }
+      return { next, pending, reason: "" };
+    }
+
+    function markClueProgressAction(deck, entry) {
+      if (!deck || !entry) return;
+      const key = clueProgressActionKey(entry);
+      deck.progressUsed = [...new Set([...(deck.progressUsed || []), key])];
+    }
+
+    function markClueTileUsed(group, deck) {
+      if (!deck || !clueDeckRule(group).oncePerTile) return;
+      const tileId = clueCurrentTileId();
+      if (!tileId) return;
+      deck.usedTiles = [...new Set([...(deck.usedTiles || []), tileId])];
+    }
+
+    function clueDeckDrawMode(group) {
+      const mode = clueDeckRule(group).draw?.mode;
+      return mode === "pick2" ? "pick2" : "top";
+    }
+
+    // 抽到之后卡的去向：多数组是「抽到即持有」，另有结算后移出游戏（追击牌堆／未知提洛岛）、
+    // 留在地图板块（云端追逐）、解决后放一边等用尽洗回（阿尔戈温泉关）三种。
+    function clueOnDrawMode(group) {
+      const value = clueDeckRule(group).draw?.onDraw;
+      return ["acquire", "archive", "board", "temp"].includes(value) ? value : "acquire";
+    }
+
+    function clueOnDrawLabel(mode) {
+      if (mode === "archive") return "已归档";
+      if (mode === "board") return "留在板块";
+      if (mode === "temp") return "已解决";
+      return "";
+    }
+
+    function clueOnDrawHint(mode) {
+      if (mode === "archive") return "结算后移出游戏（放回盒），不算已获得";
+      if (mode === "board") return "地图页自动移动云船，并把追牌留在新的未探索板块上；板块揭开时移除";
+      if (mode === "temp") return "解决后放一边，牌堆用尽时洗回";
+      return "";
+    }
+
+    function clueCloudChaseMeta(code) {
+      const rules = globalThis.ATO_C4_CLOUD_CHASE;
+      if (!rules) return null;
+      const printedDirection = rules.directionForCard(code);
+      if (!printedDirection) return null;
+      return {
+        printedDirection,
+        label: rules.directionLabel(printedDirection),
+        arrow: rules.directionArrow(printedDirection),
+      };
+    }
+
+    function clueCloudChaseBadge(code) {
+      const meta = clueCloudChaseMeta(code);
+      return meta ? `<span class="clue-tag is-chase">${escapeHtml(meta.arrow)} ${escapeHtml(meta.label)}</span>` : "";
+    }
+
+    // 按卡面规则组牌堆：先放一边 / 先随机抽走 / 先不看移除 N 张 / 组完立刻抽 N 张。
+    // 规则来自 clue-groups.json 的 rule 字段（由 tools/build-clue-data.py 透传）。
+    function buildClueDeck(groupId, options = {}) {
+      const group = clueGroupById(groupId);
+      if (!group) return;
+      const stage = clueDeckStageAvailability(group);
+      if (!stage.ready) {
+        setClueNotice("warn", stage.reason);
+        clueCommit();
+        return;
+      }
+      const rule = clueDeckRule(group);
+      const clues = ensureClues();
+      const owned = clueOwnedCodes();
+      let pool = group.codes.filter(code => !owned.has(code));
+      if (!pool.length) {
+        setClueNotice("warn", `${group.label} 的卡都已获得，没有可组牌堆的卡`);
+        clueCommit();
+        return;
+      }
+
+      // 1. 先放一边（旗舰、红色 3B 之类不参与洗牌的卡）
+      const asideCodes = (Array.isArray(rule.aside) ? rule.aside : []).filter(code => pool.includes(code));
+      pool = pool.filter(code => !asideCodes.includes(code));
+
+      const removed = [];
+      const notes = [];
+      const takeRandom = (count) => {
+        const picks = [];
+        for (let i = 0; i < count && pool.length; i += 1) {
+          const index = Math.floor(Math.random() * pool.length);
+          picks.push(pool[index]);
+          pool.splice(index, 1);
+        }
+        return picks;
+      };
+
+      // 2. 构建前步骤：随机抽走 / 不看移除 N 张
+      (Array.isArray(rule.setup) ? rule.setup : []).forEach((step) => {
+        if (!step || !pool.length) return;
+        if (step.type === "randomTake") {
+          const count = Math.min(Math.max(1, Number(step.count) || 1), pool.length);
+          takeRandom(count).forEach((code) => {
+            if (acquireClueCard(code, { via: step.via || "random", groupId })) {
+              notes.push(`已随机抽到 ${code}（${clueCardEffectText(code)}）`);
+            }
+          });
+          return;
+        }
+        if (step.type === "removeRandom" || step.type === "removeInput") {
+          const raw = step.type === "removeRandom" ? Number(step.count) : Number(options[step.key]);
+          const wanted = Number.isFinite(raw) ? raw : Number(step.default) || 0;
+          const count = Math.min(Math.max(0, Math.floor(wanted)), pool.length);
+          if (!count) return;
+          removed.push(...takeRandom(count));
+          notes.push(`不看移除 ${count} 张放回盒`);
+        }
+      });
+
+      // 3. 移除之后再洗回来的卡（C1 2B 的旗舰）
+      const addBack = (Array.isArray(rule.addAfterSetup) ? rule.addAfterSetup : [])
+        .filter(code => asideCodes.includes(code) && !owned.has(code));
+      pool = pool.concat(addBack);
+      if (addBack.length) notes.push(`再把 ${addBack.join("、")} 洗进牌堆`);
+      if (asideCodes.length && !addBack.length) notes.push(`放一边 ${asideCodes.join("、")}`);
+
+      if (!pool.length) {
+        setClueNotice("warn", `${group.label} 按规则移除后没有剩余卡牌`);
+        clueCommit();
+        return;
+      }
+
+      const deck = {
+        codes: shuffleClueCodes(pool),
+        pending: [],
+        drawn: [],
+        removed,
+        aside: asideCodes,
+        params: isPlainObject(options.params) ? options.params : {},
+        builtAt: clueCurrentStep("story").label,
+        mapDeckId: group.cycle === "c4" && rule.draw?.onDraw === "board"
+          ? `c4-cloud-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
+          : "",
+        mapStartedAt: group.cycle === "c4" && rule.draw?.onDraw === "board"
+          ? new Date().toISOString()
+          : "",
+      };
+      clues.decks[groupId] = deck;
+
+      // 4. 组完立刻抽的牌（C3 2A 事件牌堆先抽 3 张）
+      const initial = Math.min(Math.max(0, Number(rule.initialDraw) || 0), deck.codes.length);
+      for (let i = 0; i < initial; i += 1) {
+        const code = deck.codes[0];
+        deck.codes = deck.codes.slice(1);
+        deck.drawn.push(code);
+        if (acquireClueCard(code, { via: "deck", groupId })) {
+          notes.push(`开局抽取 ${code}（${clueCardEffectText(code)}）`);
+        }
+      }
+
+      const head = `已组成 ${group.label} 牌堆（${deck.codes.length} 张）`;
+      setClueNotice("ok", [head, ...notes].join("；"));
+      clueCommit();
+    }
+
+    function applyClueOnGainDeckEffect(deck, code) {
+      const effect = clueCardEffect(code);
+      const target = String(effect?.addToDeck || "").toUpperCase();
+      if (!target || !deck || clueOwnedCodes().has(target)
+          || deck.codes.includes(target) || deck.pending?.includes(target)
+          || deck.archived?.includes(target) || deck.discarded?.includes(target)) {
+        return "";
+      }
+      deck.codes = shuffleClueCodes(deck.codes.concat(target));
+      deck.triggered = [...new Set([...(deck.triggered || []), code])];
+      return `${code} 的单卡效果把 ${target} 洗入本牌堆`;
+    }
+
+    function drawClueDeckCard(groupId, options = {}) {
+      const group = clueGroupById(groupId);
+      const clues = ensureClues();
+      const deck = clues.decks[groupId];
+      if (!group || !deck) return;
+      const rule = clueDeckRule(group);
+      const stage = clueDeckStageAvailability(group);
+      if (!stage.ready) {
+        setClueNotice("warn", stage.reason);
+        clueCommit();
+        return;
+      }
+      const availability = clueDeckAvailability(group, deck, "draw", options);
+      if (!availability.ready) {
+        setClueNotice("warn", availability.reason);
+        clueCommit();
+        return;
+      }
+      if (deck.pending?.length) {
+        setClueNotice("warn", `先在本轮展示的 ${deck.pending.length} 张里选 1 张`);
+        clueCommit();
+        return;
+      }
+      if (!deck.codes.length) {
+        // C2 3A：卡组用尽时把所有卡（含已揭示／已解决）洗回。
+        if (rule.empty === "reshuffle" && (deck.drawn?.length || deck.archived?.length)) {
+          const returning = [...(deck.drawn || []), ...(deck.archived || [])];
+          // 洗回卡组的牌不再算「已获得」，否则读档时会被当成已拥有而从牌堆里剔掉。
+          clues.acquired = clues.acquired.filter(entry => !returning.includes(entry.code));
+          deck.codes = shuffleClueCodes(returning);
+          deck.drawn = [];
+          deck.archived = [];
+          setClueNotice("ok", `${group.label} 卡组用尽，已把 ${returning.length} 张洗回`);
+        } else {
+          setClueNotice("warn", rule.emptyNote || `${group.label} 牌堆已抽完`);
+          clueCommit();
+          return;
+        }
+        clueCommit();
+        return;
+      }
+      if (clueDeckDrawMode(group) === "pick2") {
+        // C4 2B 云端追逐：每回合展示 2 张，选 1 张，另一张洗回。
+        const reveal = Math.min(Math.max(1, Number(rule.draw?.reveal) || 2), deck.codes.length);
+        deck.pending = deck.codes.slice(0, reveal);
+        deck.codes = deck.codes.slice(reveal);
+        setClueNotice("ok", `展示 ${reveal} 张：选 1 张，其余洗回卡组`);
+        clueCommit();
+        return;
+      }
+      const code = deck.codes[0];
+      deck.codes = deck.codes.slice(1);
+      // 结算后移出游戏 / 留在地图板块 / 解决后放一边：都不进「已获得」，记在归档里。
+      const onDraw = clueOnDrawMode(group);
+      if (onDraw !== "acquire") {
+        deck.archived = [...(deck.archived || []), code];
+        if (options.progressAction) markClueProgressAction(deck, options.progressAction);
+        else markClueTileUsed(group, deck);
+        const effect = clueCardEffect(code);
+        deck.lastDraw = { code, mode: onDraw, at: clueCurrentStep("story").label, note: effect?.text || "" };
+        setClueNotice("ok", `从 ${group.label} 抽到 ${code}`);
+        clueCommit({ preview: code });
+        return;
+      }
+      deck.drawn = [...(deck.drawn || []), code];
+      if (!acquireClueCard(code, { via: "deck", groupId })) {
+        // 理论上游不会发生（牌堆里的卡一定未获得）；出错时至少把牌放回堆顶。
+        deck.codes = [code, ...deck.codes];
+        deck.drawn = deck.drawn.filter(item => item !== code);
+        clueCommit();
+        return;
+      }
+      if (options.progressAction) markClueProgressAction(deck, options.progressAction);
+      else markClueTileUsed(group, deck);
+      const gainNote = applyClueOnGainDeckEffect(deck, code);
+      const effect = clueCardEffect(code);
+      deck.lastDraw = { code, mode: onDraw, at: clueCurrentStep("story").label, note: effect?.text || "" };
+      setClueNotice("ok", [
+        `从 ${group.label} 牌堆抽到 ${code}`,
+        `剩余 ${deck.codes.length} 张`,
+        gainNote,
+      ].filter(Boolean).join("；"));
+      clueCommit({ preview: code });
+    }
+
+    // 2／5 ➤ 揭示弃顶（不算抽取）、2／4／7 ☩ 不看弃 1 张：卡进弃牌堆，不进已获得。
+    // AC0068／AC0069 的卡面会在被故事卡 3A 弃置时再弃一张并返回牌堆，需要按触发链结算。
+    function discardClueDeckCard(groupId, options = {}) {
+      const group = clueGroupById(groupId);
+      const deck = ensureClues().decks[groupId];
+      if (!group || !deck) return;
+      const stage = clueDeckStageAvailability(group);
+      if (!stage.ready) {
+        setClueNotice("warn", stage.reason);
+        clueCommit();
+        return;
+      }
+      const spec = clueDeckRule(group).discard;
+      if (!spec) return;
+      const availability = clueDeckAvailability(group, deck, "discard");
+      if (!availability.ready) {
+        setClueNotice("warn", availability.reason);
+        clueCommit();
+        return;
+      }
+      if (!deck.codes.length) {
+        setClueNotice("warn", `${group.label} 牌堆已空，没有可弃的牌`);
+        clueCommit();
+        return;
+      }
+      const count = Math.min(Math.max(1, Number(spec.count) || 1), deck.codes.length);
+      const discarded = [];
+      const returned = [];
+      const triggered = [];
+      let guard = 0;
+      while (deck.codes.length && discarded.length < count && guard < 20) {
+        guard += 1;
+        const code = deck.codes.shift();
+        const effect = spec.mode === "reveal" ? clueCardEffect(code) : null;
+        if (effect?.returnToDeck && Number(effect.discardAnother) > 0) {
+          returned.push(code);
+          triggered.push(code);
+          continue;
+        }
+        discarded.push(code);
+      }
+      if (returned.length) deck.codes = shuffleClueCodes(deck.codes.concat(returned));
+      deck.discarded = [...(deck.discarded || []), ...discarded];
+      deck.lastDiscard = {
+        requested: count,
+        discarded,
+        returned,
+        note: triggered.length
+          ? `${triggered.join("、")} 被弃置时触发：额外弃牌，然后返回牌堆`
+          : "",
+      };
+      if (triggered.length) {
+        deck.triggered = [...new Set([...(deck.triggered || []), ...triggered])];
+      }
+      if (options.progressAction) markClueProgressAction(deck, options.progressAction);
+      if (spec.mode === "blind") {
+        setClueNotice("ok", `${group.label}：不看并弃掉 ${count} 张，牌堆剩 ${deck.codes.length} 张`);
+      } else {
+        const triggerNote = returned.length
+          ? `；${returned.join("、")} 触发卡面效果，另弃 ${discarded.join("、") || "0 张"}后已洗回牌堆`
+          : "";
+        setClueNotice("ok", `${group.label}：揭示并弃掉 ${discarded.join("、") || "0 张"}（不算抽取），牌堆剩 ${deck.codes.length} 张${triggerNote}`);
+      }
+      const preview = spec.mode === "reveal" ? (returned[0] || discarded[0]) : "";
+      clueCommit(preview ? { preview } : {});
+    }
+
+    function resolveClueProgressAction(groupId, action) {
+      const group = clueGroupById(groupId);
+      const deck = ensureClues().decks[groupId];
+      if (!group || !deck) return;
+      const progress = clueProgressActionState(group, deck);
+      if (!progress.next || progress.next.action !== action) {
+        setClueNotice("warn", progress.reason || "当前进展没有可结算的对应动作");
+        clueCommit();
+        return;
+      }
+      if (action === "draw") {
+        drawClueDeckCard(groupId, { progressAction: progress.next, ignoreOncePerTile: true });
+      } else {
+        discardClueDeckCard(groupId, { progressAction: progress.next });
+      }
+    }
+
+    // C4 2B 云端追逐：选定展示中的 1 张，其余洗回卡组；选中的卡留在地图板块上（不算已获得）。
+    function pickClueDeckCard(groupId, code) {
+      const group = clueGroupById(groupId);
+      const deck = ensureClues().decks[groupId];
+      if (!group || !deck || !deck.pending?.includes(code)) return;
+      const stage = clueDeckStageAvailability(group);
+      if (!stage.ready) {
+        setClueNotice("warn", stage.reason);
+        clueCommit();
+        return;
+      }
+      const others = deck.pending.filter(item => item !== code);
+      deck.pending = [];
+      const onDraw = clueOnDrawMode(group);
+      if (onDraw === "acquire" && !acquireClueCard(code, { via: "chase", groupId })) {
+        deck.pending = [code, ...others];
+        clueCommit();
+        return;
+      }
+      if (onDraw !== "acquire") deck.archived = [...(deck.archived || []), code];
+      const gainNote = onDraw === "acquire" ? applyClueOnGainDeckEffect(deck, code) : "";
+      deck.codes = shuffleClueCodes(deck.codes.concat(others));
+      const effect = clueCardEffect(code);
+      const chaseMeta = clueCloudChaseMeta(code);
+      deck.lastDraw = {
+        code,
+        mode: onDraw,
+        at: clueCurrentStep("story").label,
+        note: effect?.text || "",
+        direction: chaseMeta?.printedDirection || "",
+      };
+      const tail = chaseMeta
+        ? `地图页将按${chaseMeta.label}移动云船并留下此牌`
+        : "";
+      setClueNotice("ok", [
+        `选中 ${code}${others.length ? `，另 ${others.length} 张已洗回` : ""}`,
+        `牌堆剩 ${deck.codes.length} 张${tail}`,
+        gainNote,
+      ].filter(Boolean).join("；"));
+      clueCommit({ preview: code });
+    }
+
+    // C2 2A：输掉战斗时把所有已揭示的卡洗回卡组。
+    function returnClueDeckRevealed(groupId) {
+      const group = clueGroupById(groupId);
+      const clues = ensureClues();
+      const deck = clues.decks[groupId];
+      if (!group || !deck || !deck.drawn?.length) return;
+      const stage = clueDeckStageAvailability(group);
+      if (!stage.ready) {
+        setClueNotice("warn", stage.reason);
+        clueCommit();
+        return;
+      }
+      const returning = [...deck.drawn];
+      clues.acquired = clues.acquired.filter(entry => !returning.includes(entry.code));
+      deck.codes = shuffleClueCodes(deck.codes.concat(returning));
+      deck.drawn = [];
+      setClueNotice("ok", `已把 ${returning.length} 张已揭示的卡洗回 ${group.label} 牌堆`);
+      clueCommit();
+    }
+
+    function shuffleClueDeck(groupId) {
+      const group = clueGroupById(groupId);
+      const deck = ensureClues().decks[groupId];
+      if (!group || !deck) return;
+      deck.codes = shuffleClueCodes(deck.codes);
+      setClueNotice("ok", `${group.label} 牌堆已重新洗混（${deck.codes.length} 张）`);
+      clueCommit();
+    }
+
+    function dissolveClueDeck(groupId) {
+      const group = clueGroupById(groupId);
+      const clues = ensureClues();
+      if (!group || !clues.decks[groupId]) return;
+      const drawn = clues.decks[groupId].drawn?.length || 0;
+      delete clues.decks[groupId];
+      setClueNotice("ok", `${group.label} 牌堆已解散${drawn ? `；已抽出的 ${drawn} 张仍保留在已获得` : ""}`);
+      clueCommit();
+    }
+
+    function clueViaLabel(via) {
+      return via === "random" ? "随机" : via === "deck" ? "牌堆" : via === "tile" ? "板块" : via === "chase" ? "追逐" : "直接";
+    }
+
+    function openCluePreview(code, side = "front") {
+      const card = clueCardByCode(code);
+      if (!card || !elements.cluePreviewDialog) return;
+      cluePreviewState = { code: card.code, side: side === "back" ? "back" : "front" };
+      elements.cluePreviewImage.src = cluePreviewState.side === "back" ? card.back : card.front;
+      elements.cluePreviewImage.alt = `${card.code} ${cluePreviewState.side === "back" ? "卡背" : "卡面"}`;
+      elements.cluePreviewTitle.textContent = `${card.code} · ${card.backLabel || "线索卡"}`;
+      elements.cluePreviewFlip.textContent = cluePreviewState.side === "back" ? "翻到正面" : "翻到背面";
+      renderCluePreviewMeta(card);
+      if (typeof elements.cluePreviewDialog.showModal === "function") {
+        if (!elements.cluePreviewDialog.open) elements.cluePreviewDialog.showModal();
+      } else {
+        elements.cluePreviewDialog.setAttribute("open", "");
+      }
+    }
+
+    // 展示区不写编号/名称，这些信息在弹窗里补齐：编号、中英文名、来源、获得节点。
+    function renderCluePreviewMeta(card) {
+      const entry = ensureClues().acquired.find(item => item.code === card.code);
+      const names = [card.name?.cn, card.name?.en].filter(Boolean);
+      const viaLabel = clueViaLabel(entry?.via);
+      const acquiredAt = [entry?.at, entry?.day ? `第 ${entry.day} 天` : ""].filter(Boolean).join(" · ");
+      const where = entry?.hidden === "fold" ? "已折叠，放在折叠区" : "";
+      if (elements.cluePreviewMeta) {
+        elements.cluePreviewMeta.innerHTML = `
+          <strong>${escapeHtml(card.code)} · ${escapeHtml(names[0] || card.backLabel || "线索卡")}</strong>
+          ${names[1] && names[1] !== names[0] ? `<span>${escapeHtml(names[1])}</span>` : ""}
+          <span>${escapeHtml([`来源：${viaLabel}`, acquiredAt].filter(Boolean).join(" · "))}</span>
+          ${where ? `<span><em>${escapeHtml(where)}</em></span>` : ""}`;
+      }
+      if (elements.cluePreviewFold) {
+        elements.cluePreviewFold.textContent = entry?.hidden === "fold" ? "取消折叠" : "折叠";
+        elements.cluePreviewFold.hidden = !entry;
+      }
+      if (elements.cluePreviewRemove) elements.cluePreviewRemove.hidden = !entry;
+    }
+
+    function flipCluePreview() {
+      if (!cluePreviewState.code) return;
+      openCluePreview(cluePreviewState.code, cluePreviewState.side === "back" ? "front" : "back");
+    }
+
+    // 折叠只是把卡从常驻网格挪进折叠区：acquired 不删，计数和搜索都照旧。
+    function setClueHidden(code, mode = "") {
+      const card = clueCardByCode(code);
+      const clues = ensureClues();
+      const entry = clues.acquired.find(item => item.code === card?.code);
+      if (!entry) return;
+      const next = mode === "fold" ? "fold" : "";
+      entry.hidden = next;
+      const name = card.name?.cn || card.name?.en || card.backLabel || card.code;
+      setClueNotice("ok", next === "fold"
+        ? `${card.code}（${name}）已折叠，收进「折叠区」`
+        : `${card.code}（${name}）已放回已获得`);
+      clueCommit();
+      renderCluePreviewMeta(card);
+    }
+
+    function removeClueFromPreview() {
+      const code = cluePreviewState.code;
+      if (!code) return;
+      removeClueCard(code);
+      if (elements.cluePreviewDialog?.open) elements.cluePreviewDialog.close();
+    }
+
+    // 「按板块择一」：故事书段落 0577 要求「看当前地图板块，拿对应的那张 2B 卡」。
+    // 主控台存档里 state.mapSnapshot.currentTileId 就是当前地块（"003"…），
+    // 但只有快照属于当前循环时才可信，否则退回让玩家手动点选。
+    function clueCurrentTileId() {
+      const snapshot = state.mapSnapshot;
+      if (!isPlainObject(snapshot)) return "";
+      if (snapshot.cycleId && snapshot.cycleId !== currentCycleConfig().id) return "";
+      return String(snapshot.currentTileId || "").replace(/[^0-9A-Za-z]/g, "");
+    }
+
+    // 一个选项可能对应多个板块（C5 3A 的 021／062 共用「C」那张）。
+    function cluePickTiles(pick) {
+      const list = Array.isArray(pick?.tiles) ? pick.tiles : (pick?.tile ? [pick.tile] : []);
+      return list.map(tile => String(tile || "").replace(/[^0-9A-Za-z]/g, "")).filter(Boolean);
+    }
+
+    function cluePickTileLabel(pick) {
+      return cluePickTiles(pick).join(" / ");
+    }
+
+    function clueTilePick(group) {
+      const picks = Array.isArray(group.tilePicks) ? group.tilePicks : [];
+      const currentTile = clueCurrentTileId();
+      return {
+        picks,
+        currentTile,
+        hit: picks.find(pick => cluePickTiles(pick).includes(currentTile)) || null,
+      };
+    }
+
+    function takeClueByTile(groupId, code) {
+      const group = clueGroupById(groupId);
+      if (!group) return;
+      const stage = clueDeckStageAvailability(group);
+      if (!stage.ready) {
+        setClueNotice("warn", stage.reason);
+        clueCommit();
+        return;
+      }
+      const pick = (group.tilePicks || []).find(item => item.code === code);
+      const card = clueCardByCode(code);
+      if (card && acquireClueCard(code, { via: "tile", groupId })) {
+        const label = pick ? `板块 ${cluePickTileLabel(pick)} · ${pick.roman}` : card.backLabel || "线索";
+        setClueNotice("ok", `已获得 ${code}（${label}）；${clueCardEffectText(card)}`);
+        clueCommit({ preview: code });
+      } else {
+        clueCommit();
+      }
+    }
+
+    function drawClueTileProgressRandom(groupId) {
+      const group = clueGroupById(groupId);
+      if (!group) return;
+      const clues = ensureClues();
+      const initialTaken = group.codes.some(code => clues.acquired.some(entry => entry.code === code));
+      if (!initialTaken) {
+        setClueNotice("warn", "先按当前地图板块取得首张线索卡");
+        clueCommit();
+        return;
+      }
+      const progressRandom = clueDeckRule(group).progressRandom;
+      if (!isPlainObject(progressRandom)) return;
+      const current = clueCurrentStep(group.gateTrack === "doom" ? "doom" : "story");
+      const minimum = Math.max(1, Number(progressRandom.at) || 1);
+      if (!group.gateStep || current.label !== group.gateStep || current.progress < minimum) {
+        setClueNotice("warn", `只有停留在 ${group.gateStep} 且达到 ${minimum}+ W 时才能追加随机线索`);
+        clueCommit();
+        return;
+      }
+      if (clues.randoms[groupId]) {
+        setClueNotice("warn", `这次随机追加已经结算过：${clues.randoms[groupId].code}`);
+        clueCommit();
+        return;
+      }
+      drawRandomClue(groupId);
+    }
+
+    // 云端追逐的组牌堆、每回合展示、选牌、云船移动都在地图页完成（牌堆本体仍
+    // 存在这里，供面板显示与同步）；所以主控台只保留只读状态与跳转入口。
+    function isMapControlledClueGroup(group) {
+      return Boolean(group) && group.id === globalThis.ATO_C4_CLOUD_CHASE?.GROUP_ID;
+    }
+
+    function clueMapControlHtml(group, deck) {
+      const codes = Array.isArray(deck?.codes) ? deck.codes : [];
+      const pending = Array.isArray(deck?.pending) ? deck.pending : [];
+      const archived = Array.isArray(deck?.archived) ? deck.archived : [];
+      const directionText = (code) => {
+        const meta = clueCloudChaseMeta(code);
+        return meta ? `${code}（${meta.arrow} ${meta.label}）` : code;
+      };
+      const pendingHtml = pending.length
+        ? `<p class="clue-deck-meta" data-clue-chase-pending>本轮展示：${escapeHtml(pending.map(directionText).join("、"))}</p>`
+        : "";
+      const body = deck
+        ? `<div class="clue-deck-bar"><span>牌堆 <strong>${codes.length}</strong> 张 · 已打出 ${archived.length}</span></div>
+           ${pendingHtml}
+           <p class="clue-deck-meta">云船位置、留牌板块和板块揭开时的结算都在地图页处理；这里只记录牌堆。</p>`
+        : `<p class="clue-deck-meta">还没有组建云端追逐卡组：在地图页按故事书 0093 组建。</p>`;
+      return `<div class="clue-deck clue-deck-on-map" data-clue-chase-map-control>
+        ${body}
+        <div class="clue-action-actions">
+          <a class="clue-map-link" href="${escapeHtml(getMapHref())}">到地图页操作云端追逐</a>
+        </div>
+      </div>`;
+    }
+
+    function clueActionButtonsHtml(group) {
+      const owned = clueOwnedCodes();
+      const rule = clueDeckRule(group);
+      const liveDeck = group.action === "deck" ? ensureClues().decks[group.id] : null;
+      const missing = [...new Set(group.codes.concat(liveDeck?.codes || []).filter(code => !owned.has(code)))];
+      if (!missing.length) return "";
+      if (group.action === "random") {
+        const picked = ensureClues().randoms[group.id];
+        if (picked && !group.repeat) {
+          return `<div class="clue-done">已抽到 <strong>${escapeHtml(picked.code)}</strong>
+            <button type="button" class="secondary" data-clue-preview="${escapeHtml(picked.code)}">查看</button></div>`;
+        }
+        const label = picked && group.repeat ? `再抽 1 张（剩 ${missing.length}）` : `随机获得 1 张（${group.codes.length} 选 1）`;
+        return `<div class="clue-action-actions"><button type="button" data-clue-random="${escapeHtml(group.id)}">${label}</button></div>`;
+      }
+      if (group.action === "deck") {
+        if (isMapControlledClueGroup(group)) return clueMapControlHtml(group, liveDeck);
+        const deck = liveDeck;
+        if (deck) {
+          const pending = Array.isArray(deck.pending) ? deck.pending : [];
+          const onDraw = clueOnDrawMode(group);
+          const archived = Array.isArray(deck.archived) ? deck.archived : [];
+          const discarded = Array.isArray(deck.discarded) ? deck.discarded : [];
+          const drawAvailability = clueDeckAvailability(group, deck, "draw");
+          const discardAvailability = clueDeckAvailability(group, deck, "discard");
+          const progressState = clueProgressActionState(group, deck);
+          const meta = [];
+          if (deck.removed?.length) meta.push(`已移除 ${deck.removed.length} 张（放回盒）`);
+          if (deck.aside?.length) meta.push(`放一边 ${deck.aside.join("、")}`);
+          if (discarded.length) meta.push(`已弃 ${discarded.length} 张`);
+          if (deck.triggered?.length) meta.push(`已触发 ${[...new Set(deck.triggered)].join("、")}`);
+          if (deck.usedTiles?.length) meta.push(`已搜索板块 ${deck.usedTiles.join("、")}`);
+          if (deck.progressUsed?.length) meta.push(`已结算进展 ${deck.progressUsed.join("、")}`);
+          const pendingHtml = pending.length
+            ? `<div class="clue-deck-pending">
+                <span class="clue-deck-pending-label">本轮展示 ${pending.length} 张，选 1 张（其余洗回）：</span>
+                <div class="clue-deck-pending-cards">${pending.map(code => {
+                  const card = clueCardByCode(code);
+                  return `<button type="button" class="clue-deck-pick" data-clue-deck-pick="${escapeHtml(code)}" data-clue-deck-pick-group="${escapeHtml(group.id)}">
+                    <img src="${escapeHtml(card?.front || "")}" alt="${escapeHtml(code)}" loading="lazy">
+                    <span>${escapeHtml(code)}</span>
+                    ${clueCloudChaseBadge(code)}
+                  </button>`;
+                }).join("")}</div>
+              </div>`
+            : "";
+          const archivedHtml = archived.length
+            ? `<details class="clue-deck-archived"${onDraw === "board" ? " open" : ""}>
+                <summary>${clueOnDrawLabel(onDraw) || "已归档"} · ${archived.length}</summary>
+                <div class="clue-deck-archived-cards">${archived.map(code => {
+                  const card = clueCardByCode(code);
+                  return `<button type="button" class="clue-deck-pick" data-clue-preview="${escapeHtml(code)}" title="查看 ${escapeHtml(code)}">
+                    <img src="${escapeHtml(card?.front || "")}" alt="${escapeHtml(code)}" loading="lazy">
+                    <span>${escapeHtml(code)}</span>
+                    ${clueCloudChaseBadge(code)}
+                  </button>`;
+                }).join("")}</div>
+              </details>`
+            : "";
+          const lastDiscardHtml = deck.lastDiscard?.returned?.length
+            ? `<div class="clue-last-event is-trigger" data-clue-last-discard>
+                <strong>弃置触发已结算</strong>
+                <span>${escapeHtml(
+                  `${deck.lastDiscard.returned.join("、")} 触发卡面效果；额外弃置 ${deck.lastDiscard.discarded?.join("、") || "0 张"}，触发卡已洗回牌堆。`,
+                )}</span>
+              </div>`
+            : "";
+          const progressActionHtml = progressState.next
+            ? `<div class="clue-progress-trigger" data-clue-progress-trigger>
+                <strong>进展触发</strong>
+                <button type="button" data-clue-progress-action="${escapeHtml(progressState.next.action)}" data-clue-progress-group="${escapeHtml(group.id)}">${escapeHtml(progressState.next.label || `${progressState.next.at} ➤`)}</button>
+              </div>`
+            : progressState.reason
+              ? `<p class="clue-deck-meta">${escapeHtml(progressState.reason)}</p>`
+              : "";
+          const drawManual = rule.draw?.manual !== false;
+          const discardManual = rule.discard?.manual !== false;
+          const drawButtonLabel = rule.draw?.label
+            || (clueDeckDrawMode(group) === "pick2" ? `展示 ${Math.min(2, deck.codes.length || 2)} 张` : "抽 1 张");
+          return `<div class="clue-deck">
+            <div class="clue-deck-bar">
+              <span>牌堆 <strong>${deck.codes.length}</strong> 张${deck.drawn?.length ? ` · 已揭示 ${deck.drawn.length}` : ""}${archived.length ? ` · ${clueOnDrawLabel(onDraw) || "归档"} ${archived.length}` : ""}</span>
+            </div>
+            ${meta.length ? `<p class="clue-deck-meta">${meta.join(" · ")}</p>` : ""}
+            ${!drawAvailability.ready && deck.codes.length ? `<p class="clue-deck-scope" data-clue-deck-scope="blocked">${escapeHtml(drawAvailability.reason)}</p>` : ""}
+            ${lastDiscardHtml}
+            ${progressActionHtml}
+            ${pendingHtml}
+            <div class="clue-action-actions">
+              ${drawManual && drawAvailability.ready ? `<button type="button" data-clue-deck-draw="${escapeHtml(group.id)}"${!deck.codes.length || pending.length ? " disabled" : ""}>${escapeHtml(drawButtonLabel)}</button>` : ""}
+              ${discardManual && rule.discard ? `<button type="button" class="secondary" data-clue-deck-discard="${escapeHtml(group.id)}"${!deck.codes.length || pending.length || !discardAvailability.ready ? " disabled" : ""}>${escapeHtml(rule.discard.label || "弃 1 张")}</button>` : ""}
+              <button type="button" class="secondary" data-clue-deck-shuffle="${escapeHtml(group.id)}"${deck.codes.length > 1 ? "" : " disabled"}>洗混</button>
+              ${rule.returnRevealed && deck.drawn?.length ? `<button type="button" class="secondary" data-clue-deck-return="${escapeHtml(group.id)}">已揭示洗回</button>` : ""}
+              <button type="button" class="secondary" data-clue-deck-dissolve="${escapeHtml(group.id)}">解散</button>
+            </div>
+            ${archivedHtml}
+          </div>`;
+        }
+        const setupParam = (Array.isArray(rule.setup) ? rule.setup : []).find(step => step.type === "removeInput");
+        const stepNotes = [];
+        if (rule.aside?.length) stepNotes.push(`先把 ${rule.aside.length} 张放一边（${rule.aside.join("、")}）`);
+        (Array.isArray(rule.setup) ? rule.setup : []).forEach((step) => {
+          if (step.type === "randomTake") stepNotes.push(step.label || "先随机抽 1 张");
+          else if (step.type === "removeRandom") stepNotes.push(`不看移除 ${step.count} 张`);
+        });
+        const paramHtml = setupParam
+          ? `<label class="clue-deck-param">${escapeHtml(setupParam.label || "移除张数")}
+              <input type="number" min="${Number(setupParam.min) || 0}" max="${Number(setupParam.max) || 99}" step="1" value="${Number(setupParam.default) || 0}" data-clue-deck-param="${escapeHtml(setupParam.key || "")}" aria-label="${escapeHtml(setupParam.label || "移除张数")}">
+            </label>`
+          : "";
+        const hasSetup = setupParam || stepNotes.length;
+        const drawMode = clueOnDrawMode(group);
+        return `<div class="clue-deck-setup">
+          ${stepNotes.length ? `<p class="clue-deck-meta">${stepNotes.join(" · ")}</p>` : ""}
+          ${paramHtml}
+          <div class="clue-action-actions"><button type="button" data-clue-deck-build="${escapeHtml(group.id)}">${hasSetup ? "按规则组牌堆" : `组成牌堆（${missing.length} 张）`}</button></div>
+          ${drawMode === "acquire" ? "" : `<p class="clue-deck-meta">抽到后：${escapeHtml(clueOnDrawHint(drawMode))}</p>`}
+          ${rule.countNote ? `<p class="clue-deck-meta">${escapeHtml(rule.countNote)}</p>` : ""}
+        </div>`;
+      }
+      if (group.action === "aside") {
+        // 备用组（红色 3B 之类）不再写说明文字，只留两个数：
+        // 还压在备用里几张、已经被卡面效果洗进牌堆几张。备用卡若被直接获得，
+        // 额外再补一句「已获得」，三个数加起来正好是总张数。
+        const codes = group.codes;
+        const inDeck = new Set();
+        Object.values(ensureClues().decks || {}).forEach((deck) => {
+          ["codes", "pending", "drawn", "archived", "discarded"].forEach((key) => {
+            const pool = Array.isArray(deck?.[key]) ? deck[key] : [];
+            pool.forEach((code) => {
+              const value = String(code || "").toUpperCase();
+              if (codes.includes(value)) inDeck.add(value);
+            });
+          });
+        });
+        // 已经进了牌堆的卡即使抽出来也算「已加入牌堆」，只有不经过牌堆、
+        // 直接按编号拿走的卡才另外记一笔「已获得」。
+        const directCount = codes.filter(code => owned.has(code) && !inDeck.has(code)).length;
+        const deckCount = inDeck.size;
+        const left = Math.max(0, codes.length - deckCount - directCount);
+        const directText = directCount ? ` · 已获得 ${directCount} 张` : "";
+        return `<p class="clue-deck-meta" data-clue-aside-count>还剩 ${left} 张 · 已加入牌堆 ${deckCount} 张${directText}</p>`;
+      }
+      if (group.action === "tile") {
+        const ownedCodes = group.codes.filter(code => owned.has(code));
+        const progressRandom = isPlainObject(rule.progressRandom) ? rule.progressRandom : null;
+        if (ownedCodes.length) {
+          const current = clueCurrentStep(group.gateTrack === "doom" ? "doom" : "story");
+          const randomTaken = ensureClues().randoms[group.id];
+          if (progressRandom && !randomTaken && group.gateStep && current.label === group.gateStep) {
+            const minimum = Math.max(1, Number(progressRandom.at) || 1);
+            if (current.progress >= minimum) {
+              return `<div class="clue-deck-meta">已按当前板块获得 ${escapeHtml(ownedCodes[0])}。</div>
+                <div class="clue-progress-trigger" data-clue-progress-trigger>
+                  <strong>${minimum}+ W</strong>
+                  <button type="button" data-clue-tile-random="${escapeHtml(group.id)}">${escapeHtml(progressRandom.label || `随机追加 1 张`)}</button>
+                </div>`;
+            }
+            return `<div class="clue-deck-meta">已按当前板块获得 ${escapeHtml(ownedCodes[0])}；在 ${group.gateStep} 获得 ${minimum}+ W 后可再随机拿 1 张。</div>`;
+          }
+          return `<div class="clue-done">已按板块获得 <strong>${escapeHtml(ownedCodes.join("、"))}</strong>${randomTaken ? `；追加随机线索 <strong>${escapeHtml(randomTaken.code)}</strong>` : ""}</div>`;
+        }
+        const { picks, currentTile, hit } = clueTilePick(group);
+        if (!picks.length) return "";
+        const pickName = group.cycle === "c5" && group.label === "STORY 3A" ? "首都位置" : "不可靠情报";
+        const tileButton = (pick, primary) => `<button type="button"${primary ? "" : ' class="secondary"'} data-clue-tile="${escapeHtml(pick.code)}" data-clue-tile-group="${escapeHtml(group.id)}">${primary ? `获得 ${escapeHtml(pick.code)}` : `板块 ${escapeHtml(cluePickTileLabel(pick))} · ${escapeHtml(pick.roman)}`}</button>`;
+        const others = hit ? picks.filter(pick => pick.code !== hit.code) : picks;
+        const nowLine = hit
+          ? `<p class="clue-tile-now">当前板块 <strong>${escapeHtml(cluePickTileLabel(hit))}</strong> → ${pickName} ${escapeHtml(hit.roman)}（${escapeHtml(hit.code)}）${tileButton(hit, true)}</p>`
+          : `<p class="clue-tile-now">${currentTile ? `当前板块 ${escapeHtml(currentTile)} 不在 ${group.label} 的这 ${picks.length} 个板块里，请按实际所在板块点选` : "地图上还没有当前板块，请按实际所在板块点选"}</p>`;
+        return `${nowLine}
+          <details class="clue-tile-others"${hit ? "" : " open"}><summary>${hit ? "其他板块 / 手动更正" : "选择板块"}</summary>
+            <div class="clue-tile-picks">${others.map(pick => tileButton(pick, false)).join("")}</div>
+          </details>`;
+      }
+      return `<div class="clue-action-actions">${missing.map(code => `<button type="button" class="secondary" data-clue-take="${escapeHtml(code)}">获得 ${escapeHtml(code)}</button>`).join("")}</div>`;
+    }
+
+    function clueActionRowHtml(group, gate, options = {}) {
+      const tag = group.action === "random" ? "随机" : group.action === "deck" ? "牌堆" : group.action === "tile" ? "板块" : group.action === "aside" ? "备用" : group.kind === "cipher" ? "密文" : "直接";
+      const onDraw = clueOnDrawMode(group);
+      const drawTag = onDraw === "archive" ? "归档" : onDraw === "board" ? "留板块" : onDraw === "temp" ? "临时" : "";
+      const owned = clueOwnedCodes();
+      const liveDeck = group.action === "deck" ? ensureClues().decks[group.id] : null;
+      const missing = [...new Set(group.codes.concat(liveDeck?.codes || []).filter(code => !owned.has(code)))];
+      if (!missing.length) return "";
+      const actionable = options.actionable !== false;
+      // 备用组只有一行计数，即使阶段已过也留着，方便回头查还剩几张。
+      const body = actionable || group.action === "aside" ? clueActionButtonsHtml(group) : "";
+      if (!body && actionable) return "";
+      const multiPick = group.action === "direct" && missing.length > 1 ? `<span class="clue-pick">择一</span>` : "";
+      // 规则折叠分两段写清楚：什么时候能抽（适用范围），抽到之后怎么结算、卡去哪。
+      const rule = clueDeckRule(group);
+      const scopeText = rule.scope || group.trigger || "";
+      const settleText = rule.settle || rule.note || group.usage || "";
+      const rules = group.action === "direct" ? ""
+        : `<details class="clue-rules"><summary>规则</summary>
+            <p><span class="clue-rules-key">适用范围</span>${escapeHtml(scopeText)}</p>
+            <p><span class="clue-rules-key">抽到后</span>${escapeHtml(settleText)}</p>
+            ${rule.discard ? `<p><span class="clue-rules-key">另可</span>${escapeHtml(rule.discard.label)}</p>` : ""}
+            ${rule.countNote ? `<p class="clue-rules-note">${escapeHtml(rule.countNote)}</p>` : ""}
+          </details>`;
+      return `<div class="clue-action" data-clue-group="${escapeHtml(group.id)}"${gate && !gate.ready ? ' data-locked="true"' : ""}>
+        <div class="clue-action-head">
+          <span class="clue-label">${escapeHtml(group.label)}</span>
+          <span class="clue-tag">${tag}</span>
+          ${drawTag ? `<span class="clue-tag is-draw">${drawTag}</span>` : ""}
+          ${multiPick}
+          <span class="clue-count">${group.codes.length} 张</span>
+        </div>
+        ${group.action === "aside" ? "" : `<p class="clue-action-note" title="${escapeHtml(group.usage || "")}">${escapeHtml(gate && !gate.ready ? gate.reason : group.trigger || "")}</p>`}
+        ${body}
+        ${!actionable ? `<p class="clue-expired">阶段已过；未在原阶段建立的牌堆或一次性操作不再开放。</p>` : ""}
+        ${rules}
+      </div>`;
+    }
+
+    // 展示区只画卡面：卡背、删除、编号都挪进预览弹窗。
+    // 64px 的缩略图上叠三个控件，卡面就被切碎了，点开再看反而更快。
+    function clueCardFigureHtml(card, hidden = "") {
+      return `<figure class="clue-card"${hidden ? ` data-clue-hidden="${hidden}"` : ""}>
+        <button type="button" class="clue-card-open" data-clue-preview="${escapeHtml(card.code)}" aria-label="查看 ${escapeHtml(card.code)}">
+          <img src="${escapeHtml(card.front)}" alt="${escapeHtml(card.code)}" loading="lazy">
+        </button>
+      </figure>`;
+    }
+
+    function renderClueOwnedHtml() {
+      const clues = ensureClues();
+      const cards = clueCycleCards();
+      const byCode = new Map(cards.map(card => [card.code, card]));
+      const entries = [...clues.acquired].reverse().filter(entry => byCode.has(entry.code));
+      const groups = { live: [], fold: [] };
+      entries.forEach((entry) => {
+        groups[entry.hidden === "fold" ? "fold" : "live"].push(entry);
+      });
+      const grid = list => list.map(entry => clueCardFigureHtml(byCode.get(entry.code), entry.hidden)).join("");
+      const foldSection = (key, label) => (groups[key].length
+        ? `<details class="clue-fold" data-clue-fold="${key}"><summary>${label} · ${groups[key].length}</summary><div class="clue-grid">${grid(groups[key])}</div></details>`
+        : "");
+      const mainHtml = groups.live.length
+        ? `<div class="clue-grid">${grid(groups.live)}</div>`
+        : `<div class="clue-grid"><p class="clue-empty">${entries.length ? "都已折叠，展开下面查看。" : "还没有线索卡。输入编号、卡名或故事段落即可获得。"}</p></div>`;
+      return mainHtml + foldSection("fold", "折叠区");
+    }
+
+    function renderCluePanelHtml() {
+      const cycleId = currentCycleConfig().id;
+      const cards = clueCycleCards(cycleId);
+      const groups = clueCycleGroups(cycleId);
+      if (!cards.length) return "";
+      const clues = ensureClues();
+      const owned = clueOwnedCodes();
+      const ready = [];
+      const upcoming = [];
+      const passed = [];
+      groups
+        // 「直接获得」的卡（盟友、地图之类）整组不进面板：编号输入／搜索随时能拿，
+        // 留着只会把「本阶段可执行」撑满。特殊卡仍在下面单独折起来。
+        .filter(group => group.kind !== "special" && group.kind !== "story_gain")
+        .sort((a, b) => clueGroupSortKey(a) - clueGroupSortKey(b))
+        .forEach((group) => {
+          if (clueGroupActionComplete(group)) return;
+          const liveDeck = group.action === "deck" && clues.decks[group.id];
+          const hasLiveCards = Boolean(liveDeck && (
+            liveDeck.codes?.length || liveDeck.pending?.length
+          ));
+          if (group.codes.every(code => owned.has(code)) && !hasLiveCards) return;
+          const phase = clueStageState(group);
+          if (phase.phase === "current" || phase.phase === "open") {
+            ready.push({ group, gate: clueGateState(group) });
+          } else if (phase.phase === "passed") {
+            passed.push({ group, phase });
+          } else {
+            upcoming.push({ group, gate: { ready: false, reason: phase.reason } });
+          }
+        });
+      const readyHtml = ready.length
+        ? ready.map(({ group, gate }) => clueActionRowHtml(group, gate)).join("")
+        : "";
+      const upcomingHtml = upcoming.length
+        ? `<ul class="clue-upcoming">${upcoming.map(({ group, gate }) => `<li>
+            <span class="clue-label">${escapeHtml(group.label)}</span>
+            <span>${escapeHtml(group.kindLabel)}${group.codes.length > 1 ? ` · ${group.codes.length} 张` : ""}</span>
+            <em>${escapeHtml(gate.reason || "后续阶段")}</em>
+          </li>`).join("")}</ul>`
+        : "";
+      const passedHtml = passed.length
+        ? passed.map(({ group }) => clueActionRowHtml(group, clueGateState(group), { actionable: false })).join("")
+        : "";
+      const specialGroups = groups.filter(group => group.kind === "special");
+      const specialChips = specialGroups.map(group => group.codes.map((code) => {
+        const got = owned.has(code);
+        return `<button type="button" class="clue-chip" data-clue-take="${escapeHtml(code)}"${got ? " disabled" : ""} title="${escapeHtml(group.label)}">${escapeHtml(code)}${got ? " ✓" : ""}</button>`;
+      }).join("")).join("");
+      const specialCount = specialGroups.reduce((total, group) => total + group.codes.length, 0);
+      const notice = "";
+      // 右列只有 280–360px：常驻的只有编号输入与已获得；还没到的阶段只留一行
+      // 折叠标题，门到了才把动作行摊开，免得整块面板把故事卡顶出弹窗。
+      const readySection = ready.length
+        ? `<section class="clue-section">
+            <h3>本阶段可执行 · ${ready.length}</h3>
+            <div class="clue-action-list">${readyHtml}</div>
+          </section>`
+        : "";
+      const upcomingSection = upcoming.length
+        ? `<details class="clue-fold"><summary>后续阶段 · ${upcoming.length}</summary>${upcomingHtml}</details>`
+        : "";
+      const passedSection = passed.length
+        ? `<details class="clue-fold" data-clue-fold="passed"><summary>已过阶段 · ${passed.length}</summary><div class="clue-action-list">${passedHtml}</div></details>`
+        : "";
+      const specialSection = specialCount
+        ? `<details class="clue-fold"><summary>特殊卡 · ${specialCount}</summary><div class="clue-special-chips">${specialChips}</div></details>`
+        : "";
+      return `<article class="card-track-item clue-panel" data-clue-panel>
+        <div class="clue-head">
+          <div class="card-track-title"><span>线索卡</span></div>
+          <div class="clue-acquire">
+            <input type="text" data-clue-code placeholder="编号 / 卡名 / 段落" maxlength="40" autocomplete="off" spellcheck="false" aria-label="线索卡编号、名称或故事段落">
+            <button type="button" data-clue-submit>获得</button>
+            <div class="clue-suggest" data-clue-suggest hidden></div>
+          </div>
+        </div>
+        ${notice}
+        <div class="clue-body">
+          <section class="clue-section">
+            <div class="clue-owned">${renderClueOwnedHtml()}</div>
+          </section>
+          ${readySection}
+          ${upcomingSection}
+          ${passedSection}
+          ${specialSection}
+        </div>
+      </article>`;
     }
 
     function renderCardTrackDialog(groupId = elements.cardTrackDialog?.dataset.group) {
@@ -7081,19 +10326,22 @@
         const showProgress = progressState.allowed;
         const badge = [showProgress ? `进展 ${track.progress}` : "", def.key === "doom" ? `灾祸 ${track.doom}` : ""].filter(Boolean).join(" · ");
         const previewBadge = !def.fixed && !track.position && displayedCard ? '<span class="card-track-preview-badge">下张预览</span>' : "";
+        const specialTokenOverlay = card ? renderCardSpecialTokenOverlay(def, track, card) : "";
+        const specialTokenTools = card ? renderCardSpecialTokenTools(def, track, card) : "";
         const face = def.fixed
           ? `<div class="card-track-knowledge"><div class="card-track-knowledge-value"><span class="card-track-knowledge-icon" aria-hidden="true" style="--icon-src:url(./assets/icons/argo-knowledge.svg?v=apk-ui-a72da92bdf63)"></span><span>${track.position}</span></div><div class="card-track-knowledge-label">当前阿尔戈号知识</div></div>`
           : (displayedCard?.image
-            ? `<div class="card-track-face"><img src="${escapeHtml(displayedCard.image)}" alt="${escapeHtml(`${displayedCard.label} ${displayedCard.name}`)}"><span class="card-track-side-badge">${escapeHtml(displayedCard.label)}</span>${badge ? `<span class="card-track-progress-badge">${badge}</span>` : ""}${previewBadge}</div>`
+            ? `<div class="card-track-face"><img src="${escapeHtml(displayedCard.image)}" alt="${escapeHtml(`${displayedCard.label} ${displayedCard.name}`)}">${specialTokenOverlay}<span class="card-track-side-badge">${escapeHtml(displayedCard.label)}</span>${badge ? `<span class="card-track-progress-badge">${badge}</span>` : ""}${previewBadge}</div>`
             : '<div class="card-track-empty">无对应卡面</div>');
         return `
-          <article class="card-track-item">
+          <article class="card-track-item" data-track-key="${escapeHtml(def.key)}">
             <div class="card-track-title">
               <span>${escapeHtml(def.label)}</span>
               <span class="card-track-status">${escapeHtml(cardTrackStatus(def, track, cycleData))}</span>
             </div>
             ${face}
             <div class="card-track-controls">
+              ${specialTokenTools}
               <div class="${def.key === "doom" ? "card-track-counter-row" : ""}">
               ${def.key === "doom" ? `
                 <div class="card-track-counter">
@@ -7114,11 +10362,11 @@
                 <button type="button" class="card-track-retreat" data-card-retreat="${escapeHtml(def.key)}">回退</button>
                 <button type="button" class="card-track-advance" data-card-advance="${escapeHtml(def.key)}">推进</button>
               </div>
-              <div class="card-track-meta">${escapeHtml(cardTrackMeta(def, track, cycleData, card))}</div>
+              <div class="card-track-meta" title="${escapeHtml(cardTrackMeta(def, track, cycleData, card))}">${escapeHtml(cardTrackMeta(def, track, cycleData, card))}</div>
             </div>
           </article>
         `;
-      }).join("");
+      }).join("") + (groupId === "story" && typeof renderCluePanelHtml === "function" ? renderCluePanelHtml() : "");
     }
 
     function openCardTrackDialog(groupId) {
@@ -9747,9 +12995,9 @@
       }
       const actions = document.createElement("div");
       actions.className = "exploration-settle-actions";
-      const add = (label, fn) => {
+      const add = (label, fn, primary = false) => {
         const button = document.createElement("button");
-        button.type = "button"; button.className = "secondary"; button.textContent = label;
+        button.type = "button"; button.className = primary ? "" : "secondary"; button.textContent = label;
         button.addEventListener("click", () => {
           if (mutateExplorationRecord.busy || !ownsDashboardWriteLease()) return;
           fn();
@@ -9772,7 +13020,7 @@
             (local.choices.saveManual ||= {})[id] = true;
             local.manual[id] = true; local.skipped[id] = true;
           }
-        });
+        }, true);
       }
       const note = document.createElement("div");
       note.textContent = manual ? "本项已手动处理，不再自动应用。"
@@ -11046,7 +14294,7 @@
           return box;
         }
         let dialog = null;
-        button("打开交易窗口", () => {
+        const tradeButton = button("打开交易窗口", () => {
           if (dialog?.open) return;
           const profileId = archive.activeProfileId, targetState = state, accountId = sessionUser?.id || "";
           const assertContext = () => {
@@ -11114,6 +14362,7 @@
             });
           } catch (error) { window.alert(error.message || String(error)); }
         });
+        tradeButton.className = "step-action-button";
         for (const reward of merchant.rewards) {
           const applied = effects.applied[reward.id];
           const condition = explorationResourceRules().conditionMet(reward.condition, context);
@@ -11622,7 +14871,6 @@
       if (selectedFaction && !frozenDiplomacy) savedEffects.choices.diplomacyFaction = selectedFaction;
       if (selectedDiplomacy !== null && !frozenDiplomacy) savedEffects.choices.diplomacyBonus = selectedDiplomacy;
       selectedFaction ||= savedEffects.context?.diplomacyFaction || saved?.context?.diplomacyFaction || savedEffects.choices.diplomacyFaction || "";
-      const kindLabel = card.kind === rules.KIND_RESOURCE_ONLY ? "纯资源卡" : (card.kind === rules.KIND_NONE ? "卡牌效果" : "含其它效果");
       const localFactions = currentMapFactions().filter((id) => id && id !== "none");
       const needsDiplomacy = [...(card.grants || []), ...(card.manual || [])]
         .some((item) => item.condition?.type === "diplomacy");
@@ -11652,7 +14900,7 @@
         });
         actions.appendChild(select);
         if (!localFactions.includes(selectedFaction)) {
-          status.textContent = `${kindLabel} · 请选择本次结算适用的本地阵营`;
+          status.textContent = "请选择本次结算适用的本地阵营";
           return block;
         }
       }
@@ -11692,7 +14940,7 @@
         fallback.appendChild(select);
         actions.appendChild(fallback);
         if (selectedDiplomacy === null) {
-          status.textContent = `${kindLabel} · ${mapFactionLabel(cycleId, card.diplomacyFaction || selectedFaction, -1)}：未记录外交关系（记录表未填写数值）。填写后会自动读取并只结算对应关系。`;
+          status.textContent = `${mapFactionLabel(cycleId, card.diplomacyFaction || selectedFaction, -1)}：未记录外交关系（记录表未填写数值）。填写后会自动读取并只结算对应关系。`;
           return block;
         }
         const id = card.diplomacyFaction || selectedFaction || context.diplomacyFactions[0] || "chosen";
@@ -11707,7 +14955,7 @@
       };
 
       if (saved) {
-        status.innerHTML = `${escapeHtml(kindLabel)} · 已结算：<strong>${escapeHtml(saved.summary || "")}</strong>`;
+        status.innerHTML = `已结算：<strong>${escapeHtml(saved.summary || "")}</strong>`;
         const undoButton = document.createElement("button");
         undoButton.type = "button";
         undoButton.className = "secondary";
@@ -11736,14 +14984,15 @@
       } else {
         const plan = planInfo.plan;
         const statusText = plan.blocked
-          ? `${kindLabel} · ${plan.summary}`
+          ? plan.summary
           : plan.status === "empty"
-          ? `${kindLabel} · ${(card.unresolved || []).length ? "资源收益需手动处理" : "请处理下列效果"}`
+          ? ""
           : (plan.status === "auto" && !plan.grants.length
-            ? `${kindLabel} · 当前外交状态下没有资源收益，只有下列效果`
-            : `${kindLabel} · ${plan.summary}`);
-        status.textContent = `${statusText}${selectedFaction && localFactions.length > 1
-          ? ` · 适用：${mapFactionLabel(cycleId, selectedFaction, localFactions.indexOf(selectedFaction))}` : ""}`;
+            ? ""
+            : plan.summary);
+        status.textContent = [statusText, selectedFaction && localFactions.length > 1
+          ? `适用：${mapFactionLabel(cycleId, selectedFaction, localFactions.indexOf(selectedFaction))}` : ""]
+          .filter(Boolean).join(" · ");
 
         const runSettle = async (variant, trigger = null) => {
           if (getExplorationSettlement(entry)) return;
@@ -11831,12 +15080,6 @@
       if (optionTools) block.appendChild(optionTools);
       const delayTools = createExplorationDelayCardTools(entry, card, context);
       if (delayTools) block.appendChild(delayTools);
-      if (!saved && effectList?.querySelector(".exploration-settle-manual")) {
-        const hint = document.createElement("div");
-        hint.className = "exploration-settle-status";
-        hint.textContent = "记录表效果可直接结算，其余效果处理后请标记完成。";
-        block.appendChild(hint);
-      }
       return block;
     }
 
@@ -13911,6 +17154,7 @@
       if (!tileId) return null;
       const isLatest = cycleState.latestRevealedTile === tileId;
       if (cycleState.explored[tileId] && !cycleState.previewRevealed?.[tileId] && !isLatest) return false;
+      globalThis.ATO_C4_CLOUD_CHASE?.resolveTile(cycleState, tileId);
       cycleState.explored[tileId] = true;
       if (cycleState.previewRevealed) delete cycleState.previewRevealed[tileId];
       // 旧存档的“最新揭示”也可能是已探索板块。轮末一并清掉，结束免费进展提醒。
@@ -14761,7 +18005,186 @@
     elements.cardTrackDialog.addEventListener("click", (event) => {
       if (event.target === elements.cardTrackDialog) elements.cardTrackDialog.close();
     });
+    let cardSpecialTokenDrag = null;
+    function finishCardSpecialTokenDrag(event) {
+      if (!cardSpecialTokenDrag || event.pointerId !== cardSpecialTokenDrag.pointerId) return;
+      const drag = cardSpecialTokenDrag;
+      cardSpecialTokenDrag = null;
+      drag.node.classList.remove("dragging");
+      try { drag.node.releasePointerCapture?.(event.pointerId); } catch (_) {}
+      setCardTrackSpecialTokenPosition(drag.track, drag.id, drag.x, drag.y, true);
+    }
+    elements.cardTrackBody.addEventListener("pointerdown", (event) => {
+      const removeButton = event.target.closest("[data-card-special-token-remove]");
+      const node = event.target.closest("[data-card-special-token-id]");
+      const layer = node?.closest("[data-card-special-token-layer]");
+      if (!node || !layer || removeButton || (event.button !== undefined && event.button !== 0)) return;
+      if (typeof ownsDashboardWriteLease === "function" && !ownsDashboardWriteLease()) return;
+      const rect = layer.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const left = Number.parseFloat(node.style.left) || 0;
+      const top = Number.parseFloat(node.style.top) || 0;
+      const centerX = rect.left + rect.width * left / 100;
+      const centerY = rect.top + rect.height * top / 100;
+      cardSpecialTokenDrag = {
+        id: node.dataset.cardSpecialTokenId,
+        track: node.dataset.cardSpecialTokenTrack,
+        pointerId: event.pointerId,
+        offsetX: event.clientX - centerX,
+        offsetY: event.clientY - centerY,
+        node,
+        layer,
+        x: left,
+        y: top,
+      };
+      node.classList.add("dragging");
+      try { node.setPointerCapture?.(event.pointerId); } catch (_) {}
+      event.preventDefault();
+    });
+    elements.cardTrackBody.addEventListener("pointermove", (event) => {
+      if (!cardSpecialTokenDrag || event.pointerId !== cardSpecialTokenDrag.pointerId) return;
+      const drag = cardSpecialTokenDrag;
+      const rect = drag.layer.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = Math.max(0, Math.min(100, (event.clientX - drag.offsetX - rect.left) / rect.width * 100));
+      const y = Math.max(0, Math.min(100, (event.clientY - drag.offsetY - rect.top) / rect.height * 100));
+      drag.x = Math.round(x * 1000) / 1000;
+      drag.y = Math.round(y * 1000) / 1000;
+      drag.node.style.left = `${drag.x}%`;
+      drag.node.style.top = `${drag.y}%`;
+      event.preventDefault();
+    });
+    elements.cardTrackBody.addEventListener("pointerup", finishCardSpecialTokenDrag);
+    elements.cardTrackBody.addEventListener("pointercancel", finishCardSpecialTokenDrag);
     elements.cardTrackBody.addEventListener("click", (event) => {
+      if (!event.target.closest(".clue-acquire")) updateClueSuggestions("");
+      const addSpecialTokenButton = event.target.closest("[data-card-special-token-add]");
+      if (addSpecialTokenButton) {
+        addCardTrackSpecialToken(
+          addSpecialTokenButton.dataset.cardSpecialTokenTrack,
+          addSpecialTokenButton.dataset.cardSpecialTokenAdd,
+        );
+        return;
+      }
+      const removeSpecialTokenButton = event.target.closest("[data-card-special-token-remove]");
+      if (removeSpecialTokenButton) {
+        removeCardTrackSpecialToken(
+          removeSpecialTokenButton.dataset.cardSpecialTokenTrack,
+          removeSpecialTokenButton.dataset.cardSpecialTokenRemove,
+        );
+        return;
+      }
+      const clueTakeButton = event.target.closest("[data-clue-take]");
+      if (clueTakeButton) {
+        const code = clueTakeButton.dataset.clueTake;
+        const card = clueCardByCode(code);
+        if (card && acquireClueCard(code, { via: "direct", groupId: card.groupId })) {
+          setClueNotice("ok", `已获得 ${card.code}（${card.backLabel || "线索"}）`);
+        }
+        clueCommit();
+        return;
+      }
+      const clueTileRandom = event.target.closest("[data-clue-tile-random]");
+      if (clueTileRandom) {
+        drawClueTileProgressRandom(clueTileRandom.dataset.clueTileRandom);
+        return;
+      }
+      const clueTileButton = event.target.closest("[data-clue-tile]");
+      if (clueTileButton) {
+        takeClueByTile(clueTileButton.dataset.clueTileGroup, clueTileButton.dataset.clueTile);
+        return;
+      }
+      const clueRandomButton = event.target.closest("[data-clue-random]");
+      if (clueRandomButton) {
+        drawRandomClue(clueRandomButton.dataset.clueRandom);
+        return;
+      }
+      const clueDeckBuild = event.target.closest("[data-clue-deck-build]");
+      if (clueDeckBuild) {
+        const groupId = clueDeckBuild.dataset.clueDeckBuild;
+        const paramStep = (clueDeckRule(clueGroupById(groupId)).setup || []).find(step => step.type === "removeInput");
+        const params = {};
+        if (paramStep) {
+          const input = elements.cardTrackBody.querySelector(`[data-clue-deck-param="${paramStep.key}"]`);
+          params[paramStep.key] = Number(input?.value);
+        }
+        buildClueDeck(groupId, { ...params, params });
+        return;
+      }
+      const clueDeckPick = event.target.closest("[data-clue-deck-pick]");
+      if (clueDeckPick) {
+        pickClueDeckCard(clueDeckPick.dataset.clueDeckPickGroup, clueDeckPick.dataset.clueDeckPick);
+        return;
+      }
+      const clueDeckReturn = event.target.closest("[data-clue-deck-return]");
+      if (clueDeckReturn) {
+        returnClueDeckRevealed(clueDeckReturn.dataset.clueDeckReturn);
+        return;
+      }
+      const clueProgressAction = event.target.closest("[data-clue-progress-action]");
+      if (clueProgressAction) {
+        resolveClueProgressAction(
+          clueProgressAction.dataset.clueProgressGroup,
+          clueProgressAction.dataset.clueProgressAction,
+        );
+        return;
+      }
+      const clueDeckDraw = event.target.closest("[data-clue-deck-draw]");
+      if (clueDeckDraw) {
+        drawClueDeckCard(clueDeckDraw.dataset.clueDeckDraw);
+        return;
+      }
+      const clueDeckDiscard = event.target.closest("[data-clue-deck-discard]");
+      if (clueDeckDiscard) {
+        discardClueDeckCard(clueDeckDiscard.dataset.clueDeckDiscard);
+        return;
+      }
+      const clueDeckShuffle = event.target.closest("[data-clue-deck-shuffle]");
+      if (clueDeckShuffle) {
+        shuffleClueDeck(clueDeckShuffle.dataset.clueDeckShuffle);
+        return;
+      }
+      const clueDeckDissolve = event.target.closest("[data-clue-deck-dissolve]");
+      if (clueDeckDissolve) {
+        dissolveClueDeck(clueDeckDissolve.dataset.clueDeckDissolve);
+        return;
+      }
+      const clueRemoveButton = event.target.closest("[data-clue-remove]");
+      if (clueRemoveButton) {
+        removeClueCard(clueRemoveButton.dataset.clueRemove);
+        return;
+      }
+      const cluePreviewButton = event.target.closest("[data-clue-preview]");
+      if (cluePreviewButton) {
+        openCluePreview(cluePreviewButton.dataset.cluePreview);
+        return;
+      }
+      const clueSubmitButton = event.target.closest("[data-clue-submit]");
+      if (clueSubmitButton) {
+        submitClueCode(elements.cardTrackBody.querySelector("[data-clue-code]")?.value);
+        return;
+      }
+      const clueSuggestCard = event.target.closest("[data-clue-suggest-card]");
+      if (clueSuggestCard) {
+        const code = clueSuggestCard.dataset.clueSuggestCard;
+        const card = clueCardByCode(code);
+        if (card && card.cycle !== currentCycleConfig().id) {
+          setClueNotice("error", `${card.code} 属于 Cycle ${card.cycle.slice(1)}，请先切换循环`);
+        } else if (card && acquireClueCard(code, { via: "direct", groupId: card.groupId })) {
+          const name = card.name?.cn || card.name?.en || card.backLabel || "线索";
+          setClueNotice("ok", `已获得 ${card.code}（${name}）`);
+        }
+        clueCommit({ focusInput: true });
+        return;
+      }
+      const clueSuggestGroup = event.target.closest("[data-clue-suggest-group]");
+      if (clueSuggestGroup) {
+        const input = elements.cardTrackBody.querySelector("[data-clue-code]");
+        if (input) input.value = "";
+        updateClueSuggestions("");
+        focusClueGroup(clueSuggestGroup.dataset.clueSuggestGroup);
+        return;
+      }
       const retreatButton = event.target.closest("[data-card-retreat]");
       if (retreatButton) {
         retreatCardTrack(retreatButton.dataset.cardRetreat);
@@ -14785,6 +18208,86 @@
         Number(counterButton.dataset.delta || 0)
       );
     });
+    elements.cardTrackBody.addEventListener("keydown", (event) => {
+      const specialToken = event.target.closest("[data-card-special-token-id]");
+      if (specialToken) {
+        if (event.key === "Delete" || event.key === "Backspace") {
+          event.preventDefault();
+          removeCardTrackSpecialToken(
+            specialToken.dataset.cardSpecialTokenTrack,
+            specialToken.dataset.cardSpecialTokenId,
+          );
+          return;
+        }
+        const delta = event.shiftKey ? 5 : 1;
+        const moves = {
+          ArrowLeft: [-delta, 0],
+          ArrowRight: [delta, 0],
+          ArrowUp: [0, -delta],
+          ArrowDown: [0, delta],
+        };
+        if (moves[event.key]) {
+          event.preventDefault();
+          const x = Math.max(0, Math.min(100, (Number.parseFloat(specialToken.style.left) || 0) + moves[event.key][0]));
+          const y = Math.max(0, Math.min(100, (Number.parseFloat(specialToken.style.top) || 0) + moves[event.key][1]));
+          specialToken.style.left = `${x}%`;
+          specialToken.style.top = `${y}%`;
+          setCardTrackSpecialTokenPosition(
+            specialToken.dataset.cardSpecialTokenTrack,
+            specialToken.dataset.cardSpecialTokenId,
+            x,
+            y,
+            true,
+          );
+        }
+        return;
+      }
+      if (!event.target.matches("[data-clue-code]")) return;
+      if (event.isComposing) return; // 中文/日文输入法选词时的回车不算提交
+      if (event.key === "Escape") {
+        updateClueSuggestions("");
+        return;
+      }
+      if (event.key === "ArrowDown") {
+        const first = elements.cardTrackBody.querySelector("[data-clue-suggest] .clue-suggest-row:not(:disabled)");
+        if (first) {
+          event.preventDefault();
+          first.focus();
+        }
+        return;
+      }
+      if (event.key !== "Enter") return;
+      event.preventDefault();
+      submitClueCode(event.target.value);
+    });
+    elements.cardTrackBody.addEventListener("input", (event) => {
+      if (event.target.matches("[data-clue-code]")) {
+        updateClueSuggestions(event.target.value);
+      }
+    });
+    if (elements.cluePreviewClose) {
+      elements.cluePreviewClose.addEventListener("click", () => elements.cluePreviewDialog?.close());
+    }
+    if (elements.cluePreviewCloseAction) {
+      elements.cluePreviewCloseAction.addEventListener("click", () => elements.cluePreviewDialog?.close());
+    }
+    if (elements.cluePreviewFlip) {
+      elements.cluePreviewFlip.addEventListener("click", flipCluePreview);
+    }
+    if (elements.cluePreviewFold) {
+      elements.cluePreviewFold.addEventListener("click", () => {
+        const entry = ensureClues().acquired.find(item => item.code === cluePreviewState.code);
+        setClueHidden(cluePreviewState.code, entry?.hidden === "fold" ? "" : "fold");
+      });
+    }
+    if (elements.cluePreviewRemove) {
+      elements.cluePreviewRemove.addEventListener("click", removeClueFromPreview);
+    }
+    if (elements.cluePreviewDialog) {
+      elements.cluePreviewDialog.addEventListener("click", (event) => {
+        if (event.target === elements.cluePreviewDialog) elements.cluePreviewDialog.close();
+      });
+    }
     if (elements.pursuitSettlementMode) {
       elements.pursuitSettlementMode.value = pursuitSettlementMode();
       elements.pursuitSettlementMode.addEventListener("change", () => {

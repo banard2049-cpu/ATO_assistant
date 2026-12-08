@@ -20,7 +20,7 @@
     ["DRAGON_OF_PHOBOS", "骇神巨龙", "深海惧龙", "恐惧之龙"],
     ["MEDUKETOS", "美杜莎刻托", "须目塞特斯", "梅杜克托斯"],
     ["UR_FLEECE", "原初羊毛", "乌尔-弗里斯", "乌尔弗里斯", "乌尔羊毛"],
-    ["TITAN_X", "泰坦 X", "泰坦十"],
+    ["TITAN_X", "泰坦X", "泰坦 X", "泰坦十"],
     ["TITAN_X_GROUP", "万事皆休", "天下没有不散的筵席", "好事成三", "All Good Things",
       "泰坦 X 三人组", "三台泰坦 X", "7539"],
     ["HELIOS", "赫利俄斯", "赫利奥斯", "海利欧斯", "旧日幽魂", "旧日幽灵",
@@ -50,7 +50,7 @@
     DRAGON_OF_PHOBOS: "深海惧龙",
     MEDUKETOS: "须目刻托斯",
     UR_FLEECE: "乌尔-弗里斯",
-    TITAN_X: "泰坦 X",
+    TITAN_X: "泰坦X",
     TITAN_X_GROUP: "天下没有不散的筵席",
     HELIOS: "赫利俄斯",
     BLACKBEAK: "黑喙",
@@ -59,7 +59,7 @@
   for (const entry of entries) {
     entry.names = {
       fan: fanLabels[entry.id],
-      official: entry.id === "TITAN_X" ? "泰坦X" : entry.label,
+      official: entry.label,
       en: englishLabels[entry.id] || entry.id.replaceAll("_", " "),
     };
     entry.aliases = [...new Set([...entry.aliases, ...Object.values(entry.names)])];

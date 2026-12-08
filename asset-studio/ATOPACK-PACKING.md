@@ -99,16 +99,26 @@ python asset-studio/tools/build_fan_pack.py \
 | 主控台背景音乐 | `assets/bgm/*.mp3|ogg`（19 首，走 `bgmFiles` 段） |
 | 主控台界面图标 | `assets/icons/*.svg`（字形，走 `iconFiles` 段） |
 | 密语字形 | `story/assets/cryptic/glyphs/*.png`（巴别语 58 + 塞壬语 26，走 `crypticFiles` 段） |
+| 线索卡 | `assets/clues/c1..c5/*.png`（230 张正面＋卡背，约 216MB，走 `clueFiles` 段） |
 | 清单 | 源码里的固定清单 `app/fixed_catalog.py`（2776 个条目 / 4298 个面，另加 BGM 与密语字形条目） |
 
 常用参数：`--dry-run`（只统计）、`--library`（兜底）、`--official-assets`（图片优先取
 官中覆盖图，默认不读）、`--include-official-scans`、`--no-official-story`、
-`--no-story-data`、`--no-bgm`、`--no-icons`、`--no-cryptic`、`--cycle` / `--module` /
+`--no-story-data`、`--no-bgm`、`--no-icons`、`--no-cryptic`、`--no-clues`、
+`--no-mixed-media`、`--cycle` / `--module` /
 `--complete-only`、`--verify full`、`--json`。`--complete-only` 不看 BGM 条目。
 
 密语字形只写入 `crypticFiles`，不进入普通 `assets`，每个字形在 ZIP 中只有一个成员，
 且不受 `--image-quality` 重编码影响。`--no-cryptic` 完全排除字形，不要求本地存在 PNG；
 素材库的“包含密语字形”勾选框和完整资料包构建／更新工具遵循同一规则。
+
+线索卡（`assets/clues/c[1-5]/*.png`，5 个循环共 230 张、约 216MB）只写入 `clueFiles` 段，
+同样不进普通 `assets`；`--no-clues` 完全排除它。与密语字形不同的是，这批图**参与**
+`--image-quality` 重编码（q85 下 216MB → 三十几MB，成员名不变），因为它们是整幅卡面、
+与探索卡同类。同目录的 `clue-data.js` / `clue-groups.json` / `manifest.json` 是主控台要读的
+程序数据，仍然随程序包发布，收集器只认 `c[1-5]/` 里的 `.png`。导入后由「分享与安装」落回
+`assets/clues/c1..c5/`，Android 端 AtopackStore 按同一段解包到 Web 根目录
+（上限 512 张、单张 8MB），Docker 侧只挂这五个循环目录。
 
 ## 官方版
 

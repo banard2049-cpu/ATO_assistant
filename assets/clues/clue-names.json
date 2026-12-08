@@ -1,0 +1,462 @@
+{
+ "AC0053": {
+  "cn": "河口线索 A",
+  "en": "ESTUARY CLUE A"
+ },
+ "AC0054": {
+  "cn": "河口线索 B",
+  "en": "ESTUARY CLUE B"
+ },
+ "AC0055": {
+  "cn": "河口线索 C",
+  "en": "ESTUARY CLUE C"
+ },
+ "AC0056": {
+  "cn": "河口线索 D",
+  "en": "ESTUARY CLUE D"
+ },
+ "AC0057": {
+  "cn": "河道",
+  "en": "RIVER COURSE"
+ },
+ "AC0058": {
+  "cn": "河道",
+  "en": "RIVER COURSE"
+ },
+ "AC0059": {
+  "cn": "河道",
+  "en": "RIVER COURSE"
+ },
+ "AC0060": {
+  "cn": "致命浅滩",
+  "en": "DEADLY SHALLOWS"
+ },
+ "AC0061": {
+  "cn": "迷宫运河",
+  "en": "MAZE CANAL"
+ },
+ "AC0062": {
+  "cn": "旧迷宫运河",
+  "en": "OLD MAZE CANAL"
+ },
+ "AC0063": {
+  "cn": "有居民的迷宫运河",
+  "en": "POPULATED MAZE CANAL"
+ },
+ "AC0064": {
+  "cn": "变形运河",
+  "en": "RESHAPED CANAL"
+ },
+ "AC0065": {
+  "cn": "变形湖泊",
+  "en": "RESHAPED LAKE"
+ },
+ "AC0066": {
+  "cn": "邦联同盟旗舰",
+  "en": "SYMMACHY FLAGSHIP"
+ },
+ "AC0067": {
+  "cn": "崭新的米诺陶诺斯雕像",
+  "en": "PRISTINE MINOTAUR STATUE"
+ },
+ "AC0068": {
+  "cn": "被转换的神殿",
+  "en": "TRANSFORMED TEMPLE"
+ },
+ "AC0069": {
+  "cn": "代达罗斯安全屋",
+  "en": "DAEDALUS SAFEHOUSE"
+ },
+ "AC0070": {
+  "cn": "损毁的米诺陶诺斯雕像",
+  "en": "RUINED MINOTAUR STATUE"
+ },
+ "AC0071": {
+  "cn": "遗弃的米诺陶诺斯雕像",
+  "en": "FORGOTTEN MINOTAUR STATUE"
+ },
+ "AC0072": {
+  "cn": "米诺斯向导",
+  "en": "MINOAN GUIDE"
+ },
+ "AC0073": {
+  "cn": "老纺纱工",
+  "en": "OLD SPINNER"
+ },
+ "AC0074": {
+  "cn": "刻希诺狄刻地图",
+  "en": "XENODICE MAP"
+ },
+ "BC1172": {
+  "cn": "独眼巨人大门点火钥匙",
+  "en": "CYCLOPEAN GATE IGNITION KEY"
+ },
+ "BC1173": {
+  "cn": "东大门点火钥匙",
+  "en": "EASTERN GATE IGNITION KEY"
+ },
+ "BC1174": {
+  "cn": "列奥尼达柱廊点火钥匙",
+  "en": "LEONIDAS STOA IGNITION KEY"
+ },
+ "BC1175": {
+  "cn": "黑色大门点火钥匙",
+  "en": "BLACK GATE IGNITION KEY"
+ },
+ "BC1176": {
+  "cn": "第一瀑布防线",
+  "en": "FIRST CATARACT FORTIFICATION LINE"
+ },
+ "BC1177": {
+  "cn": "第二瀑布防线",
+  "en": "SECOND CATARACT FORTIFICATION LINE"
+ },
+ "BC1178": {
+  "cn": "中央拉科尼亚堡垒",
+  "en": "FORTRESSES OF CENTRAL LAKONIA"
+ },
+ "BC1179": {
+  "cn": "外围要塞",
+  "en": "OUTER KEEP"
+ },
+ "BC1180": {
+  "cn": "独眼巨人要塞",
+  "en": "KYKLOPES KEEP"
+ },
+ "BC1181": {
+  "cn": "中央第一边境堡垒",
+  "en": "CENTRAL FIRST PERIMETER FORTRESS"
+ },
+ "BC1182": {
+  "cn": "东部第一边境堡垒",
+  "en": "EASTERN FIRST PERIMETER FORTRESS"
+ },
+ "BC1183": {
+  "cn": "中央第二边境堡垒",
+  "en": "CENTRAL SECOND PERIMETER FORTRESS"
+ },
+ "BC1184": {
+  "cn": "拉科尼亚斯",
+  "en": "LAKONIAS"
+ },
+ "BC1185": {
+  "cn": "火焰船",
+  "en": "FIRE SHIPS"
+ },
+ "BC1186": {
+  "cn": "登舰桥",
+  "en": "BOARDING BRIDGES"
+ },
+ "BC1187": {
+  "cn": "阴谋",
+  "en": "MACHINATIONS"
+ },
+ "BC1188": {
+  "cn": "独眼巨人陷阱",
+  "en": "CYCLOPEAN SNARES"
+ },
+ "BC1189": {
+  "cn": "弩炮发射",
+  "en": "BALLISTA FIRE"
+ },
+ "BC1190": {
+  "cn": "标枪交叉射击",
+  "en": "JAVELIN GAUNTLET"
+ },
+ "BC1191": {
+  "cn": "锤和砧",
+  "en": "HAMMER & ANVIL"
+ },
+ "BC1192": {
+  "cn": "公民大会代表",
+  "en": "APELLA DELEGATE"
+ },
+ "BC1193": {
+  "cn": "格鲁西亚代表",
+  "en": "GERUSIA DELEGATE"
+ },
+ "BC1194": {
+  "cn": "克里普提特务",
+  "en": "KRYPTEIA AGENT"
+ },
+ "BC1195": {
+  "cn": "克里普提间谍大师",
+  "en": "KRYPTEIA SPYMASTER"
+ },
+ "BC1196": {
+  "cn": "骑兵指挥官",
+  "en": "HIPPEIS COMMANDER"
+ },
+ "BC1197": {
+  "cn": "赫尔墨斯重装步兵指挥官",
+  "en": "HERMES HOPLITES COMMANDER"
+ },
+ "BC1198": {
+  "cn": "神浆提炼顾问",
+  "en": "AMBROSIA EXTRACTION ADVISOR"
+ },
+ "BC1199": {
+  "cn": "神浆处理监工",
+  "en": "AMBROSIA PROCESSING OVERSEER"
+ },
+ "BC1200": {
+  "cn": "亚基亚德王",
+  "en": "AGIAD KING"
+ },
+ "BC1201": {
+  "cn": "欧里庞提德王",
+  "en": "EURYPONTID KING"
+ },
+ "BC1202": {
+  "cn": "督政官",
+  "en": "EPHOR"
+ },
+ "BC1203": {
+  "cn": "那人的大祭司",
+  "en": "HIGH PRIEST OF MAN"
+ },
+ "BC1204": {
+  "cn": "血腥花环",
+  "en": "BLOODIED WREATHS"
+ },
+ "CC1557": {
+  "cn": "往昔的地图",
+  "en": "MAP OF THE PAST"
+ },
+ "CC1558": {
+  "cn": "完工主要灯塔",
+  "en": "FINISH THE PRIME LIGHTHOUSE"
+ },
+ "CC1559": {
+  "cn": "设计迷宫石解决方案",
+  "en": "DESIGN A MAZESTONE SOLUTION"
+ },
+ "CC1560": {
+  "cn": "渗透远征队",
+  "en": "INFILTRATE THE EXPEDITION"
+ },
+ "CC1561": {
+  "cn": "协商一笔交易",
+  "en": "BROKER A DEAL"
+ },
+ "CC1562": {
+  "cn": "提供一架泰坦",
+  "en": "PROVIDE A TITAN"
+ },
+ "CC1563": {
+  "cn": "赠送精炼神浆",
+  "en": "DONATE REFINED AMBROSIA"
+ },
+ "CC1564": {
+  "cn": "战车部件 1A",
+  "en": "CHARIOT 1A"
+ },
+ "CC1565": {
+  "cn": "战车部件 2B",
+  "en": "CHARIOT 2B"
+ },
+ "CC1566": {
+  "cn": "战车部件 1B",
+  "en": "CHARIOT 1B"
+ },
+ "CC1567": {
+  "cn": "战车部件 2A",
+  "en": "CHARIOT 2A"
+ },
+ "DC2086": {
+  "cn": "伊雷姆比哈扎尔",
+  "en": "IREM BIHAZAR"
+ },
+ "DC2087": {
+  "cn": "乞丐之城",
+  "en": "CITY OF BEGGARS"
+ },
+ "DC2088": {
+  "cn": "大集市",
+  "en": "THE GREAT BAZAAR"
+ },
+ "DC2089": {
+  "cn": "破产都会",
+  "en": "BANKRUPT METROPOLIS"
+ },
+ "DC2090": {
+  "cn": "亚里士多德远征军征服之城",
+  "en": "ARISTOTELIAN CONQUERED CITY"
+ },
+ "DC2091": {
+  "cn": "崩溃后的宫殿之城",
+  "en": "POST-COLLAPSE PALACE CITY"
+ },
+ "DC2092": {
+  "cn": "潘多拉之塔迫近",
+  "en": "PANDORA'S TOWER LOOMS"
+ },
+ "DC2093": {
+  "cn": "伊雷姆塔瞭望台",
+  "en": "LOOKOUT IREM TOWER"
+ },
+ "DC2094": {
+  "cn": "狂暴愿望风暴",
+  "en": "VIOLENT WISH STORM"
+ },
+ "DC2095": {
+  "cn": "奢华绿洲的诱惑",
+  "en": "LURE OF AN OPULENT OASIS"
+ },
+ "DC2096": {
+  "cn": "浪费者棚户镇",
+  "en": "WASTER SHANTYTOWN"
+ },
+ "DC2097": {
+  "cn": "云贼船坞",
+  "en": "CLOUD THIEVES SHIPYARD"
+ },
+ "DC2098": {
+  "cn": "坠毁的债务方舟",
+  "en": "DOWNED DEBT ARK"
+ },
+ "DC2099": {
+  "cn": "观星泰坦",
+  "en": "SKYGAZING TITAN"
+ },
+ "DC2100": {
+  "cn": "债务方舟之影",
+  "en": "SHADOW OF A DEBT ARK"
+ },
+ "DC2101": {
+  "cn": "气象塔",
+  "en": "METEOROLOGICAL TOWER"
+ },
+ "DC2102": {
+  "cn": "谢赫拉莎德",
+  "en": "SCHEHERAZADE"
+ },
+ "DC2103": {
+  "cn": "契约法则",
+  "en": "LAW OF BARGAINS"
+ },
+ "DC2104": {
+  "cn": "皇家游戏",
+  "en": "THE ROYAL GAME"
+ },
+ "DC2105": {
+  "cn": "愿望面纱",
+  "en": "WISH-VEIL"
+ },
+ "DC2106": {
+  "cn": "悬空花园",
+  "en": "HANGING GARDENS"
+ },
+ "DC2107": {
+  "cn": "潘多拉之瓶",
+  "en": "PANDORA'S JAR"
+ },
+ "DC2108": {
+  "cn": "壁画",
+  "en": "THE MURAL"
+ },
+ "DC2575": {
+  "cn": "规则一",
+  "en": "RULE ONE"
+ },
+ "DC2576": {
+  "cn": "规则二",
+  "en": "RULE TWO"
+ },
+ "DC2577": {
+  "cn": "规则三",
+  "en": "RULE THREE"
+ },
+ "DC2578": {
+  "cn": "规则四",
+  "en": "RULE FOUR"
+ },
+ "DC2579": {
+  "cn": "规则五",
+  "en": "RULE FIVE"
+ },
+ "EC2667": {
+  "cn": "不可靠情报五",
+  "en": "UNRELIABLE INTEL V"
+ },
+ "EC2668": {
+  "cn": "不可靠情报四",
+  "en": "UNRELIABLE INTEL IV"
+ },
+ "EC2669": {
+  "cn": "不可靠情报六",
+  "en": "UNRELIABLE INTEL VI"
+ },
+ "EC2670": {
+  "cn": "不可靠情报三",
+  "en": "UNRELIABLE INTEL III"
+ },
+ "EC2671": {
+  "cn": "不可靠情报一",
+  "en": "UNRELIABLE INTEL I"
+ },
+ "EC2672": {
+  "cn": "不可靠情报二",
+  "en": "UNRELIABLE INTEL II"
+ },
+ "EC2673": {
+  "cn": "不可靠情报七",
+  "en": "UNRELIABLE INTEL VII"
+ },
+ "EC3197": {
+  "cn": "联络员",
+  "en": "LIAISON"
+ },
+ "EC3198": {
+  "cn": "亚特兰提斯首都位置 A",
+  "en": "ATLANTEAN CAPITAL LOCATION A"
+ },
+ "EC3199": {
+  "cn": "亚特兰提斯首都位置 B",
+  "en": "ATLANTEAN CAPITAL LOCATION B"
+ },
+ "EC3200": {
+  "cn": "亚特兰提斯首都位置 C",
+  "en": "ATLANTEAN CAPITAL LOCATION C"
+ },
+ "EC3201": {
+  "cn": "亚特兰提斯首都位置 D",
+  "en": "ATLANTEAN CAPITAL LOCATION D"
+ },
+ "EC3202": {
+  "cn": "亚特兰提斯首都位置 E",
+  "en": "ATLANTEAN CAPITAL LOCATION E"
+ },
+ "EC3203": {
+  "cn": "亚特兰提斯首都位置 F",
+  "en": "ATLANTEAN CAPITAL LOCATION F"
+ },
+ "EC3204": {
+  "cn": "日蚀石板",
+  "en": "ECLIPSE TABLET"
+ },
+ "EC3205": {
+  "cn": "地图板块",
+  "en": "MAP TILE"
+ },
+ "EC3206": {
+  "cn": "地图板块",
+  "en": "MAP TILE"
+ },
+ "EC3207": {
+  "cn": "地图板块",
+  "en": "MAP TILE"
+ },
+ "EC3208": {
+  "cn": "地图板块",
+  "en": "MAP TILE"
+ },
+ "EC3209": {
+  "cn": "地图板块",
+  "en": "MAP TILE"
+ },
+ "EC3210": {
+  "cn": "地图板块",
+  "en": "MAP TILE"
+ }
+}

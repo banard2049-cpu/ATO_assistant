@@ -100,6 +100,7 @@ main() {
 
   mkdir -p app/aibp/ps \
     app/assets/exploration-cards app/assets/story-doom-cards app/assets/cycle-symbols app/assets/icons \
+    app/assets/clues/c1 app/assets/clues/c2 app/assets/clues/c3 app/assets/clues/c4 app/assets/clues/c5 \
     app/assets/bgm app/assets/bgm/audio app/hero/assets app/map/images app/map/tokens app/record/assets \
     app/ss/battle-board app/ss/terrain app/ss/terrain-cards app/story/images app/story/data app/technology/images \
     app/story/assets/cryptic/glyphs app/story/assets/mixed-media/images app/story/assets/OO

@@ -777,6 +777,48 @@ button.mark-explored-button:hover {
   border-radius: 4px;
 }
 
+/* 云端追逐追牌：按板块宽度固定比例贴在地图中心，点卡面放大查看。 */
+.tile-cloud-chase {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 6;
+  /* 固定为板块宽度的 38%：不论板块大小、地图缩放，卡牌与板块的比例完全一致，
+     卡牌自身宽高比也严格等于原卡面的 646:992（画框用 box-shadow 画，不占盒尺寸，
+     否则边框和内边距这 8px 会让小板块上的卡牌比例被撑高）。 */
+  width: 38%;
+  border: 0;
+  border-radius: 5px;
+  background: #151816;
+  box-shadow:
+    0 0 0 2px rgba(240, 184, 50, 0.94),
+    0 0 0 3px rgba(255, 255, 255, 0.3),
+    0 3px 12px rgba(0, 0, 0, 0.55);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: zoom-in;
+  transition: box-shadow 0.12s ease, transform 0.12s ease;
+}
+
+.tile-cloud-chase:hover,
+.tile-cloud-chase:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--gold),
+    0 0 0 3px rgba(255, 255, 255, 0.45),
+    0 6px 18px rgba(0, 0, 0, 0.56);
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.tile-cloud-chase img {
+  display: block;
+  width: 100%;
+  /* 原卡面就是 646×992；写死真实像素比，卡牌在任何尺寸下都不会被拉伸。 */
+  aspect-ratio: 646 / 992;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
 .tile-edge-tokens {
   position: absolute;
   inset: 0;
@@ -786,9 +828,9 @@ button.mark-explored-button:hover {
 
 .map-edge-token {
   position: absolute;
-  width: 24%;
-  max-width: 38px;
-  min-width: 20px;
+  /* 上限仍是 38px（大板块观感不变）；小板块按 18% 跟着缩，
+     这样居中的追牌固定 38% 宽也永远落在上下两个方向标记之间。 */
+  width: min(38px, 18%);
   aspect-ratio: 1 / 1;
   border-radius: 4px;
   object-fit: contain;
@@ -1249,5 +1291,324 @@ button.danger {
   .token-submenu {
     left: auto;
     right: 0;
+  }
+}
+
+/* C4 STORY 2B 云端追逐：右下角浮动控制器（可折叠） */
+.chase-panel {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 40;
+  width: auto;
+  max-width: min(380px, calc(100vw - 32px));
+  max-height: calc(100vh - 36px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: 0 16px 38px rgba(28, 38, 34, 0.18), 0 2px 6px rgba(28, 38, 34, 0.07);
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.chase-panel[hidden] {
+  display: none !important;
+}
+
+.chase-panel:not([open]):hover {
+  border-color: var(--accent);
+}
+
+.chase-panel[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 32px));
+  max-height: min(74vh, calc(100vh - 36px));
+  overflow: hidden;
+}
+
+.chase-summary {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 12px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.chase-panel[open] .chase-summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.chase-summary::-webkit-details-marker {
+  display: none;
+}
+
+.chase-summary strong {
+  flex: 0 0 auto;
+  font-size: 14px;
+  color: var(--accent-strong);
+  white-space: nowrap;
+}
+
+.chase-badge {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.chase-status {
+  margin-left: auto;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chase-panel:not([open]) .chase-status {
+  max-width: 44vw;
+}
+
+.chase-chevron {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin: 0 2px 3px 2px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(-135deg);
+  transition: transform 0.16s ease;
+}
+
+.chase-panel[open] .chase-chevron {
+  margin-bottom: -2px;
+  transform: rotate(45deg);
+}
+
+.chase-body {
+  display: grid;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 10px 12px 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.chase-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.chase-hint.is-warn {
+  color: var(--danger);
+}
+
+.chase-pending {
+  display: grid;
+  gap: 6px;
+}
+
+.chase-pending-label {
+  color: var(--accent-strong);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.chase-pending-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.chase-card {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.chase-card:hover {
+  border-color: var(--accent);
+  background: #f4fbf8;
+}
+
+.chase-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chase-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.chase-pending-note {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.chase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chase-actions button {
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.chase-board {
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+}
+
+.chase-board summary {
+  color: var(--accent-strong);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.chase-board ul {
+  display: grid;
+  gap: 4px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chase-board li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.chase-link {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.chase-link:hover {
+  background: none;
+  color: var(--accent-strong);
+}
+
+.chase-muted {
+  color: var(--muted);
+}
+
+.chase-locate {
+  min-height: 26px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+
+.chase-notice {
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid #cfe4dc;
+  border-radius: 6px;
+  background: #eef7f3;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.chase-notice[data-tone="warn"] {
+  border-color: #f0d7b5;
+  background: #fdf3e8;
+  color: #7a4a12;
+}
+
+.chase-notice[data-tone="error"] {
+  border-color: #f0c9c3;
+  background: #fdeeec;
+  color: var(--danger);
+}
+
+.chase-preview-dialog .note-card {
+  max-height: 88vh;
+  overflow: auto;
+}
+
+.chase-preview-image {
+  width: 100%;
+  max-height: 58vh;
+  border-radius: 6px;
+  background: #0f1512;
+  object-fit: contain;
+}
+
+.chase-preview-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+body.second-screen-map .chase-panel {
+  display: none !important;
+}
+
+.tile-card.chase-target {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .chase-panel {
+    right: 10px;
+    bottom: 10px;
+    max-width: calc(100vw - 20px);
+  }
+
+  .chase-panel[open] {
+    width: calc(100vw - 20px);
+    max-height: min(72vh, calc(100vh - 20px));
+  }
+
+  .chase-panel:not([open]) .chase-status {
+    max-width: 30vw;
+  }
+
+  .chase-summary {
+    min-height: 40px;
+    padding: 7px 10px;
+  }
+
+  .chase-body {
+    padding: 8px 10px 10px;
+  }
+
+  .chase-pending-cards {
+    gap: 6px;
   }
 }

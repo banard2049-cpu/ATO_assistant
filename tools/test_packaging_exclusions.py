@@ -17,6 +17,10 @@
 以及反向的启动入口检查 —— router.php 与 assets/campaign-session.js
 必须始终进包，因为 Dockerfile 的 CMD 和两个便携启动器都靠它们启动（router.php 少一个，
 容器/便携版的私有目录就会重新变成可下载的静态文件）。
+
+线索卡（assets/clues/c[1-5]/*.png，216MB）同样只走资料包的 clueFiles 段：这里既确认
+程序包里一张卡图都没有，也确认同目录的 clue-data.js / clue-groups.json 照旧进包——
+整目录排除会让新装环境的线索区直接空掉。
 """
 from __future__ import annotations
 
@@ -57,6 +61,12 @@ LOCAL_ONLY_FILES = {
     # glyph-catalog.js 是程序代码，必须照旧进包（见 REQUIRED_CRYPTIC_SOURCE）。
     "story/assets/cryptic/glyphs/babelian-01.png": "local cryptic glyph",
     "story/assets/cryptic/glyphs/siren-26.PNG": "local cryptic glyph, upper-case suffix",
+    # 线索卡（assets/clues/c[1-5]/*.png）：主线剧情卡图，同样随资料包的 clueFiles 段分发；
+    # 同目录的 clue-data.js / clue-groups.json 是主控台要读的程序数据，必须照旧进包
+    # （见 REQUIRED_CLUE_SOURCES）。
+    "assets/clues/c1/c1-AC0053.png": "local clue card",
+    "assets/clues/c1/c1-AC0053-back.png": "local clue card back",
+    "assets/clues/c3/c3-CC1557-back.PNG": "local clue back, upper-case suffix",
 }
 
 # 负向验证：摘掉一条规则后，对应的文件必须真的进包、并被审计报错。
@@ -142,6 +152,9 @@ def build_project(root: Path) -> None:
         "aibp/ps/other/token/token_manifest.js": "// token\n",
         "aibp/ps/other/resouce/bp_resource_map.js": "// resource\n",
         "story/data/storybook-data.js": "// local only\n",
+        # 线索卡的程序数据：主控台按它渲染线索区，必须随包发布（只有卡图走资料包）。
+        "assets/clues/clue-data.js": "window.ATO_CLUE_DATA={};\n",
+        "assets/clues/clue-groups.json": "{}\n",
         "tools/export_portable.py": "# tool\n",
         "data/ato-campaign-x.json": "{}",
         # 启动入口、账号守卫与循环图标模块：必须随包发布（见 REQUIRED_ENTRY_FILES）。
@@ -338,6 +351,24 @@ def main() -> int:
             failures.append(f"排除规则没有挡住：{forbidden}")
     if pc.excluded(Path("story/assets/cryptic/glyph-catalog.js")):
         failures.append("排除规则误伤了密语字形清单：story/assets/cryptic/glyph-catalog.js")
+
+    # 线索卡 PNG 走资料包的 clueFiles 段，程序包里一张都不该出现；同目录的
+    # clue-data.js / clue-groups.json 是主控台直接 `<script src>` 引用的程序数据，必须进包 ——
+    # 这条最容易写错：整目录排除会让线索区在新装环境里直接空掉。
+    for forbidden in (
+        "assets/clues/c1/c1-AC0053.png",
+        "assets/clues/c1/c1-AC0053-back.png",
+        "assets/clues/c3/c3-CC1557-back.PNG",
+    ):
+        if forbidden in packaged:
+            failures.append(f"不应进包：{forbidden}")
+        if not pc.excluded(Path(forbidden)):
+            failures.append(f"排除规则没有挡住：{forbidden}")
+    for required in ("assets/clues/clue-data.js", "assets/clues/clue-groups.json"):
+        if required not in packaged:
+            failures.append(f"应进包但缺失：{required}")
+        if pc.excluded(Path(required)):
+            failures.append(f"排除规则误伤了线索卡数据：{required}")
 
     # 分类编辑器的旧地址只是本机兼容用的跳转页，连同 tools/ 下的一切都不进包。
     for forbidden in ("tools/export_portable.py", "tools/mobile-preview/source-store.js",

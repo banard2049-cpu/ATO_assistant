@@ -1,0 +1,899 @@
+[
+ {
+  "cycle": "c1",
+  "back_label": "STORY 2A",
+  "codes": [
+   "AC0053",
+   "AC0054",
+   "AC0055",
+   "AC0056"
+  ],
+  "count": 4,
+  "kind": "story_random",
+  "source": "故事卡 2A「A Fateful Rendezvous」",
+  "trigger": "故事卡 2A 揭示时取 4 张洗混；在该卡上放第 2 枚进展指示物时抽 1 张，其余放回盒。",
+  "usage": "抽到的那张指向一个地图板块：把卡面线索与板块线索匹配，找出下一步；这是本次线索，未抽到的回盒不再用。",
+  "rule": {
+   "draw": {
+    "mode": "top",
+    "onDraw": "acquire"
+   },
+   "scope": "故事卡 2A 上放下第 2 枚 ➤ 时（4 张早已洗混在旁）。",
+   "settle": "抽到的那张 → 按卡面找对应地图板块、匹配线索 → 作为本次线索保留。"
+  }
+ },
+ {
+  "cycle": "c1",
+  "back_label": "STORY 2B",
+  "codes": [
+   "AC0057",
+   "AC0058",
+   "AC0059",
+   "AC0060",
+   "AC0061",
+   "AC0062",
+   "AC0063",
+   "AC0064",
+   "AC0065",
+   "AC0066"
+  ],
+  "count": 10,
+  "kind": "story_deck",
+  "source": "故事卡 2B「A Fateful Rendezvous」背面",
+  "trigger": "10 张 2B：城邦联盟旗舰卡放一边；其余 9 张洗牌后不看并随机移除与 2A 上 ➤ 数相同的卡（放回盒）；再把旗舰洗进剩下的牌 → 追击牌堆。",
+  "usage": "追击牌堆：抽到后按卡面结算，然后移出游戏（放回盒），不留在手里的线索里。",
+  "rule": {
+   "aside": [
+    "AC0066"
+   ],
+   "setup": [
+    {
+     "type": "removeInput",
+     "key": "story2AProgress",
+     "label": "故事 2A 上的 ➤ 数量",
+     "min": 0,
+     "max": 9,
+     "default": 2
+    }
+   ],
+   "addAfterSetup": [
+    "AC0066"
+   ],
+   "draw": {
+    "mode": "top",
+    "onDraw": "archive",
+    "label": "从追击牌堆抽 1 张"
+   },
+   "availability": {
+    "appliesTo": [
+     "draw"
+    ],
+    "mapTags": [
+     "river"
+    ],
+    "missingMap": "先在地图记录阿尔戈号当前位置；2B 追击牌堆只在河流航道板块可抽。",
+    "wrongTag": "当前板块不是河流航道；2B 追击牌堆只在带河流符号的板块可抽。"
+   },
+   "scope": "阿尔戈号停在右下角带河流符号的地图板块上时，故事步骤抽 1 张。",
+   "settle": "抽到的那张 → 按卡面结算 → 移出游戏（放回盒）；不进「已获得」，记在归档里。",
+   "emptyNote": "牌堆已抽完。按故事卡 2B 的后续指示处理（旗舰卡抽出即追上旗舰）。"
+  }
+ },
+ {
+  "cycle": "c1",
+  "back_label": "STORY 3A",
+  "codes": [
+   "AC0067",
+   "AC0068",
+   "AC0069",
+   "AC0070",
+   "AC0071"
+  ],
+  "count": 5,
+  "kind": "story_deck",
+  "source": "故事卡 3A「A Phantom Thread」",
+  "trigger": "5 张 3A 洗混组成神庙牌堆。",
+  "usage": "神庙牌堆：抽到即结算，卡上坐标永久绑定抽取时所在的板块；每个米诺陶洛斯神庙只能搜一次。",
+  "rule": {
+   "draw": {
+    "mode": "top",
+    "onDraw": "acquire",
+    "manual": true,
+    "label": "在当前神庙搜索"
+   },
+   "discard": {
+    "label": "揭示并弃堆顶（2／5 ➤，不算抽取）",
+    "mode": "reveal",
+    "count": 1,
+    "manual": false
+   },
+   "progressActions": [
+    {
+     "at": 2,
+     "action": "discard",
+     "label": "2 ➤：揭示并弃顶"
+    },
+    {
+     "at": 5,
+     "action": "discard",
+     "label": "5 ➤：揭示并弃顶"
+    },
+    {
+     "at": 9,
+     "action": "draw",
+     "label": "9 ➤：抽取并结算"
+    }
+   ],
+   "oncePerTile": true,
+   "scope": "阿尔戈号在带米诺陶洛斯神庙符号的板块上时，故事步骤可搜索 1 次。",
+   "settle": "抽到的那张结算 → 坐标与该板块绑定 → 卡保留；2／5 ➤ 只能揭示并弃掉堆顶（不算抽取），9 ➤ 抽取并结算。"
+  }
+ },
+ {
+  "cycle": "c1",
+  "back_label": "ALLY",
+  "codes": [
+   "AC0072",
+   "AC0073"
+  ],
+  "count": 2,
+  "kind": "story_gain",
+  "source": "故事段落 0041 等（Old Spinner / Minoan Guide）",
+  "trigger": "阅读到对应故事段落并做出该抉择时直接获得（文本写作「获得…盟友(Ally)（线索）卡」）。",
+  "usage": "剧情抉择获得，不同选择拿到的不同；属于「带线索标记的盟友卡」。",
+  "rule": {
+   "scope": "故事段落 0041 等做出对应抉择时。",
+   "settle": "直接获得该盟友线索卡，保留。"
+  }
+ },
+ {
+  "cycle": "c1",
+  "back_label": "XENODICE MAP",
+  "codes": [
+   "AC0074"
+  ],
+  "count": 1,
+  "kind": "story_gain",
+  "source": "故事段落 0067",
+  "trigger": "段落 0067 明确写「获得“刻希诺狄刻地图(Xenodice Map)”线索卡」。",
+  "usage": "剧情段落直接获得的地图类线索卡。",
+  "rule": {
+   "scope": "故事段落 0067。",
+   "settle": "直接获得地图线索卡，保留。"
+  }
+ },
+ {
+  "cycle": "c2",
+  "back_label": "STORY 1A",
+  "codes": [
+   "BC1176"
+  ],
+  "count": 1,
+  "kind": "story_gain",
+  "source": "故事卡 1A「A Nietzschean Welcome」",
+  "trigger": "揭示时直接「Gain the First Cataract Fortification Line Clue card (Story 1A)」。",
+  "usage": "指定单张，无随机。",
+  "rule": {
+   "scope": "故事卡 1A 揭示、战役开局时。",
+   "settle": "直接获得，保留。"
+  }
+ },
+ {
+  "cycle": "c2",
+  "back_label": "STORY 1B",
+  "codes": [
+   "BC1172",
+   "BC1173",
+   "BC1174",
+   "BC1175"
+  ],
+  "count": 4,
+  "kind": "story_random",
+  "source": "故事卡 1B「A Nietzschean Welcome」背面",
+  "trigger": "4 张 1B 混洗，抽最上面 1 张，其余放回盒（一次性，不是牌堆）。",
+  "usage": "抽到即获得：卡指示要攻破的水闸堡垒板块，到达后把卡面线索与板块线索匹配。",
+  "rule": {
+   "draw": {
+    "mode": "top",
+    "onDraw": "acquire"
+   },
+   "scope": "故事卡 1B 揭示时（4 张一次性抽取，抽完即止）。",
+   "settle": "抽到的那张 → 指向水闸堡垒板块；到达该板块且有 ≥1 个变节者时匹配线索、开始进攻。"
+  }
+ },
+ {
+  "cycle": "c2",
+  "back_label": "STORY 2AA",
+  "codes": [
+   "BC1178"
+  ],
+  "count": 1,
+  "kind": "story_gain",
+  "source": "故事卡 2AA「To Win The War」",
+  "trigger": "揭示时直接「Gain the Fortress Map Clue card (Story 2AA)」。",
+  "usage": "指定单张（要塞地图）。",
+  "rule": {
+   "scope": "故事卡 2A 揭示时。",
+   "settle": "直接获得要塞地图，保留。"
+  }
+ },
+ {
+  "cycle": "c2",
+  "back_label": "STORY 2A",
+  "codes": [
+   "BC1179",
+   "BC1180",
+   "BC1181",
+   "BC1182",
+   "BC1183",
+   "BC1184"
+  ],
+  "count": 6,
+  "kind": "story_deck",
+  "source": "故事卡 2A「To Win The War」",
+  "trigger": "6 张 2A 洗混组成堡垒卡组。",
+  "usage": "每赢一场战斗抽 1 张并揭示；输掉战斗时把所有已揭示的洗回卡组。",
+  "rule": {
+   "draw": {
+    "mode": "top",
+    "onDraw": "acquire"
+   },
+   "returnRevealed": true,
+   "scope": "每赢一场战斗后抽 1 张揭示；输掉战斗时洗回全部已揭示的卡。",
+   "settle": "最后揭示的那张就是尼采超人所在，直到下一场战斗；进入 2B 时据此判定。"
+  }
+ },
+ {
+  "cycle": "c2",
+  "back_label": "STORY 3A",
+  "codes": [
+   "BC1185",
+   "BC1186",
+   "BC1187",
+   "BC1188",
+   "BC1189",
+   "BC1190",
+   "BC1191"
+  ],
+  "count": 7,
+  "kind": "story_deck",
+  "source": "故事卡 3A「Argophylae」",
+  "trigger": "7 张 3A 洗混组成阿尔戈温泉关卡组。",
+  "usage": "每个时间线步骤结束时抽 1 张并解决；用尽时全部洗回，第二次用尽或抵达友方避难所时见 0128。",
+  "rule": {
+   "draw": {
+    "mode": "top",
+    "onDraw": "temp"
+   },
+   "empty": "reshuffle",
+   "scope": "每个时间线步骤结束时抽 1 张并解决。",
+   "settle": "按卡面解决 → 放一边（不算已获得）；卡组用尽时全部洗回；第二次用尽或抵达友方抵抗军避难所 → 见 0128。"
+  }
+ },
+ {
+  "cycle": "c2",
+  "back_label": "BLUE CLUE 3B",
+  "codes": [
+   "BC1192",
+   "BC1194",
+   "BC1196",
+   "BC1198",
+   "BC1200",
+   "BC1201"
+  ],
+  "count": 6,
+  "kind": "story_deck",
+  "source": "故事卡 3B「Argophylae」背面",
+  "trigger": "6 张蓝色 3B 洗混组成身份卡组（6 张红色 3B 先放一边）。",
+  "usage": "每获得 1 个进展指示物，可改为抽 1 张身份卡；拥有 ≥4 张时，故事步骤可看 0143。",
+  "rule": {
+   "draw": {
+    "mode": "top",
+    "onDraw": "acquire"
+   },
+   "scope": "每当获得 1 个进展指示物时（可放弃该指示物，改为抽 1 张）。",
+   "settle": "抽到即作为身份卡保留；身份卡 ≥4 张时，故事步骤可以见 0143。"
+  }
+ },
+ {
+  "cycle": "c2",
+  "back_label": "RED CLUE 3B",
+  "codes": [
+   "BC1193",
+   "BC1195",
+   "BC1197",
+   "BC1199",
+   "BC1202",
+   "BC1203"
+  ],
+  "count": 6,
+  "kind": "aside",
+  "source": "故事卡 3B「Argophylae」背面",
+  "trigger": "3B 时与蓝色 3B 分开，六张红色 3B 线索卡放在一边备用（不参与身份卡组洗牌）。",
+  "usage": "按 0143 段落指示使用。",
+  "rule": {
+   "note": "红色 3B 卡在 3B 揭示时放在一边，不洗入身份卡组；到 0143 再按段落指示使用。",
+   "scope": "故事卡 3B 揭示时放一边。",
+   "settle": "不进身份卡组；见到 0143 后按段落指示使用。"
+  }
+ },
+ {
+  "cycle": "c2",
+  "back_label": "TECHNOLOGY",
+  "codes": [
+   "BC1177"
+  ],
+  "count": 1,
+  "kind": "special",
+  "source": "秘密卡组 SD 5 第 39 号「SECRET CARD 39」",
+  "trigger": "科技类线索卡（Second Cataract Fortification Line）。不作为普通线索抽取，随科技/秘密卡体系获得。",
+  "usage": "特殊：科技线索，用于第二 cataract 防线。",
+  "rule": {
+   "scope": "随科技／秘密卡体系获得，不参与线索抽取。",
+   "settle": "特殊线索，常驻。"
+  }
+ },
+ {
+  "cycle": "c2",
+  "back_label": "TITLE",
+  "codes": [
+   "BC1204"
+  ],
+  "count": 1,
+  "kind": "special",
+  "source": "秘密卡组「SECRET CARD 40」",
+  "trigger": "标题卡（Bloodied Wreaths / TITLE），用于标记该故事线的标题/封面，不参与抽取。",
+  "usage": "特殊：标题卡，常驻展示。",
+  "rule": {
+   "scope": "故事线标题卡，开局摆放。",
+   "settle": "常驻展示，不参与抽取。"
+  }
+ },
+ {
+  "cycle": "c3",
+  "back_label": "STORY 1B",
+  "codes": [
+   "CC1557"
+  ],
+  "count": 1,
+  "kind": "story_gain",
+  "source": "故事卡 1B「神谕的宣判」+ 故事书段落 0016",
+  "trigger": "故事书段落 0016：「获得『过去的地图』故事 1B 线索卡。然后，返回航行阶段。」",
+  "usage": "剧情指定获得：单张，卡面为『过去的地图』(MAP OF THE PAST)；主线到达该段落时直接拿取，不作牌堆。",
+  "rule": {
+   "scope": "故事书段落 0016。",
+   "settle": "直接获得「过去的地图」，保留。"
+  }
+ },
+ {
+  "cycle": "c3",
+  "back_label": "STORY 2A",
+  "codes": [
+   "CC1558",
+   "CC1559",
+   "CC1560",
+   "CC1561",
+   "CC1562",
+   "CC1563"
+  ],
+  "count": 6,
+  "kind": "story_deck",
+  "source": "故事卡 2A「To Those Long Dead」",
+  "trigger": "6 张 2A 洗混组成事件牌堆。",
+  "usage": "牌堆一建好立刻抽 3 张摆在桌上作为要改变的事件；1/3/5 ➤ 各可额外抽 1 张。",
+  "rule": {
+   "draw": {
+    "mode": "top",
+    "onDraw": "acquire",
+    "manual": false
+   },
+   "initialDraw": 3,
+   "progressActions": [
+    {
+     "at": 1,
+     "action": "draw",
+     "label": "1 ➤：额外抽 1 张"
+    },
+    {
+     "at": 3,
+     "action": "draw",
+     "label": "3 ➤：额外抽 1 张"
+    },
+    {
+     "at": 5,
+     "action": "draw",
+     "label": "5 ➤：额外抽 1 张"
+    }
+   ],
+   "scope": "故事卡 2A 揭示时立刻抽 3 张；之后 1／3／5 ➤ 各额外抽 1 张。",
+   "settle": "抽到的事件卡摆出作为待改变事件；最终只需改变 3 个。"
+  }
+ },
+ {
+  "cycle": "c3",
+  "back_label": "STORY 3A",
+  "codes": [
+   "CC1564",
+   "CC1565",
+   "CC1566",
+   "CC1567"
+  ],
+  "count": 4,
+  "kind": "story_deck",
+  "source": "故事书段落 0086 + 故事卡 3A「Box Of Black」",
+  "trigger": "段落 0086 先随机抽走 1 张地图（指向渴望者号）；到 3A 时剩下 3 张洗混组成天车地图牌堆。",
+  "usage": "天车地图牌堆：2/5 ➤ 各抽 1 张，9 ➤ 抽最后 1 张；抽到即获得该地图。",
+  "rule": {
+   "setup": [
+    {
+     "type": "randomTake",
+     "count": 1,
+     "label": "段落 0086 随机抽 1 张地图",
+     "via": "random"
+    }
+   ],
+   "draw": {
+    "mode": "top",
+    "onDraw": "acquire"
+   },
+   "scope": "故事卡 3A 阶段：2／5 ➤ 各抽 1 张，9 ➤ 抽最后 1 张。",
+   "settle": "抽到的那张即获得该地图，按图上的信息去找渴望者号。"
+  }
+ },
+ {
+  "cycle": "c4",
+  "back_label": "STORY 1A",
+  "codes": [
+   "DC2103"
+  ],
+  "count": 1,
+  "kind": "cipher",
+  "source": "故事卡 1A「Law Of Bargains」",
+  "trigger": "密文（Cipher）卡，卡背金色；由 1A 进度段落明确指示「获得某张密文卡」时才可查看并破译。",
+  "usage": "特殊：需破译巴比伦语密文，破译结果指向后续段落。",
+  "rule": {
+   "scope": "故事卡 1A 段落明确指示获得密文卡时。",
+   "settle": "破译后才可查看，结果指向后续段落。"
+  }
+ },
+ {
+  "cycle": "c4",
+  "back_label": "STORY 1B",
+  "codes": [
+   "DC2104"
+  ],
+  "count": 1,
+  "kind": "cipher",
+  "source": "故事卡 1B「Law Of Bargains」背面",
+  "trigger": "同上，由 1B 段落指示获得。",
+  "usage": "特殊：密文卡。",
+  "rule": {
+   "scope": "故事卡 1B 段落明确指示时。",
+   "settle": "破译后才可查看。"
+  }
+ },
+ {
+  "cycle": "c4",
+  "back_label": "STORY 2A",
+  "codes": [
+   "DC2086",
+   "DC2087",
+   "DC2088",
+   "DC2089",
+   "DC2090",
+   "DC2091"
+  ],
+  "count": 6,
+  "kind": "story_deck",
+  "source": "故事卡 2A「Splendor That Beggars Belief」",
+  "trigger": "6 张 2A 洗牌后不看移除 1 张回盒；剩下的 5 张组成辉煌之城牌堆。",
+  "usage": "在空城格开始故事步骤时抽 1 张；2／4／7 ➤ 各不看弃 1 张。",
+  "rule": {
+   "setup": [
+    {
+     "type": "removeRandom",
+     "count": 1
+    }
+   ],
+   "draw": {
+    "mode": "top",
+    "onDraw": "acquire",
+    "manual": true,
+    "label": "从空城抽 1 张"
+   },
+   "availability": {
+    "appliesTo": [
+     "draw"
+    ],
+    "mapTags": [
+     "city"
+    ],
+    "missingMap": "先在地图记录当前位置；辉煌之城牌堆只在空城格开始故事步骤时可抽。",
+    "wrongTag": "当前板块不是城市；辉煌之城牌堆只在空城格开始故事步骤时可抽。"
+   },
+   "discard": {
+    "label": "不看弃堆顶（2／4／7 ➤）",
+    "mode": "blind",
+    "count": 1,
+    "manual": false
+   },
+   "progressActions": [
+    {
+     "at": 2,
+     "action": "discard",
+     "label": "2 ➤：不看并弃顶"
+    },
+    {
+     "at": 4,
+     "action": "discard",
+     "label": "4 ➤：不看并弃顶"
+    },
+    {
+     "at": 7,
+     "action": "discard",
+     "label": "7 ➤：不看并弃顶"
+    }
+   ],
+   "oncePerTile": true,
+   "scope": "阿尔戈号在空城格开始故事步骤时抽 1 张。",
+   "settle": "抽到的那张按卡面找辉煌之城；找不到就在该板块放 1 个 Squalor 指示物。2／4／7 ➤ 各不看弃 1 张；被迫弃掉最后一张时立即解决它。"
+  }
+ },
+ {
+  "cycle": "c4",
+  "back_label": "STORY 2B",
+  "codes": [
+   "DC2092",
+   "DC2093",
+   "DC2094",
+   "DC2095",
+   "DC2096",
+   "DC2097",
+   "DC2098",
+   "DC2099",
+   "DC2100",
+   "DC2101"
+  ],
+  "count": 10,
+  "kind": "story_deck",
+  "source": "故事卡 2B + 故事书段落 0093",
+  "trigger": "段落 0093：10 张 2B 洗混组成云端追逐卡组；云船指示物放在阿尔戈号板块上。",
+  "usage": "每回合展示 2 张选 1，另一张洗回；按选中牌的风玫瑰移动云船，追逐牌留在新板块上，板块揭开时移除并结算奖惩。",
+  "rule": {
+   "draw": {
+    "mode": "pick2",
+    "reveal": 2,
+    "keep": 1,
+    "onDraw": "board"
+   },
+   "empty": "end",
+   "countNote": "DC2091 的卡背是 STORY 2A，属于六张辉煌之城搜索牌；本牌堆只收 DC2092–DC2101 这十张 CLOUD CHASE 牌。",
+   "scope": "云端追逐每回合：展示 2 张，选 1 张。",
+   "settle": "把云船沿牌面风玫瑰方向移到下一块未探索板块；若该方向不能再走，先改走反方向，再改为最近的未探索板块。选中的卡留在地图页该板块上（不入手）；板块揭开时移除，并在勘探步骤结算卡面奖惩。",
+   "emptyNote": "云端追逐卡组耗尽 → 见段落 0094（埃米尔的目的地）。"
+  }
+ },
+ {
+  "cycle": "c4",
+  "back_label": "STORY 2B",
+  "codes": [
+   "DC2106"
+  ],
+  "count": 1,
+  "kind": "cipher",
+  "source": "故事卡 2B「Splendor That Beggars Belief」+ 故事书段落 0094",
+  "trigger": "云端追逐的最后一张牌指向 0094，追到空中花园时获得这张密文卡。",
+  "usage": "密文卡，不属于云端追逐牌堆。破译 HANGING GARDENS 后按指向的段落结算。",
+  "rule": {
+   "scope": "云端追逐结束并到达空中花园（0094）时。",
+   "settle": "不要放入追逐牌堆；破译后再查看结果。"
+  }
+ },
+ {
+  "cycle": "c4",
+  "back_label": "DOOM 2A",
+  "codes": [
+   "DC2107"
+  ],
+  "count": 1,
+  "kind": "cipher",
+  "source": "灾祸卡 2A「Pandora's Jar」",
+  "trigger": "密文卡，由灾祸卡 2A 进度指示获得。",
+  "usage": "特殊：密文卡，与灾祸进度绑定。",
+  "rule": {
+   "scope": "灾祸卡 2A 进度指示时。",
+   "settle": "破译后才可查看。"
+  }
+ },
+ {
+  "cycle": "c4",
+  "back_label": "STORY 3B",
+  "codes": [
+   "DC2108"
+  ],
+  "count": 1,
+  "kind": "cipher",
+  "source": "故事卡 3B「Grave Of Empire's」",
+  "trigger": "密文卡，由 3B 段落指示获得。",
+  "usage": "特殊：密文卡。",
+  "rule": {
+   "scope": "故事卡 3B 段落指示时。",
+   "settle": "破译后才可查看。"
+  }
+ },
+ {
+  "cycle": "c4",
+  "back_label": "ALLY",
+  "codes": [
+   "DC2102"
+  ],
+  "count": 1,
+  "kind": "story_gain",
+  "source": "故事段落（盟友线索）",
+  "trigger": "阅读对应段落时直接获得的盟友类线索卡。",
+  "usage": "剧情抉择获得。",
+  "rule": {
+   "scope": "对应故事段落做出抉择时。",
+   "settle": "直接获得，保留。"
+  }
+ },
+ {
+  "cycle": "c4",
+  "back_label": "RULE ONE",
+  "codes": [
+   "DC2575"
+  ],
+  "count": 1,
+  "kind": "special",
+  "source": "「无限攀登 / Infinite Climb」模式",
+  "trigger": "该模式规则卡组第 1 张（SECRET CARD 316），开局按模式说明摆放。",
+  "usage": "模式规则卡：不参与剧情抽取。"
+ },
+ {
+  "cycle": "c4",
+  "back_label": "RULE TWO",
+  "codes": [
+   "DC2576"
+  ],
+  "count": 1,
+  "kind": "special",
+  "source": "同上",
+  "trigger": "SECRET CARD 317。",
+  "usage": "模式规则卡。"
+ },
+ {
+  "cycle": "c4",
+  "back_label": "RULE THREE",
+  "codes": [
+   "DC2577"
+  ],
+  "count": 1,
+  "kind": "special",
+  "source": "同上",
+  "trigger": "SECRET CARD 318。",
+  "usage": "模式规则卡。"
+ },
+ {
+  "cycle": "c4",
+  "back_label": "RULE FOUR",
+  "codes": [
+   "DC2578"
+  ],
+  "count": 1,
+  "kind": "special",
+  "source": "同上",
+  "trigger": "SECRET CARD 319。",
+  "usage": "模式规则卡。"
+ },
+ {
+  "cycle": "c4",
+  "back_label": "RULE FIVE",
+  "codes": [
+   "DC2579"
+  ],
+  "count": 1,
+  "kind": "special",
+  "source": "同上",
+  "trigger": "SECRET CARD 320。",
+  "usage": "模式规则卡。"
+ },
+ {
+  "cycle": "c5",
+  "back_label": "STORY 1B",
+  "codes": [
+   "EC3197"
+  ],
+  "count": 1,
+  "kind": "story_gain",
+  "source": "故事卡 1B「What Remains?」背面",
+  "trigger": "由 1B 引入的单张线索（卡背 STORY 1B）。",
+  "usage": "剧情引入，单张。"
+ },
+ {
+  "cycle": "c5",
+  "back_label": "STORY 2B",
+  "codes": [
+   "EC2667",
+   "EC2668",
+   "EC2669",
+   "EC2670",
+   "EC2671",
+   "EC2672",
+   "EC2673"
+  ],
+  "count": 7,
+  "kind": "story_pick",
+  "source": "故事卡 2B「The Enemy Of My Enemy」+ 故事书段落 0577／0578",
+  "trigger": "段落 0577：失去 6 个循环 V 凡人资源并见 0578，然后拿取故事 2B 线索卡，按当前板块取对应的 1 张，其余放回盒（不再需要）。",
+  "usage": "只看拿到的那一张：003→II、009→VII、021→III、026→I、059→VI、062→IV、076→V，然后读 0578 的对应段落。",
+  "tilePicks": [
+   {
+    "tile": "003",
+    "roman": "II",
+    "code": "EC2672"
+   },
+   {
+    "tile": "009",
+    "roman": "VII",
+    "code": "EC2673"
+   },
+   {
+    "tile": "021",
+    "roman": "III",
+    "code": "EC2670"
+   },
+   {
+    "tile": "026",
+    "roman": "I",
+    "code": "EC2671"
+   },
+   {
+    "tile": "059",
+    "roman": "VI",
+    "code": "EC2669"
+   },
+   {
+    "tile": "062",
+    "roman": "IV",
+    "code": "EC2668"
+   },
+   {
+    "tile": "076",
+    "roman": "V",
+    "code": "EC2667"
+   }
+  ],
+  "rule": {
+   "scope": "段落 0577 花掉 6 个循环 V 凡人资源、见 0578 时。",
+   "settle": "按当前板块取 1 张（不看其他 2B 卡）→ 读 0578 对应段落；其余放回盒。"
+  }
+ },
+ {
+  "cycle": "c5",
+  "back_label": "STORY 3A",
+  "codes": [
+   "EC3198",
+   "EC3199",
+   "EC3200",
+   "EC3201",
+   "EC3202",
+   "EC3203"
+  ],
+  "count": 6,
+  "kind": "story_pick",
+  "source": "故事卡 3A「Quietly Into The Night」+ 故事书段落 1399",
+  "trigger": "段落 1399：按当前板块取对应的 1 张 3A 卡（A–F），其余放一边；故事卡 3A 上有 3+ W 时，再随机获得另一张 3A 线索。",
+  "usage": "首张不要看其他 3A 卡：003→A、009→B、021 或 062→C、026→D、059→E、076→F。达到 3+ W 后从剩余 3A 卡随机追加 1 张。",
+  "rule": {
+   "progressRandom": {
+    "at": 3,
+    "label": "3+ W：随机追加 1 张"
+   },
+   "scope": "故事卡 3A 阶段读段落 1399 时按板块取首张；之后同卡达到 3+ W 时追加 1 次随机卡。",
+   "settle": "首张按当前板块取并读对应段落，其余 3A 卡放一边；3+ W 时从剩余卡随机拿 1 张；5+ W 时检查福柏地图以取得新行动信息。"
+  },
+  "tilePicks": [
+   {
+    "tiles": [
+     "003"
+    ],
+    "roman": "A",
+    "code": "EC3198"
+   },
+   {
+    "tiles": [
+     "009"
+    ],
+    "roman": "B",
+    "code": "EC3199"
+   },
+   {
+    "tiles": [
+     "021",
+     "062"
+    ],
+    "roman": "C",
+    "code": "EC3200"
+   },
+   {
+    "tiles": [
+     "026"
+    ],
+    "roman": "D",
+    "code": "EC3201"
+   },
+   {
+    "tiles": [
+     "059"
+    ],
+    "roman": "E",
+    "code": "EC3202"
+   },
+   {
+    "tiles": [
+     "076"
+    ],
+    "roman": "F",
+    "code": "EC3203"
+   }
+  ]
+ },
+ {
+  "cycle": "c5",
+  "back_label": "STORY 4A",
+  "codes": [
+   "EC3204",
+   "EC3205",
+   "EC3206",
+   "EC3207",
+   "EC3208",
+   "EC3209",
+   "EC3210"
+  ],
+  "count": 7,
+  "kind": "story_deck",
+  "source": "故事卡 4A「The Sleep Of Reason」",
+  "trigger": "7 张 4A 洗混组成未知提洛岛卡组。",
+  "usage": "访问城市、带废墟指示物的板块或白银种遗迹时抽 1 张；抽到的卡留在该板块，该板块标记为已搜索。",
+  "rule": {
+   "draw": {
+    "mode": "top",
+    "onDraw": "board",
+    "label": "在当前地点抽未知提洛岛"
+   },
+   "availability": {
+    "appliesTo": [
+     "draw"
+    ],
+    "mapTags": [
+     "city",
+     "silver_ruin"
+    ],
+    "markerIds": [
+     "c5_ruin"
+    ],
+    "missingMap": "先在地图记录当前位置；未知提洛岛牌堆只在访问城市、废墟板块或白银遗迹时可抽。",
+    "wrongTag": "当前位置不是城市或白银种遗迹；未知提洛岛牌堆此时不可抽。"
+   },
+   "oncePerTile": true,
+   "scope": "访问城市／带废墟指示物的板块／白银神迹时抽 1 张。",
+   "settle": "抽到的那张放在该板块上，并在该处放 1 个通用指示物标记「已搜索」（该板块不再获得未知提洛斯卡）；按卡面读对应段落。"
+  }
+ },
+ {
+  "cycle": "c4",
+  "back_label": "STORY 2A",
+  "codes": [
+   "DC2105"
+  ],
+  "count": 1,
+  "kind": "cipher",
+  "source": "故事卡 2A「Splendor That Beggars Belief」",
+  "trigger": "WISH-VEIL 是卡背为 CYCLE IV / STORY 2A 的金色密文牌；只在 2A 段落明确指示获得密文卡时取用。",
+  "usage": "密文卡，不参与六张辉煌之城搜索牌堆。破译后才可查看结果。",
+  "rule": {
+   "scope": "故事卡 2A 的对应段落明确指示获得密文卡时。",
+   "settle": "不放入辉煌之城牌堆；破译后按卡面指向的段落结算。"
+  }
+ }
+]

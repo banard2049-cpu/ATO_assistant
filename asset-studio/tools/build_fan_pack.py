@@ -49,6 +49,7 @@
     --no-bgm                      不带主控台背景音乐
     --no-icons                    不带主控台界面图标（assets/icons/*.svg）
     --no-cryptic                  不带密语字形（story/assets/cryptic/glyphs/*.png）
+    --no-clues                    不带线索卡（assets/clues/c[1-5]/*.png）
     --no-mixed-media              不带混合媒体素材（mapping.js 与 images/c[1-5]/*.png|.svg）
     --cycle c2 / --module AIBP    只打某些循环 / 模块
     --complete-only               只打正反面都齐了的条目
@@ -86,6 +87,8 @@ from app.icon_resources import mime_for as icon_mime  # noqa: E402
 from app.cryptic_resources import collect as collect_cryptic_files  # noqa: E402
 from app.cryptic_resources import allowed_target as is_cryptic_target  # noqa: E402
 from app.cryptic_resources import mime_for as cryptic_mime  # noqa: E402
+from app.clue_resources import collect as collect_clue_files  # noqa: E402
+from app.clue_resources import mime_for as clue_mime  # noqa: E402
 from app.mixed_media_resources import collect as collect_mixed_media_files  # noqa: E402
 from app.mixed_media_resources import allowed_target as is_mixed_media_target  # noqa: E402
 from app.mixed_media_resources import mime_for as mixed_media_mime  # noqa: E402
@@ -751,6 +754,7 @@ class WriteOutcome:
     bgm_count: int
     icon_count: int
     cryptic_count: int
+    clue_count: int
     mixed_media_count: int
     extra_members: list[str]
     resources_written: int
@@ -776,6 +780,7 @@ def build_manifest(
     bgm_files: list[dict],
     icon_files: list[dict],
     cryptic_files: list[dict],
+    clue_files: list[dict],
     mixed_media_files: list[dict],
     ato_root: Path,
     official_scans: bool,
@@ -831,6 +836,7 @@ def build_manifest(
             "audioIncluded": bool(bgm_files),
             "iconsIncluded": bool(icon_files),
             "crypticIncluded": bool(cryptic_files),
+            "cluesIncluded": bool(clue_files),
             "mixedMediaIncluded": bool(mixed_media_files),
         },
     }
@@ -840,6 +846,8 @@ def build_manifest(
         manifest["iconFiles"] = icon_files
     if cryptic_files:
         manifest["crypticFiles"] = cryptic_files
+    if clue_files:
+        manifest["clueFiles"] = clue_files
     if mixed_media_files:
         manifest["mixedMediaFiles"] = mixed_media_files
     return manifest
@@ -898,7 +906,7 @@ def load_incremental_index(previous: Path, reporter: Reporter) -> tuple[dict[str
         digest = str(asset.get("sha256") or "")
         if member and SHA256_RE.fullmatch(digest):
             remember(member, digest, int(asset.get("bytes") or 0), asset)
-    for section in ("resourceFiles", "bgmFiles", "iconFiles", "crypticFiles", "mixedMediaFiles", "mapFiles"):
+    for section in ("resourceFiles", "bgmFiles", "iconFiles", "crypticFiles", "clueFiles", "mixedMediaFiles", "mapFiles"):
         for entry in manifest.get(section, []) or []:
             member = str(entry.get("member") or entry.get("target") or "")
             digest = str(entry.get("sha256") or "")
@@ -937,6 +945,7 @@ def write_pack(
     bgm_files: list[tuple[str, Path]],
     icon_files: list[tuple[str, Path]],
     cryptic_files: list[tuple[str, Path]],
+    clue_files: list[tuple[str, Path]],
     mixed_media_files: list[tuple[str, Path]],
     compression: int,
     reporter: Reporter,
@@ -1181,6 +1190,38 @@ def write_pack(
                     "mimeType": icon_mime(target),
                 }
             )
+        # 线索卡：本地裁切出来的剧情卡图，随 clueFiles 段分发到 assets/clues/c[1-5]/
+        # （见 app/clue_resources.py）。这批图是 646×992 的整幅卡面，与探索卡同样吃
+        # --image-quality 的重编码（实测 216MB → 三十几MB），成员名保持不变。
+        clue_entries: list[dict] = []
+        for target, path in clue_files:
+            cached = reuse_plain_file(target, path)
+            if cached is not None:
+                clue_entries.append(
+                    {
+                        "target": target,
+                        "member": target,
+                        "sha256": cached,
+                        "bytes": int((old_edges.get(target) or {}).get("bytes") or 0),
+                        "mimeType": clue_mime(target),
+                    }
+                )
+                continue
+            raw = path.read_bytes()
+            if image_quality and is_image_member(target):
+                shrunk = shrink_image(raw, image_quality, member=target, stats=shrink_stats)
+                if shrunk is not None:
+                    raw = shrunk
+            archive.writestr(target, raw)
+            clue_entries.append(
+                {
+                    "target": target,
+                    "member": target,
+                    "sha256": hashlib.sha256(raw).hexdigest(),
+                    "bytes": len(raw),
+                    "mimeType": clue_mime(target),
+                }
+            )
         # 密语字形：本地私有的巴别语／塞壬语字形，随 crypticFiles 段分发到
         # story/assets/cryptic/glyphs/（见 app/cryptic_resources.py）。
         cryptic_entries: list[dict] = []
@@ -1249,6 +1290,7 @@ def write_pack(
             bgm_files=bgm_entries,
             icon_files=icon_entries,
             cryptic_files=cryptic_entries,
+            clue_files=clue_entries,
             mixed_media_files=mixed_media_entries,
             ato_root=ato_root,
             official_scans=official_scans,
@@ -1280,6 +1322,7 @@ def write_pack(
         bgm_count=len(bgm_entries),
         icon_count=len(icon_entries),
         cryptic_count=len(cryptic_entries),
+        clue_count=len(clue_entries),
         mixed_media_count=len(mixed_media_entries),
         extra_members=extra_members,
         resources_written=len(resource_files),
@@ -1346,15 +1389,16 @@ def verify_partial(
         for member in declared_lookup:
             if member not in name_set:
                 raise PackError(f"清单声明的成员不在包里：{member}")
-        # 各附加段（官方资料 / 背景音乐 / 界面图标 / 密语字形 / 混合媒体）的成员都必须在包里，
-        # 且哈希与清单一致。这五段都会在增量打包时从底包原样复用旧字节（见 reuse_plain_file），
-        # 所以这里不能只查「成员在不在」——复用错了哈希、或源文件变了却搬了旧字节，只有核哈希
-        # 才拦得住。
+        # 各附加段（官方资料 / 背景音乐 / 界面图标 / 密语字形 / 线索卡 / 混合媒体）的成员都
+        # 必须在包里，且哈希与清单一致。这些段都会在增量打包时从底包原样复用旧字节
+        # （见 reuse_plain_file），所以这里不能只查「成员在不在」——复用错了哈希、或源文件
+        # 变了却搬了旧字节，只有核哈希才拦得住。
         for section, label in (
             ("resourceFiles", "官方资料"),
             ("bgmFiles", "背景音乐"),
             ("iconFiles", "界面图标"),
             ("crypticFiles", "密语字形"),
+            ("clueFiles", "线索卡"),
             ("mixedMediaFiles", "混合媒体"),
             ("mapFiles", "地图底图与蒙版"),
             ("cardPreviewFiles", "AIBP 预览图"),
@@ -1452,6 +1496,7 @@ class BuildResult:
     bgm_files: int = 0
     icon_files: int = 0
     cryptic_files: int = 0
+    clue_files: int = 0
     mixed_media_files: int = 0
     map_files: int = 0
     map_mask_version: str = "current"
@@ -1479,6 +1524,7 @@ def build(
     include_bgm: bool,
     include_icons: bool,
     include_cryptic: bool = True,
+    include_clues: bool = True,
     include_mixed_media: bool = True,
     include_story_files: bool,
     official_story: bool,
@@ -1578,14 +1624,15 @@ def build(
             f"故事正文要配人物小传索引，但工程目录里没有 {ENTITY_INDEX_JSON_TARGET}（或 .js）"
         )
 
-    # 官方资料、BGM、界面图标、密语字形与混合媒体都复用提交里的收集器：它们的校验失败
-    # （截图缺失、文件过大、数据文件格式不对）在这里换成统一的打包错误，命令行只打一行说明，
-    # 不吐栈。
+    # 官方资料、BGM、界面图标、密语字形、线索卡与混合媒体都复用提交里的收集器：它们的校验
+    # 失败（截图缺失、文件过大、数据文件格式不对）在这里换成统一的打包错误，命令行只打一行
+    # 说明，不吐栈。
     try:
         official_files = collect_official(ato_root, include_scans=official_scans) if official_story else []
         bgm = collect_bgm_files(ato_root) if include_bgm else []
         icons = collect_icon_files(ato_root) if include_icons else []
         cryptic = collect_cryptic_files(ato_root) if include_cryptic else []
+        clues = collect_clue_files(ato_root) if include_clues else []
         mixed_media = collect_mixed_media_files(ato_root) if include_mixed_media else []
     except ValueError as error:
         raise PackError(str(error)) from error
@@ -1599,12 +1646,13 @@ def build(
         + sum(path.stat().st_size for _, path in bgm)
         + sum(path.stat().st_size for _, path in icons)
         + sum(path.stat().st_size for _, path in cryptic)
+        + sum(path.stat().st_size for _, path in clues)
         + sum(path.stat().st_size for _, path in mixed_media)
         + sum(path.stat().st_size for _, path in map_files)
     )
     story_member_count = 0 if entity_index is None else (4 if include_story_files else 1)
     member_count = (
-        len(planned) + len(official_files) + len(bgm) + len(icons) + len(cryptic) + len(mixed_media) + len(map_files)
+        len(planned) + len(official_files) + len(bgm) + len(icons) + len(cryptic) + len(clues) + len(mixed_media) + len(map_files)
         + story_member_count + 1
     )
 
@@ -1643,6 +1691,7 @@ def build(
     reporter.say(f"背景音乐  : {len(bgm)} 首")
     reporter.say(f"界面图标  : {len(icons)} 个字形")
     reporter.say(f"密语字形  : {len(cryptic)} 张（巴别语／塞壬语）")
+    reporter.say(f"线索卡    : {len(clues)} 张（{sum(path.stat().st_size for _, path in clues) // (1024 * 1024)}MB，assets/clues）")
     reporter.say(f"混合媒体  : {len(mixed_media)} 个文件（私有映射表 + 书籍裁图）")
     reporter.say(f"地图图层  : {len(map_files)} 个文件（原样保存底图、图标蒙版与数字蒙版）")
     reporter.say(f"正面蒙版  : {'旧版备份 PNG' if map_mask_version == 'legacy' else '新版 SVG'}")
@@ -1680,6 +1729,7 @@ def build(
             bgm_files=len(bgm),
             icon_files=len(icons),
             cryptic_files=len(cryptic),
+            clue_files=len(clues),
             mixed_media_files=len(mixed_media),
             map_files=len(map_files),
             map_mask_version=map_mask_version,
@@ -1726,6 +1776,7 @@ def build(
             bgm_files=bgm,
             icon_files=icons,
             cryptic_files=cryptic,
+            clue_files=clues,
             mixed_media_files=mixed_media,
             compression=compression,
             reporter=reporter,
@@ -1785,6 +1836,7 @@ def build(
         bgm_files=outcome.bgm_count,
         icon_files=outcome.icon_count,
         cryptic_files=outcome.cryptic_count,
+        clue_files=outcome.clue_count,
         mixed_media_files=outcome.mixed_media_count,
         map_files=len(outcome.manifest.get('mapFiles', [])),
         map_mask_version=map_mask_version,
@@ -1836,6 +1888,7 @@ def report(result: BuildResult, reporter: Reporter) -> None:
     reporter.say(f"  背景音乐  : {result.bgm_files} 首")
     reporter.say(f"  界面图标  : {result.icon_files} 个字形")
     reporter.say(f"  密语字形  : {result.cryptic_files} 张（巴别语／塞壬语）")
+    reporter.say(f"  线索卡    : {result.clue_files} 张（assets/clues/c1–c5）")
     reporter.say(f"  混合媒体  : {result.mixed_media_files} 个文件（私有映射表 + 书籍裁图）")
     reporter.say(f"  地图图层  : {result.map_files} 个文件（底图／图标蒙版／数字蒙版）")
     if result.reused_members:
@@ -1881,6 +1934,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--no-cryptic", action="store_true",
         help="不带密语字形（story/assets/cryptic/glyphs/*.png）",
+    )
+    parser.add_argument(
+        "--no-clues", action="store_true",
+        help="不带线索卡（assets/clues/c[1-5]/*.png）",
     )
     parser.add_argument(
         "--no-mixed-media", action="store_true",
@@ -1960,6 +2017,7 @@ def main(argv: list[str] | None = None) -> int:
             include_bgm=not args.no_bgm,
             include_icons=not args.no_icons,
             include_cryptic=not args.no_cryptic,
+            include_clues=not args.no_clues,
             include_mixed_media=not args.no_mixed_media,
             include_story_files=not args.no_story_files,
             official_story=not args.no_official_story,

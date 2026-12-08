@@ -83,6 +83,14 @@ CRYPTIC_MEDIA_SUFFIXES = (".png",)
 # 不进便携版 / Docker / APK；六个战斗的原页 174-185 已由裁好的版图取代并删除。
 C5_SUPPLEMENT_PAGES_DIR = "story/images/c5/supplement-pages"
 
+# 线索卡（assets/clues/c1..c5/*.png，主线剧情卡面 + 卡背）：从原书扫描件裁切出来的
+# 版权素材，通过 asset-studio 的资料包（clueFiles 段）分发，不进便携版 / Docker / APK。
+# 同目录的 clue-data.js / clue-groups.json / manifest.json / clue-acquisition.csv 是程序
+# 数据（主控台要按它渲染线索区），必须照旧进包，所以这里只按目录 + 后缀封杀 PNG。
+CLUE_MEDIA_DIR = "assets/clues"
+CLUE_MEDIA_CYCLES = ("c1", "c2", "c3", "c4", "c5")
+CLUE_MEDIA_SUFFIXES = (".png",)
+
 # Optional mixed-media mapping contains private source excerpts; PNGs are local
 # book crops. Ship the renderer and CSS as code, keep these materials local.
 MIXED_MEDIA_DIR = "story/assets/mixed-media"
@@ -133,6 +141,18 @@ def is_c5_supplement_page(relative: Path) -> bool:
     return relative_lower.parent.as_posix() == C5_SUPPLEMENT_PAGES_DIR
 
 
+def is_clue_media(relative: Path) -> bool:
+    """assets/clues/c[1-5]/ 下的线索卡图：由资料包通道分发（同目录的 .js/.json 是程序数据）。"""
+    parts = [part.lower() for part in relative.parts]
+    return (
+        relative.suffix.lower() in CLUE_MEDIA_SUFFIXES
+        and len(parts) == 4
+        and parts[0] == "assets"
+        and parts[1] == "clues"
+        and parts[2] in CLUE_MEDIA_CYCLES
+    )
+
+
 def version_text(value: str | None) -> str:
     if value:
         return value.removeprefix("v")
@@ -158,6 +178,8 @@ def excluded(relative: Path) -> bool:
     if is_cryptic_media(relative):
         return True
     if is_c5_supplement_page(relative):
+        return True
+    if is_clue_media(relative):
         return True
     if is_mixed_media_material(relative):
         return True
@@ -259,6 +281,8 @@ def audit_export_tree(root: Path) -> None:
             raise RuntimeError(f"导出内容包含本地密语字形（应由 .atopack 分发）：{relative}")
         if is_c5_supplement_page(relative):
             raise RuntimeError(f"导出内容包含 C5 补充页扫描（应由 .atopack 分发）：{relative}")
+        if is_clue_media(relative):
+            raise RuntimeError(f"导出内容包含本地线索卡图（应由 .atopack 分发）：{relative}")
         if is_mixed_media_material(relative):
             raise RuntimeError(f"导出内容包含本地故事混排素材：{relative}")
         if parts[-1] in LOCAL_SCRATCH_LEAVES:

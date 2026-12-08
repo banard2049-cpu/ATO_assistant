@@ -50,6 +50,7 @@
     ["船员", recordIcon("crew"), storyIcon("crew"), storyIcon("crew", 4)],
     ["船体", recordIcon("hull"), storyIcon("hull"), storyIcon("hull", 4)],
     ["装备", storyIcon("gear"), storyIcon("gear", 4)],
+    ["仇敌", { path: "../map/tokens/adversary.png", tone: "dark" }],
     ["宿敌", { path: "../map/tokens/adversary.png", tone: "dark" }],
     ["AT", storyIcon("at-field"), storyIcon("at", 4)],
     ["AT 指示物", storyIcon("at-field"), storyIcon("at", 4)],
@@ -110,7 +111,7 @@
   }
 
   function loadCards() {
-    loading ??= fetch(new URL("card-translations.json?v=73", base)).then(response => {
+    loading ??= fetch(new URL("card-translations.json?v=74", base)).then(response => {
       if (!response.ok) throw new Error("Card translations unavailable");
       return response.json();
     }).catch(() => {
@@ -620,7 +621,7 @@
 
   function lineTokens(input, boundaries) {
     const tokens = [];
-    const parts = input.matchAll(/(?:（秘密卡组[^）]+）(?:[\ue000-\uf8ff]|宿敌)?|「[^」]+」（[A-Za-z][A-Za-z -]*）|禁用「[^」]+」(?:特质|关键词)|你被贯穿|状态卡|特质|[+−-]\d+(?:\.\d+)?\+?|[A-Za-z0-9]+(?:[.+/-][A-Za-z0-9]+)*\+?|[^\s])(?:[，。！？、；：）」』】％]+)?|\s+/gu);
+    const parts = input.matchAll(/(?:（秘密卡组[^）]+）(?:[\ue000-\uf8ff]|仇敌|宿敌)?|「[^」]+」（[A-Za-z][A-Za-z -]*）|禁用「[^」]+」(?:特质|关键词)|你被贯穿|状态卡|特质|[+−-]\d+(?:\.\d+)?\+?|[A-Za-z0-9]+(?:[.+/-][A-Za-z0-9]+)*\+?|[^\s])(?:[，。！？、；：）」』】％]+)?|\s+/gu);
     for (const part of parts) {
       const text = part[0];
       const previous = tokens.at(-1);

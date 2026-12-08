@@ -107,6 +107,14 @@
 # index.html 按 jsave-tables.js → jsave-import.js 顺序直接引用，必须随源码发布
 !/assets/jsave-import.js
 !/assets/jsave-tables.js
+# 线索卡运行数据（分组、阶段、逐卡效果）随源码和程序包发布；卡图仍由 *.png 规则排除。
+!/assets/clues/
+!/assets/clues/*.js
+!/assets/clues/*.json
+!/assets/clues/*.csv
+
+# 线索卡本地化预览与拼版产物（tools/render-clue-localization-previews.cjs 生成）
+/dist/
 
 # Local official-Chinese image overrides are read only by the explicit asset
 # pack exporters; they must never be part of a source or application release.

@@ -8,7 +8,7 @@
   const iconCache = new Map();
   const views = new WeakMap();
   const languageKey = "ato-exploration-card-face-language";
-  const protectedTerms = /([+−-]?\d+(?:\+|\s*(?:张|个|名|枚|点|次))?|「[^」]+」|阿尔戈号命运|巴比伦债务|定时战斗|地图板块|宿敌追踪标记)/u;
+  const protectedTerms = /([+−-]?\d+(?:\+|\s*(?:张|个|名|枚|点|次))?|「[^」]+」|阿尔戈号命运|巴比伦债务|定时战斗|地图板块|仇敌追踪标记)/u;
   let preferredLanguage = readPreference();
   let showingChinese = useChinese();
   let observer;

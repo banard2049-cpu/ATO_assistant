@@ -28,6 +28,7 @@ sys.path.insert(0, str(PROJECT))
 from app.bgm_resources import allowed_target as is_bgm_target  # noqa: E402
 from app.cryptic_resources import allowed_target as is_cryptic_target  # noqa: E402
 from app.cryptic_resources import add_to_archive as add_cryptic_to_archive  # noqa: E402
+from app.clue_resources import add_to_archive as add_clue_to_archive  # noqa: E402
 from app.mixed_media_resources import add_to_archive as add_mixed_media_to_archive  # noqa: E402
 from app.official_resources import add_to_archive
 from app.official_assets import resolve as resolve_official_asset  # noqa: E402
@@ -90,7 +91,7 @@ def load_entity_index(
 def build(
     apk_path: Path, destination: Path, overlay_root: Path | None = None,
     include_official_scans: bool = False, include_cryptic: bool = True,
-    include_mixed_media: bool = True,
+    include_mixed_media: bool = True, include_clues: bool = True,
 ) -> dict:
     fixed = fixed_catalog_payload()
     items = [{**item, "faces": {face: target for face, target in item["faces"].items()
@@ -232,6 +233,12 @@ def build(
                 fallback_archive=source_zip, fallback_prefix="assets/web/",
             ) if include_cryptic else 0
             manifest["build"]["crypticIncluded"] = bool(cryptic_count)
+            # 线索卡：旧 APK 里本来就没有这批图（它们不随程序包分发），所以只从工程
+            # 覆盖目录取，不设 APK 兜底。
+            clue_count = add_clue_to_archive(
+                output_zip, manifest, overlay_root,
+            ) if include_clues else 0
+            manifest["build"]["cluesIncluded"] = bool(clue_count)
             # 混合媒体（私有映射表 + 书籍裁图）：与字形同一套来源顺序——先工程覆盖目录，
             # 再 APK 里的历史副本（老包把私有素材放在 assets/web/ 下）。
             mixed_media_count = add_mixed_media_to_archive(
@@ -278,6 +285,7 @@ def build(
         "official_assets": sum(1 for value in overlay_flags.values() if value),
         "official_files": len(manifest.get("resourceFiles", [])),
         "cryptic_files": cryptic_count,
+        "clue_files": clue_count,
         "mixed_media_files": mixed_media_count,
         "map_files": len(manifest.get('mapFiles', [])),
         "bytes": destination.stat().st_size,
@@ -301,6 +309,7 @@ def main() -> None:
              "默认不打包截图，只带官方故事书正文数据。",
     )
     parser.add_argument("--no-cryptic", action="store_true", help="不带密语字形")
+    parser.add_argument("--no-clues", action="store_true", help="不带线索卡（assets/clues/c[1-5]/*.png）")
     parser.add_argument(
         "--no-mixed-media", action="store_true",
         help="不带混合媒体素材（story/assets/mixed-media/ 下的映射表与裁图）",
@@ -313,6 +322,7 @@ def main() -> None:
         args.include_official_scans,
         not args.no_cryptic,
         not args.no_mixed_media,
+        not args.no_clues,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2), flush=True)
 

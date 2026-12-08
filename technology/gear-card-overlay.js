@@ -77,11 +77,10 @@
   function findEmphasis(text, labels) {
     return labels.flatMap(label => {
       const [phrase, occurrence] = Array.isArray(label) ? label : [label, 0];
-      let start = text.indexOf(phrase);
-      for (let i = 0; i < occurrence && start !== -1; i += 1) {
-        start = text.indexOf(phrase, start + phrase.length);
-      }
-      return start === -1 ? [] : [[start, start + phrase.length]];
+      const pattern = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*');
+      const matches = [...text.matchAll(new RegExp(pattern, 'gu'))];
+      const match = matches[occurrence];
+      return match ? [[match.index, match.index + match[0].length]] : [];
     }).sort((a, b) => a[0] - b[0]);
   }
 

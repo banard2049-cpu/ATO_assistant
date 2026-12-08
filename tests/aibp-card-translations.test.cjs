@@ -757,14 +757,14 @@ test('Secret-deck rewards wrap as one block with equipment and adversary icons',
   const rewards = patches.filter(patch => patch.en?.includes('[Adversary icon]'));
   assert.equal(rewards.length, 1);
   const [reward] = rewards;
-  assert.equal(reward.text, '获得「愿望之刃」（Wishblade）[装备]卡（秘密卡组 11，第 192 张）[宿敌]。');
+  assert.equal(reward.text, '获得「愿望之刃」（Wishblade）[装备]卡（秘密卡组 11，第 192 张）[仇敌]。');
   assert.ok(reward.slots.every(([left, , right]) => left < 1000 && right > 9000));
   assert.equal(reward.eraseSymbols.length, 2);
   assert.ok(!patches.some(patch => patch.moveTo || patch.icons?.some(icon => icon?.label === '剧场')));
   const { layoutText } = renderer();
   const strips = [{ left: 0, top: 0, right: 475, bottom: 24 }, { left: 0, top: 24, right: 475, bottom: 48 }];
   const lines = layoutText(metricsContext(), reward, strips, 20);
-  assert.match(lines.at(-1).line, /^（秘密卡组 .*）宿敌。$/);
+  assert.match(lines.at(-1).line, /^（秘密卡组 .*）仇敌。$/);
 });
 
 test('Judge pairs redraw both pictograms before their labels in one text run', () => {

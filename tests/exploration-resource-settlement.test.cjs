@@ -744,6 +744,7 @@ function settleHarness(options = {}) {
       'normalizeCounterValue', 'argoKnowledgeStart', 'normalizeCardTrackEntry', 'normalizeCardTracks',
       'activeStoryDoomData', 'ensureCardTracks', 'cardTrackCard', 'cardTrackPreviewCard',
       'cardTokenLimitText', 'cardTrackTokenState', 'cardTokenPlacementTargets',
+      'cardTrackTokenCardKey', 'rememberCardTrackTokenPlacement', 'restoreCardTrackTokenPlacement',
       'renderCardTokenPlacementTools', 'refreshCardTokenViews', 'placeCardTrackToken',
       'remainingExplorationTokenPlacements', 'explorationTokenPlacementBlocked',
       'placeExplorationCardToken', 'createExplorationTokenPlacementTools',
@@ -1748,7 +1749,7 @@ test('a pure resource card settles its resources into the record sheet in one cl
   const harness = settleHarness({ diplomacyBonus: 1 });
   const block = harness.ctx.createExplorationSettleBlock({ id: '6404', name: 'Trade Post', day: 12 });
   assert.ok(block, '贸易站要显示结算区块');
-  assert.match(textOf(block), /纯资源卡/);
+  assert.doesNotMatch(textOf(block), /纯资源卡/, '结算区块不再显示资源分类标签');
   const button = buttonNamed(block, '自动结算');
 
   await clickAndWait(button);
@@ -1770,7 +1771,7 @@ test('an unsettled card offers both branches when no faction status is known', (
 test('a card with extra effects settles only the resources and lists the rest', async () => {
   const harness = settleHarness({ diplomacyBonus: -2 });
   const block = harness.ctx.createExplorationSettleBlock({ id: '6406', name: 'Fishing Pier', day: 12 });
-  assert.match(textOf(block), /含其它效果/);
+  assert.doesNotMatch(textOf(block), /含其它效果/, '结算区块不再显示资源分类标签');
   await clickAndWait(buttonNamed(block, '自动结算'));
   assert.equal(harness.written[0].resources['c1-trireme'], 2);
   const manual = block.descendants().find((node) => node.className === 'exploration-settle-manual');

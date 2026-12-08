@@ -188,6 +188,15 @@ const elements = {
   saveNoteButton: document.querySelector("#saveNoteButton"),
   deleteNoteButton: document.querySelector("#deleteNoteButton"),
   closeNoteButton: document.querySelector("#closeNoteButton"),
+  cloudChasePanel: document.querySelector("#cloudChasePanel"),
+  cloudChaseStatus: document.querySelector("#cloudChaseStatus"),
+  cloudChaseBody: document.querySelector("#cloudChaseBody"),
+  cloudChasePreviewDialog: document.querySelector("#cloudChasePreviewDialog"),
+  cloudChasePreviewTitle: document.querySelector("#cloudChasePreviewTitle"),
+  cloudChasePreviewImage: document.querySelector("#cloudChasePreviewImage"),
+  cloudChasePreviewText: document.querySelector("#cloudChasePreviewText"),
+  cloudChasePreviewFlip: document.querySelector("#cloudChasePreviewFlip"),
+  cloudChasePreviewClose: document.querySelector("#cloudChasePreviewClose"),
 };
 
 let state = loadState();
@@ -235,6 +244,18 @@ let shouldFocusArgoAfterRender = true;
 let focusArgoAttempts = 0;
 let argoFocusGeneration = 0;
 let secondScreenManualScroll = false;
+// C4 STORY 2B 云端追逐：牌堆本体仍然存在主控台的 C4 线索里（主控台只读展示），
+// 但组牌堆／展示／选牌／云船移动都在地图页做，所以这里缓存一份主控台数据。
+const CLOUD_CHASE_GROUP_ID = "c4-20";
+const cloudChaseUi = {
+  deck: null,
+  dashboardCycle: null,
+  loaded: false,
+  notice: "",
+  tone: "ok",
+  busy: false,
+  preview: { code: "", side: "front" },
+};
 
 function isPlainObject(value) {
   return value && typeof value === "object" && !Array.isArray(value);
@@ -407,6 +428,13 @@ function defaultCycleState() {
     tileNotes: {},
     tileVariants: {},
     titanXTrackPosition: null,
+    cloudChase: {
+      version: 1,
+      deckId: "",
+      placements: {},
+      consumedCodes: [],
+      resolved: [],
+    },
     tokens: {
       AG: "",
       AD: "",
@@ -465,6 +493,8 @@ function normalizeState(saved) {
         saved.cycles?.[id]?.titanXTrackPosition,
         id === "c5" && Boolean(saved.cycles?.[id]?.tokens?.AD),
       ),
+      cloudChase: globalThis.ATO_C4_CLOUD_CHASE?.normalizeState(saved.cycles?.[id]?.cloudChase)
+        || defaultCycleState().cloudChase,
       tokens: normalizeTokens(saved.cycles?.[id]),
     };
   });
@@ -735,6 +765,8 @@ function markTileRevealed(cycleState, tileId) {
   cycleState.previewRevealed ||= {};
   cycleState.previewRevealed[tileId] = true;
   if (wasRevealed) return false;
+  const resolved = globalThis.ATO_C4_CLOUD_CHASE?.resolveTile(cycleState, tileId);
+  if (typeof noteCloudChaseResolved === "function") noteCloudChaseResolved(resolved, tileId);
   cycleState.latestRevealedTile = tileId;
   // Remember the day this face was revealed. The face only becomes explored
   // when the day ends (`进入下一天` marks the tile under Argo explored), so the
@@ -754,6 +786,8 @@ function markTileRevealed(cycleState, tileId) {
 function markTileExplored(cycleState, tileId) {
   if (!tileId) return false;
   const wasExplored = Boolean(cycleState.explored[tileId]);
+  const resolved = globalThis.ATO_C4_CLOUD_CHASE?.resolveTile(cycleState, tileId);
+  if (typeof noteCloudChaseResolved === "function") noteCloudChaseResolved(resolved, tileId);
   cycleState.explored[tileId] = true;
   if (cycleState.previewRevealed) delete cycleState.previewRevealed[tileId];
   if (!wasExplored) {
@@ -924,6 +958,691 @@ function updateScoutRebuildStatus(campaign) {
   renderScoutControls();
 }
 
+function syncCloudChaseFromDashboard(campaign) {
+  const rules = globalThis.ATO_C4_CLOUD_CHASE;
+  if (!rules) return false;
+  const profileId = mapStateLoadedFromServer ? mapStateProfileId : campaignUserId;
+  const dashboardState = campaign?.sections?.dashboard?.profiles?.[profileId]
+    ?.cycles?.c4?.state;
+  const dashboardClues = dashboardState?.clues;
+  // The control panel lives on this page now, so keep the dashboard copy of the
+  // deck around for rendering and for the next write.
+  cloudChaseUi.loaded = isPlainObject(dashboardState);
+  cloudChaseUi.dashboardCycle = isPlainObject(dashboardState) ? dashboardState : null;
+  cloudChaseUi.deck = isPlainObject(dashboardClues?.decks?.[rules.GROUP_ID])
+    ? cloneValue(dashboardClues.decks[rules.GROUP_ID])
+    : null;
+  const cycle = mapData.cycles.find((item) => item.id === "c4");
+  const cycleState = state.cycles?.c4;
+  if (!cycle || !cycleState || !isPlainObject(dashboardClues)) return false;
+
+  const deck = dashboardClues.decks?.[rules.GROUP_ID];
+  cycleState.cloudChase = rules.normalizeState(cycleState.cloudChase);
+  if (!deck) {
+    // The dashboard is authoritative when it has a C4 clue state. A rebuilt or
+    // dissolved chase deck must not leave old cards floating on the map.
+    if (!cycleState.cloudChase.deckId) return false;
+    const hadMapState = Boolean(
+      Object.keys(cycleState.cloudChase.placements || {}).length
+      || cycleState.cloudChase.consumedCodes?.length
+      || cycleState.cloudChase.resolved?.length
+      || rules.shipTileId(cycleState),
+    );
+    Object.entries(cycleState.tokens?.markers || {}).forEach(([tileId, markers]) => {
+      if (!markers?.c4_cloud_ship) return;
+      delete markers.c4_cloud_ship;
+      if (!Object.keys(markers).length) delete cycleState.tokens.markers[tileId];
+    });
+    cycleState.cloudChase = rules.normalizeState({});
+    return hadMapState;
+  }
+
+  return rules.syncDeck(cycle, cycleState, deck).changed;
+}
+
+// ---------------------------------------------------------------------------
+// C4 STORY 2B 云端追逐：地图页控制器
+//
+// 规则（故事书 0093 / 2B 牌面）：
+//   1. 10 张 CLOUD CHASE 牌洗混成云端追逐卡组，云船放在阿尔戈号所在板块。
+//   2. 每回合展示 2 张，选 1 张，另一张洗回卡组。
+//   3. 云船沿选中牌风玫瑰的方向前进，停在下一块未探索板块上；该方向走不通
+//      就先改走反方向，再改为最近的未探索板块。
+//   4. 卡面若写「第 N 张及以后可以再执行一次」「经过放着追牌的板块可以再执行」
+//      就继续按同一张牌再走（最多到牌面写的次数）。
+//   5. 选中的牌留在落点板块上（不入手）；板块揭开时移除，并在勘探步骤结算卡面。
+//   6. 卡组耗尽 → 见 0094（埃米尔的目的地）。
+// ---------------------------------------------------------------------------
+
+function cloudChaseRules() {
+  return globalThis.ATO_C4_CLOUD_CHASE || null;
+}
+
+function cloudChaseGroupId() {
+  return cloudChaseRules()?.GROUP_ID || CLOUD_CHASE_GROUP_ID;
+}
+
+function cloudChaseClueGroup() {
+  const groups = window.ATO_CLUE_DATA?.groups;
+  return (Array.isArray(groups) ? groups : []).find((group) => group.id === cloudChaseGroupId()) || null;
+}
+
+function cloudChaseTileLabel(tileId) {
+  const id = String(tileId || "");
+  if (!id) return "";
+  return (activeCycle().tiles || []).find((tile) => tile.id === id)?.label || id;
+}
+
+function cloudChaseImagePath(front) {
+  return String(front || "").replace(/^\.\//, "../");
+}
+
+function cloudChaseCardFront(code) {
+  return cloudChaseImagePath(cloudChaseClueCard(code)?.front);
+}
+
+function cloudChaseCardBack(code) {
+  return cloudChaseImagePath(cloudChaseClueCard(code)?.back);
+}
+
+// 卡面默认中文：复用主控台那套线索卡本地化（canvas 重绘原文），拿不到就退回英文原图。
+const cloudChaseFaceCache = new Map();
+const cloudChaseFaceReady = new Map();
+let cloudChaseFaceTranslations;
+
+function cloudChaseChineseFaces() {
+  const api = window.ATOClueCardLocalization;
+  if (typeof api?.useChinese === "function") return api.useChinese();
+  try {
+    return window.localStorage.getItem("ato-clue-card-translation-v1") !== "0";
+  } catch {
+    return true;
+  }
+}
+
+function loadCloudChaseFaceTranslations() {
+  cloudChaseFaceTranslations ??= fetch(new URL("../assets/clues/clue-card-translations.json", document.baseURI), { cache: "force-cache" })
+    .then((response) => (response.ok ? response.json() : null))
+    .catch(() => null);
+  return cloudChaseFaceTranslations;
+}
+
+function cloudChaseLocalizedFace(code) {
+  if (!code) return Promise.resolve("");
+  if (!cloudChaseFaceCache.has(code)) {
+    cloudChaseFaceCache.set(code, (async () => {
+      const api = window.ATOClueCardLocalization;
+      const front = cloudChaseCardFront(code);
+      if (!api?.renderFace || !front || !cloudChaseChineseFaces()) return "";
+      const payload = await loadCloudChaseFaceTranslations();
+      const entry = payload?.cards?.[code];
+      if (!entry) return "";
+      if ((payload.externalTranslationCodes || []).includes(code)) return "";
+      try {
+        const painted = await api.renderFace(front, entry);
+        if (typeof painted !== "string" || !painted.startsWith("data:image")) return "";
+        cloudChaseFaceReady.set(code, painted);
+        return painted;
+      } catch {
+        return "";
+      }
+    })());
+  }
+  return cloudChaseFaceCache.get(code);
+}
+
+// 已经渲染过的卡面直接同步用上，避免每次重绘闪一下英文原图。
+function cloudChaseFaceOf(code) {
+  return cloudChaseFaceReady.get(code) || cloudChaseCardFront(code);
+}
+
+async function fillCloudChaseFace(image) {
+  const code = image?.dataset?.chaseFace;
+  if (!code) return;
+  const localized = await cloudChaseLocalizedFace(code);
+  if (!localized || !image.isConnected || image.dataset.chaseFace !== code) return;
+  image.src = localized;
+}
+
+function upgradeCloudChaseFaces(rootEl) {
+  const images = rootEl?.querySelectorAll ? [...rootEl.querySelectorAll("img[data-chase-face]")] : [];
+  for (const image of images) void fillCloudChaseFace(image);
+}
+
+function shuffleCodes(codes) {
+  const list = [...codes];
+  for (let i = list.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+
+// 故事卡是否停在 2B。主控台的牌堆只在 2B 那一格开放，这里读同一份故事进度。
+function cloudChaseStageState() {
+  const rules = cloudChaseRules();
+  if (!rules) return { ready: false, reason: "云端追逐规则没有加载，请刷新页面" };
+  if (!cloudChaseUi.loaded) return { ready: false, reason: "还没读到主控台存档" };
+  const group = cloudChaseClueGroup();
+  const gateLabel = String(group?.gateStep || "2B");
+  const steps = window.ATO_STORY_DOOM_DATA?.cycles?.c4?.storySteps || [];
+  if (!steps.length) return { ready: true, reason: "" };
+  const targetIndex = steps.findIndex((step) => step.label === gateLabel);
+  if (targetIndex < 0) return { ready: true, reason: "" };
+  const position = Math.max(0, Math.floor(Number(cloudChaseUi.dashboardCycle?.cardTracks?.story?.position) || 0));
+  if (!position) return { ready: false, reason: "主控台的故事卡还没有开始" };
+  if (position - 1 < targetIndex) return { ready: false, reason: `推进到故事 ${gateLabel} 后才能组建卡组` };
+  if (position - 1 > targetIndex) return { ready: false, reason: `故事 ${gateLabel} 已经过去，云端追逐卡组不能再抽牌` };
+  return { ready: true, reason: "" };
+}
+
+function cloudChaseRepeatHint(code, playIndex) {
+  const entry = cloudChaseRules()?.CARD_REPEATS?.[String(code || "").toUpperCase()];
+  if (!entry) return "";
+  if (entry.over) return `越过追牌可再执行（最多 ${entry.max} 次）`;
+  return playIndex >= Number(entry.from)
+    ? `第 ${playIndex} 张：卡面可再执行（最多 ${entry.max} 次）`
+    : `第 ${playIndex} 张：还没到第 ${entry.from} 张，不重复`;
+}
+
+function setCloudChaseNotice(tone, text) {
+  cloudChaseUi.tone = ["warn", "error"].includes(tone) ? tone : "ok";
+  cloudChaseUi.notice = String(text || "");
+  renderCloudChasePanel();
+}
+
+function cloudChasePositionLabel() {
+  const ship = cloudChaseRules()?.shipTileId(activeCycleState()) || "";
+  return ship ? cloudChaseTileLabel(ship) : "未放置";
+}
+
+// 主控台线索里的牌堆才是唯一真身：每次都重新读一遍再改，写回时带上版本号，
+// 冲突就带着服务端最新版本重来一次。
+async function saveCloudChaseDeck(mutate) {
+  const profileId = mapStateLoadedFromServer ? mapStateProfileId : campaignUserId;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    let archive;
+    try {
+      archive = await loadCampaignDashboardArchive();
+    } catch (error) {
+      return { ok: false, error: `读取主控台存档失败：${String(error?.message || error)}` };
+    }
+    if (!isPlainObject(archive) || !isPlainObject(archive.profiles)) {
+      return { ok: false, error: "主控台还没有存档，请先打开主控台进入 Cycle IV。" };
+    }
+    const profile = archive.profiles[profileId];
+    if (!isPlainObject(profile)) {
+      return { ok: false, error: "当前地图档案在主控台里不存在，请刷新页面后重试。" };
+    }
+    if (!isPlainObject(profile.cycles)) profile.cycles = {};
+    if (!isPlainObject(profile.cycles.c4)) profile.cycles.c4 = { id: "c4", state: {} };
+    if (!isPlainObject(profile.cycles.c4.state)) profile.cycles.c4.state = {};
+    const cycleState = profile.cycles.c4.state;
+    if (!isPlainObject(cycleState.clues)) cycleState.clues = { acquired: [], decks: {}, randoms: {} };
+    if (!isPlainObject(cycleState.clues.decks)) cycleState.clues.decks = {};
+    const decks = cycleState.clues.decks;
+    const outcome = mutate(decks, cycleState) || {};
+    if (outcome.error) return { ok: false, error: outcome.error };
+    try {
+      await saveCampaignDashboardArchive(archive);
+    } catch (error) {
+      if (error?.code !== "SAVE_CONFLICT") {
+        return { ok: false, error: `写入主控台存档失败：${String(error?.message || error)}` };
+      }
+      dashboardSectionRevision = error.revision || dashboardSectionRevision;
+      continue;
+    }
+    cloudChaseUi.loaded = true;
+    cloudChaseUi.dashboardCycle = cycleState;
+    cloudChaseUi.deck = isPlainObject(decks[cloudChaseGroupId()])
+      ? cloneValue(decks[cloudChaseGroupId()])
+      : null;
+    // 主控台的线索面板只读显示这份牌堆；让已经打开的主控台就地重读一次。
+    dashboardSyncChannel?.postMessage({ revision: dashboardSectionRevision, source: "map-cloud-chase" });
+    return { ok: true, deck: cloudChaseUi.deck, outcome };
+  }
+  return { ok: false, error: "主控台存档持续冲突，请稍后再试。" };
+}
+
+async function buildCloudChaseDeck() {
+  const rules = cloudChaseRules();
+  if (!rules || cloudChaseUi.busy) return;
+  if (cloudChaseUi.deck) {
+    setCloudChaseNotice("warn", "云端追逐卡组已经存在；要重开请先解散。");
+    return;
+  }
+  const stage = cloudChaseStageState();
+  if (!stage.ready) {
+    setCloudChaseNotice("warn", stage.reason);
+    return;
+  }
+  const group = cloudChaseClueGroup();
+  const owned = new Set((cloudChaseUi.dashboardCycle?.clues?.acquired || []).map((entry) => entry.code));
+  const codes = shuffleCodes((group?.codes || []).filter((code) => !owned.has(code)));
+  if (!codes.length) {
+    setCloudChaseNotice("warn", "找不到可用的云端追逐卡（可能都已获得）。");
+    return;
+  }
+  const mapDeckId = `c4-cloud-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  const deck = {
+    codes,
+    pending: [],
+    drawn: [],
+    removed: [],
+    aside: [],
+    params: {},
+    builtAt: "2B",
+    mapDeckId,
+    mapStartedAt: new Date().toISOString(),
+  };
+  cloudChaseUi.busy = true;
+  try {
+    const result = await saveCloudChaseDeck((decks) => {
+      decks[cloudChaseGroupId()] = cloneValue(deck);
+      return { deck };
+    });
+    if (!result.ok) {
+      setCloudChaseNotice("error", result.error);
+      return;
+    }
+    const cycleState = activeCycleState();
+    pushUndo();
+    cycleState.cloudChase = { version: 1, deckId: mapDeckId, placements: {}, consumedCodes: [], resolved: [] };
+    const argo = argoTileId(cycleState);
+    if (argo) rules.moveShip(cycleState, argo);
+    saveState();
+    render();
+    setCloudChaseNotice(argo ? "ok" : "warn", argo
+      ? `已组成云端追逐卡组（${codes.length} 张），云船放在 ${cloudChaseTileLabel(argo)}`
+      : `已组成云端追逐卡组（${codes.length} 张）；地图上还没有阿尔戈号位置，先把阿尔戈号放到板块上再移动云船。`);
+    expandCloudChasePanel();
+  } finally {
+    cloudChaseUi.busy = false;
+    renderCloudChasePanel();
+  }
+}
+
+async function drawCloudChaseCards() {
+  const rules = cloudChaseRules();
+  const deck = cloudChaseUi.deck;
+  if (!rules || cloudChaseUi.busy) return;
+  if (!deck) {
+    setCloudChaseNotice("warn", "先按规则组建云端追逐卡组。");
+    return;
+  }
+  const stage = cloudChaseStageState();
+  if (!stage.ready) {
+    setCloudChaseNotice("warn", stage.reason);
+    return;
+  }
+  if (deck.pending?.length) {
+    setCloudChaseNotice("warn", `先在本轮展示的 ${deck.pending.length} 张里选 1 张。`);
+    return;
+  }
+  if (!deck.codes?.length) {
+    setCloudChaseNotice("warn", "云端追逐卡组已经抽完：按故事书 0094 结算埃米尔的目的地。");
+    return;
+  }
+  const reveal = Math.min(2, deck.codes.length);
+  cloudChaseUi.busy = true;
+  try {
+    const result = await saveCloudChaseDeck((decks) => {
+      const live = decks[cloudChaseGroupId()];
+      const pending = live.codes.slice(0, reveal);
+      live.pending = pending;
+      live.codes = live.codes.slice(pending.length);
+      return { deck: live };
+    });
+    if (!result.ok) {
+      setCloudChaseNotice("error", result.error);
+      return;
+    }
+    setCloudChaseNotice("ok", `展示 ${result.deck.pending.length} 张：选 1 张，其余洗回卡组。`);
+    expandCloudChasePanel();
+  } finally {
+    cloudChaseUi.busy = false;
+    renderCloudChasePanel();
+  }
+}
+
+async function shuffleCloudChaseDeck() {
+  if (cloudChaseUi.busy) return;
+  const deck = cloudChaseUi.deck;
+  if (!deck) return;
+  cloudChaseUi.busy = true;
+  try {
+    const result = await saveCloudChaseDeck((decks) => {
+      const live = decks[cloudChaseGroupId()];
+      live.codes = shuffleCodes(live.codes || []);
+      return { deck: live };
+    });
+    if (!result.ok) {
+      setCloudChaseNotice("error", result.error);
+      return;
+    }
+    setCloudChaseNotice("ok", `卡组已重新洗混（${result.deck.codes.length} 张）。`);
+  } finally {
+    cloudChaseUi.busy = false;
+    renderCloudChasePanel();
+  }
+}
+
+async function dissolveCloudChaseDeck() {
+  if (cloudChaseUi.busy) return;
+  if (!cloudChaseUi.deck) return;
+  if (!window.confirm("解散云端追逐卡组？板块上的追牌和云船会一起清掉。")) return;
+  cloudChaseUi.busy = true;
+  try {
+    const result = await saveCloudChaseDeck((decks) => {
+      delete decks[cloudChaseGroupId()];
+      return {};
+    });
+    if (!result.ok) {
+      setCloudChaseNotice("error", result.error);
+      return;
+    }
+    const cycleState = activeCycleState();
+    pushUndo();
+    Object.entries(cycleState.tokens?.markers || {}).forEach(([tileId, markers]) => {
+      if (!markers?.c4_cloud_ship) return;
+      delete markers.c4_cloud_ship;
+      if (!Object.keys(markers).length) delete cycleState.tokens.markers[tileId];
+    });
+    cycleState.cloudChase = { version: 1, deckId: "", placements: {}, consumedCodes: [], resolved: [] };
+    saveState();
+    render();
+    setCloudChaseNotice("ok", "云端追逐卡组已解散。");
+  } finally {
+    cloudChaseUi.busy = false;
+    renderCloudChasePanel();
+  }
+}
+
+function cloudChaseMoveText(move) {
+  const rules = cloudChaseRules();
+  if (!move?.tileId) return "";
+  const label = rules?.directionLabel(move.direction) || "";
+  const path = (move.path || []).map((tileId) => cloudChaseTileLabel(tileId));
+  const via = path.length > 1 ? `（途经 ${path.slice(0, -1).join("、")}）` : "";
+  const fallback = move.fallback === "reverse"
+    ? "，该方向走不通改走反方向"
+    : move.fallback === "nearest"
+      ? "，两个方向都走不通，改到最近的未探索板块"
+      : "";
+  return `云船${label}到 ${cloudChaseTileLabel(move.tileId)}${via}${fallback}`;
+}
+
+async function pickCloudChaseCard(code) {
+  const rules = cloudChaseRules();
+  const deck = cloudChaseUi.deck;
+  if (!rules || cloudChaseUi.busy) return;
+  if (!deck || !Array.isArray(deck.pending) || !deck.pending.includes(code)) return;
+  const stage = cloudChaseStageState();
+  if (!stage.ready) {
+    setCloudChaseNotice("warn", stage.reason);
+    return;
+  }
+  const cycle = activeCycle();
+  const cycleState = activeCycleState();
+  cycleState.cloudChase = rules.normalizeState(cycleState.cloudChase);
+  if (!rules.shipTileId(cycleState) && !argoTileId(cycleState)) {
+    setCloudChaseNotice("warn", "地图上还没有阿尔戈号位置：云船要从阿尔戈号所在板块出发，先把阿尔戈号放到板块上。");
+    return;
+  }
+  const playIndex = (deck.archived?.length || 0) + 1;
+  const printedDirection = rules.directionForCard(code);
+  const otherCodes = deck.pending.filter((item) => item !== code);
+  const preview = rules.chooseMove(cycle, cycleState, printedDirection);
+
+  cloudChaseUi.busy = true;
+  try {
+    const result = await saveCloudChaseDeck((decks) => {
+      const live = decks[cloudChaseGroupId()];
+      live.pending = [];
+      live.archived = [...(live.archived || []), code];
+      live.codes = shuffleCodes([...(live.codes || []), ...otherCodes]);
+      live.lastPick = {
+        code,
+        at: new Date().toISOString(),
+        playIndex,
+        direction: printedDirection,
+      };
+      return { deck: live };
+    });
+    if (!result.ok) {
+      setCloudChaseNotice("error", result.error);
+      return;
+    }
+    if (!preview.tileId) {
+      render();
+      setCloudChaseNotice("warn", `${code} 已留在卡组记录里，但地图上已经没有可落牌的未探索板块；请按 0094 收尾。`);
+      return;
+    }
+    pushUndo();
+    const placed = rules.placeCard(cycle, cycleState, code, { playIndex });
+    saveState();
+    render();
+    if (!placed.placement) {
+      setCloudChaseNotice("warn", `${code} 没能落牌，请检查地图状态后重试。`);
+      return;
+    }
+    const repeatText = placed.placement.repeats
+      ? `；按卡面重复 ${placed.placement.repeats} 次，最终停在 ${cloudChaseTileLabel(placed.placement.tileId)}`
+      : "";
+    setCloudChaseNotice("ok", [
+      `选中 ${code}（第 ${playIndex} 张）`,
+      cloudChaseMoveText(placed.steps?.[0] || placed.move),
+      repeatText.replace(/^；/, ""),
+      otherCodes.length ? `另 ${otherCodes.length} 张已洗回卡组` : "",
+    ].filter(Boolean).join("；"));
+  } finally {
+    cloudChaseUi.busy = false;
+    renderCloudChasePanel();
+  }
+}
+
+function cloudChaseBoardEntries(cycleState) {
+  const rules = cloudChaseRules();
+  if (!rules) return [];
+  return Object.values(rules.normalizeState(cycleState.cloudChase).placements)
+    .map((placement) => ({
+      ...placement,
+      playIndex: Number(placement.playIndex) || 0,
+      repeats: Number(placement.repeats) || 0,
+    }))
+    .sort((a, b) => a.playIndex - b.playIndex || a.code.localeCompare(b.code));
+}
+
+function cloudChaseResolvedEntries(cycleState) {
+  const rules = cloudChaseRules();
+  if (!rules) return [];
+  return [...rules.normalizeState(cycleState.cloudChase).resolved].reverse().slice(0, 4);
+}
+
+// 板块揭开时移除追牌，并把卡面奖惩提示出来（在勘探步骤结算）。
+function noteCloudChaseResolved(result, tileId) {
+  if (!result?.changed || !result.codes?.length) return;
+  const code = result.codes[result.codes.length - 1];
+  const card = cloudChaseClueCard(code);
+  const effect = card?.effect?.text || card?.resolution || "";
+  const extra = result.codes.length > 1 ? `（同板块另有 ${result.codes.slice(0, -1).join("、")}）` : "";
+  setCloudChaseNotice("warn", [
+    `板块 ${cloudChaseTileLabel(tileId)} 揭开：移除云端追逐 ${code}${extra}`,
+    effect ? `勘探步骤结算：${effect}` : "请在勘探步骤结算卡面奖惩",
+  ].filter(Boolean).join("；"));
+}
+
+function openCloudChasePreview(code, side = "front") {
+  const dialog = elements.cloudChasePreviewDialog;
+  const card = cloudChaseClueCard(code);
+  if (!dialog || !card) return;
+  cloudChaseUi.preview = { code, side: side === "back" ? "back" : "front" };
+  if (elements.cloudChasePreviewImage) {
+    const image = elements.cloudChasePreviewImage;
+    const isBack = cloudChaseUi.preview.side === "back";
+    image.src = isBack ? cloudChaseCardBack(code) : cloudChaseFaceOf(code);
+    image.alt = `${code} ${isBack ? "卡背" : "卡面"}`;
+    if (isBack) {
+      delete image.dataset.chaseFace;
+    } else {
+      image.dataset.chaseFace = code;
+      void fillCloudChaseFace(image);
+    }
+  }
+  if (elements.cloudChasePreviewTitle) {
+    elements.cloudChasePreviewTitle.textContent = `${code} · ${card.name?.cn || card.backLabel || "云端追逐"}`;
+  }
+  if (elements.cloudChasePreviewText) {
+    const dir = cloudChaseRules()?.directionLabel(code) || "";
+    const arrow = cloudChaseRules()?.directionArrow(code) || "";
+    elements.cloudChasePreviewText.textContent = [
+      dir ? `风玫瑰：${arrow} ${dir}` : "",
+      card.effect?.text || card.resolution || "",
+    ].filter(Boolean).join("\n");
+  }
+  if (elements.cloudChasePreviewFlip) {
+    elements.cloudChasePreviewFlip.textContent = cloudChaseUi.preview.side === "back" ? "翻到正面" : "翻到背面";
+  }
+  if (typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();
+}
+
+function cloudChaseStatusText(deck, boardCount = 0) {
+  if (!cloudChaseUi.loaded) return "读取主控台存档中…";
+  if (!deck) return "未组卡组";
+  const pending = deck.pending?.length || 0;
+  const left = deck.codes?.length || 0;
+  return `牌堆 ${left} · 展示 ${pending} · 板块上 ${boardCount}`;
+}
+
+function renderCloudChasePanel() {
+  const panel = elements.cloudChasePanel;
+  const body = elements.cloudChaseBody;
+  if (!panel || !body) return;
+  const rules = cloudChaseRules();
+  const active = state.activeCycleId === "c4" && Boolean(rules) && !secondScreenMode;
+  panel.hidden = !active;
+  if (!active) return;
+
+  const deck = cloudChaseUi.deck;
+  const cycleState = activeCycleState();
+  const stage = cloudChaseStageState();
+  const playIndex = (deck?.archived?.length || 0) + 1;
+  const pending = Array.isArray(deck?.pending) ? deck.pending : [];
+  const boardEntries = cloudChaseBoardEntries(cycleState);
+  const resolvedEntries = cloudChaseResolvedEntries(cycleState);
+  if (elements.cloudChaseStatus) elements.cloudChaseStatus.textContent = cloudChaseStatusText(deck, boardEntries.length);
+
+  const parts = [];
+  if (!cloudChaseUi.loaded) {
+    parts.push('<p class="chase-hint">正在读取主控台里的 C4 线索状态…</p>');
+  } else if (!stage.ready) {
+    parts.push(`<p class="chase-hint is-warn">${escapeHtml(stage.reason)}</p>`);
+  }
+
+  parts.push(`<p class="chase-hint">每回合展示 2 张选 1 张；选中的牌留在落点板块上（不入手），板块揭开时移除并结算卡面。云船现在在 <b>${escapeHtml(cloudChasePositionLabel())}</b>。</p>`);
+
+  if (pending.length) {
+    parts.push(`<div class="chase-pending">
+      <span class="chase-pending-label">本轮展示（第 ${playIndex} 张）：选 1 张</span>
+      <div class="chase-pending-cards">${pending.map((code) => {
+        const front = cloudChaseFaceOf(code);
+        const dir = rules.directionLabel(code);
+        const label = `${code} ${cloudChaseClueCard(code)?.name?.cn || code}（${dir}）`;
+        return `<button type="button" class="chase-card" data-cloud-chase-pick="${escapeHtml(code)}" title="选 ${escapeHtml(label)}" aria-label="选 ${escapeHtml(label)}">
+          ${front ? `<img src="${escapeHtml(front)}" alt="${escapeHtml(label)}" data-chase-face="${escapeHtml(code)}">` : ""}
+        </button>`;
+      }).join("")}</div>
+      <span class="chase-pending-note">${escapeHtml(cloudChaseRepeatHint(pending[0], playIndex))}</span>
+    </div>`);
+  }
+
+  const drawDisabled = !deck || !deck.codes?.length || pending.length || !stage.ready || cloudChaseUi.busy;
+  parts.push(`<div class="chase-actions">
+    ${deck ? "" : `<button type="button" data-cloud-chase-action="build"${!stage.ready || cloudChaseUi.busy ? " disabled" : ""}>按规则组卡组（10 张）</button>`}
+    ${deck ? `<button type="button" data-cloud-chase-action="draw"${drawDisabled ? " disabled" : ""}>展示 2 张</button>` : ""}
+    ${deck && (deck.codes?.length || 0) > 1 ? `<button type="button" class="secondary" data-cloud-chase-action="shuffle"${cloudChaseUi.busy ? " disabled" : ""}>洗混</button>` : ""}
+    ${deck ? `<button type="button" class="secondary danger" data-cloud-chase-action="dissolve"${cloudChaseUi.busy ? " disabled" : ""}>解散</button>` : ""}
+  </div>`);
+
+  if (deck && !deck.codes?.length && !pending.length) {
+    parts.push('<p class="chase-hint is-warn">卡组已经抽完：按故事书 0094 结算埃米尔的目的地（悬空花园）。</p>');
+  }
+
+  if (boardEntries.length) {
+    parts.push(`<details class="chase-board" open>
+      <summary>板块上的追牌 · ${boardEntries.length}</summary>
+      <ul>${boardEntries.map((placement) => {
+        const repeat = placement.repeats ? ` · 重复 ${placement.repeats} 次` : "";
+        const fallback = placement.fallback === "reverse" ? "（改走反向）" : placement.fallback === "nearest" ? "（改走最近未探索）" : "";
+        return `<li>
+          <button type="button" class="chase-link" data-cloud-chase-preview="${escapeHtml(placement.code)}">${escapeHtml(placement.code)}</button>
+          <span>板块 ${escapeHtml(cloudChaseTileLabel(placement.tileId))}</span>
+          <span class="chase-muted">${escapeHtml(rules.directionArrow(placement.direction))} ${escapeHtml(rules.directionLabel(placement.direction))}${escapeHtml(repeat)}${escapeHtml(fallback)}</span>
+          <button type="button" class="secondary chase-locate" data-cloud-chase-locate="${escapeHtml(placement.tileId)}">定位</button>
+        </li>`;
+      }).join("")}</ul>
+    </details>`);
+  }
+
+  if (resolvedEntries.length) {
+    parts.push(`<details class="chase-board">
+      <summary>最近揭开并移除 · ${resolvedEntries.length}</summary>
+      <ul>${resolvedEntries.map((entry) => `<li>
+        <button type="button" class="chase-link" data-cloud-chase-preview="${escapeHtml(entry.code)}">${escapeHtml(entry.code)}</button>
+        <span>板块 ${escapeHtml(cloudChaseTileLabel(entry.tileId))} 揭开</span>
+        <span class="chase-muted">已移除</span>
+      </li>`).join("")}</ul>
+    </details>`);
+  }
+
+  if (cloudChaseUi.notice) {
+    parts.push(`<p class="chase-notice" data-tone="${escapeHtml(cloudChaseUi.tone)}">${escapeHtml(cloudChaseUi.notice)}</p>`);
+  }
+
+  body.innerHTML = parts.join("");
+  upgradeCloudChaseFaces(body);
+}
+
+function focusCloudChaseTile(tileId) {
+  const card = [...elements.tileGrid.querySelectorAll(".tile-card[data-id]")]
+    .find((item) => item.dataset.id === tileId);
+  if (!card) return;
+  scrollToMapTile(tileId);
+  card.classList.add("chase-target");
+  window.setTimeout(() => card.classList.remove("chase-target"), 1600);
+}
+
+// 组卡组 / 展示牌之后需要立刻看到卡面：自动把浮动面板展开。
+function expandCloudChasePanel() {
+  const panel = elements.cloudChasePanel;
+  if (!panel || panel.hidden) return;
+  panel.open = true;
+}
+
+// 右下角浮动控制器：窄屏默认收成一枚状态胶囊，记住玩家自己的选择。
+function initCloudChasePanelFold() {
+  const panel = elements.cloudChasePanel;
+  if (!panel) return;
+  let stored = null;
+  try {
+    stored = window.localStorage.getItem("ato-cloud-chase-panel");
+  } catch {}
+  panel.open = stored === null ? window.innerWidth >= 900 : stored === "1";
+  window.setTimeout(() => {
+    panel.addEventListener("toggle", () => {
+      try {
+        window.localStorage.setItem("ato-cloud-chase-panel", panel.open ? "1" : "0");
+      } catch {}
+    });
+  }, 0);
+  // 浮动面板悬在地图上方：Esc 直接收起来，别让它挡住战场。
+  panel.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !panel.open) return;
+    event.stopPropagation();
+    panel.open = false;
+  });
+}
+
 async function refreshMapAfterTechnology() {
   if (secondScreenMode || !mapStateLoadedFromServer || campaignSession.changed || mapSaveConflict || !campaignStorageAvailable || campaignReconnectInFlight) return;
   if (scoutMapRefreshBusy) { scoutMapRefreshPending = true; return; }
@@ -970,7 +1689,11 @@ async function loadCampaignMapSection() {
     const applied = applyServerMapState(campaign.sections?.map, campaignUserId, hasLocalEdits);
     updateScoutRebuildStatus(campaign);
     if (applied.conflict) return;
-    if (hasLocalEdits) queueCampaignSave();
+    const cloudChaseChanged = typeof syncCloudChaseFromDashboard === "function"
+      && syncCloudChaseFromDashboard(campaign);
+    if (cloudChaseChanged) render();
+    else if (typeof renderCloudChasePanel === "function") renderCloudChasePanel();
+    if (hasLocalEdits || cloudChaseChanged) queueCampaignSave();
     else if (applied.switched) setCampaignSaveStatus("主控台已切换到其他档案，本页仍保存原档案", "saved");
     else setCampaignSaveStatus("已同步", "saved");
   } catch (error) {
@@ -1015,6 +1738,10 @@ async function probeCampaignReconnect() {
     campaignReconnectDelay = 2000;
     campaignSaveQueuedBeforeReady = false;
     if (applied.conflict) return;
+    const reconnectedChase = typeof syncCloudChaseFromDashboard === "function"
+      && syncCloudChaseFromDashboard(campaign);
+    if (reconnectedChase) render();
+    else if (typeof renderCloudChasePanel === "function") renderCloudChasePanel();
     if (hadQueued) queueCampaignSave();
     else if (applied.switched) setCampaignSaveStatus("主控台已切换到其他档案，本页仍保存原档案", "saved");
     else setCampaignSaveStatus("已重新连接", "saved");
@@ -1534,9 +2261,11 @@ function renderTiles() {
     const isSpawnCandidate = pendingAdversarySpawnCandidates.has(tile.id);
     const isAdversaryTile = cycleState.tokens.AD === tile.id;
     const isArgoTile = tile.id === effectiveArgoTileId;
+    const hasCloudChaseCard = Boolean(globalThis.ATO_C4_CLOUD_CHASE?.placementForTile(cycleState, tile.id));
     const hasNote = Boolean((cycleState.tileNotes?.[tile.id] || "").trim());
     const previewRevealed = tilePreviewRevealedByMarker(tile.id, cycleState);
-    const matchesUnknownFilter = !visibleUnknownTileIds || visibleUnknownTileIds.has(tile.id) || isSpawnCandidate || isArgoTile || isAdversaryTile || hasNote || previewRevealed;
+    const matchesUnknownFilter = !visibleUnknownTileIds || visibleUnknownTileIds.has(tile.id)
+      || isSpawnCandidate || isArgoTile || isAdversaryTile || hasCloudChaseCard || hasNote || previewRevealed;
     return (!query || isSpawnCandidate || isArgoTile || isAdversaryTile)
       && matchesUnknownFilter;
   });
@@ -1563,16 +2292,17 @@ function renderTiles() {
     const current = effectiveArgoTileId === tile.id;
     const tileTokens = getTileTokens(tile.id, cycleState);
     const tileEdgeTokens = getTileEdgeTokens(tile.id, cycleState);
+    const cloudChaseCard = globalThis.ATO_C4_CLOUD_CHASE?.placementForTile(cycleState, tile.id) || null;
     const isSpawnCandidate = pendingAdversarySpawnCandidates.has(tile.id);
     const hasNote = Boolean((cycleState.tileNotes?.[tile.id] || "").trim());
     const article = document.createElement("article");
-    article.className = `tile-card${current ? " current" : ""}${explored ? " explored" : ""}${revealedUnexplored ? " revealed-unexplored" : ""}${hasNote ? " has-note" : ""}${isSpawnCandidate ? " ad-spawn-candidate" : ""}${state.showAdjacency ? " show-adjacency" : ""}`;
+    article.className = `tile-card${current ? " current" : ""}${explored ? " explored" : ""}${revealedUnexplored ? " revealed-unexplored" : ""}${hasNote ? " has-note" : ""}${cloudChaseCard ? " has-cloud-chase-card" : ""}${isSpawnCandidate ? " ad-spawn-candidate" : ""}${state.showAdjacency ? " show-adjacency" : ""}`;
     article.dataset.id = tile.id;
     const position = layout.position(tile);
     article.style.left = `${((position.x || 0) / mapWidth) * 100}%`;
     article.style.top = `${((position.y || 0) / mapHeight) * 100}%`;
     article.style.width = `${(tileWidth / mapWidth) * 100}%`;
-    article.title = tileTooltip(tile, current, explored, hasNote, previewRevealLabels);
+    article.title = tileTooltip(tile, current, explored, hasNote, previewRevealLabels, cloudChaseCard);
 
     const assets = tileAssets(tile, cycleState);
     const c5Covered = cycle.id === "c5"
@@ -1596,6 +2326,7 @@ function renderTiles() {
       ${renderVariantToggle(tile, cycleState, !c5Covered)}
       ${renderTileNoteMarker(hasNote)}
       ${renderTileTokens(tileTokens)}
+      ${typeof renderCloudChaseMarker === "function" ? renderCloudChaseMarker(cloudChaseCard) : ""}
       ${renderTileEdgeTokens(tileEdgeTokens)}
       ${renderAdjacencyLabels(tile)}
     `;
@@ -1603,6 +2334,7 @@ function renderTiles() {
   });
 
   elements.tileGrid.appendChild(fragment);
+  upgradeCloudChaseFaces(elements.tileGrid);
   renderSummary(tiles.length);
 }
 
@@ -1665,7 +2397,33 @@ function toggleTileVariant(tileId) {
   renderTiles();
 }
 
-function tileTooltip(tile, current, explored, hasNote = false, previewRevealLabels = []) {
+function cloudChaseClueCard(code) {
+  return (window.ATO_CLUE_DATA?.cards || []).find((card) => card.code === code) || null;
+}
+
+function cloudChaseMarkerDescription(placement) {
+  if (!placement) return "";
+  const printed = globalThis.ATO_C4_CLOUD_CHASE?.directionLabel(placement.printedDirection) || "";
+  const moved = globalThis.ATO_C4_CLOUD_CHASE?.directionLabel(placement.direction) || "";
+  const fallback = placement.fallback === "reverse"
+    ? "，按规则改走反向"
+    : placement.fallback === "nearest"
+      ? "，按规则改走最近未探索板块"
+      : "";
+  return `云端追逐 ${placement.code}：牌面${printed}，云船${moved}${fallback}`;
+}
+
+function renderCloudChaseMarker(placement) {
+  if (!placement) return "";
+  const code = String(placement.code || "");
+  const title = `${cloudChaseMarkerDescription(placement)}；点击放大查看卡面`;
+  const image = cloudChaseFaceOf(code);
+  return `<div class="tile-cloud-chase" data-cloud-chase-card="${escapeHtml(code)}" role="button" tabindex="0" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}">
+    ${image ? `<img src="${escapeHtml(image)}" alt="" data-chase-face="${escapeHtml(code)}">` : ""}
+  </div>`;
+}
+
+function tileTooltip(tile, current, explored, hasNote = false, previewRevealLabels = [], cloudChaseCard = null) {
   tile = effectiveTile(tile);
   const neighbors = tile.neighbors || {};
   const exitLabels = Object.entries(tile.exits || {}).map(([exit, target]) => `${exit} ${target}`);
@@ -1675,6 +2433,7 @@ function tileTooltip(tile, current, explored, hasNote = false, previewRevealLabe
     explored ? "已探索" : previewRevealLabels.length ? "未探索" : "",
     !explored ? previewRevealLabels.join(" / ") : "",
     hasNote ? "有地图笔记" : "",
+    cloudChaseMarkerDescription(cloudChaseCard),
     `上 ${neighbors.up || "-"}`,
     `下 ${neighbors.down || "-"}`,
     `左 ${neighbors.left || "-"}`,
@@ -1764,6 +2523,7 @@ function render() {
   renderTokenPalette();
   renderControls();
   renderUndoControl();
+  renderCloudChasePanel();
   renderTiles();
   focusArgoIfNeeded();
 }
@@ -1881,6 +2641,8 @@ function placeToken(tileId) {
 
   if (tokenId === "mark_explored") {
     pushUndo();
+    const resolved = globalThis.ATO_C4_CLOUD_CHASE?.resolveTile(cycleState, tileId);
+    if (typeof noteCloudChaseResolved === "function") noteCloudChaseResolved(resolved, tileId);
     cycleState.explored[tileId] = true;
     if (cycleState.previewRevealed) delete cycleState.previewRevealed[tileId];
     if (cycleState.exploredDays) delete cycleState.exploredDays[tileId];
@@ -2093,6 +2855,9 @@ function revealTilePreviewById(face) {
       else delete cycleState.tileVariants[tile.id];
     }
     cycleState.previewRevealed[tile.id] = true;
+    // 云端追逐：追牌跟着板块一起揭开，必须先移除再提示结算卡面。
+    const resolved = globalThis.ATO_C4_CLOUD_CHASE?.resolveTile(cycleState, tile.id);
+    if (typeof noteCloudChaseResolved === "function") noteCloudChaseResolved(resolved, tile.id);
   }
   state.query = "";
   elements.searchInput.value = "";
@@ -2484,6 +3249,7 @@ function currentMapSnapshot() {
     currentTileHasLastOasisMarker,
     currentTileHasLastSilverRuinMarker,
     currentTileIsLatestRevealed: Boolean(cycleState.currentTile && cycleState.currentTile === cycleState.latestRevealedTile),
+    cloudChase: globalThis.ATO_C4_CLOUD_CHASE?.snapshot(cycleState) || null,
     exploredCount: exploredIds.length,
     totalTiles: cycle.tiles.length,
     exploredIds,
@@ -2509,6 +3275,13 @@ function mapSnapshotNote(snapshot) {
     snapshot.latestRevealedTileTagLabels.length ? `最新揭示标签：${snapshot.latestRevealedTileTagLabels.join("、")}` : "最新揭示标签：无",
     `当前是否最新揭示：${snapshot.currentTileIsLatestRevealed ? "是" : "否"}`,
     snapshot.markers.length ? `标记：${snapshot.markers.join("；")}` : "",
+    snapshot.cloudChase?.placements?.length
+      ? `云端追逐：${snapshot.cloudChase.placements.map((placement) =>
+        `${placement.code}@${placement.tileId}${placement.direction ? `(${placement.direction})` : ""}`).join("、")}`
+      : "",
+    snapshot.cloudChase?.latestResolved
+      ? `最近揭开并移除：${snapshot.cloudChase.latestResolved.code}@${snapshot.cloudChase.latestResolved.tileId}`
+      : "",
     noteSummaries.length ? `地图笔记：${noteSummaries.join("；")}` : "",
   ].filter(Boolean).join(" / ");
 }
@@ -2607,6 +3380,9 @@ function visibleTileIdsForUnknownFilter(cycle, cycleState) {
     }
     // 云端追逐在背面朝上的地图上移动；保留云船位置，但不揭示该板块。
     if (cycle.id === "c4" && cycleState.tokens?.markers?.[tile.id]?.c4_cloud_ship) {
+      visibleIds.add(tile.id);
+    }
+    if (cycle.id === "c4" && globalThis.ATO_C4_CLOUD_CHASE?.placementForTile(cycleState, tile.id)) {
       visibleIds.add(tile.id);
     }
   });
@@ -2722,6 +3498,65 @@ elements.closeNoteButton.addEventListener("click", closeTileNote);
 elements.tileNoteDialog.addEventListener("cancel", () => {
   editingNoteTileId = "";
 });
+if (elements.cloudChaseBody) {
+  elements.cloudChaseBody.addEventListener("click", (event) => {
+    const actionButton = event.target.closest("[data-cloud-chase-action]");
+    if (actionButton) {
+      const action = actionButton.dataset.cloudChaseAction;
+      if (action === "build") void buildCloudChaseDeck();
+      else if (action === "draw") void drawCloudChaseCards();
+      else if (action === "shuffle") void shuffleCloudChaseDeck();
+      else if (action === "dissolve") void dissolveCloudChaseDeck();
+      return;
+    }
+    const pickButton = event.target.closest("[data-cloud-chase-pick]");
+    if (pickButton) {
+      void pickCloudChaseCard(pickButton.dataset.cloudChasePick);
+      return;
+    }
+    const previewButton = event.target.closest("[data-cloud-chase-preview]");
+    if (previewButton) {
+      openCloudChasePreview(previewButton.dataset.cloudChasePreview);
+      return;
+    }
+    const locateButton = event.target.closest("[data-cloud-chase-locate]");
+    if (locateButton) focusCloudChaseTile(locateButton.dataset.cloudChaseLocate);
+  });
+}
+if (elements.cloudChasePreviewClose) {
+  elements.cloudChasePreviewClose.addEventListener("click", () => elements.cloudChasePreviewDialog?.close());
+}
+if (elements.cloudChasePreviewFlip) {
+  elements.cloudChasePreviewFlip.addEventListener("click", () => {
+    const { code, side } = cloudChaseUi.preview;
+    openCloudChasePreview(code, side === "back" ? "front" : "back");
+  });
+}
+// 云端追逐追牌盖在板块中心：点卡面只放大查看，别穿透成「开笔记 / 落子」。
+function cloudChaseMarkerFromEvent(event) {
+  const target = event.target;
+  if (!target || typeof target.closest !== "function") return null;
+  const marker = target.closest(".tile-cloud-chase");
+  return marker?.dataset?.cloudChaseCard ? marker : null;
+}
+
+for (const type of ["click", "dblclick"]) {
+  elements.tileGrid.addEventListener(type, (event) => {
+    const marker = cloudChaseMarkerFromEvent(event);
+    if (!marker) return;
+    event.preventDefault();
+    event.stopPropagation();
+    window.clearTimeout(tileClickTimer);
+    if (type === "click") openCloudChasePreview(marker.dataset.cloudChaseCard);
+  }, true);
+}
+elements.tileGrid.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  const marker = cloudChaseMarkerFromEvent(event);
+  if (!marker) return;
+  event.preventDefault();
+  openCloudChasePreview(marker.dataset.cloudChaseCard);
+});
 elements.tileGrid.addEventListener("click", (event) => {
   const variantToggle = event.target.closest("[data-variant-tile]");
   if (variantToggle) {
@@ -2794,6 +3629,7 @@ window.ATO_MAP_ARTWORK?.attachControls({
   icons: elements.showArtworkIcons,
   onChange: renderTiles,
 });
+initCloudChasePanelFold();
 render();
 loadCampaignMapSection();
 if (!secondScreenMode) {

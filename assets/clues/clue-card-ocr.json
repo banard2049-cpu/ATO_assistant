@@ -1,0 +1,5963 @@
+{
+ "schema": 1,
+ "engine": "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+ "note": "OCR draft only; visually review text and boxes before editing clue-card-translations.json.",
+ "cards": [
+  {
+   "code": "DC2086",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2086.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "IREMBIHAZAR",
+     "box": [
+      164,
+      67,
+      476,
+      109
+     ],
+     "confidence": 91.5,
+     "region": "title"
+    },
+    {
+     "text": "2",
+     "box": [
+      320,
+      271,
+      335,
+      292
+     ],
+     "confidence": 23.4,
+     "region": "body"
+    },
+    {
+     "text": "ts vi == © 1",
+     "box": [
+      195,
+      317,
+      424,
+      358
+     ],
+     "confidence": 32.7,
+     "region": "body"
+    },
+    {
+     "text": "See 0047.",
+     "box": [
+      239,
+      679,
+      397,
+      709
+     ],
+     "confidence": 96.7,
+     "region": "body"
+    },
+    {
+     "text": "Oh, Irembihazar, the jewel",
+     "box": [
+      141,
+      821,
+      497,
+      854
+     ],
+     "confidence": 89.5,
+     "region": "flavor"
+    },
+    {
+     "text": "of the Empire, my gilded love!",
+     "box": [
+      114,
+      861,
+      521,
+      893
+     ],
+     "confidence": 95.3,
+     "region": "flavor"
+    },
+    {
+     "text": "DC2086",
+     "box": [
+      72,
+      932,
+      165,
+      953
+     ],
+     "confidence": 92.8,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "DC2087",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2087.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "CITY OF BEGGARS",
+     "box": [
+      110,
+      67,
+      531,
+      110
+     ],
+     "confidence": 95.7,
+     "region": "title"
+    },
+    {
+     "text": "eh Fi",
+     "box": [
+      172,
+      336,
+      457,
+      466
+     ],
+     "confidence": 39.3,
+     "region": "body"
+    },
+    {
+     "text": "as —s",
+     "box": [
+      177,
+      419,
+      517,
+      434
+     ],
+     "confidence": 11.0,
+     "region": "body"
+    },
+    {
+     "text": "I",
+     "box": [
+      201,
+      436,
+      204,
+      444
+     ],
+     "confidence": 83.4,
+     "region": "body"
+    },
+    {
+     "text": "Rite b",
+     "box": [
+      149,
+      441,
+      532,
+      610
+     ],
+     "confidence": 25.7,
+     "region": "body"
+    },
+    {
+     "text": ": cot Kes",
+     "box": [
+      330,
+      450,
+      516,
+      491
+     ],
+     "confidence": 39.9,
+     "region": "body"
+    },
+    {
+     "text": "See 0049.",
+     "box": [
+      238,
+      681,
+      397,
+      711
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "The Empire is so wealthy that only",
+     "box": [
+      80,
+      821,
+      557,
+      856
+     ],
+     "confidence": 96.5,
+     "region": "flavor"
+    },
+    {
+     "text": "the most lazy and stupid are destitute.",
+     "box": [
+      55,
+      862,
+      579,
+      895
+     ],
+     "confidence": 96.5,
+     "region": "flavor"
+    },
+    {
+     "text": "DC2087",
+     "box": [
+      68,
+      933,
+      162,
+      954
+     ],
+     "confidence": 92.0,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "DC2088",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2088.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "THE GREAT BAZAAR",
+     "box": [
+      98,
+      67,
+      546,
+      110
+     ],
+     "confidence": 95.9,
+     "region": "title"
+    },
+    {
+     "text": "See 0051.",
+     "box": [
+      240,
+      681,
+      397,
+      710
+     ],
+     "confidence": 95.4,
+     "region": "body"
+    },
+    {
+     "text": "In the Great Bazaar of the",
+     "box": [
+      141,
+      803,
+      498,
+      828
+     ],
+     "confidence": 96.3,
+     "region": "flavor"
+    },
+    {
+     "text": "Empire, everything is for sale,",
+     "box": [
+      115,
+      843,
+      522,
+      874
+     ],
+     "confidence": 96.8,
+     "region": "flavor"
+    },
+    {
+     "text": "and for a fair price too!",
+     "box": [
+      158,
+      883,
+      478,
+      911
+     ],
+     "confidence": 96.2,
+     "region": "flavor"
+    },
+    {
+     "text": "DC2088",
+     "box": [
+      71,
+      933,
+      164,
+      954
+     ],
+     "confidence": 92.8,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "DC2089",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2089.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "BANKRUPT METROPOLIS",
+     "box": [
+      67,
+      65,
+      571,
+      103
+     ],
+     "confidence": 96.4,
+     "region": "title"
+    },
+    {
+     "text": "Bun,",
+     "box": [
+      302,
+      292,
+      355,
+      318
+     ],
+     "confidence": 50.6,
+     "region": "body"
+    },
+    {
+     "text": "oie",
+     "box": [
+      298,
+      319,
+      422,
+      393
+     ],
+     "confidence": 50.3,
+     "region": "body"
+    },
+    {
+     "text": "é,",
+     "box": [
+      394,
+      352,
+      440,
+      389
+     ],
+     "confidence": 25.0,
+     "region": "body"
+    },
+    {
+     "text": "r a ft",
+     "box": [
+      152,
+      369,
+      498,
+      447
+     ],
+     "confidence": 29.3,
+     "region": "body"
+    },
+    {
+     "text": "I foe",
+     "box": [
+      146,
+      429,
+      402,
+      492
+     ],
+     "confidence": 12.6,
+     "region": "body"
+    },
+    {
+     "text": "5 ET EN",
+     "box": [
+      69,
+      490,
+      500,
+      588
+     ],
+     "confidence": 24.1,
+     "region": "body"
+    },
+    {
+     "text": "See 0053.",
+     "box": [
+      240,
+      679,
+      397,
+      708
+     ],
+     "confidence": 96.2,
+     "region": "body"
+    },
+    {
+     "text": "If you fail in the name of the Empire,",
+     "box": [
+      68,
+      820,
+      568,
+      852
+     ],
+     "confidence": 92.9,
+     "region": "flavor"
+    },
+    {
+     "text": "the Empire will bail you out.",
+     "box": [
+      129,
+      860,
+      508,
+      892
+     ],
+     "confidence": 96.4,
+     "region": "flavor"
+    },
+    {
+     "text": "DC2089",
+     "box": [
+      72,
+      931,
+      165,
+      952
+     ],
+     "confidence": 93.0,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "DC2090",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2090.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "ARISTOTELIAN",
+     "box": [
+      177,
+      52,
+      460,
+      89
+     ],
+     "confidence": 96.3,
+     "region": "title"
+    },
+    {
+     "text": "CONQUERED CITY",
+     "box": [
+      126,
+      101,
+      515,
+      143
+     ],
+     "confidence": 92.7,
+     "region": "title"
+    },
+    {
+     "text": "e @ ia x ue",
+     "box": [
+      110,
+      332,
+      495,
+      486
+     ],
+     "confidence": 24.7,
+     "region": "body"
+    },
+    {
+     "text": "oe BOs",
+     "box": [
+      120,
+      395,
+      510,
+      495
+     ],
+     "confidence": 26.7,
+     "region": "body"
+    },
+    {
+     "text": "See 0055.",
+     "box": [
+      241,
+      683,
+      398,
+      712
+     ],
+     "confidence": 96.5,
+     "region": "body"
+    },
+    {
+     "text": "Equality for all—is that not",
+     "box": [
+      134,
+      823,
+      506,
+      855
+     ],
+     "confidence": 95.3,
+     "region": "flavor"
+    },
+    {
+     "text": "the very essence of commerce?",
+     "box": [
+      109,
+      863,
+      533,
+      894
+     ],
+     "confidence": 96.6,
+     "region": "flavor"
+    },
+    {
+     "text": "DC2090",
+     "box": [
+      74,
+      934,
+      167,
+      955
+     ],
+     "confidence": 92.4,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "DC2091",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2091.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "POST-COLLAPSE",
+     "box": [
+      163,
+      51,
+      490,
+      105
+     ],
+     "confidence": 91.7,
+     "region": "title"
+    },
+    {
+     "text": "PALACE CITY",
+     "box": [
+      198,
+      101,
+      455,
+      140
+     ],
+     "confidence": 95.9,
+     "region": "title"
+    },
+    {
+     "text": ", 2 (Fa. © f",
+     "box": [
+      155,
+      331,
+      499,
+      452
+     ],
+     "confidence": 23.6,
+     "region": "body"
+    },
+    {
+     "text": "See 0057.",
+     "box": [
+      239,
+      682,
+      397,
+      712
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "Even in ruin are our Cities",
+     "box": [
+      141,
+      823,
+      492,
+      851
+     ],
+     "confidence": 95.2,
+     "region": "flavor"
+    },
+    {
+     "text": "the envy of all onlookers.",
+     "box": [
+      146,
+      863,
+      486,
+      895
+     ],
+     "confidence": 96.6,
+     "region": "flavor"
+    },
+    {
+     "text": "DC2091",
+     "box": [
+      68,
+      933,
+      158,
+      954
+     ],
+     "confidence": 92.9,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "DC2092",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2092.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "PANDORAS TOWER",
+     "box": [
+      119,
+      53,
+      527,
+      91
+     ],
+     "confidence": 93.4,
+     "region": "title"
+    },
+    {
+     "text": "LOOMS",
+     "box": [
+      247,
+      103,
+      398,
+      156
+     ],
+     "confidence": 96.3,
+     "region": "title"
+    },
+    {
+     "text": "ares 3 ms",
+     "box": [
+      79,
+      361,
+      459,
+      387
+     ],
+     "confidence": 16.0,
+     "region": "body"
+    },
+    {
+     "text": "If this is the 5th+ Cloud Chase card:",
+     "box": [
+      45,
+      528,
+      598,
+      560
+     ],
+     "confidence": 96.0,
+     "region": "body"
+    },
+    {
+     "text": "Repeat this card once, if possible.",
+     "box": [
+      53,
+      575,
+      589,
+      615
+     ],
+     "confidence": 96.9,
+     "region": "body"
+    },
+    {
+     "text": "If this is the last card played,",
+     "box": [
+      94,
+      652,
+      549,
+      692
+     ],
+     "confidence": 96.7,
+     "region": "body"
+    },
+    {
+     "text": "you've found the Hanging",
+     "box": [
+      114,
+      699,
+      527,
+      739
+     ],
+     "confidence": 75.4,
+     "region": "body"
+    },
+    {
+     "text": "Gardens! See 0094.",
+     "box": [
+      164,
+      745,
+      476,
+      775
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "Gain +1 A.",
+     "box": [
+      232,
+      818,
+      408,
+      857
+     ],
+     "confidence": 32.1,
+     "region": "flavor"
+    },
+    {
+     "text": "DC2092",
+     "box": [
+      73,
+      935,
+      165,
+      956
+     ],
+     "confidence": 71.7,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "DC2093",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2093.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "LOOKOUT IREM TOWER",
+     "box": [
+      71,
+      69,
+      574,
+      108
+     ],
+     "confidence": 93.6,
+     "region": "title"
+    },
+    {
+     "text": "oe ae",
+     "box": [
+      116,
+      268,
+      515,
+      370
+     ],
+     "confidence": 14.0,
+     "region": "body"
+    },
+    {
+     "text": "° . : Glas : e",
+     "box": [
+      110,
+      401,
+      532,
+      445
+     ],
+     "confidence": 28.3,
+     "region": "body"
+    },
+    {
+     "text": "oe Ke 4. fF",
+     "box": [
+      186,
+      431,
+      462,
+      464
+     ],
+     "confidence": 28.0,
+     "region": "body"
+    },
+    {
+     "text": "If this is the 6th+ Cloud Chase card:",
+     "box": [
+      47,
+      528,
+      595,
+      561
+     ],
+     "confidence": 95.8,
+     "region": "body"
+    },
+    {
+     "text": "Repeat this card once, if possible.",
+     "box": [
+      54,
+      576,
+      587,
+      616
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "If this is the last card played,",
+     "box": [
+      94,
+      654,
+      547,
+      694
+     ],
+     "confidence": 96.3,
+     "region": "body"
+    },
+    {
+     "text": "you've found the Hanging",
+     "box": [
+      115,
+      701,
+      525,
+      741
+     ],
+     "confidence": 77.7,
+     "region": "body"
+    },
+    {
+     "text": "Gardens! See 0094.",
+     "box": [
+      165,
+      747,
+      475,
+      777
+     ],
+     "confidence": 96.0,
+     "region": "body"
+    },
+    {
+     "text": "Gain +1.",
+     "box": [
+      232,
+      822,
+      408,
+      860
+     ],
+     "confidence": 54.1,
+     "region": "flavor"
+    },
+    {
+     "text": "DC2093",
+     "box": [
+      74,
+      936,
+      166,
+      957
+     ],
+     "confidence": 92.6,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "DC2094",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2094.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "VIOLENT WISH STORM",
+     "box": [
+      59,
+      68,
+      577,
+      109
+     ],
+     "confidence": 95.0,
+     "region": "title"
+    },
+    {
+     "text": "Bae is",
+     "box": [
+      107,
+      226,
+      520,
+      351
+     ],
+     "confidence": 41.5,
+     "region": "body"
+    },
+    {
+     "text": "If this is the 7th+ Cloud Chase card:",
+     "box": [
+      46,
+      507,
+      595,
+      557
+     ],
+     "confidence": 93.9,
+     "region": "body"
+    },
+    {
+     "text": "Repeat this card once, if possible.",
+     "box": [
+      53,
+      575,
+      587,
+      613
+     ],
+     "confidence": 96.5,
+     "region": "body"
+    },
+    {
+     "text": "If this is the last card played,",
+     "box": [
+      94,
+      653,
+      547,
+      692
+     ],
+     "confidence": 96.5,
+     "region": "body"
+    },
+    {
+     "text": "you’ve found the Hanging",
+     "box": [
+      116,
+      700,
+      525,
+      738
+     ],
+     "confidence": 94.2,
+     "region": "body"
+    },
+    {
+     "text": "Gardens! See 0094.",
+     "box": [
+      166,
+      746,
+      475,
+      775
+     ],
+     "confidence": 96.1,
+     "region": "body"
+    },
+    {
+     "text": "Lose -1€.",
+     "box": [
+      238,
+      821,
+      404,
+      860
+     ],
+     "confidence": 92.7,
+     "region": "flavor"
+    },
+    {
+     "text": "DC2094",
+     "box": [
+      75,
+      937,
+      167,
+      958
+     ],
+     "confidence": 91.5,
+     "region": "code"
+    }
+   ]
+  },
+  {
+   "code": "DC2095",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2095.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "LURE OF AN OPULENT",
+     "box": [
+      96,
+      56,
+      545,
+      92
+     ],
+     "confidence": 94.1,
+     "region": "title"
+    },
+    {
+     "text": "OASIS",
+     "box": [
+      263,
+      106,
+      376,
+      158
+     ],
+     "confidence": 96.3,
+     "region": "title"
+    },
+    {
+     "text": "If this is the 8th+ Cloud Chase card:",
+     "box": [
+      47,
+      501,
+      595,
+      547
+     ],
+     "confidence": 94.9,
+     "region": "body"
+    },
+    {
+     "text": "Repeat this card, if possible, then,",
+     "box": [
+      53,
+      565,
+      590,
+      603
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "if possible, repeat it again.",
+     "box": [
+      113,
+      611,
+      529,
+      649
+     ],
+     "confidence": 96.3,
+     "region": "body"
+    },
+    {
+     "text": "If this is the last card played,",
+     "box": [
+      95,
+      688,
+      548,
+      726
+     ],
+     "confidence": 96.5,
+     "region": "body"
+    },
+    {
+     "text": "you’ve found the Hanging",
+     "box": [
+      117,
+      734,
+      526,
+      773
+     ],
+     "confidence": 94.9,
+     "region": "body"
+    },
+    {
+     "text": "Gardens! See 0094.",
+     "box": [
+      167,
+      780,
+      477,
+      810
+     ],
+     "confidence": 96.4,
+     "region": "body"
+    },
+    {
+     "text": "Lose -1%.",
+     "box": [
+      239,
+      852,
+      405,
+      889
+     ],
+     "confidence": 75.2,
+     "region": "flavor"
+    },
+    {
+     "text": "DC2095",
+     "box": [
+      76,
+      937,
+      169,
+      958
+     ],
+     "confidence": 92.5,
+     "region": "code"
+    }
+   ]
+  },
+  {
+   "code": "DC2096",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2096.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "WASTER SHANTYTOWN",
+     "box": [
+      55,
+      69,
+      589,
+      112
+     ],
+     "confidence": 92.5,
+     "region": "title"
+    },
+    {
+     "text": "If this is the 9th+ Cloud Chase card:",
+     "box": [
+      44,
+      501,
+      598,
+      550
+     ],
+     "confidence": 95.4,
+     "region": "body"
+    },
+    {
+     "text": "Repeat this card, if possible,",
+     "box": [
+      95,
+      563,
+      546,
+      604
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "then, if possible, repeat it again.",
+     "box": [
+      64,
+      609,
+      575,
+      651
+     ],
+     "confidence": 96.8,
+     "region": "body"
+    },
+    {
+     "text": "If this is the last card played,",
+     "box": [
+      92,
+      686,
+      548,
+      728
+     ],
+     "confidence": 96.1,
+     "region": "body"
+    },
+    {
+     "text": "you’ve found the Hanging",
+     "box": [
+      113,
+      734,
+      525,
+      775
+     ],
+     "confidence": 94.6,
+     "region": "body"
+    },
+    {
+     "text": "Gardens! See 0094.",
+     "box": [
+      163,
+      779,
+      476,
+      810
+     ],
+     "confidence": 96.5,
+     "region": "body"
+    },
+    {
+     "text": "Gain +1X.",
+     "box": [
+      231,
+      851,
+      407,
+      889
+     ],
+     "confidence": 73.2,
+     "region": "flavor"
+    },
+    {
+     "text": "DC2096",
+     "box": [
+      71,
+      935,
+      164,
+      956
+     ],
+     "confidence": 91.8,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "DC2097",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2097.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "CLOUD THIEVES",
+     "box": [
+      154,
+      55,
+      487,
+      92
+     ],
+     "confidence": 96.4,
+     "region": "title"
+    },
+    {
+     "text": "SHIPYARD",
+     "box": [
+      219,
+      105,
+      422,
+      141
+     ],
+     "confidence": 96.1,
+     "region": "title"
+    },
+    {
+     "text": "Be ae",
+     "box": [
+      125,
+      231,
+      482,
+      282
+     ],
+     "confidence": 27.7,
+     "region": "body"
+    },
+    {
+     "text": "sea coor",
+     "box": [
+      145,
+      244,
+      486,
+      395
+     ],
+     "confidence": 24.8,
+     "region": "body"
+    },
+    {
+     "text": "©. iee we ad",
+     "box": [
+      116,
+      338,
+      437,
+      358
+     ],
+     "confidence": 14.8,
+     "region": "body"
+    },
+    {
+     "text": "If this is the last Cloud Chase card:",
+     "box": [
+      52,
+      427,
+      593,
+      475
+     ],
+     "confidence": 95.9,
+     "region": "body"
+    },
+    {
+     "text": "Repeat this card, if possible,",
+     "box": [
+      98,
+      492,
+      546,
+      531
+     ],
+     "confidence": 96.7,
+     "region": "body"
+    },
+    {
+     "text": "then, if possible, repeat it again,",
+     "box": [
+      68,
+      538,
+      576,
+      576
+     ],
+     "confidence": 96.5,
+     "region": "body"
+    },
+    {
+     "text": "then, if possible, repeat it for",
+     "box": [
+      92,
+      584,
+      554,
+      622
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "a third and final time.",
+     "box": [
+      153,
+      630,
+      490,
+      658
+     ],
+     "confidence": 95.5,
+     "region": "body"
+    },
+    {
+     "text": "If this is the last card played,",
+     "box": [
+      96,
+      707,
+      549,
+      746
+     ],
+     "confidence": 96.7,
+     "region": "body"
+    },
+    {
+     "text": "you’ve found the Hanging",
+     "box": [
+      117,
+      754,
+      528,
+      793
+     ],
+     "confidence": 94.9,
+     "region": "body"
+    },
+    {
+     "text": "Gardens! See 0094.",
+     "box": [
+      167,
+      800,
+      477,
+      830
+     ],
+     "confidence": 96.0,
+     "region": "flavor"
+    },
+    {
+     "text": "Gain +1€.",
+     "box": [
+      234,
+      875,
+      410,
+      914
+     ],
+     "confidence": 89.8,
+     "region": "flavor"
+    },
+    {
+     "text": "DC2097",
+     "box": [
+      76,
+      938,
+      168,
+      959
+     ],
+     "confidence": 92.2,
+     "region": "code"
+    }
+   ]
+  },
+  {
+   "code": "DC2098",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2098.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "DOWNED DEBT ARK",
+     "box": [
+      82,
+      63,
+      559,
+      106
+     ],
+     "confidence": 95.8,
+     "region": "title"
+    },
+    {
+     "text": "* GE ow, F os",
+     "box": [
+      112,
+      277,
+      554,
+      413
+     ],
+     "confidence": 20.6,
+     "region": "body"
+    },
+    {
+     "text": "ry oR: es",
+     "box": [
+      73,
+      353,
+      454,
+      384
+     ],
+     "confidence": 22.6,
+     "region": "body"
+    },
+    {
+     "text": "If this Cloud Chase card would go",
+     "box": [
+      54,
+      492,
+      580,
+      557
+     ],
+     "confidence": 94.9,
+     "region": "body"
+    },
+    {
+     "text": "over a tile with a Cloud Chase card:",
+     "box": [
+      42,
+      559,
+      591,
+      590
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "Repeat this card once, if possible.",
+     "box": [
+      51,
+      604,
+      582,
+      645
+     ],
+     "confidence": 96.9,
+     "region": "body"
+    },
+    {
+     "text": "If this is the last card played,",
+     "box": [
+      90,
+      681,
+      542,
+      722
+     ],
+     "confidence": 96.5,
+     "region": "body"
+    },
+    {
+     "text": "you've found the Hanging",
+     "box": [
+      111,
+      728,
+      520,
+      769
+     ],
+     "confidence": 87.9,
+     "region": "body"
+    },
+    {
+     "text": "Gardens! See 0094.",
+     "box": [
+      162,
+      774,
+      470,
+      805
+     ],
+     "confidence": 96.5,
+     "region": "body"
+    },
+    {
+     "text": "Subtract - 1.",
+     "box": [
+      198,
+      849,
+      432,
+      890
+     ],
+     "confidence": 43.2,
+     "region": "flavor"
+    },
+    {
+     "text": "DC2098",
+     "box": [
+      70,
+      931,
+      163,
+      952
+     ],
+     "confidence": 93.0,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "DC2099",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2099.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "If this Cloud’Chase card would go",
+     "box": [
+      54,
+      479,
+      582,
+      527
+     ],
+     "confidence": 91.2,
+     "region": "body"
+    },
+    {
+     "text": "over a tile with a Cloud Chase card:",
+     "box": [
+      42,
+      530,
+      593,
+      577
+     ],
+     "confidence": 96.8,
+     "region": "body"
+    },
+    {
+     "text": "Repeat this card, if possible, then,",
+     "box": [
+      48,
+      579,
+      587,
+      620
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "if possible, repeat it again.",
+     "box": [
+      109,
+      626,
+      525,
+      667
+     ],
+     "confidence": 96.1,
+     "region": "body"
+    },
+    {
+     "text": "If this is the last card played,",
+     "box": [
+      91,
+      704,
+      544,
+      744
+     ],
+     "confidence": 96.5,
+     "region": "body"
+    },
+    {
+     "text": "you've found the Hanging",
+     "box": [
+      112,
+      751,
+      521,
+      791
+     ],
+     "confidence": 74.5,
+     "region": "body"
+    },
+    {
+     "text": "Gardens! See 0094.",
+     "box": [
+      162,
+      796,
+      472,
+      827
+     ],
+     "confidence": 96.4,
+     "region": "body"
+    },
+    {
+     "text": "Gain +19.",
+     "box": [
+      230,
+      869,
+      402,
+      909
+     ],
+     "confidence": 75.5,
+     "region": "flavor"
+    },
+    {
+     "text": "DC2099",
+     "box": [
+      70,
+      932,
+      163,
+      953
+     ],
+     "confidence": 92.6,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "DC2100",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2100.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "SHADOW OF A DEBT ARK",
+     "box": [
+      57,
+      67,
+      583,
+      105
+     ],
+     "confidence": 94.6,
+     "region": "title"
+    },
+    {
+     "text": "RRS cc ae",
+     "box": [
+      118,
+      222,
+      510,
+      299
+     ],
+     "confidence": 26.8,
+     "region": "body"
+    },
+    {
+     "text": "FS Bd ss S Pe",
+     "box": [
+      104,
+      386,
+      477,
+      428
+     ],
+     "confidence": 31.3,
+     "region": "body"
+    },
+    {
+     "text": "If this Cloud ‘Chase card would go",
+     "box": [
+      55,
+      474,
+      584,
+      531
+     ],
+     "confidence": 81.1,
+     "region": "body"
+    },
+    {
+     "text": "over a tile with a Cloud Chase card:",
+     "box": [
+      43,
+      531,
+      595,
+      578
+     ],
+     "confidence": 96.7,
+     "region": "body"
+    },
+    {
+     "text": "Repeat this card, if possible, then,",
+     "box": [
+      50,
+      581,
+      589,
+      620
+     ],
+     "confidence": 96.5,
+     "region": "body"
+    },
+    {
+     "text": "if possible, repeat it again.",
+     "box": [
+      111,
+      627,
+      527,
+      666
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "If this is the last card played,",
+     "box": [
+      93,
+      704,
+      546,
+      743
+     ],
+     "confidence": 96.3,
+     "region": "body"
+    },
+    {
+     "text": "you’ve found the Hanging",
+     "box": [
+      114,
+      751,
+      524,
+      790
+     ],
+     "confidence": 94.4,
+     "region": "body"
+    },
+    {
+     "text": "Gardens! See 0094.",
+     "box": [
+      164,
+      797,
+      474,
+      827
+     ],
+     "confidence": 96.8,
+     "region": "body"
+    },
+    {
+     "text": "Gain +1.",
+     "box": [
+      231,
+      869,
+      407,
+      906
+     ],
+     "confidence": 79.0,
+     "region": "flavor"
+    },
+    {
+     "text": "DC2100",
+     "box": [
+      73,
+      935,
+      166,
+      955
+     ],
+     "confidence": 92.5,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "DC2101",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2101.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "METEOROLOGICAL",
+     "box": [
+      116,
+      52,
+      518,
+      89
+     ],
+     "confidence": 96.0,
+     "region": "title"
+    },
+    {
+     "text": "TOWER",
+     "box": [
+      236,
+      102,
+      397,
+      138
+     ],
+     "confidence": 96.6,
+     "region": "title"
+    },
+    {
+     "text": "7 RRS Foss r",
+     "box": [
+      137,
+      378,
+      495,
+      416
+     ],
+     "confidence": 20.1,
+     "region": "body"
+    },
+    {
+     "text": "If this Cloud Chase card would go",
+     "box": [
+      82,
+      459,
+      554,
+      494
+     ],
+     "confidence": 95.9,
+     "region": "body"
+    },
+    {
+     "text": "over a tile with a Cloud Chase card:",
+     "box": [
+      70,
+      496,
+      564,
+      538
+     ],
+     "confidence": 96.8,
+     "region": "body"
+    },
+    {
+     "text": "Repeat this card, if possible, then,",
+     "box": [
+      87,
+      539,
+      547,
+      573
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "if possible, repeat it again, then,",
+     "box": [
+      101,
+      579,
+      534,
+      613
+     ],
+     "confidence": 96.5,
+     "region": "body"
+    },
+    {
+     "text": "if possible, repeat it for a third",
+     "box": [
+      111,
+      619,
+      524,
+      652
+     ],
+     "confidence": 95.9,
+     "region": "body"
+    },
+    {
+     "text": "and final time.",
+     "box": [
+      222,
+      659,
+      412,
+      683
+     ],
+     "confidence": 96.9,
+     "region": "body"
+    },
+    {
+     "text": "If this is the last card played,",
+     "box": [
+      124,
+      729,
+      511,
+      763
+     ],
+     "confidence": 96.7,
+     "region": "body"
+    },
+    {
+     "text": "you’ve found the Hanging",
+     "box": [
+      142,
+      769,
+      493,
+      802
+     ],
+     "confidence": 94.7,
+     "region": "body"
+    },
+    {
+     "text": "Gardens! See 0094.",
+     "box": [
+      185,
+      808,
+      450,
+      833
+     ],
+     "confidence": 96.3,
+     "region": "flavor"
+    },
+    {
+     "text": "Gain +1 gb.",
+     "box": [
+      240,
+      874,
+      395,
+      911
+     ],
+     "confidence": 67.4,
+     "region": "flavor"
+    },
+    {
+     "text": "DC2101",
+     "box": [
+      72,
+      934,
+      161,
+      955
+     ],
+     "confidence": 90.3,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "DC2102",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2102.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "SCHEHERAZADE",
+     "box": [
+      155,
+      63,
+      480,
+      102
+     ],
+     "confidence": 91.7,
+     "region": "title"
+    },
+    {
+     "text": "At the start of Story 2A,",
+     "box": [
+      124,
+      594,
+      507,
+      635
+     ],
+     "confidence": 96.5,
+     "region": "body"
+    },
+    {
+     "text": "without looking, discard 1 card",
+     "box": [
+      68,
+      640,
+      562,
+      681
+     ],
+     "confidence": 96.7,
+     "region": "body"
+    },
+    {
+     "text": "from the City of Splendor deck.",
+     "box": [
+      64,
+      686,
+      566,
+      728
+     ],
+     "confidence": 96.9,
+     "region": "body"
+    },
+    {
+     "text": "You may dismiss Scheherazade",
+     "box": [
+      67,
+      780,
+      562,
+      818
+     ],
+     "confidence": 96.7,
+     "region": "body"
+    },
+    {
+     "text": "at the end of any Voyage Phase.",
+     "box": [
+      61,
+      826,
+      568,
+      867
+     ],
+     "confidence": 96.7,
+     "region": "flavor"
+    },
+    {
+     "text": "If you do, see 0095.",
+     "box": [
+      159,
+      873,
+      470,
+      911
+     ],
+     "confidence": 96.6,
+     "region": "flavor"
+    },
+    {
+     "text": "DC2102",
+     "box": [
+      67,
+      933,
+      160,
+      954
+     ],
+     "confidence": 91.5,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "DC2103",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2103.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "AW OF BARGAINS",
+     "box": [
+      129,
+      67,
+      537,
+      116
+     ],
+     "confidence": 96.2,
+     "region": "title"
+    },
+    {
+     "text": "The God-King granted his people the",
+     "box": [
+      62,
+      433,
+      583,
+      489
+     ],
+     "confidence": 92.4,
+     "region": "body"
+    },
+    {
+     "text": "Law of Bargains, so the senseless blood-",
+     "box": [
+      51,
+      494,
+      594,
+      529
+     ],
+     "confidence": 95.8,
+     "region": "body"
+    },
+    {
+     "text": "shed over petty squabbles could end,",
+     "box": [
+      66,
+      534,
+      579,
+      569
+     ],
+     "confidence": 96.7,
+     "region": "body"
+    },
+    {
+     "text": "for he saw them as more than !({yphon.",
+     "box": [
+      58,
+      573,
+      587,
+      610
+     ],
+     "confidence": 91.8,
+     "region": "body"
+    },
+    {
+     "text": "eM EMME N NE AIH WTS]",
+     "box": [
+      53,
+      641,
+      588,
+      702
+     ],
+     "confidence": 34.8,
+     "region": "body"
+    },
+    {
+     "text": "Moat EMO MOTE Mt NE]",
+     "box": [
+      56,
+      692,
+      586,
+      738
+     ],
+     "confidence": 8.8,
+     "region": "body"
+    },
+    {
+     "text": "TIE WERE CEM Ur",
+     "box": [
+      51,
+      732,
+      590,
+      776
+     ],
+     "confidence": 21.1,
+     "region": "body"
+    },
+    {
+     "text": "Cipher",
+     "box": [
+      275,
+      907,
+      367,
+      940
+     ],
+     "confidence": 96.9,
+     "region": "flavor"
+    },
+    {
+     "text": "DC2103",
+     "box": [
+      72,
+      935,
+      166,
+      956
+     ],
+     "confidence": 92.6,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "DC2104",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2104.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "THE ROYAL GAME",
+     "box": [
+      113,
+      67,
+      524,
+      111
+     ],
+     "confidence": 96.0,
+     "region": "title"
+    },
+    {
+     "text": "Many games fPpiayed across",
+     "box": [
+      105,
+      138,
+      533,
+      198
+     ],
+     "confidence": 72.6,
+     "region": "title"
+    },
+    {
+     "text": "Immortal (!!-ersia, for its citizens enjoy",
+     "box": [
+      49,
+      198,
+      591,
+      239
+     ],
+     "confidence": 80.0,
+     "region": "body"
+    },
+    {
+     "text": "personal growth and free time, luxuries",
+     "box": [
+      43,
+      236,
+      595,
+      276
+     ],
+     "confidence": 96.4,
+     "region": "body"
+    },
+    {
+     "text": "not afforded previously, under",
+     "box": [
+      105,
+      277,
+      534,
+      316
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "the rule of the gods.",
+     "box": [
+      184,
+      318,
+      459,
+      363
+     ],
+     "confidence": 96.9,
+     "region": "body"
+    },
+    {
+     "text": "e",
+     "box": [
+      335,
+      606,
+      360,
+      624
+     ],
+     "confidence": 53.7,
+     "region": "body"
+    },
+    {
+     "text": "ENTE CEE (IIE TET",
+     "box": [
+      5,
+      644,
+      580,
+      700
+     ],
+     "confidence": 13.3,
+     "region": "body"
+    },
+    {
+     "text": "HIME CE Vreven EN",
+     "box": [
+      58,
+      689,
+      579,
+      739
+     ],
+     "confidence": 10.1,
+     "region": "body"
+    },
+    {
+     "text": "(= MW SEE rE (RET",
+     "box": [
+      65,
+      729,
+      569,
+      778
+     ],
+     "confidence": 31.7,
+     "region": "body"
+    },
+    {
+     "text": "PAE EM MEM TEEN",
+     "box": [
+      76,
+      772,
+      559,
+      808
+     ],
+     "confidence": 21.1,
+     "region": "body"
+    },
+    {
+     "text": "EMAC WEN Srr EME (",
+     "box": [
+      67,
+      808,
+      569,
+      859
+     ],
+     "confidence": 3.4,
+     "region": "flavor"
+    },
+    {
+     "text": "Cipher",
+     "box": [
+      272,
+      907,
+      363,
+      940
+     ],
+     "confidence": 97.0,
+     "region": "flavor"
+    },
+    {
+     "text": "DC2104",
+     "box": [
+      70,
+      935,
+      164,
+      956
+     ],
+     "confidence": 90.4,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "DC2105",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2105.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "So great was the wealt vie had",
+     "box": [
+      107,
+      137,
+      535,
+      196
+     ],
+     "confidence": 87.5,
+     "region": "title"
+    },
+    {
+     "text": "accumulated that it beeame like",
+     "box": [
+      109,
+      195,
+      534,
+      231
+     ],
+     "confidence": 94.1,
+     "region": "body"
+    },
+    {
+     "text": "a second sun, blinding to all",
+     "box": [
+      130,
+      230,
+      511,
+      280
+     ],
+     "confidence": 77.0,
+     "region": "body"
+    },
+    {
+     "text": "but the most wealthy citizens,",
+     "box": [
+      118,
+      277,
+      525,
+      310
+     ],
+     "confidence": 84.9,
+     "region": "body"
+    },
+    {
+     "text": "like >(roesus or Midas. Thus",
+     "box": [
+      126,
+      317,
+      517,
+      353
+     ],
+     "confidence": 84.4,
+     "region": "body"
+    },
+    {
+     "text": "it was hidden by a powerful",
+     "box": [
+      133,
+      354,
+      509,
+      394
+     ],
+     "confidence": 96.0,
+     "region": "body"
+    },
+    {
+     "text": "veil woven of wishes:",
+     "box": [
+      176,
+      399,
+      465,
+      436
+     ],
+     "confidence": 95.7,
+     "region": "body"
+    },
+    {
+     "text": "\\geaee",
+     "box": [
+      478,
+      584,
+      544,
+      606
+     ],
+     "confidence": 0.0,
+     "region": "body"
+    },
+    {
+     "text": "eM TITS C= HEE (ET",
+     "box": [
+      7,
+      609,
+      572,
+      657
+     ],
+     "confidence": 27.8,
+     "region": "body"
+    },
+    {
+     "text": "AAC Adler UK Uh esl Seared Ghana",
+     "box": [
+      85,
+      648,
+      559,
+      697
+     ],
+     "confidence": 16.4,
+     "region": "body"
+    },
+    {
+     "text": "(ICTS ENG WIUDETENTE TENET",
+     "box": [
+      73,
+      688,
+      570,
+      736
+     ],
+     "confidence": 23.2,
+     "region": "body"
+    },
+    {
+     "text": "SNOWED EMEA TOTE (WEE MUTE",
+     "box": [
+      59,
+      728,
+      586,
+      777
+     ],
+     "confidence": 19.9,
+     "region": "body"
+    },
+    {
+     "text": "VOTE TEC UE DEES Myy",
+     "box": [
+      67,
+      769,
+      579,
+      817
+     ],
+     "confidence": 12.5,
+     "region": "body"
+    },
+    {
+     "text": "TEM ETE OMENS ETS",
+     "box": [
+      51,
+      809,
+      531,
+      858
+     ],
+     "confidence": 16.0,
+     "region": "flavor"
+    },
+    {
+     "text": "Cipher",
+     "box": [
+      276,
+      906,
+      369,
+      939
+     ],
+     "confidence": 96.4,
+     "region": "flavor"
+    },
+    {
+     "text": "DC2105",
+     "box": [
+      74,
+      935,
+      168,
+      956
+     ],
+     "confidence": 91.7,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "DC2106",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2106.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "HANGING GARDENS",
+     "box": [
+      86,
+      64,
+      555,
+      108
+     ],
+     "confidence": 96.2,
+     "region": "title"
+    },
+    {
+     "text": "They are not one of, but the wonder",
+     "box": [
+      71,
+      293,
+      568,
+      328
+     ],
+     "confidence": 96.8,
+     "region": "body"
+    },
+    {
+     "text": "of the World, a symbol of the wealth",
+     "box": [
+      71,
+      334,
+      568,
+      368
+     ],
+     "confidence": 96.5,
+     "region": "body"
+    },
+    {
+     "text": "and power generated by the !Enfinite",
+     "box": [
+      65,
+      373,
+      574,
+      409
+     ],
+     "confidence": 79.7,
+     "region": "body"
+    },
+    {
+     "text": "Growth of Persia’s system, and a promise",
+     "box": [
+      42,
+      414,
+      597,
+      449
+     ],
+     "confidence": 95.8,
+     "region": "body"
+    },
+    {
+     "text": "that each and every one of its citizen can.......",
+     "box": [
+      46,
+      450,
+      645,
+      498
+     ],
+     "confidence": 81.4,
+     "region": "body"
+    },
+    {
+     "text": "either aspire to one day walkits fabulous",
+     "box": [
+      44,
+      487,
+      646,
+      532
+     ],
+     "confidence": 84.0,
+     "region": "body"
+    },
+    {
+     "text": "halls, or simply wait for its opulence",
+     "box": [
+      72,
+      531,
+      567,
+      572
+     ],
+     "confidence": 95.6,
+     "region": "body"
+    },
+    {
+     "text": "to trickle down.",
+     "box": [
+      213,
+      571,
+      437,
+      615
+     ],
+     "confidence": 90.2,
+     "region": "body"
+    },
+    {
+     "text": "Ss",
+     "box": [
+      379,
+      632,
+      408,
+      655
+     ],
+     "confidence": 2.3,
+     "region": "body"
+    },
+    {
+     "text": "(TET TE ENTE CENT",
+     "box": [
+      80,
+      633,
+      559,
+      704
+     ],
+     "confidence": 8.9,
+     "region": "body"
+    },
+    {
+     "text": "EM er IIHIEE CEM Try WIEN",
+     "box": [
+      71,
+      673,
+      565,
+      743
+     ],
+     "confidence": 8.7,
+     "region": "body"
+    },
+    {
+     "text": "(IGE ME WATE Tell Fre IEICE",
+     "box": [
+      83,
+      714,
+      556,
+      785
+     ],
+     "confidence": 37.7,
+     "region": "body"
+    },
+    {
+     "text": "(EM TET ETE Ee WEE My",
+     "box": [
+      71,
+      770,
+      566,
+      806
+     ],
+     "confidence": 27.8,
+     "region": "body"
+    },
+    {
+     "text": "TOT WE NE (ICMEME((",
+     "box": [
+      85,
+      812,
+      552,
+      846
+     ],
+     "confidence": 12.0,
+     "region": "flavor"
+    },
+    {
+     "text": "Cipher",
+     "box": [
+      274,
+      906,
+      366,
+      939
+     ],
+     "confidence": 96.6,
+     "region": "flavor"
+    },
+    {
+     "text": "DC2106",
+     "box": [
+      71,
+      934,
+      165,
+      956
+     ],
+     "confidence": 92.1,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "DC2107",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2107.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "PANDORAS JAR",
+     "box": [
+      143,
+      67,
+      502,
+      110
+     ],
+     "confidence": 93.8,
+     "region": "title"
+    },
+    {
+     "text": "The Empire is asthe un above,",
+     "box": [
+      87,
+      141,
+      553,
+      203
+     ],
+     "confidence": 81.8,
+     "region": "title"
+    },
+    {
+     "text": "brilliant and eternal, and its Great Tower",
+     "box": [
+      51,
+      204,
+      592,
+      235
+     ],
+     "confidence": 96.7,
+     "region": "body"
+    },
+    {
+     "text": "will take us to the stars, so the Infinite",
+     "box": [
+      55,
+      244,
+      587,
+      275
+     ],
+     "confidence": 96.8,
+     "region": "body"
+    },
+    {
+     "text": "Growth can continue to the vacant",
+     "box": [
+      85,
+      284,
+      558,
+      311
+     ],
+     "confidence": 96.4,
+     "region": "body"
+    },
+    {
+     "text": "heavenly realms.",
+     "box": [
+      206,
+      324,
+      435,
+      358
+     ],
+     "confidence": 96.4,
+     "region": "body"
+    },
+    {
+     "text": "(TEM RICE WETS Fr",
+     "box": [
+      90,
+      421,
+      544,
+      488
+     ],
+     "confidence": 18.0,
+     "region": "body"
+    },
+    {
+     "text": "5 EMU Mb CME HME",
+     "box": [
+      4,
+      478,
+      546,
+      516
+     ],
+     "confidence": 21.7,
+     "region": "body"
+    },
+    {
+     "text": "Dy THE ENO ICE TEMPE",
+     "box": [
+      8,
+      517,
+      549,
+      559
+     ],
+     "confidence": 17.3,
+     "region": "body"
+    },
+    {
+     "text": "IGE rye S Wh EE My",
+     "box": [
+      109,
+      671,
+      529,
+      719
+     ],
+     "confidence": 27.3,
+     "region": "body"
+    },
+    {
+     "text": "DC2107 Cine",
+     "box": [
+      74,
+      908,
+      366,
+      958
+     ],
+     "confidence": 51.6,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "DC2108",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2108.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "a MURAL",
+     "box": [
+      144,
+      67,
+      453,
+      113
+     ],
+     "confidence": 48.4,
+     "region": "title"
+    },
+    {
+     "text": "oe — 41001 ror \\J",
+     "box": [
+      251,
+      218,
+      510,
+      263
+     ],
+     "confidence": 33.8,
+     "region": "body"
+    },
+    {
+     "text": "stot once a > 3",
+     "box": [
+      318,
+      265,
+      581,
+      288
+     ],
+     "confidence": 51.3,
+     "region": "body"
+    },
+    {
+     "text": "Z arwoios Ha TRH \\ .",
+     "box": [
+      206,
+      282,
+      589,
+      317
+     ],
+     "confidence": 29.9,
+     "region": "body"
+    },
+    {
+     "text": "enV apres) 4/6 ars NAF oo",
+     "box": [
+      226,
+      305,
+      608,
+      337
+     ],
+     "confidence": 20.2,
+     "region": "body"
+    },
+    {
+     "text": "& Ho 411 Ow tretetst Tar Orer aati ss",
+     "box": [
+      85,
+      338,
+      632,
+      379
+     ],
+     "confidence": 18.8,
+     "region": "body"
+    },
+    {
+     "text": "e ‘Sa gids OTATIA IO He +ren eh",
+     "box": [
+      87,
+      362,
+      616,
+      400
+     ],
+     "confidence": 12.0,
+     "region": "body"
+    },
+    {
+     "text": "FS Bi ilose ree TETEMOW HOON ° SS Ae",
+     "box": [
+      83,
+      387,
+      608,
+      427
+     ],
+     "confidence": 16.1,
+     "region": "body"
+    },
+    {
+     "text": "deere Her tov a-Vourme RS",
+     "box": [
+      170,
+      408,
+      599,
+      437
+     ],
+     "confidence": 31.8,
+     "region": "body"
+    },
+    {
+     "text": "yy itu on sto Pa wow",
+     "box": [
+      95,
+      472,
+      473,
+      503
+     ],
+     "confidence": 36.1,
+     "region": "body"
+    },
+    {
+     "text": "H-1O WIA PIU sor i",
+     "box": [
+      157,
+      488,
+      499,
+      517
+     ],
+     "confidence": 31.6,
+     "region": "body"
+    },
+    {
+     "text": "GF Hanmi Tris o ntrsties m1 ge I &",
+     "box": [
+      113,
+      500,
+      570,
+      552
+     ],
+     "confidence": 39.9,
+     "region": "body"
+    },
+    {
+     "text": "we NN wret Ade ww aHaM",
+     "box": [
+      59,
+      542,
+      469,
+      606
+     ],
+     "confidence": 26.4,
+     "region": "body"
+    },
+    {
+     "text": "i vasemenemnaee —— YY, ,",
+     "box": [
+      151,
+      557,
+      569,
+      616
+     ],
+     "confidence": 20.7,
+     "region": "body"
+    },
+    {
+     "text": "JERE TEE Wie",
+     "box": [
+      141,
+      702,
+      495,
+      763
+     ],
+     "confidence": 33.3,
+     "region": "body"
+    },
+    {
+     "text": "Wry Naat MTSE (=",
+     "box": [
+      147,
+      746,
+      492,
+      799
+     ],
+     "confidence": 22.5,
+     "region": "body"
+    },
+    {
+     "text": "heh fe Le",
+     "box": [
+      226,
+      750,
+      304,
+      766
+     ],
+     "confidence": 32.7,
+     "region": "body"
+    },
+    {
+     "text": "Cipher : Peeters",
+     "box": [
+      274,
+      897,
+      599,
+      933
+     ],
+     "confidence": 45.0,
+     "region": "flavor"
+    },
+    {
+     "text": "De2108 F",
+     "box": [
+      72,
+      918,
+      309,
+      958
+     ],
+     "confidence": 21.8,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "DC2575",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2575.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "RULE ONE",
+     "box": [
+      218,
+      70,
+      422,
+      106
+     ],
+     "confidence": 95.5,
+     "region": "title"
+    },
+    {
+     "text": "If the numbers match, you move",
+     "box": [
+      62,
+      330,
+      577,
+      370
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "the Titan and the Entrance the",
+     "box": [
+      76,
+      377,
+      562,
+      408
+     ],
+     "confidence": 96.8,
+     "region": "body"
+    },
+    {
+     "text": "indicated number of spaces and",
+     "box": [
+      65,
+      424,
+      573,
+      464
+     ],
+     "confidence": 96.7,
+     "region": "body"
+    },
+    {
+     "text": "leave these cards face-up (first",
+     "box": [
+      73,
+      471,
+      566,
+      511
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "the Entrance, then the Titan!).",
+     "box": [
+      80,
+      518,
+      558,
+      555
+     ],
+     "confidence": 94.9,
+     "region": "body"
+    },
+    {
+     "text": "Then, move the Entrance one",
+     "box": [
+      84,
+      564,
+      553,
+      599
+     ],
+     "confidence": 96.4,
+     "region": "body"
+    },
+    {
+     "text": "additional space. Finally, remove",
+     "box": [
+      60,
+      611,
+      579,
+      650
+     ],
+     "confidence": 96.7,
+     "region": "body"
+    },
+    {
+     "text": "any Midas tokens from these",
+     "box": [
+      88,
+      657,
+      550,
+      695
+     ],
+     "confidence": 96.3,
+     "region": "body"
+    },
+    {
+     "text": "cards and move the Titan again",
+     "box": [
+      70,
+      703,
+      569,
+      742
+     ],
+     "confidence": 96.8,
+     "region": "body"
+    },
+    {
+     "text": "for each one you removed.",
+     "box": [
+      106,
+      749,
+      532,
+      788
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "DC2575",
+     "box": [
+      73,
+      941,
+      165,
+      962
+     ],
+     "confidence": 92.3,
+     "region": "code"
+    }
+   ]
+  },
+  {
+   "code": "DC2576",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2576.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "RULE TWO",
+     "box": [
+      209,
+      69,
+      431,
+      106
+     ],
+     "confidence": 92.7,
+     "region": "title"
+    },
+    {
+     "text": "If the numbers don’t match and",
+     "box": [
+      69,
+      441,
+      570,
+      472
+     ],
+     "confidence": 96.5,
+     "region": "body"
+    },
+    {
+     "text": "both are odd, move the Entrance",
+     "box": [
+      57,
+      488,
+      581,
+      524
+     ],
+     "confidence": 96.1,
+     "region": "body"
+    },
+    {
+     "text": "by the higher value and place",
+     "box": [
+      91,
+      535,
+      548,
+      575
+     ],
+     "confidence": 96.9,
+     "region": "body"
+    },
+    {
+     "text": "a Midas token on that card.",
+     "box": [
+      111,
+      582,
+      526,
+      612
+     ],
+     "confidence": 96.8,
+     "region": "body"
+    },
+    {
+     "text": "DC2576",
+     "box": [
+      72,
+      940,
+      165,
+      961
+     ],
+     "confidence": 92.6,
+     "region": "code"
+    }
+   ]
+  },
+  {
+   "code": "DC2577",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2577.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "RULE THREE",
+     "box": [
+      199,
+      69,
+      440,
+      107
+     ],
+     "confidence": 93.9,
+     "region": "title"
+    },
+    {
+     "text": "If the numbers don’t match and",
+     "box": [
+      67,
+      443,
+      569,
+      473
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "both are even, move the Entrance",
+     "box": [
+      48,
+      490,
+      588,
+      525
+     ],
+     "confidence": 96.5,
+     "region": "body"
+    },
+    {
+     "text": "by the lower value and place",
+     "box": [
+      92,
+      536,
+      544,
+      576
+     ],
+     "confidence": 96.9,
+     "region": "body"
+    },
+    {
+     "text": "a Midas token on that card.",
+     "box": [
+      110,
+      583,
+      526,
+      612
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "DC2577",
+     "box": [
+      70,
+      941,
+      163,
+      962
+     ],
+     "confidence": 92.5,
+     "region": "code"
+    }
+   ]
+  },
+  {
+   "code": "DC2578",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2578.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "RULE FOUR",
+     "box": [
+      201,
+      69,
+      436,
+      107
+     ],
+     "confidence": 91.7,
+     "region": "title"
+    },
+    {
+     "text": "If the numbers don’t match",
+     "box": [
+      101,
+      442,
+      534,
+      473
+     ],
+     "confidence": 95.4,
+     "region": "body"
+    },
+    {
+     "text": "and one is odd and the other",
+     "box": [
+      87,
+      489,
+      548,
+      520
+     ],
+     "confidence": 96.7,
+     "region": "body"
+    },
+    {
+     "text": "is even, neither the Titan",
+     "box": [
+      119,
+      537,
+      515,
+      571
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "nor the Entrance move.",
+     "box": [
+      131,
+      583,
+      503,
+      613
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "DC2578",
+     "box": [
+      70,
+      940,
+      163,
+      962
+     ],
+     "confidence": 92.8,
+     "region": "code"
+    }
+   ]
+  },
+  {
+   "code": "DC2579",
+   "cycle": "c4",
+   "image": "./c4/c4-DC2579.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "RULE FIVE",
+     "box": [
+      220,
+      71,
+      418,
+      108
+     ],
+     "confidence": 96.4,
+     "region": "title"
+    },
+    {
+     "text": "Sadly, as the Empire chases",
+     "box": [
+      98,
+      443,
+      539,
+      483
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "Infinite Growth, time grows shorter.",
+     "box": [
+      42,
+      489,
+      595,
+      529
+     ],
+     "confidence": 96.7,
+     "region": "body"
+    },
+    {
+     "text": "Immediately lose 1 Grip and",
+     "box": [
+      87,
+      536,
+      551,
+      576
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "1 round. Do this only once.",
+     "box": [
+      104,
+      583,
+      536,
+      622
+     ],
+     "confidence": 96.5,
+     "region": "body"
+    },
+    {
+     "text": "DC2579",
+     "box": [
+      71,
+      942,
+      163,
+      963
+     ],
+     "confidence": 92.3,
+     "region": "code"
+    }
+   ]
+  },
+  {
+   "code": "EC2667",
+   "cycle": "c5",
+   "image": "./c5/c5-EC2667.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": ": re",
+     "box": [
+      196,
+      244,
+      533,
+      277
+     ],
+     "confidence": 22.5,
+     "region": "body"
+    },
+    {
+     "text": "r",
+     "box": [
+      149,
+      366,
+      160,
+      394
+     ],
+     "confidence": 34.8,
+     "region": "body"
+    },
+    {
+     "text": "~",
+     "box": [
+      431,
+      434,
+      477,
+      451
+     ],
+     "confidence": 19.1,
+     "region": "body"
+    },
+    {
+     "text": "aes SF",
+     "box": [
+      149,
+      442,
+      524,
+      502
+     ],
+     "confidence": 26.2,
+     "region": "body"
+    },
+    {
+     "text": "White Haven is located at IV (062) or",
+     "box": [
+      66,
+      651,
+      576,
+      682
+     ],
+     "confidence": 96.8,
+     "region": "body"
+    },
+    {
+     "text": "VI (059). If you start the Story Step on",
+     "box": [
+      57,
+      690,
+      584,
+      724
+     ],
+     "confidence": 95.6,
+     "region": "body"
+    },
+    {
+     "text": "one of these underwater &, see 1037.",
+     "box": [
+      53,
+      722,
+      588,
+      761
+     ],
+     "confidence": 83.6,
+     "region": "body"
+    },
+    {
+     "text": "The locations of Atlantean cities are a",
+     "box": [
+      61,
+      804,
+      582,
+      829
+     ],
+     "confidence": 96.3,
+     "region": "flavor"
+    },
+    {
+     "text": "closely guarded secret. The clues you are",
+     "box": [
+      57,
+      845,
+      584,
+      877
+     ],
+     "confidence": 96.8,
+     "region": "flavor"
+    },
+    {
+     "text": "given refer to the Great Atlantean Spiral.",
+     "box": [
+      58,
+      884,
+      580,
+      917
+     ],
+     "confidence": 96.6,
+     "region": "flavor"
+    },
+    {
+     "text": "EC2667",
+     "box": [
+      67,
+      936,
+      156,
+      956
+     ],
+     "confidence": 92.2,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "EC2668",
+   "cycle": "c5",
+   "image": "./c5/c5-EC2668.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "White Haven is located at V (076) or",
+     "box": [
+      69,
+      650,
+      570,
+      682
+     ],
+     "confidence": 95.7,
+     "region": "body"
+    },
+    {
+     "text": "Ill (021). If you start the Story Step on",
+     "box": [
+      57,
+      689,
+      581,
+      723
+     ],
+     "confidence": 93.1,
+     "region": "body"
+    },
+    {
+     "text": "one of these underwater @, see 1037.",
+     "box": [
+      51,
+      721,
+      586,
+      760
+     ],
+     "confidence": 89.9,
+     "region": "body"
+    },
+    {
+     "text": "The locations of Atlantean cities are a",
+     "box": [
+      60,
+      803,
+      580,
+      827
+     ],
+     "confidence": 93.7,
+     "region": "flavor"
+    },
+    {
+     "text": "closely guarded secret. The clues you are",
+     "box": [
+      55,
+      842,
+      583,
+      874
+     ],
+     "confidence": 96.5,
+     "region": "flavor"
+    },
+    {
+     "text": "given refer to the Great Atlantean Spiral.",
+     "box": [
+      56,
+      882,
+      579,
+      915
+     ],
+     "confidence": 96.6,
+     "region": "flavor"
+    },
+    {
+     "text": "EC2668",
+     "box": [
+      66,
+      933,
+      155,
+      955
+     ],
+     "confidence": 93.0,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "EC2669",
+   "cycle": "c5",
+   "image": "./c5/c5-EC2669.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "i << z",
+     "box": [
+      148,
+      353,
+      493,
+      396
+     ],
+     "confidence": 20.8,
+     "region": "body"
+    },
+    {
+     "text": "N V",
+     "box": [
+      148,
+      513,
+      363,
+      556
+     ],
+     "confidence": 76.2,
+     "region": "body"
+    },
+    {
+     "text": "White Haven is located at V (076) or",
+     "box": [
+      70,
+      652,
+      568,
+      683
+     ],
+     "confidence": 95.7,
+     "region": "body"
+    },
+    {
+     "text": "1 (026). If you start the Story Step on",
+     "box": [
+      68,
+      691,
+      570,
+      725
+     ],
+     "confidence": 89.9,
+     "region": "body"
+    },
+    {
+     "text": "one of these underwater &, see 1037.",
+     "box": [
+      53,
+      723,
+      584,
+      762
+     ],
+     "confidence": 88.6,
+     "region": "body"
+    },
+    {
+     "text": "The locations of Atlantean cities are a",
+     "box": [
+      63,
+      805,
+      578,
+      828
+     ],
+     "confidence": 96.2,
+     "region": "flavor"
+    },
+    {
+     "text": "closely guarded secret. The clues you are",
+     "box": [
+      58,
+      844,
+      581,
+      875
+     ],
+     "confidence": 96.3,
+     "region": "flavor"
+    },
+    {
+     "text": "given refer to the Great Atlantean Spiral.",
+     "box": [
+      58,
+      884,
+      577,
+      916
+     ],
+     "confidence": 96.6,
+     "region": "flavor"
+    },
+    {
+     "text": "EC2669",
+     "box": [
+      68,
+      935,
+      156,
+      956
+     ],
+     "confidence": 91.9,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "EC2670",
+   "cycle": "c5",
+   "image": "./c5/c5-EC2670.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "aie",
+     "box": [
+      87,
+      234,
+      532,
+      615
+     ],
+     "confidence": 43.4,
+     "region": "body"
+    },
+    {
+     "text": "= =a E",
+     "box": [
+      153,
+      347,
+      495,
+      378
+     ],
+     "confidence": 15.9,
+     "region": "body"
+    },
+    {
+     "text": "I",
+     "box": [
+      147,
+      376,
+      150,
+      394
+     ],
+     "confidence": 51.4,
+     "region": "body"
+    },
+    {
+     "text": "+",
+     "box": [
+      146,
+      541,
+      152,
+      554
+     ],
+     "confidence": 96.7,
+     "region": "body"
+    },
+    {
+     "text": "White Haven is located at II (003) or",
+     "box": [
+      71,
+      650,
+      568,
+      681
+     ],
+     "confidence": 95.0,
+     "region": "body"
+    },
+    {
+     "text": "1 (026). If you start the Story Step on",
+     "box": [
+      67,
+      690,
+      572,
+      723
+     ],
+     "confidence": 91.8,
+     "region": "body"
+    },
+    {
+     "text": "one of these underwater &, see 1037.",
+     "box": [
+      52,
+      721,
+      587,
+      760
+     ],
+     "confidence": 91.9,
+     "region": "body"
+    },
+    {
+     "text": "The locations of Atlantean cities are a",
+     "box": [
+      61,
+      804,
+      580,
+      828
+     ],
+     "confidence": 96.3,
+     "region": "flavor"
+    },
+    {
+     "text": "closely guarded secret. The clues you are",
+     "box": [
+      57,
+      844,
+      584,
+      875
+     ],
+     "confidence": 96.6,
+     "region": "flavor"
+    },
+    {
+     "text": "given refer to the Great Atlantean Spiral.",
+     "box": [
+      57,
+      884,
+      579,
+      916
+     ],
+     "confidence": 96.9,
+     "region": "flavor"
+    },
+    {
+     "text": "EC2670",
+     "box": [
+      67,
+      936,
+      157,
+      956
+     ],
+     "confidence": 92.4,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "EC2671",
+   "cycle": "c5",
+   "image": "./c5/c5-EC2671.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "_ — fF —",
+     "box": [
+      140,
+      243,
+      529,
+      283
+     ],
+     "confidence": 40.7,
+     "region": "body"
+    },
+    {
+     "text": "wy 4a\\\\ =",
+     "box": [
+      104,
+      277,
+      458,
+      319
+     ],
+     "confidence": 12.1,
+     "region": "body"
+    },
+    {
+     "text": "r x",
+     "box": [
+      146,
+      362,
+      493,
+      393
+     ],
+     "confidence": 29.2,
+     "region": "body"
+    },
+    {
+     "text": ">",
+     "box": [
+      414,
+      431,
+      472,
+      468
+     ],
+     "confidence": 30.1,
+     "region": "body"
+    },
+    {
+     "text": "White Haven is located at II (003),",
+     "box": [
+      83,
+      607,
+      547,
+      641
+     ],
+     "confidence": 96.2,
+     "region": "body"
+    },
+    {
+     "text": "VII (009) or VI (059). If you start",
+     "box": [
+      94,
+      647,
+      536,
+      682
+     ],
+     "confidence": 93.4,
+     "region": "body"
+    },
+    {
+     "text": "the Story Step on one of these",
+     "box": [
+      107,
+      686,
+      523,
+      721
+     ],
+     "confidence": 96.8,
+     "region": "body"
+    },
+    {
+     "text": "underwater G, see 1037.",
+     "box": [
+      138,
+      719,
+      491,
+      762
+     ],
+     "confidence": 75.6,
+     "region": "body"
+    },
+    {
+     "text": "The locations of Atlantean cities are a",
+     "box": [
+      57,
+      799,
+      574,
+      828
+     ],
+     "confidence": 96.0,
+     "region": "flavor"
+    },
+    {
+     "text": "closely guarded secret. The clues you are",
+     "box": [
+      52,
+      840,
+      576,
+      874
+     ],
+     "confidence": 93.5,
+     "region": "flavor"
+    },
+    {
+     "text": "given refer to the Great Atlantean Spiral.",
+     "box": [
+      52,
+      880,
+      571,
+      915
+     ],
+     "confidence": 92.8,
+     "region": "flavor"
+    },
+    {
+     "text": "EC2671",
+     "box": [
+      62,
+      930,
+      146,
+      952
+     ],
+     "confidence": 91.9,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "EC2672",
+   "cycle": "c5",
+   "image": "./c5/c5-EC2672.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "ee",
+     "box": [
+      99,
+      232,
+      516,
+      620
+     ],
+     "confidence": 45.7,
+     "region": "body"
+    },
+    {
+     "text": "— =",
+     "box": [
+      153,
+      353,
+      353,
+      375
+     ],
+     "confidence": 38.1,
+     "region": "body"
+    },
+    {
+     "text": "I",
+     "box": [
+      147,
+      377,
+      150,
+      394
+     ],
+     "confidence": 91.5,
+     "region": "body"
+    },
+    {
+     "text": "4. =",
+     "box": [
+      143,
+      535,
+      401,
+      561
+     ],
+     "confidence": 58.9,
+     "region": "body"
+    },
+    {
+     "text": "White Haven is located at III (021) or I",
+     "box": [
+      64,
+      650,
+      571,
+      682
+     ],
+     "confidence": 92.3,
+     "region": "body"
+    },
+    {
+     "text": "(026). If you start the Story Step on one",
+     "box": [
+      52,
+      690,
+      584,
+      724
+     ],
+     "confidence": 96.7,
+     "region": "body"
+    },
+    {
+     "text": "of these underwater , see 1037.",
+     "box": [
+      86,
+      722,
+      549,
+      762
+     ],
+     "confidence": 84.7,
+     "region": "body"
+    },
+    {
+     "text": "The locations of Atlantean cities are a",
+     "box": [
+      62,
+      805,
+      577,
+      829
+     ],
+     "confidence": 96.1,
+     "region": "flavor"
+    },
+    {
+     "text": "closely guarded secret. The clues you are",
+     "box": [
+      56,
+      845,
+      580,
+      876
+     ],
+     "confidence": 96.5,
+     "region": "flavor"
+    },
+    {
+     "text": "given refer to the Great Atlantean Spiral.",
+     "box": [
+      56,
+      885,
+      576,
+      916
+     ],
+     "confidence": 96.8,
+     "region": "flavor"
+    },
+    {
+     "text": "EC2672",
+     "box": [
+      66,
+      936,
+      154,
+      956
+     ],
+     "confidence": 91.5,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "EC2673",
+   "cycle": "c5",
+   "image": "./c5/c5-EC2673.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "I",
+     "box": [
+      146,
+      376,
+      149,
+      390
+     ],
+     "confidence": 58.3,
+     "region": "body"
+    },
+    {
+     "text": "=",
+     "box": [
+      416,
+      433,
+      475,
+      470
+     ],
+     "confidence": 70.4,
+     "region": "body"
+    },
+    {
+     "text": "4.",
+     "box": [
+      145,
+      541,
+      151,
+      553
+     ],
+     "confidence": 72.5,
+     "region": "body"
+    },
+    {
+     "text": "White Haven is located at I (026) or VI",
+     "box": [
+      54,
+      652,
+      579,
+      685
+     ],
+     "confidence": 95.6,
+     "region": "body"
+    },
+    {
+     "text": "(059). If you start the Story Step on",
+     "box": [
+      72,
+      691,
+      562,
+      727
+     ],
+     "confidence": 94.6,
+     "region": "body"
+    },
+    {
+     "text": "one of these underwater tts see 1037.",
+     "box": [
+      49,
+      721,
+      584,
+      769
+     ],
+     "confidence": 84.5,
+     "region": "body"
+    },
+    {
+     "text": "The locations of Atlantean cities are a",
+     "box": [
+      57,
+      805,
+      578,
+      832
+     ],
+     "confidence": 96.3,
+     "region": "flavor"
+    },
+    {
+     "text": "closely guarded secret. The clues you are",
+     "box": [
+      53,
+      844,
+      581,
+      877
+     ],
+     "confidence": 96.5,
+     "region": "flavor"
+    },
+    {
+     "text": "given refer to the Great Atlantean Spiral.",
+     "box": [
+      53,
+      884,
+      573,
+      918
+     ],
+     "confidence": 96.5,
+     "region": "flavor"
+    },
+    {
+     "text": "EC2673",
+     "box": [
+      63,
+      935,
+      152,
+      956
+     ],
+     "confidence": 92.6,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "EC3197",
+   "cycle": "c5",
+   "image": "./c5/c5-EC3197.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "LIAISON",
+     "box": [
+      236,
+      70,
+      410,
+      112
+     ],
+     "confidence": 96.7,
+     "region": "title"
+    },
+    {
+     "text": "Write “Liaison” in the Boons,",
+     "box": [
+      96,
+      326,
+      551,
+      362
+     ],
+     "confidence": 94.8,
+     "region": "body"
+    },
+    {
+     "text": "Afflictions, and Notes section",
+     "box": [
+      89,
+      371,
+      558,
+      408
+     ],
+     "confidence": 95.4,
+     "region": "body"
+    },
+    {
+     "text": "of the Argo Sheet.",
+     "box": [
+      179,
+      418,
+      468,
+      458
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "You may dismiss the Liaison",
+     "box": [
+      101,
+      513,
+      546,
+      551
+     ],
+     "confidence": 96.8,
+     "region": "body"
+    },
+    {
+     "text": "at the end of any Voyage Phase.",
+     "box": [
+      70,
+      559,
+      577,
+      598
+     ],
+     "confidence": 96.9,
+     "region": "body"
+    },
+    {
+     "text": "You must dismiss them if you",
+     "box": [
+      91,
+      605,
+      556,
+      644
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "removed your last Liaison tally",
+     "box": [
+      80,
+      652,
+      568,
+      691
+     ],
+     "confidence": 96.8,
+     "region": "body"
+    },
+    {
+     "text": "mark. In both cases, see 0101.",
+     "box": [
+      83,
+      698,
+      565,
+      733
+     ],
+     "confidence": 96.3,
+     "region": "body"
+    },
+    {
+     "text": "Cold and aloof.",
+     "box": [
+      222,
+      860,
+      426,
+      884
+     ],
+     "confidence": 95.5,
+     "region": "flavor"
+    },
+    {
+     "text": "EC3197",
+     "box": [
+      72,
+      936,
+      160,
+      957
+     ],
+     "confidence": 91.3,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "EC3198",
+   "cycle": "c5",
+   "image": "./c5/c5-EC3198.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "ATLANTEAN CAPITAL",
+     "box": [
+      111,
+      53,
+      523,
+      90
+     ],
+     "confidence": 96.5,
+     "region": "title"
+    },
+    {
+     "text": "LOCATION A",
+     "box": [
+      194,
+      103,
+      453,
+      139
+     ],
+     "confidence": 86.0,
+     "region": "title"
+    },
+    {
+     "text": "I Or PI",
+     "box": [
+      157,
+      474,
+      467,
+      534
+     ],
+     "confidence": 24.8,
+     "region": "body"
+    },
+    {
+     "text": "6*3*",
+     "box": [
+      288,
+      578,
+      349,
+      603
+     ],
+     "confidence": 91.1,
+     "region": "body"
+    },
+    {
+     "text": "If there are 5 or more Ww on your",
+     "box": [
+      93,
+      608,
+      545,
+      657
+     ],
+     "confidence": 88.3,
+     "region": "body"
+    },
+    {
+     "text": "current Story card, you may",
+     "box": [
+      128,
+      663,
+      510,
+      696
+     ],
+     "confidence": 96.7,
+     "region": "body"
+    },
+    {
+     "text": "discard 5 @ to see paragraph",
+     "box": [
+      114,
+      697,
+      522,
+      741
+     ],
+     "confidence": 87.4,
+     "region": "body"
+    },
+    {
+     "text": "0601 for an exact location.",
+     "box": [
+      136,
+      747,
+      500,
+      772
+     ],
+     "confidence": 96.7,
+     "region": "body"
+    },
+    {
+     "text": "The capital's location was kept hidden",
+     "box": [
+      79,
+      804,
+      559,
+      835
+     ],
+     "confidence": 83.3,
+     "region": "flavor"
+    },
+    {
+     "text": "even from its own citizens—yet even this",
+     "box": [
+      61,
+      843,
+      576,
+      874
+     ],
+     "confidence": 95.2,
+     "region": "flavor"
+    },
+    {
+     "text": "precaution did not stave off the fall.",
+     "box": [
+      90,
+      883,
+      543,
+      915
+     ],
+     "confidence": 96.0,
+     "region": "flavor"
+    },
+    {
+     "text": "EC3198",
+     "box": [
+      67,
+      934,
+      156,
+      955
+     ],
+     "confidence": 92.2,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "EC3199",
+   "cycle": "c5",
+   "image": "./c5/c5-EC3199.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "ATLANTEAN CAPITAL",
+     "box": [
+      119,
+      49,
+      529,
+      92
+     ],
+     "confidence": 96.6,
+     "region": "title"
+    },
+    {
+     "text": "LOCATION B",
+     "box": [
+      196,
+      100,
+      452,
+      140
+     ],
+     "confidence": 93.2,
+     "region": "title"
+    },
+    {
+     "text": "—",
+     "box": [
+      259,
+      360,
+      439,
+      394
+     ],
+     "confidence": 0.0,
+     "region": "body"
+    },
+    {
+     "text": "43+",
+     "box": [
+      287,
+      548,
+      374,
+      599
+     ],
+     "confidence": 35.6,
+     "region": "body"
+    },
+    {
+     "text": "If there are 5 or more e on your",
+     "box": [
+      91,
+      609,
+      541,
+      655
+     ],
+     "confidence": 90.6,
+     "region": "body"
+    },
+    {
+     "text": "current Story card, you may",
+     "box": [
+      125,
+      658,
+      505,
+      696
+     ],
+     "confidence": 97.0,
+     "region": "body"
+    },
+    {
+     "text": "discard 5 @ to see paragraph",
+     "box": [
+      110,
+      692,
+      517,
+      741
+     ],
+     "confidence": 91.0,
+     "region": "body"
+    },
+    {
+     "text": "0602 for an exact location.",
+     "box": [
+      131,
+      741,
+      494,
+      772
+     ],
+     "confidence": 96.4,
+     "region": "body"
+    },
+    {
+     "text": "The capital's location was kept hidden",
+     "box": [
+      74,
+      797,
+      552,
+      835
+     ],
+     "confidence": 82.3,
+     "region": "flavor"
+    },
+    {
+     "text": "even from its own citizens—yet even this",
+     "box": [
+      55,
+      838,
+      568,
+      873
+     ],
+     "confidence": 95.7,
+     "region": "flavor"
+    },
+    {
+     "text": "precaution did not stave off the fall.",
+     "box": [
+      84,
+      880,
+      534,
+      908
+     ],
+     "confidence": 94.7,
+     "region": "flavor"
+    },
+    {
+     "text": "EC3199",
+     "box": [
+      60,
+      927,
+      148,
+      949
+     ],
+     "confidence": 90.8,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "EC3200",
+   "cycle": "c5",
+   "image": "./c5/c5-EC3200.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "ATLANTEAN CAPITAL",
+     "box": [
+      112,
+      51,
+      526,
+      88
+     ],
+     "confidence": 92.8,
+     "region": "title"
+    },
+    {
+     "text": "LOCATION C",
+     "box": [
+      186,
+      100,
+      452,
+      137
+     ],
+     "confidence": 92.2,
+     "region": "title"
+    },
+    {
+     "text": "0) FESS I et",
+     "box": [
+      132,
+      459,
+      454,
+      484
+     ],
+     "confidence": 51.1,
+     "region": "body"
+    },
+    {
+     "text": "78\"",
+     "box": [
+      289,
+      552,
+      349,
+      600
+     ],
+     "confidence": 44.1,
+     "region": "body"
+    },
+    {
+     "text": "If there are 5 or more ey on your",
+     "box": [
+      93,
+      606,
+      546,
+      657
+     ],
+     "confidence": 87.8,
+     "region": "body"
+    },
+    {
+     "text": "current Story card, you may",
+     "box": [
+      127,
+      659,
+      511,
+      693
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "discard 5 @ to see paragraph",
+     "box": [
+      113,
+      693,
+      523,
+      738
+     ],
+     "confidence": 79.8,
+     "region": "body"
+    },
+    {
+     "text": "0603 for an exact location.",
+     "box": [
+      134,
+      743,
+      501,
+      769
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "The capitals location was kept hidden",
+     "box": [
+      78,
+      800,
+      560,
+      833
+     ],
+     "confidence": 83.1,
+     "region": "flavor"
+    },
+    {
+     "text": "even from its own citizens—yet even this",
+     "box": [
+      60,
+      840,
+      576,
+      872
+     ],
+     "confidence": 95.5,
+     "region": "flavor"
+    },
+    {
+     "text": "precaution did not stave off the fall.",
+     "box": [
+      90,
+      881,
+      543,
+      911
+     ],
+     "confidence": 96.2,
+     "region": "flavor"
+    },
+    {
+     "text": "EC3200",
+     "box": [
+      66,
+      931,
+      154,
+      952
+     ],
+     "confidence": 90.8,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "EC3201",
+   "cycle": "c5",
+   "image": "./c5/c5-EC3201.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "ATLANTEAN CAPITAL",
+     "box": [
+      110,
+      54,
+      523,
+      91
+     ],
+     "confidence": 95.7,
+     "region": "title"
+    },
+    {
+     "text": "LOCATION D",
+     "box": [
+      184,
+      104,
+      451,
+      140
+     ],
+     "confidence": 91.8,
+     "region": "title"
+    },
+    {
+     "text": "3 ki Fok LS 2",
+     "box": [
+      210,
+      305,
+      454,
+      332
+     ],
+     "confidence": 26.5,
+     "region": "body"
+    },
+    {
+     "text": "ead S",
+     "box": [
+      327,
+      353,
+      433,
+      369
+     ],
+     "confidence": 37.5,
+     "region": "body"
+    },
+    {
+     "text": "a wi as",
+     "box": [
+      198,
+      367,
+      452,
+      391
+     ],
+     "confidence": 41.0,
+     "region": "body"
+    },
+    {
+     "text": "hes",
+     "box": [
+      286,
+      578,
+      348,
+      603
+     ],
+     "confidence": 37.5,
+     "region": "body"
+    },
+    {
+     "text": "If there are 5 or more @ on your",
+     "box": [
+      92,
+      612,
+      545,
+      657
+     ],
+     "confidence": 94.2,
+     "region": "body"
+    },
+    {
+     "text": "current Story card, you may",
+     "box": [
+      126,
+      664,
+      509,
+      697
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "discard 5 & to see paragraph",
+     "box": [
+      113,
+      698,
+      522,
+      743
+     ],
+     "confidence": 78.3,
+     "region": "body"
+    },
+    {
+     "text": "0604 for an exact location.",
+     "box": [
+      134,
+      749,
+      500,
+      775
+     ],
+     "confidence": 96.7,
+     "region": "body"
+    },
+    {
+     "text": "The capital's location was kept hidden",
+     "box": [
+      78,
+      806,
+      558,
+      837
+     ],
+     "confidence": 87.5,
+     "region": "flavor"
+    },
+    {
+     "text": "even from its own citizens—yet even this",
+     "box": [
+      60,
+      847,
+      574,
+      876
+     ],
+     "confidence": 95.4,
+     "region": "flavor"
+    },
+    {
+     "text": "precaution did not stave off the fall.",
+     "box": [
+      89,
+      885,
+      543,
+      916
+     ],
+     "confidence": 96.6,
+     "region": "flavor"
+    },
+    {
+     "text": "EC3201",
+     "box": [
+      66,
+      936,
+      150,
+      956
+     ],
+     "confidence": 92.2,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "EC3202",
+   "cycle": "c5",
+   "image": "./c5/c5-EC3202.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "ATLANTEAN CAPITAL",
+     "box": [
+      112,
+      55,
+      525,
+      91
+     ],
+     "confidence": 95.0,
+     "region": "title"
+    },
+    {
+     "text": "LOCATION E",
+     "box": [
+      193,
+      104,
+      446,
+      141
+     ],
+     "confidence": 89.9,
+     "region": "title"
+    },
+    {
+     "text": "=I {8 te",
+     "box": [
+      130,
+      439,
+      425,
+      487
+     ],
+     "confidence": 32.5,
+     "region": "body"
+    },
+    {
+     "text": "8*8*",
+     "box": [
+      291,
+      579,
+      351,
+      604
+     ],
+     "confidence": 86.9,
+     "region": "body"
+    },
+    {
+     "text": "If there are 5 or more @ on your",
+     "box": [
+      96,
+      612,
+      548,
+      656
+     ],
+     "confidence": 94.4,
+     "region": "body"
+    },
+    {
+     "text": "current Story card, you may",
+     "box": [
+      130,
+      664,
+      513,
+      696
+     ],
+     "confidence": 96.7,
+     "region": "body"
+    },
+    {
+     "text": "discard 5 & to see paragraph",
+     "box": [
+      117,
+      697,
+      526,
+      742
+     ],
+     "confidence": 91.9,
+     "region": "body"
+    },
+    {
+     "text": "0605 for an exact location.",
+     "box": [
+      139,
+      748,
+      504,
+      773
+     ],
+     "confidence": 96.3,
+     "region": "body"
+    },
+    {
+     "text": "The capital's location was kept hidden",
+     "box": [
+      82,
+      805,
+      564,
+      837
+     ],
+     "confidence": 88.2,
+     "region": "flavor"
+    },
+    {
+     "text": "even from its own citizens—yet even this",
+     "box": [
+      65,
+      841,
+      580,
+      881
+     ],
+     "confidence": 95.7,
+     "region": "flavor"
+    },
+    {
+     "text": "precaution did not stave off the fall.",
+     "box": [
+      94,
+      885,
+      548,
+      916
+     ],
+     "confidence": 96.6,
+     "region": "flavor"
+    },
+    {
+     "text": "EC3202",
+     "box": [
+      71,
+      936,
+      159,
+      957
+     ],
+     "confidence": 92.6,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "EC3203",
+   "cycle": "c5",
+   "image": "./c5/c5-EC3203.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "ATLANTEAN CAPITAL",
+     "box": [
+      110,
+      55,
+      524,
+      91
+     ],
+     "confidence": 95.9,
+     "region": "title"
+    },
+    {
+     "text": "LOCATION F",
+     "box": [
+      192,
+      105,
+      445,
+      140
+     ],
+     "confidence": 93.3,
+     "region": "title"
+    },
+    {
+     "text": "coe",
+     "box": [
+      185,
+      434,
+      331,
+      504
+     ],
+     "confidence": 0.3,
+     "region": "body"
+    },
+    {
+     "text": "If there are 5 or more @ on your",
+     "box": [
+      94,
+      614,
+      547,
+      658
+     ],
+     "confidence": 94.0,
+     "region": "body"
+    },
+    {
+     "text": "current Story card, you may",
+     "box": [
+      128,
+      665,
+      512,
+      697
+     ],
+     "confidence": 96.6,
+     "region": "body"
+    },
+    {
+     "text": "discard 5 & to see paragraph",
+     "box": [
+      114,
+      698,
+      525,
+      742
+     ],
+     "confidence": 84.3,
+     "region": "body"
+    },
+    {
+     "text": "0606 for an exact location.",
+     "box": [
+      136,
+      748,
+      502,
+      774
+     ],
+     "confidence": 96.7,
+     "region": "body"
+    },
+    {
+     "text": "The capital's location was kept hidden",
+     "box": [
+      79,
+      805,
+      562,
+      837
+     ],
+     "confidence": 87.8,
+     "region": "flavor"
+    },
+    {
+     "text": "even from its own citizens—yet even this",
+     "box": [
+      62,
+      845,
+      578,
+      876
+     ],
+     "confidence": 95.3,
+     "region": "flavor"
+    },
+    {
+     "text": "precaution did not stave off the fall.",
+     "box": [
+      92,
+      884,
+      545,
+      915
+     ],
+     "confidence": 96.0,
+     "region": "flavor"
+    },
+    {
+     "text": "EC3203",
+     "box": [
+      68,
+      935,
+      156,
+      956
+     ],
+     "confidence": 93.1,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "EC3204",
+   "cycle": "c5",
+   "image": "./c5/c5-EC3204.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "ECLIPSE TABLET",
+     "box": [
+      150,
+      75,
+      494,
+      117
+     ],
+     "confidence": 96.6,
+     "region": "title"
+    },
+    {
+     "text": "The refuge has been hidden from this",
+     "box": [
+      67,
+      611,
+      574,
+      643
+     ],
+     "confidence": 88.7,
+     "region": "body"
+    },
+    {
+     "text": "world, and thus can manifest itself",
+     "box": [
+      85,
+      650,
+      559,
+      676
+     ],
+     "confidence": 96.1,
+     "region": "body"
+    },
+    {
+     "text": "in several places...",
+     "box": [
+      195,
+      691,
+      442,
+      723
+     ],
+     "confidence": 96.5,
+     "region": "body"
+    },
+    {
+     "text": "On a> \\",
+     "box": [
+      227,
+      756,
+      593,
+      832
+     ],
+     "confidence": 28.8,
+     "region": "body"
+    },
+    {
+     "text": "ONS Seis ED) egy KAD",
+     "box": [
+      58,
+      814,
+      598,
+      881
+     ],
+     "confidence": 36.2,
+     "region": "flavor"
+    },
+    {
+     "text": "wiSy myARs SZ 6) a",
+     "box": [
+      91,
+      840,
+      581,
+      891
+     ],
+     "confidence": 23.2,
+     "region": "flavor"
+    },
+    {
+     "text": "Ye SNe’ 8",
+     "box": [
+      56,
+      850,
+      579,
+      910
+     ],
+     "confidence": 43.4,
+     "region": "flavor"
+    },
+    {
+     "text": "EC3204",
+     "box": [
+      68,
+      938,
+      156,
+      959
+     ],
+     "confidence": 93.0,
+     "region": "code"
+    }
+   ]
+  },
+  {
+   "code": "EC3205",
+   "cycle": "c5",
+   "image": "./c5/c5-EC3205.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "NE ZS) ‘",
+     "box": [
+      17,
+      173,
+      646,
+      284
+     ],
+     "confidence": 24.2,
+     "region": "body"
+    },
+    {
+     "text": "2. WZ eg",
+     "box": [
+      11,
+      240,
+      646,
+      336
+     ],
+     "confidence": 22.7,
+     "region": "body"
+    },
+    {
+     "text": "SS, al?",
+     "box": [
+      28,
+      302,
+      618,
+      357
+     ],
+     "confidence": 34.2,
+     "region": "body"
+    },
+    {
+     "text": "= ow ay",
+     "box": [
+      43,
+      351,
+      480,
+      427
+     ],
+     "confidence": 34.8,
+     "region": "body"
+    },
+    {
+     "text": "EE NE @",
+     "box": [
+      1,
+      686,
+      363,
+      764
+     ],
+     "confidence": 22.2,
+     "region": "body"
+    },
+    {
+     "text": "ZN Eos REIGN “Se",
+     "box": [
+      0,
+      691,
+      453,
+      710
+     ],
+     "confidence": 41.0,
+     "region": "body"
+    },
+    {
+     "text": "oT aad eS",
+     "box": [
+      0,
+      763,
+      453,
+      818
+     ],
+     "confidence": 29.4,
+     "region": "body"
+    },
+    {
+     "text": "Be ts ee",
+     "box": [
+      0,
+      768,
+      429,
+      859
+     ],
+     "confidence": 29.0,
+     "region": "flavor"
+    },
+    {
+     "text": "1563205. = 0 »* a WARS",
+     "box": [
+      10,
+      921,
+      550,
+      992
+     ],
+     "confidence": 19.2,
+     "region": "code"
+    }
+   ]
+  },
+  {
+   "code": "EC3206",
+   "cycle": "c5",
+   "image": "./c5/c5-EC3206.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": ", Soe.",
+     "box": [
+      0,
+      287,
+      633,
+      368
+     ],
+     "confidence": 3.9,
+     "region": "body"
+    },
+    {
+     "text": "wo LY ite",
+     "box": [
+      0,
+      361,
+      643,
+      469
+     ],
+     "confidence": 27.0,
+     "region": "body"
+    },
+    {
+     "text": "~ Ees200 Ny mn atl",
+     "box": [
+      1,
+      892,
+      640,
+      992
+     ],
+     "confidence": 16.0,
+     "region": "flavor"
+    }
+   ]
+  },
+  {
+   "code": "EC3207",
+   "cycle": "c5",
+   "image": "./c5/c5-EC3207.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "Saal! Atk ahr ae”",
+     "box": [
+      158,
+      86,
+      646,
+      151
+     ],
+     "confidence": 28.5,
+     "region": "title"
+    },
+    {
+     "text": "ca",
+     "box": [
+      162,
+      236,
+      215,
+      262
+     ],
+     "confidence": 5.8,
+     "region": "body"
+    },
+    {
+     "text": "gre a /",
+     "box": [
+      169,
+      279,
+      586,
+      347
+     ],
+     "confidence": 43.6,
+     "region": "body"
+    },
+    {
+     "text": "Gi i Pee: ia Vi ac.",
+     "box": [
+      42,
+      435,
+      552,
+      559
+     ],
+     "confidence": 50.8,
+     "region": "body"
+    },
+    {
+     "text": "I <e",
+     "box": [
+      67,
+      755,
+      121,
+      773
+     ],
+     "confidence": 53.2,
+     "region": "body"
+    },
+    {
+     "text": "ica ae See hee",
+     "box": [
+      110,
+      906,
+      646,
+      992
+     ],
+     "confidence": 15.5,
+     "region": "code"
+    },
+    {
+     "text": "Pe aga. heehee",
+     "box": [
+      14,
+      925,
+      593,
+      992
+     ],
+     "confidence": 13.5,
+     "region": "code"
+    }
+   ]
+  },
+  {
+   "code": "EC3208",
+   "cycle": "c5",
+   "image": "./c5/c5-EC3208.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "4 AO A O",
+     "box": [
+      127,
+      39,
+      537,
+      154
+     ],
+     "confidence": 38.5,
+     "region": "title"
+    },
+    {
+     "text": "3 4",
+     "box": [
+      45,
+      138,
+      251,
+      183
+     ],
+     "confidence": 67.6,
+     "region": "title"
+    },
+    {
+     "text": "a",
+     "box": [
+      43,
+      246,
+      131,
+      291
+     ],
+     "confidence": 49.9,
+     "region": "body"
+    },
+    {
+     "text": "‘Nui,",
+     "box": [
+      202,
+      685,
+      255,
+      717
+     ],
+     "confidence": 40.7,
+     "region": "body"
+    },
+    {
+     "text": "Sas",
+     "box": [
+      182,
+      726,
+      276,
+      772
+     ],
+     "confidence": 25.7,
+     "region": "body"
+    },
+    {
+     "text": "= ANG",
+     "box": [
+      160,
+      957,
+      327,
+      992
+     ],
+     "confidence": 34.5,
+     "region": "code"
+    }
+   ]
+  },
+  {
+   "code": "EC3209",
+   "cycle": "c5",
+   "image": "./c5/c5-EC3209.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "S-6 <",
+     "box": [
+      136,
+      64,
+      645,
+      106
+     ],
+     "confidence": 36.8,
+     "region": "title"
+    },
+    {
+     "text": "I iy 4, atin",
+     "box": [
+      122,
+      221,
+      468,
+      243
+     ],
+     "confidence": 36.4,
+     "region": "body"
+    },
+    {
+     "text": ": se, RSE",
+     "box": [
+      138,
+      356,
+      626,
+      396
+     ],
+     "confidence": 38.3,
+     "region": "body"
+    },
+    {
+     "text": "vj SNL",
+     "box": [
+      289,
+      406,
+      646,
+      452
+     ],
+     "confidence": 8.2,
+     "region": "body"
+    },
+    {
+     "text": ". ye Bi",
+     "box": [
+      523,
+      438,
+      646,
+      496
+     ],
+     "confidence": 28.4,
+     "region": "body"
+    },
+    {
+     "text": "Sia re",
+     "box": [
+      223,
+      567,
+      558,
+      620
+     ],
+     "confidence": 12.9,
+     "region": "body"
+    },
+    {
+     "text": "EC3209 eS",
+     "box": [
+      65,
+      935,
+      646,
+      968
+     ],
+     "confidence": 55.9,
+     "region": "code"
+    }
+   ]
+  },
+  {
+   "code": "EC3210",
+   "cycle": "c5",
+   "image": "./c5/c5-EC3210.png",
+   "size": [
+    646,
+    992
+   ],
+   "language": "eng",
+   "lines": [
+    {
+     "text": "a = ly. yo",
+     "box": [
+      10,
+      0,
+      640,
+      175
+     ],
+     "confidence": 18.0,
+     "region": "title"
+    },
+    {
+     "text": "EC3210B se. SS «",
+     "box": [
+      64,
+      937,
+      641,
+      992
+     ],
+     "confidence": 19.4,
+     "region": "code"
+    }
+   ]
+  }
+ ]
+}

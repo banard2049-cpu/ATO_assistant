@@ -24,6 +24,10 @@ from .cryptic_resources import import_resources as import_cryptic_resources
 from .cryptic_resources import allowed_target as is_cryptic_target
 from .cryptic_resources import MAX_FILES as MAX_CRYPTIC_FILES
 from .cryptic_resources import MAX_FILE_BYTES as MAX_CRYPTIC_BYTES
+from .clue_resources import add_to_archive as add_clue_to_archive
+from .clue_resources import checked_bytes as clue_checked_bytes
+from .clue_resources import import_resources as import_clue_resources
+from .clue_resources import MAX_FILES as MAX_CLUE_FILES
 from .mixed_media_resources import add_to_archive as add_mixed_media_to_archive
 from .mixed_media_resources import checked_bytes as mixed_media_checked_bytes
 from .mixed_media_resources import import_resources as import_mixed_media_resources
@@ -249,6 +253,8 @@ def export_package(
         if filters.get("include_cryptic", True):
             add_cryptic_to_archive(archive, manifest, ato_root, fallback_library=library,
                                   fallback_files=lambda present: _legacy_cryptic_files(legacy_cryptic_rows, library, present))
+        if filters.get("include_clues", True):
+            add_clue_to_archive(archive, manifest, ato_root, fallback_library=library)
         if filters.get("include_mixed_media", True):
             add_mixed_media_to_archive(archive, manifest, ato_root, fallback_library=library)
         manifest["cardPreviewFiles"] = preview_entries
@@ -262,6 +268,7 @@ def export_package(
         "bgm_files": len(manifest.get("bgmFiles", [])),
         "icon_files": len(manifest.get("iconFiles", [])),
         "cryptic_files": len(manifest.get("crypticFiles", [])),
+        "clue_files": len(manifest.get("clueFiles", [])),
         "mixed_media_files": len(manifest.get("mixedMediaFiles", [])),
         "map_files": len(manifest.get("mapFiles", [])),
         "bytes": destination.stat().st_size,
@@ -444,6 +451,15 @@ def inspect_package(
                                          "reason": str(error)})
                 continue
             cryptic_files.append(resource)
+        # 线索卡：卡图缺失只会让主控台显示裂图，所以这里不放宽容错——任何一张校验不过
+        # 都直接拒收整包，让人看得见问题，而不是悄悄少几张卡。
+        clue_files = manifest.get("clueFiles", []) or []
+        if len(clue_files) > MAX_CLUE_FILES:
+            raise ValueError(f"线索卡数量超过 {MAX_CLUE_FILES} 张上限")
+        for resource in clue_files:
+            if not isinstance(resource, dict):
+                raise ValueError("线索卡清单条目格式无效")
+            clue_checked_bytes(archive, resource)
         mixed_media_files = []
         mixed_media_warnings = []
         for index, resource in enumerate(manifest.get("mixedMediaFiles", []) or []):
@@ -485,6 +501,7 @@ def inspect_package(
         "cryptic_skipped": len(cryptic_warnings),
         "cryptic_warnings": cryptic_warnings,
         "valid_cryptic_files": cryptic_files,
+        "clue_files": len(clue_files),
         "mixed_media_files": len(mixed_media_files),
         "mixed_media_skipped": len(mixed_media_warnings),
         "mixed_media_warnings": mixed_media_warnings,
@@ -611,6 +628,7 @@ def import_package(
     bgm_imported = 0
     icon_imported = 0
     cryptic_imported = 0
+    clue_imported = 0
     mixed_media_imported = 0
     try:
         with zipfile.ZipFile(package) as archive:
@@ -664,6 +682,7 @@ def import_package(
                 cryptic_imported = import_cryptic_resources(
                     archive, {"crypticFiles": inspection["valid_cryptic_files"]}, library, replace
                 )
+                clue_imported = import_clue_resources(archive, manifest, library, replace)
                 mixed_media_imported = import_mixed_media_resources(
                     archive, {"mixedMediaFiles": inspection["valid_mixed_media_files"]}, library, replace
                 )
@@ -716,6 +735,7 @@ def import_package(
         "cryptic_imported": cryptic_imported,
         "cryptic_skipped": inspection["cryptic_skipped"],
         "cryptic_warnings": inspection["cryptic_warnings"],
+        "clue_imported": clue_imported,
         "mixed_media_imported": mixed_media_imported,
         "map_imported": map_imported,
         "mixed_media_skipped": inspection["mixed_media_skipped"],
@@ -925,6 +945,11 @@ def export_compat(
             cryptic_written = add_cryptic_to_archive(archive, cryptic_manifest, ato_root, fallback_library=library,
                                                   fallback_files=lambda present: _legacy_cryptic_files(legacy_cryptic_rows, library, present))
             written += cryptic_written
+        clue_written = 0
+        if filters.get("include_clues", True):
+            clue_manifest: dict = {}
+            clue_written = add_clue_to_archive(archive, clue_manifest, ato_root, fallback_library=library)
+            written += clue_written
         mixed_media_written = 0
         if filters.get("include_mixed_media", True):
             mixed_media_manifest: dict = {}
@@ -942,6 +967,7 @@ def export_compat(
         "bgm_files": bgm_written,
         "icon_files": icon_written,
         "cryptic_files": cryptic_written,
+        "clue_files": clue_written,
         "mixed_media_files": mixed_media_written,
         "map_files": map_written,
         "bytes": destination.stat().st_size,

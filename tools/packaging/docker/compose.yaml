@@ -53,6 +53,15 @@ services:
       - ./app/ss/terrain:/app/ss/terrain:ro
       - ./app/ss/terrain-cards:/app/ss/terrain-cards:ro
       - ./app/story/images:/app/story/images
+      # 线索卡（assets/clues/c1..c5/*.png）：主线剧情卡图，公开镜像里没有，由资料包的
+      # clueFiles 段提供，使用者把它们放进宿主机这一层。只挂五个循环的图片子目录：
+      # 同级的 clue-data.js / clue-groups.json / manifest.json 是主控台要读的程序数据，
+      # 必须由镜像提供 —— 整目录挂载会把它们一起遮住，新装时线索区直接空掉。
+      - ./app/assets/clues/c1:/app/assets/clues/c1:ro
+      - ./app/assets/clues/c2:/app/assets/clues/c2:ro
+      - ./app/assets/clues/c3:/app/assets/clues/c3:ro
+      - ./app/assets/clues/c4:/app/assets/clues/c4:ro
+      - ./app/assets/clues/c5:/app/assets/clues/c5:ro
       # 剧情章节配图（story/assets/OO/DY1P5.png、DY2P5.png，c1.5 / c2.5 的「导言」图）：
       # 私有素材（.gitignore 的 *.png），公开镜像里没有，由资料包提供，
       # 2026-10-05 从 story/images/OO/ 搬到 story/assets/OO/，所以这里单独挂这一层。

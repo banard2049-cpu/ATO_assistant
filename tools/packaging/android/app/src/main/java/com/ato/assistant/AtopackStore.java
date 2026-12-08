@@ -54,6 +54,13 @@ final class AtopackStore {
   private static final int MAX_ICON_FILES = 256;
   private static final long MAX_CRYPTIC_BYTES = 128L * 1024;
   private static final int MAX_CRYPTIC_FILES = 256;
+  // 线索卡（assets/clues/c[1-5]/*.png）：上限与 asset-studio/app/clue_resources.py 一致——
+  // 单张 ≤ 8MB，总数 ≤ 512。目录名与文件名前缀必须是同一个循环，否则页面按
+  // assets/clues/<循环>/<循环>-<编号>.png 取图时永远取不到。
+  private static final long MAX_CLUE_BYTES = 8L * 1024 * 1024;
+  private static final int MAX_CLUE_FILES = 512;
+  private static final String CLUE_PATTERN =
+      "assets/clues/(c[1-5])/\\1-[A-Za-z0-9][A-Za-z0-9._-]*\\.png";
   private static final int MAX_MAP_FILES = 2048;
   private static final long MAX_MAP_BYTES = 8L * 1024 * 1024;
   private static final String MAP_IMAGE_PATTERN =
@@ -532,6 +539,36 @@ final class AtopackStore {
           }
           try { installBlob(archive, entry, sha256, resource, MAX_CRYPTIC_BYTES, transaction); }
           catch (InvalidPackEntry invalid) { stats.skipCryptic(target, invalid.getMessage()); continue; }
+          next.put(target, new ResourceEntry(sha256, safeMime(resource.optString("mimeType"), target)));
+        }
+      }
+      // 线索卡：APK 不带主线剧情卡图（版权素材），随资料包的 clueFiles 段解包到 web 根目录的
+      // assets/clues/c[1-5]/，主控台按数据里的 ./assets/clues/c1/c1-AC0053.png 取图。
+      JSONArray clueFiles = manifest.optJSONArray("clueFiles");
+      if (clueFiles != null) {
+        if (clueFiles.length() > MAX_CLUE_FILES) throw new IOException("线索卡数量超过限制");
+        for (int index = 0; index < clueFiles.length(); index++) {
+          JSONObject resource = clueFiles.optJSONObject(index);
+          if (resource == null) { stats.skipped++; continue; }
+          String target;
+          String sha256;
+          try {
+            target = safePath(resource.optString("target"), "线索卡路径");
+            sha256 = validSha256(resource.optString("sha256"));
+          } catch (IOException invalid) { stats.skipped++; continue; }
+          if (!target.matches(CLUE_PATTERN)) { stats.skipped++; continue; }
+          if (!target.equals(resource.optString("member"))) { stats.skipped++; continue; }
+          ZipArchiveEntry entry = findEntry(archive, target, resource);
+          if (entry == null || entry.isDirectory() || entry.getSize() < 0 || entry.getSize() > MAX_CLUE_BYTES) {
+            stats.skipped++;
+            continue;
+          }
+          if (resource.has("bytes") && resource.optLong("bytes", -1) != entry.getSize()) {
+            stats.skipped++;
+            continue;
+          }
+          try { installBlob(archive, entry, sha256, resource, MAX_CLUE_BYTES, transaction); }
+          catch (InvalidPackEntry invalid) { stats.skipped++; continue; }
           next.put(target, new ResourceEntry(sha256, safeMime(resource.optString("mimeType"), target)));
         }
       }

@@ -62,6 +62,10 @@ function dashboard(cycle = 'c1', positions = {}) {
   for (const name of [
     'normalizeCounterValue', 'activeStoryDoomData', 'cardTrackCard', 'cardTrackPreviewCard',
     'cardTrackStatus', 'cardTrackMeta', 'cardTrackTokenState', 'cardTokenLimitText',
+    'cardTrackTokenCardKey', 'rememberCardTrackTokenPlacement', 'restoreCardTrackTokenPlacement',
+    'cardTrackSpecialTokenDefinitions', 'cardTrackSpecialTokens', 'cardSpecialTokenArtHtml',
+    'renderCardSpecialTokenOverlay', 'renderCardSpecialTokenTools', 'refreshCardSpecialTokenViews',
+    'addCardTrackSpecialToken', 'setCardTrackSpecialTokenPosition', 'removeCardTrackSpecialToken',
     'cardTokenPlacementTargets', 'renderCardTokenPlacementTools', 'refreshCardTokenViews', 'placeCardTrackToken',
     'getMapProgressTechReminders', 'currentTileRevealDayState', 'getStoryMapReminders', 'getDoomMapReminders', 'renderStepTrackReminders',
     'doomSaveFateSources',
@@ -166,7 +170,9 @@ function loadRealCardTrackSetters(app) {
   // write the live object after its permission lookup normalizes the tracks.
   for (const name of [
     'argoKnowledgeStart', 'normalizeCardTrackEntry', 'normalizeCardTracks', 'ensureCardTracks',
+    'cardTrackTokenCardKey', 'rememberCardTrackTokenPlacement', 'restoreCardTrackTokenPlacement',
     'setCardTrackProgress', 'stepCardTrackProgress', 'setCardTrackCounter', 'stepCardTrackCounter',
+    'advanceCardTrack', 'retreatCardTrack',
   ]) vm.runInContext(dashboardFunction(name), app);
 }
 
@@ -324,6 +330,107 @@ test('an active story face accepts progress beyond its soft limit and refreshes 
   assert.equal(status.allowed, true);
   assert.equal(status.count, 9);
   assert.deepEqual(Array.from(status.limits), [6]);
+});
+
+test('story and doom token counts stay on their card faces through save normalization and card changes', () => {
+  const app = dashboard('c1', { story: 1, doom: 1 });
+  app.state.cardTracksVersion = 2;
+  loadRealCardTrackSetters(app);
+  const storyCards = app.activeStoryDoomData().storySteps;
+  const doomCards = app.activeStoryDoomData().doomSteps;
+
+  assert.equal(app.placeCardTrackToken('story', 'progress', 2), true);
+  assert.equal(app.placeCardTrackToken('doom', 'doom', 3), true);
+  assert.deepEqual(app.cloneJson(app.state.cardTracks.story.tokenPlacements[storyCards[0].id]),
+    { progress: 2, doom: 0 });
+  assert.deepEqual(app.cloneJson(app.state.cardTracks.doom.tokenPlacements[doomCards[0].id]),
+    { progress: 0, doom: 3 });
+
+  app.advanceCardTrack('story');
+  app.advanceCardTrack('doom');
+  assert.equal(app.state.cardTracks.story.progress, 0);
+  assert.equal(app.state.cardTracks.doom.doom, 0);
+
+  assert.equal(app.placeCardTrackToken('doom', 'doom', 1), true);
+  app.retreatCardTrack('story');
+  app.retreatCardTrack('doom');
+  assert.equal(app.state.cardTracks.story.progress, 2);
+  assert.equal(app.state.cardTracks.doom.doom, 3);
+
+  const saved = app.cloneJson(app.state.cardTracks);
+  const restored = app.normalizeCardTracks(saved, {}, false, 'c1');
+  assert.deepEqual(app.cloneJson(restored.story.tokenPlacements[storyCards[0].id]),
+    { progress: 2, doom: 0 });
+  assert.deepEqual(app.cloneJson(restored.doom.tokenPlacements[doomCards[0].id]),
+    { progress: 0, doom: 3 });
+});
+
+test('special card tokens can repeat at arbitrary positions and survive save normalization', () => {
+  const app = dashboard('c2', { story: 5 });
+  app.state.cardTracksVersion = 2;
+  loadRealCardTrackSetters(app);
+  const card = app.activeStoryDoomData().storySteps[4];
+  assert.equal(app.addCardTrackSpecialToken('story', 'blockade', false), true);
+  assert.equal(app.addCardTrackSpecialToken('story', 'blockade', false), true);
+
+  const tokens = app.state.cardTracks.story.specialTokens[card.id];
+  assert.equal(tokens.length, 2);
+  const firstTokenId = tokens[0].id;
+  const secondTokenId = tokens[1].id;
+  assert.equal(app.setCardTrackSpecialTokenPosition('story', firstTokenId, 13.25, 71.5), true);
+  const updatedTokens = app.state.cardTracks.story.specialTokens[card.id];
+  assert.equal(updatedTokens[0].x, 13.25);
+  assert.equal(updatedTokens[0].y, 71.5);
+
+  const def = app.cardTrackGroups.story.tracks[0];
+  const overlay = app.renderCardSpecialTokenOverlay(def, app.state.cardTracks.story, card);
+  assert.match(overlay, /data-card-special-token-id/);
+  assert.match(overlay, /data-card-special-token-type="blockade"/);
+  assert.match(overlay, /left:13\.25%;top:71\.5%/);
+  assert.match(overlay, /c2-story-15000-argophylae-front\.jpg/);
+  const tools = app.renderCardSpecialTokenTools(def, app.state.cardTracks.story, card);
+  assert.match(tools, /data-card-special-token-add="blockade"/);
+  assert.match(tools, /aria-label="添加封锁，当前 2 枚"/);
+  assert.match(tools, /card-special-token-tools-count">2</);
+  assert.match(tools, /card-special-token-tools-preview/);
+  assert.match(tools, /c2-story-15000-argophylae-front\.jpg/);
+  app.elements.cardTrackDialog.dataset.group = 'story';
+  app.loadDialog();
+  app.renderCardTrackDialog('story');
+  assert.match(app.elements.cardTrackBody.innerHTML, /data-card-special-token-layer="8b7565-a"/);
+  assert.match(app.elements.cardTrackBody.innerHTML, /data-card-special-token-add="blockade"/);
+
+  const saved = app.cloneJson(app.state.cardTracks);
+  const restored = app.normalizeCardTracks(saved, {}, false, 'c2');
+  assert.deepEqual(app.cloneJson(restored.story.specialTokens[card.id]), app.cloneJson(updatedTokens));
+  assert.equal(app.removeCardTrackSpecialToken('story', secondTokenId, false), true);
+  assert.equal(app.state.cardTracks.story.specialTokens[card.id].length, 1);
+});
+
+test('C2 4B exposes draggable Edge, Time and generic Support tokens on the card face', () => {
+  const app = dashboard('c2', { story: 8 });
+  app.state.cardTracksVersion = 2;
+  loadRealCardTrackSetters(app);
+  const card = app.activeStoryDoomData().storySteps[7];
+  assert.equal(card.label, '4B');
+  assert.equal(app.addCardTrackSpecialToken('story', 'edge-marker', false), true);
+  assert.equal(app.addCardTrackSpecialToken('story', 'time-marker', false), true);
+  assert.equal(app.addCardTrackSpecialToken('story', 'support', false), true);
+
+  const tokens = app.state.cardTracks.story.specialTokens[card.id];
+  assert.deepEqual(Array.from(tokens, token => token.type), ['edge-marker', 'time-marker', 'support']);
+  assert.deepEqual(Array.from(tokens, token => [token.x, token.y]), [[4.5, 12], [4.5, 16], [50, 78]]);
+  const overlay = app.renderCardSpecialTokenOverlay(app.cardTrackGroups.story.tracks[0],
+    app.state.cardTracks.story, card);
+  assert.match(overlay, /data-card-special-token-type="edge-marker"/);
+  assert.match(overlay, /data-card-special-token-type="time-marker"/);
+  assert.match(overlay, /data-card-special-token-type="support"/);
+  assert.match(overlay, /map\/tokens\/generic_token_ico\.png/);
+  const tools = app.renderCardSpecialTokenTools(app.cardTrackGroups.story.tracks[0],
+    app.state.cardTracks.story, card);
+  assert.match(tools, /aria-label="添加边缘标记，当前 1 枚"/);
+  assert.match(tools, /aria-label="添加时间标记，当前 1 枚"/);
+  assert.match(tools, /aria-label="添加支援指示物，当前 1 枚"/);
 });
 
 test('deferred placement lets exploration counters and completion markers save together', () => {

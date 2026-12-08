@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <title>线索卡汉化预览</title>
+  <style>
+    html,
+    body {
+      margin: 0;
+      background: #e5e9e6;
+    }
+
+    :root {
+      --accent: #3f5d4d;
+      --ink: #252d27;
+      --line: #cbd3cc;
+      --panel: #f7f8f4;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+    }
+
+    #cluePreviewDialog {
+      width: 1120px;
+      height: 920px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    #cluePreviewDialog .clue-preview-content {
+      height: 100%;
+    }
+
+    #cluePreviewDialog .clue-preview-body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      min-height: 0;
+      overflow: auto;
+      padding: 14px;
+      background: #e8ece9;
+    }
+
+    #cluePreviewImage {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/clues/clue-card-localization.css?v=20261208-clue-side1">
+</head>
+<body>
+  <div id="cluePreviewDialog" data-has-translation="false">
+    <div class="clue-preview-content">
+      <div class="clue-preview-body"><img id="cluePreviewImage" alt=""></div>
+      <aside id="cluePreviewTranslationPanel" class="clue-preview-translation" aria-labelledby="cluePreviewTranslationTitle" hidden>
+        <div class="clue-preview-translation-head">
+          <span>中文译文</span>
+          <h3 id="cluePreviewTranslationTitle">译文对照</h3>
+        </div>
+        <div id="cluePreviewTranslationBody" class="clue-preview-translation-body" aria-live="polite"></div>
+      </aside>
+    </div>
+    <div class="clue-preview-actions">
+      <button id="cluePreviewTranslation" type="button" class="clue-preview-secondary" hidden>显示中文</button>
+    </div>
+  </div>
+  <div id="cardTrackBody"></div>
+  <script src="../assets/clues/clue-card-localization.js?v=20261208-source-tail6"></script>
+</body>
+</html>
