@@ -27,6 +27,7 @@ from app.bgm_resources import add_to_archive as add_bgm_to_archive  # noqa: E402
 from app.bgm_resources import allowed_target as is_bgm_target  # noqa: E402
 from app.icon_resources import add_to_archive as add_icon_to_archive  # noqa: E402
 from app.cryptic_resources import add_to_archive as add_cryptic_to_archive  # noqa: E402
+from app.clue_resources import add_to_archive as add_clue_to_archive  # noqa: E402
 from app.cryptic_resources import allowed_target as is_cryptic_target  # noqa: E402
 from app.mixed_media_resources import add_to_archive as add_mixed_media_to_archive  # noqa: E402
 from app.official_resources import add_to_archive
@@ -53,6 +54,7 @@ def update_full_pack(
     base_pack: Path, destination: Path, overlay_root: Path,
     bgm_library: Path | None = None, include_official_scans: bool = False,
     include_cryptic: bool = True, include_mixed_media: bool = True,
+    include_clues: bool = True,
 ) -> dict:
     if base_pack == destination:
         raise ValueError("输出资料包不能覆盖输入资料包")
@@ -82,6 +84,7 @@ def update_full_pack(
     bgm_count = 0
     icon_count = 0
     cryptic_count = 0
+    clue_count = 0
     mixed_media_count = 0
     try:
         with zipfile.ZipFile(base_pack) as source_zip:
@@ -224,6 +227,12 @@ def update_full_pack(
                     cryptic_count = add_cryptic_to_archive(
                         output_zip, manifest, overlay_root, fallback_library=bgm_library
                     )
+                # 线索卡：工程覆盖目录 → 素材库 → 底包已有的那份，随 clueFiles 段分发。
+                if include_clues:
+                    clue_count = add_clue_to_archive(
+                        output_zip, manifest, overlay_root, fallback_library=bgm_library,
+                        fallback_archive=source_zip,
+                    )
                 # 混合媒体（私有映射表 + 书籍裁图）：先工程覆盖目录，再素材库副本，
                 # 最后看底包里有没有（底包可能是带 mixedMediaFiles 段的资料包）。
                 if include_mixed_media:
@@ -245,6 +254,7 @@ def update_full_pack(
                 manifest.setdefault("build", {})["audioIncluded"] = bool(bgm_count)
                 manifest["build"]["iconsIncluded"] = bool(icon_count)
                 manifest["build"]["crypticIncluded"] = bool(cryptic_count)
+                manifest["build"]["cluesIncluded"] = bool(clue_count)
                 manifest["build"]["mixedMediaIncluded"] = bool(mixed_media_count)
                 output_zip.writestr(
                     "manifest.json",
@@ -279,6 +289,7 @@ def update_full_pack(
         "bgm_files": bgm_count,
         "icon_files": icon_count,
         "cryptic_files": cryptic_count,
+        "clue_files": clue_count,
         "mixed_media_files": mixed_media_count,
         "bytes": destination.stat().st_size,
     }
@@ -305,6 +316,7 @@ def main() -> None:
              "默认不打包截图，只带官方故事书正文数据。",
     )
     parser.add_argument("--no-cryptic", action="store_true", help="不带密语字形")
+    parser.add_argument("--no-clues", action="store_true", help="不带线索卡（assets/clues/c[1-5]/*.png）")
     parser.add_argument(
         "--no-mixed-media", action="store_true",
         help="不带混合媒体素材（story/assets/mixed-media/ 下的映射表与裁图）",
@@ -318,6 +330,7 @@ def main() -> None:
         args.include_official_scans,
         not args.no_cryptic,
         not args.no_mixed_media,
+        not args.no_clues,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2), flush=True)
 

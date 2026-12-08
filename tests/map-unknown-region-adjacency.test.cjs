@@ -129,7 +129,8 @@ test('C3 search and reveal locate tile 333 with unknown regions hidden', () => {
     render: () => sandbox.renderTiles(),
     tileTooltip: () => '', getTileTokens: () => [], getTileEdgeTokens: () => [],
     renderVariantToggle: noop, renderTileNoteMarker: noop, renderTileTokens: noop,
-    renderTileEdgeTokens: noop, renderAdjacencyLabels: noop,
+    renderTileEdgeTokens: noop, renderAdjacencyLabels: noop, renderCloudChaseMarker: () => '',
+    upgradeCloudChaseFaces: noop,
     document: {
       createDocumentFragment: () => ({ children: [], appendChild(node) { this.children.push(node); } }),
       createElement: () => ({ style: {}, dataset: {}, scrollIntoView() { scrolled.push(this.dataset.id); } }),

@@ -206,6 +206,7 @@ function renderHarness(cycleId, explored, variant, showBack = false, argoVariant
     getTileTokens: () => [], getTileEdgeTokens: () => [], tileTooltip: () => '',
     renderVariantToggle: () => '', renderTileNoteMarker: () => '', renderTileTokens: () => '',
     renderTileEdgeTokens: () => '', renderAdjacencyLabels: () => '', renderSummary: noop,
+    upgradeCloudChaseFaces: () => {},
     escapeHtml: (value) => value,
     c1AlternateTileAssets: { '009': { front: './images/c1-tile-009-alt-front.jpg', back: './images/c1-tile-009-alt-back.jpg' } },
     document: {

@@ -35,6 +35,14 @@ services:
       - ./app/ss/terrain:/app/ss/terrain:ro
       - ./app/ss/terrain-cards:/app/ss/terrain-cards:ro
       - ./app/story/images:/app/story/images
+      # Clue cards come from the user's resource pack (clueFiles section). Only the five
+      # cycle folders are mounted: clue-data.js / clue-groups.json next to them are program
+      # data and must keep coming from the image.
+      - ./app/assets/clues/c1:/app/assets/clues/c1:ro
+      - ./app/assets/clues/c2:/app/assets/clues/c2:ro
+      - ./app/assets/clues/c3:/app/assets/clues/c3:ro
+      - ./app/assets/clues/c4:/app/assets/clues/c4:ro
+      - ./app/assets/clues/c5:/app/assets/clues/c5:ro
       # c1.5 / c2.5 preface chapter art moved from story/images/OO/ to story/assets/OO/.
       - ./app/story/assets/OO:/app/story/assets/OO:ro
       # Cryptic glyphs (Babelian/Siren) come from the user's resource pack (crypticFiles section).

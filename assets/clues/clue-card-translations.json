@@ -1,0 +1,372 @@
+{
+ "schema": 1,
+ "canvas": [646, 992],
+ "note": "C4/C5 英文线索卡人工校对译文。坐标以原卡像素为准；标题译文置于原标题上方并保留原题；规则与背景描述使用卡面覆盖译文，保留插画、密文、图标、边框和卡号。",
+ "externalTranslationCodes": ["DC2103", "DC2104", "DC2105", "DC2106", "DC2107", "DC2108"],
+ "cards": {
+  "DC2086": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2086.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "IREMBIHAZAR", "text": "伊雷姆比哈扎尔", "subtitleSource": "SEARCH", "subtitle": "搜索", "titleSize": 35},
+    {"kind": "body", "box": [100, 640, 546, 735], "source": "See 0047.", "text": "参阅段落 0047。"},
+    {"kind": "flavor", "box": [38, 770, 608, 925], "source": "Oh, Irembihazar, the jewel\nof the Empire, my gilded love!", "text": "哦，伊雷姆比哈扎尔，\n帝国之明珠，我镀金的爱人！"}
+   ]
+  },
+  "DC2087": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2087.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "CITY OF BEGGARS", "text": "乞丐之城", "subtitleSource": "SEARCH", "subtitle": "搜索", "titleSize": 35},
+    {"kind": "body", "box": [100, 640, 546, 735], "source": "See 0049.", "text": "参阅段落 0049。"},
+    {"kind": "flavor", "box": [34, 770, 612, 925], "source": "The Empire is so wealthy that only\nthe most lazy and stupid are destitute.", "text": "帝国如此富庶，\n只有最懒惰愚蠢的人才会一贫如洗。"}
+   ]
+  },
+  "DC2088": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2088.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "THE GREAT BAZAAR", "text": "大集市", "subtitleSource": "SEARCH", "subtitle": "搜索", "titleSize": 35},
+    {"kind": "body", "box": [100, 640, 546, 735], "source": "See 0051.", "text": "参阅段落 0051。"},
+    {"kind": "flavor", "box": [34, 770, 612, 925], "source": "In the Great Bazaar of the\nEmpire, everything is for sale,\nand for a fair price too!", "text": "在帝国的大集市里，\n万物皆可出售，\n而且价格公道！"}
+   ]
+  },
+  "DC2089": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2089.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "BANKRUPT METROPOLIS", "text": "破产都会", "subtitleSource": "SEARCH", "subtitle": "搜索", "titleSize": 34},
+    {"kind": "body", "box": [100, 640, 546, 735], "source": "See 0053.", "text": "参阅段落 0053。"},
+    {"kind": "flavor", "box": [38, 770, 608, 925], "source": "If you fail in the name of the Empire,\nthe Empire will bail you out.", "text": "若你以帝国的名义失败，\n帝国会替你偿债。"}
+   ]
+  },
+  "DC2090": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2090.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "ARISTOTELIAN\nCONQUERED CITY", "text": "亚里士多德远征军\n征服之城", "subtitleSource": "SEARCH", "subtitle": "搜索", "titleSize": 28},
+    {"kind": "body", "box": [100, 640, 546, 735], "source": "See 0055.", "text": "参阅段落 0055。"},
+    {"kind": "flavor", "box": [34, 770, 612, 925], "source": "Equality for all—is that not\nthe very essence of commerce?", "text": "人人平等——\n这不正是商业的本质吗？"}
+   ]
+  },
+  "DC2091": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2091.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "POST-COLLAPSE\nPALACE CITY", "text": "崩溃后的\n宫殿之城", "subtitleSource": "SEARCH", "subtitle": "搜索", "titleSize": 31},
+    {"kind": "body", "box": [100, 640, 546, 735], "source": "See 0057.", "text": "参阅段落 0057。"},
+    {"kind": "flavor", "box": [34, 770, 612, 925], "source": "Even in ruin are our Cities\nthe envy of all onlookers.", "text": "即使沦为废墟，我们的城市\n仍令所有旁观者艳羡。"}
+   ]
+  },
+  "DC2092": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2092.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "PANDORA'S TOWER\nLOOMS", "text": "潘多拉之塔迫近", "subtitleSource": "CLOUD CHASE", "subtitle": "云端追逐", "titleSize": 30},
+    {"kind": "body", "box": [34, 490, 612, 920], "textBox": [34, 525, 612, 920], "boldLines": [0], "sourceOnlyTail": {"text": "Gain +1 Argo Fate.", "box": [34, 805, 612, 869]}, "fontSize": 21, "source": "If this is the 5th+ Cloud Chase card:\nRepeat this card once, if possible.\nIf this is the last card played,\nyou've found the Hanging Gardens! See 0094.\nGain +1 Argo Fate.", "text": "若这是第 5 张及以后的云端追逐牌：\n若可能，再执行一次本卡效果。\n\n若这是最后打出的牌，\n你已找到悬空花园！参见 0094。"}
+   ]
+  },
+  "DC2093": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2093.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "LOOKOUT IREM TOWER", "text": "伊雷姆塔瞭望台", "subtitleSource": "CLOUD CHASE", "subtitle": "云端追逐", "titleSize": 34},
+    {"kind": "body", "box": [34, 490, 612, 920], "textBox": [34, 526, 612, 920], "boldLines": [0], "sourceOnlyTail": {"text": "Gain +1 Progress.", "box": [34, 809, 612, 872]}, "fontSize": 21, "source": "If this is the 6th+ Cloud Chase card:\nRepeat this card once, if possible.\nIf this is the last card played,\nyou've found the Hanging Gardens! See 0094.\nGain +1 Progress.", "text": "若这是第 6 张及以后的云端追逐牌：\n若可能，再执行一次本卡效果。\n\n若这是最后打出的牌，\n你已找到悬空花园！参见 0094。"}
+   ]
+  },
+  "DC2094": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2094.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "VIOLENT WISH STORM", "text": "狂暴愿望风暴", "subtitleSource": "CLOUD CHASE", "subtitle": "云端追逐", "titleSize": 33},
+    {"kind": "body", "box": [34, 490, 612, 920], "textBox": [34, 525, 612, 920], "boldLines": [0], "sourceOnlyTail": {"text": "Lose -1 Hull.", "box": [34, 808, 612, 872]}, "fontSize": 21, "source": "If this is the 7th+ Cloud Chase card:\nRepeat this card once, if possible.\nIf this is the last card played,\nyou've found the Hanging Gardens! See 0094.\nLose -1 Hull.", "text": "若这是第 7 张及以后的云端追逐牌：\n若可能，再执行一次本卡效果。\n\n若这是最后打出的牌，\n你已找到悬空花园！参见 0094。"}
+   ]
+  },
+  "DC2095": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2095.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "LURE OF AN OPULENT\nOASIS", "text": "奢华绿洲的诱惑", "subtitleSource": "CLOUD CHASE", "subtitle": "云端追逐", "titleSize": 30},
+    {"kind":"body","box":[34,480,612,920],"textBox":[34,515,612,920],"boldLines":[0],"fontSize":20,"source":"If this is the 8th+ Cloud Chase card:\nRepeat this card, if possible, then,\nif possible, repeat it again.\nIf this is the last card played,\nyou've found the Hanging Gardens! See 0094.\nLose -1 Crew.","text":"若这是第 8 张及以后的云端追逐牌：\n若可能，再执行本卡效果；\n若仍可能，再执行一次。\n\n若这是最后打出的牌，\n你已找到悬空花园！参见 0094。","sourceOnlyTail":{"text":"Lose -1 Crew.","box":[34,839,612,901]}}
+   ]
+  },
+  "DC2096": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2096.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "WASTER SHANTYTOWN", "text": "浪费者棚户镇", "subtitleSource": "CLOUD CHASE", "subtitle": "云端追逐", "titleSize": 33},
+    {"kind":"body","box":[34,480,612,920],"textBox":[34,513,612,920],"boldLines":[0],"fontSize":20,"source":"If this is the 9th+ Cloud Chase card:\nRepeat this card, if possible,\nthen, if possible, repeat it again.\nIf this is the last card played,\nyou've found the Hanging Gardens! See 0094.\nGain +1 Crew.","text":"若这是第 9 张及以后的云端追逐牌：\n若可能，再执行一次本卡效果；\n若仍可能，再执行一次。\n\n若这是最后打出的牌，\n你已找到悬空花园！参见 0094。","sourceOnlyTail":{"text":"Gain +1 Crew.","box":[34,838,612,901]}}
+   ]
+  },
+  "DC2097": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2097.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "CLOUD THIEVES\nSHIPYARD", "text": "云贼\n船坞", "subtitleSource": "CLOUD CHASE", "subtitle": "云端追逐", "titleSize": 31},
+    {"kind":"body","box":[34,415,612,920],"textBox":[34,489,612,920],"clearBox":[34,415,612,920],"boldLines":[0],"fontSize":20,"source":"If this is the last Cloud Chase card:\nRepeat this card, if possible,\nthen, if possible, repeat it again,\nthen, if possible, repeat it for a third and final time.\nIf this is the last card played,\nyou've found the Hanging Gardens! See 0094.\nGain +1 Hull.","text":"若这是最后一张云端追逐牌：\n若可能，再执行本卡效果；\n随后若可能，再执行一次；\n若仍能执行，再进行第三次、也是最后一次重复。\n\n若这是最后打出的牌，\n你已找到悬空花园！参见 0094。","sourceOnlyTail":{"text":"Gain +1 Hull.","box":[34,862,612,926]}}
+   ]
+  },
+  "DC2098": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2098.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "DOWNED DEBT ARK", "text": "坠毁的债务方舟", "subtitleSource": "CLOUD CHASE", "subtitle": "云端追逐", "titleSize": 33},
+    {"kind":"body","box":[34,480,612,920],"textBox":[34,509,612,920],"boldLines":[0,1],"fontSize":20,"source":"If this Cloud Chase card would go\nover a tile with a Cloud Chase card:\nRepeat this card once, if possible.\nIf this is the last card played,\nyou've found the Hanging Gardens! See 0094.\nSubtract -1 Babelian Debt.","text":"若本牌将经过\n放有云端追逐牌的板块：\n若可能，再执行一次本卡效果。\n\n若这是最后打出的牌，\n你已找到悬空花园！参见 0094。","sourceOnlyTail":{"text":"Subtract -1 Babelian Debt.","box":[34,836,612,902]}}
+   ]
+  },
+  "DC2099": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2099.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "SKYGAZING TITAN", "text": "观星泰坦", "subtitleSource": "CLOUD CHASE", "subtitle": "云端追逐", "titleSize": 35},
+    {"kind":"body","box":[34,465,612,920],"textBox":[34,483,612,920],"boldLines":[0,1],"fontSize":20,"source":"If this Cloud Chase card would go\nover a tile with a Cloud Chase card:\nRepeat this card, if possible, then,\nif possible, repeat it again.\nIf this is the last card played,\nyou've found the Hanging Gardens! See 0094.\nGain +1 Titan.","text":"若本牌将经过\n放有云端追逐牌的板块：\n若可能，再执行本卡效果；\n若仍可能，再执行一次。\n\n若这是最后打出的牌，\n你已找到悬空花园！参见 0094。","sourceOnlyTail":{"text":"Gain +1 Titan.","box":[34,856,612,921]}}
+   ]
+  },
+  "DC2100": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2100.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "SHADOW OF A DEBT ARK", "text": "债务方舟之影", "subtitleSource": "CLOUD CHASE", "subtitle": "云端追逐", "titleSize": 33},
+    {"kind":"body","box":[34,460,612,920],"textBox":[34,486,612,920],"boldLines":[0,1],"fontSize":20,"source":"If this Cloud Chase card would go\nover a tile with a Cloud Chase card:\nRepeat this card, if possible, then,\nif possible, repeat it again.\nIf this is the last card played,\nyou've found the Hanging Gardens! See 0094.\nGain +1 Babelian Debt.","text":"若本牌将经过\n放有云端追逐牌的板块：\n若可能，再执行本卡效果；\n若仍可能，再执行一次。\n\n若这是最后打出的牌，\n你已找到悬空花园！参见 0094。","sourceOnlyTail":{"text":"Gain +1 Babelian Debt.","box":[34,856,612,918]}}
+   ]
+  },
+  "DC2101": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2101.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "METEOROLOGICAL\nTOWER", "text": "气象塔", "subtitleSource": "CLOUD CHASE", "subtitle": "云端追逐", "titleSize": 31},
+    {"kind":"body","box":[34,435,612,920],"textBox":[34,456,612,920],"boldLines":[0,1],"fontSize":19,"source":"If this Cloud Chase card would go\nover a tile with a Cloud Chase card:\nRepeat this card, if possible, then,\nif possible, repeat it again, then,\nif possible, repeat it for a third and final time.\nIf this is the last card played,\nyou've found the Hanging Gardens! See 0094.\nGain +1 Argo Knowledge.","text":"若本牌将经过\n放有云端追逐牌的板块：\n若可能，再执行本卡效果；\n随后若可能，再执行一次；\n若仍能执行，再进行第三次、也是最后一次重复。\n\n若这是最后打出的牌，\n你已找到悬空花园！参见 0094。","sourceOnlyTail":{"text":"Gain +1 Argo Knowledge.","box":[34,861,612,923]}}
+   ]
+  },
+  "DC2102": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2102.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "SCHEHERAZADE", "text": "谢赫拉莎德", "subtitleSource": "ALLY", "subtitle": "盟友", "titleSize": 35},
+    {"kind": "body", "box": [42, 565, 604, 920], "fontSize": 23, "source": "At the start of Story 2A,\nwithout looking, discard 1 card\nfrom the City of Splendor deck.\nYou may dismiss Scheherazade\nat the end of any Voyage Phase.\nIf you do, see 0095.", "text": "故事 2A 开始时，不看牌面，\n从“辉煌之城”牌堆弃置 1 张牌。\n\n你可以在任意航行阶段结束时\n遣散谢赫拉莎德。\n若你这样做，参阅 0095。"}
+   ]
+  },
+  "DC2103": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2103.png",
+   "blocks": [
+    {"kind": "title", "box": [40, 28, 606, 125], "source": "LAW OF BARGAINS", "text": "契约法则", "fontSize": 35},
+    {"kind": "body", "box": [28, 408, 618, 622], "fontSize": 24, "align": "left", "bilingual": true, "source": "The God-King granted his people the\nLaw of Bargains, so the senseless blood-\nshed over petty squabbles could end,\nfor he saw them as more than Typhon.", "text": "神王赐予子民《契约法则》，\n终结因琐碎争执而起的无谓流血；\n因为他视子民远不只是提丰泰坦。"}
+   ]
+  },
+  "DC2104": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2104.png",
+   "blocks": [
+    {"kind": "title", "box": [40, 28, 606, 125], "source": "THE ROYAL GAME", "text": "皇家游戏", "fontSize": 35},
+    {"kind": "body", "box": [28, 116, 618, 380], "fontSize": 22, "bilingual": true, "source": "Many games played across\nImmortal Persia, for its citizens enjoy\npersonal growth and free time, luxuries\nnot afforded previously, under\nthe rule of the gods.", "text": "不朽的波斯盛行各种游戏；\n其子民得以享受个人成长与闲暇——\n这些奢侈待遇在诸神统治期间\n前所未有。"}
+   ]
+  },
+  "DC2105": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2105.png",
+   "blocks": [
+    {"kind": "title", "box": [40, 28, 606, 125], "source": "WISH-VEIL", "text": "愿望面纱", "fontSize": 35},
+    {"kind": "body", "box": [28, 112, 618, 445], "fontSize": 21, "bilingual": true, "source": "So great was the wealth they had\naccumulated that it became like\na second sun, blinding to all\nbut the most wealthy citizens,\nlike Croesus or Midas. Thus\nit was hidden by a powerful\nveil woven of wishes.", "text": "他们积累的财富如此庞大，\n宛如第二轮太阳，\n令除最富有者以外的公民都无法直视，\n如克罗伊斯或迈达斯。\n因此，一幅由愿望织成的强大面纱\n将它隐藏了起来。"}
+   ]
+  },
+  "DC2106": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2106.png",
+   "blocks": [
+    {"kind": "title", "box": [40, 28, 606, 125], "source": "HANGING GARDENS", "text": "悬空花园", "fontSize": 35},
+    {"kind": "body", "box": [28, 263, 618, 625], "fontSize": 21, "bilingual": true, "source": "They are not one of, but the wonder\nof the World, a symbol of the wealth\nand power generated by the Infinite\nGrowth of Persia's system, and a promise\nthat each and every one of its citizens can\neither aspire to one day walk its fabulous\nhalls, or simply wait for its opulence\nto trickle down.", "text": "它并非世界奇观之一，\n而是唯一的奇观；象征着波斯\n“无限增长”体系所创造的财富与权力，\n也承诺每一位公民都能期盼，\n有朝一日走进它华美的厅堂，\n或只需等待其丰饶涓滴而下。"}
+   ]
+  },
+  "DC2107": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2107.png",
+   "blocks": [
+    {"kind": "title", "box": [40, 28, 606, 125], "source": "PANDORA'S JAR", "text": "潘多拉之瓶", "fontSize": 35},
+    {"kind": "body", "box": [28, 120, 618, 375], "fontSize": 23, "bilingual": true, "source": "The Empire is as the sun above,\nbrilliant and eternal, and its Great Tower\nwill take us to the stars, so the Infinite\nGrowth can continue to the vacant\nheavenly realms.", "text": "帝国如头顶的太阳般灿烂永恒，\n其伟大高塔将带我们抵达群星，\n让“无限增长”得以继续\n延伸至空旷的天国疆域。"}
+   ]
+  },
+  "DC2108": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2108.png",
+   "blocks": [
+    {"kind": "title", "box": [60, 28, 586, 125], "source": "THE MURAL", "text": "壁画", "fontSize": 35}
+   ]
+  },
+  "DC2575": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2575.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "RULE ONE", "text": "规则一", "subtitleSource": "INFINITE CLIMB", "subtitle": "无限攀登", "titleSize": 35},
+    {"kind": "body", "box": [36, 305, 610, 815], "fontSize": 21, "source": "If the numbers match, you move\nthe Titan and the Entrance the\nindicated number of spaces and\nleave these cards face-up (first\nthe Entrance, then the Titan!).\nThen, move the Entrance one\nadditional space. Finally, remove\nany Midas tokens from these\ncards and move the Titan again\nfor each one you removed.", "text": "若数字相同，泰坦与入口移动\n卡面标明的格数，并将这两张牌\n保持正面朝上（先入口，后泰坦！）。\n\n随后，入口再额外移动 1 格。\n最后，移除这些牌上的迈达斯指示物；\n每移除 1 枚，泰坦再移动 1 次。"}
+   ]
+  },
+  "DC2576": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2576.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "RULE TWO", "text": "规则二", "subtitleSource": "INFINITE CLIMB", "subtitle": "无限攀登", "titleSize": 35},
+    {"kind": "body", "box": [42, 405, 604, 660], "fontSize": 25, "source": "If the numbers don't match and\nboth are odd, move the Entrance\nby the higher value and place\na Midas token on that card.", "text": "若数字不同且二者皆为奇数，\n按较大数值移动入口，\n并在该卡上放置 1 枚迈达斯指示物。"}
+   ]
+  },
+  "DC2577": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2577.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "RULE THREE", "text": "规则三", "subtitleSource": "INFINITE CLIMB", "subtitle": "无限攀登", "titleSize": 35},
+    {"kind": "body", "box": [42, 405, 604, 660], "fontSize": 25, "source": "If the numbers don't match and\nboth are even, move the Entrance\nby the lower value and place\na Midas token on that card.", "text": "若数字不同且二者皆为偶数，\n按较小数值移动入口，\n并在该卡上放置 1 枚迈达斯指示物。"}
+   ]
+  },
+  "DC2578": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2578.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "RULE FOUR", "text": "规则四", "subtitleSource": "INFINITE CLIMB", "subtitle": "无限攀登", "titleSize": 35},
+    {"kind": "body", "box": [42, 405, 604, 660], "fontSize": 25, "source": "If the numbers don't match\nand one is odd and the other\nis even, neither the Titan\nnor the Entrance move.", "text": "若数字不同，且一个为奇数、\n另一个为偶数，\n则泰坦和入口都不移动。"}
+   ]
+  },
+  "DC2579": {
+   "cycle": "c4",
+   "sourceImage": "c4/c4-DC2579.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "RULE FIVE", "text": "规则五", "subtitleSource": "INFINITE CLIMB", "subtitle": "无限攀登", "titleSize": 35},
+    {"kind": "body", "box": [36, 405, 610, 660], "boldLines": [2], "fontSize": 24, "source": "Sadly, as the Empire chases\nInfinite Growth, time grows shorter.\nImmediately lose 1 Grip and\n1 round. Do this only once.", "text": "可悲的是，帝国追逐“无限增长”时，\n时间却越来越短。\n立即失去 1 点握力与 1 个轮次。\n此效果只执行一次。"}
+   ]
+  },
+  "EC2667": {
+   "cycle": "c5",
+   "sourceImage": "c5/c5-EC2667.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "UNRELIABLE INTEL V", "text": "不可靠情报五", "subtitleSource": "ATLANTEAN COORDINATES", "subtitle": "亚特兰蒂斯坐标", "titleSize": 32},
+    {"kind": "body", "box": [30, 620, 616, 785], "fontSize": 23, "source": "White Haven is located at IV (062) or\nVI (059). If you start the Story Step on\none of these underwater cities, see 1037.", "text": "白港位于 IV（062）或 VI（059）。\n若你的故事步骤从其中一处\n水下城市开始，参阅 1037。"},
+    {"kind": "flavor", "box": [30, 790, 616, 925], "fontSize": 20, "source": "The locations of Atlantean cities are a\nclosely guarded secret. The clues you are\ngiven refer to the Great Atlantean Spiral.", "text": "亚特兰蒂斯城市的位置是严守的秘密。\n你得到的线索指向\n伟大的亚特兰蒂斯回旋。"}
+   ]
+  },
+  "EC2668": {
+   "cycle": "c5",
+   "sourceImage": "c5/c5-EC2668.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "UNRELIABLE INTEL IV", "text": "不可靠情报四", "subtitleSource": "ATLANTEAN COORDINATES", "subtitle": "亚特兰蒂斯坐标", "titleSize": 32},
+    {"kind": "body", "box": [30, 620, 616, 785], "fontSize": 23, "source": "White Haven is located at V (076) or\nIII (021). If you start the Story Step on\none of these underwater cities, see 1037.", "text": "白港位于 V（076）或 III（021）。\n若你的故事步骤从其中一处\n水下城市开始，参阅 1037。"},
+    {"kind": "flavor", "box": [30, 790, 616, 925], "fontSize": 20, "source": "The locations of Atlantean cities are a\nclosely guarded secret. The clues you are\ngiven refer to the Great Atlantean Spiral.", "text": "亚特兰蒂斯城市的位置是严守的秘密。\n你得到的线索指向\n伟大的亚特兰蒂斯回旋。"}
+   ]
+  },
+  "EC2669": {
+   "cycle": "c5",
+   "sourceImage": "c5/c5-EC2669.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "UNRELIABLE INTEL VI", "text": "不可靠情报六", "subtitleSource": "ATLANTEAN COORDINATES", "subtitle": "亚特兰蒂斯坐标", "titleSize": 32},
+    {"kind": "body", "box": [30, 620, 616, 785], "fontSize": 23, "source": "White Haven is located at V (076) or\nI (026). If you start the Story Step on\none of these underwater cities, see 1037.", "text": "白港位于 V（076）或 I（026）。\n若你的故事步骤从其中一处\n水下城市开始，参阅 1037。"},
+    {"kind": "flavor", "box": [30, 790, 616, 925], "fontSize": 20, "source": "The locations of Atlantean cities are a\nclosely guarded secret. The clues you are\ngiven refer to the Great Atlantean Spiral.", "text": "亚特兰蒂斯城市的位置是严守的秘密。\n你得到的线索指向\n伟大的亚特兰蒂斯回旋。"}
+   ]
+  },
+  "EC2670": {
+   "cycle": "c5",
+   "sourceImage": "c5/c5-EC2670.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "UNRELIABLE INTEL III", "text": "不可靠情报三", "subtitleSource": "ATLANTEAN COORDINATES", "subtitle": "亚特兰蒂斯坐标", "titleSize": 32},
+    {"kind": "body", "box": [30, 620, 616, 785], "fontSize": 23, "source": "White Haven is located at II (003) or\nI (026). If you start the Story Step on\none of these underwater cities, see 1037.", "text": "白港位于 II（003）或 I（026）。\n若你的故事步骤从其中一处\n水下城市开始，参阅 1037。"},
+    {"kind": "flavor", "box": [30, 790, 616, 925], "fontSize": 20, "source": "The locations of Atlantean cities are a\nclosely guarded secret. The clues you are\ngiven refer to the Great Atlantean Spiral.", "text": "亚特兰蒂斯城市的位置是严守的秘密。\n你得到的线索指向\n伟大的亚特兰蒂斯回旋。"}
+   ]
+  },
+  "EC2671": {
+   "cycle": "c5",
+   "sourceImage": "c5/c5-EC2671.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "UNRELIABLE INTEL I", "text": "不可靠情报一", "subtitleSource": "ATLANTEAN COORDINATES", "subtitle": "亚特兰蒂斯坐标", "titleSize": 34},
+    {"kind": "body", "box": [30, 580, 616, 785], "fontSize": 21, "source": "White Haven is located at II (003),\nVII (009) or VI (059). If you start\nthe Story Step on one of these\nunderwater cities, see 1037.", "text": "白港位于 II（003）、VII（009）\n或 VI（059）。\n若你的故事步骤从其中一处\n水下城市开始，参阅 1037。"},
+    {"kind": "flavor", "box": [30, 790, 616, 925], "fontSize": 20, "source": "The locations of Atlantean cities are a\nclosely guarded secret. The clues you are\ngiven refer to the Great Atlantean Spiral.", "text": "亚特兰蒂斯城市的位置是严守的秘密。\n你得到的线索指向\n伟大的亚特兰蒂斯回旋。"}
+   ]
+  },
+  "EC2672": {
+   "cycle": "c5",
+   "sourceImage": "c5/c5-EC2672.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "UNRELIABLE INTEL II", "text": "不可靠情报二", "subtitleSource": "ATLANTEAN COORDINATES", "subtitle": "亚特兰蒂斯坐标", "titleSize": 32},
+    {"kind": "body", "box": [30, 620, 616, 785], "fontSize": 22, "source": "White Haven is located at III (021) or I\n(026). If you start the Story Step on one\nof these underwater cities, see 1037.", "text": "白港位于 III（021）或 I（026）。\n若你的故事步骤从其中一处\n水下城市开始，参阅 1037。"},
+    {"kind": "flavor", "box": [30, 790, 616, 925], "fontSize": 20, "source": "The locations of Atlantean cities are a\nclosely guarded secret. The clues you are\ngiven refer to the Great Atlantean Spiral.", "text": "亚特兰蒂斯城市的位置是严守的秘密。\n你得到的线索指向\n伟大的亚特兰蒂斯回旋。"}
+   ]
+  },
+  "EC2673": {
+   "cycle": "c5",
+   "sourceImage": "c5/c5-EC2673.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "UNRELIABLE INTEL VII", "text": "不可靠情报七", "subtitleSource": "ATLANTEAN COORDINATES", "subtitle": "亚特兰蒂斯坐标", "titleSize": 31},
+    {"kind": "body", "box": [30, 620, 616, 785], "fontSize": 22, "source": "White Haven is located at I (026) or VI\n(059). If you start the Story Step on\none of these underwater cities, see 1037.", "text": "白港位于 I（026）或 VI（059）。\n若你的故事步骤从其中一处\n水下城市开始，参阅 1037。"},
+    {"kind": "flavor", "box": [30, 790, 616, 925], "fontSize": 20, "source": "The locations of Atlantean cities are a\nclosely guarded secret. The clues you are\ngiven refer to the Great Atlantean Spiral.", "text": "亚特兰蒂斯城市的位置是严守的秘密。\n你得到的线索指向\n伟大的亚特兰蒂斯回旋。"}
+   ]
+  },
+  "EC3197": {
+   "cycle": "c5",
+   "sourceImage": "c5/c5-EC3197.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "LIAISON", "text": "联络员", "subtitleSource": "ALLY", "subtitle": "盟友", "titleSize": 36},
+    {"kind": "body", "box": [38, 300, 608, 750], "fontSize": 23, "source": "Write “Liaison” in the Boons,\nAfflictions, and Notes section\nof the Argo Sheet.\nYou may dismiss the Liaison\nat the end of any Voyage Phase.\nYou must dismiss them if you\nremoved your last Liaison tally\nmark. In both cases, see 0101.", "text": "在阿尔戈号记录表的\n“恩惠、苦痛与备注”栏中\n写下“联络员”。\n\n你可以随时在任意航行阶段结束时\n遣散联络员。\n若你移除了最后 1 个联络员计数，\n则必须遣散。\n两种情况下都参见 0101。"},
+    {"kind": "flavor", "box": [42, 830, 604, 905], "fontSize": 21, "source": "Cold and aloof.", "text": "冷漠而疏离。"}
+   ]
+  },
+  "EC3198": {
+   "cycle": "c5",
+   "sourceImage": "c5/c5-EC3198.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "ATLANTEAN CAPITAL\nLOCATION A", "text": "亚特兰提斯首都\n位置 A", "subtitleSource": "PHOS MAP", "subtitle": "光图", "titleSize": 29},
+    {"kind": "body", "box": [34, 607, 612, 790], "textBox": [34, 610, 612, 790], "preserve": [[245, 560, 410, 610]], "fontSize": 21, "source": "If there are 5 or more Progress markers on your\ncurrent Story card, you may\ndiscard 5 Progress markers to see paragraph\n0601 for an exact location.", "text": "若你的当前故事卡上有至少 5 个\n进展标记，\n你可以弃置 5 个进展标记，参阅段落 0601，\n以查明具体位置。"},
+    {"kind": "flavor", "box": [30, 792, 616, 925], "fontSize": 20, "source": "The capital's location was kept hidden\neven from its own citizens—yet even this\nprecaution did not stave off the fall.", "text": "首都的位置甚至对自己的公民保密——\n然而即便这样的预防措施，\n也未能阻止它的陷落。"}
+   ]
+  },
+  "EC3199": {
+   "cycle": "c5",
+   "sourceImage": "c5/c5-EC3199.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "ATLANTEAN CAPITAL\nLOCATION B", "text": "亚特兰提斯首都\n位置 B", "subtitleSource": "PHOS MAP", "subtitle": "光图", "titleSize": 29},
+    {"kind": "body", "box": [34, 607, 612, 790], "textBox": [34, 610, 612, 790], "preserve": [[245, 560, 410, 610]], "fontSize": 21, "source": "If there are 5 or more Progress markers on your\ncurrent Story card, you may\ndiscard 5 Progress markers to see paragraph\n0602 for an exact location.", "text": "若你的当前故事卡上有至少 5 个\n进展标记，\n你可以弃置 5 个进展标记，参阅段落 0602，\n以查明具体位置。"},
+    {"kind": "flavor", "box": [30, 792, 616, 925], "fontSize": 20, "source": "The capital's location was kept hidden\neven from its own citizens—yet even this\nprecaution did not stave off the fall.", "text": "首都的位置甚至对自己的公民保密——\n然而即便这样的预防措施，\n也未能阻止它的陷落。"}
+   ]
+  },
+  "EC3200": {
+   "cycle": "c5",
+   "sourceImage": "c5/c5-EC3200.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "ATLANTEAN CAPITAL\nLOCATION C", "text": "亚特兰提斯首都\n位置 C", "subtitleSource": "PHOS MAP", "subtitle": "光图", "titleSize": 29},
+    {"kind": "body", "box": [34, 607, 612, 790], "textBox": [34, 610, 612, 790], "preserve": [[245, 560, 410, 610]], "fontSize": 21, "source": "If there are 5 or more Progress markers on your\ncurrent Story card, you may\ndiscard 5 Progress markers to see paragraph\n0603 for an exact location.", "text": "若你的当前故事卡上有至少 5 个\n进展标记，\n你可以弃置 5 个进展标记，参阅段落 0603，\n以查明具体位置。"},
+    {"kind": "flavor", "box": [30, 792, 616, 925], "fontSize": 20, "source": "The capital's location was kept hidden\neven from its own citizens—yet even this\nprecaution did not stave off the fall.", "text": "首都的位置甚至对自己的公民保密——\n然而即便这样的预防措施，\n也未能阻止它的陷落。"}
+   ]
+  },
+  "EC3201": {
+   "cycle": "c5",
+   "sourceImage": "c5/c5-EC3201.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "ATLANTEAN CAPITAL\nLOCATION D", "text": "亚特兰提斯首都\n位置 D", "subtitleSource": "PHOS MAP", "subtitle": "光图", "titleSize": 29},
+    {"kind": "body", "box": [34, 607, 612, 790], "textBox": [34, 610, 612, 790], "preserve": [[245, 560, 410, 610]], "fontSize": 21, "source": "If there are 5 or more Progress markers on your\ncurrent Story card, you may\ndiscard 5 Progress markers to see paragraph\n0604 for an exact location.", "text": "若你的当前故事卡上有至少 5 个\n进展标记，\n你可以弃置 5 个进展标记，参阅段落 0604，\n以查明具体位置。"},
+    {"kind": "flavor", "box": [30, 792, 616, 925], "fontSize": 20, "source": "The capital's location was kept hidden\neven from its own citizens—yet even this\nprecaution did not stave off the fall.", "text": "首都的位置甚至对自己的公民保密——\n然而即便这样的预防措施，\n也未能阻止它的陷落。"}
+   ]
+  },
+  "EC3202": {
+   "cycle": "c5",
+   "sourceImage": "c5/c5-EC3202.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "ATLANTEAN CAPITAL\nLOCATION E", "text": "亚特兰提斯首都\n位置 E", "subtitleSource": "PHOS MAP", "subtitle": "光图", "titleSize": 29},
+    {"kind": "body", "box": [34, 607, 612, 790], "textBox": [34, 610, 612, 790], "preserve": [[245, 560, 410, 610]], "fontSize": 21, "source": "If there are 5 or more Progress markers on your\ncurrent Story card, you may\ndiscard 5 Progress markers to see paragraph\n0605 for an exact location.", "text": "若你的当前故事卡上有至少 5 个\n进展标记，\n你可以弃置 5 个进展标记，参阅段落 0605，\n以查明具体位置。"},
+    {"kind": "flavor", "box": [30, 792, 616, 925], "fontSize": 20, "source": "The capital's location was kept hidden\neven from its own citizens—yet even this\nprecaution did not stave off the fall.", "text": "首都的位置甚至对自己的公民保密——\n然而即便这样的预防措施，\n也未能阻止它的陷落。"}
+   ]
+  },
+  "EC3203": {
+   "cycle": "c5",
+   "sourceImage": "c5/c5-EC3203.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "ATLANTEAN CAPITAL\nLOCATION F", "text": "亚特兰提斯首都\n位置 F", "subtitleSource": "PHOS MAP", "subtitle": "光图", "titleSize": 29},
+    {"kind": "body", "box": [34, 607, 612, 790], "textBox": [34, 610, 612, 790], "preserve": [[245, 560, 410, 610]], "fontSize": 21, "source": "If there are 5 or more Progress markers on your\ncurrent Story card, you may\ndiscard 5 Progress markers to see paragraph\n0606 for an exact location.", "text": "若你的当前故事卡上有至少 5 个\n进展标记，\n你可以弃置 5 个进展标记，参阅段落 0606，\n以查明具体位置。"},
+    {"kind": "flavor", "box": [30, 792, 616, 925], "fontSize": 20, "source": "The capital's location was kept hidden\neven from its own citizens—yet even this\nprecaution did not stave off the fall.", "text": "首都的位置甚至对自己的公民保密——\n然而即便这样的预防措施，\n也未能阻止它的陷落。"}
+   ]
+  },
+  "EC3204": {
+   "cycle": "c5",
+   "sourceImage": "c5/c5-EC3204.png",
+   "blocks": [
+    {"kind": "header", "box": [20, 32, 626, 181], "source": "ECLIPSE TABLET", "text": "日蚀石板", "subtitleSource": "ELDRITCH LORE", "subtitle": "异界秘闻", "titleSize": 35},
+    {"kind": "flavor", "box": [34, 580, 612, 750], "fontSize": 23, "source": "The refuge has been hidden from this\nworld, and thus can manifest itself\nin several places...", "text": "这处避难所已被藏离此世，\n因此可以在多个地方显现……"}
+   ]
+  }
+ }
+}
+

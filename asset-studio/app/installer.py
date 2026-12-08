@@ -15,6 +15,7 @@ from .official_resources import LIBRARY, collect
 from .bgm_resources import collect_library as collect_bgm_library
 from .card_previews import canonical_board_path, is_preview_source, preview_for
 from .cryptic_resources import collect_library as collect_cryptic_library
+from .clue_resources import collect_library as collect_clue_library
 from .icon_resources import collect_library as collect_icon_library
 from .mixed_media_resources import allowed_target as is_mixed_media_target
 from .mixed_media_resources import collect_library as collect_mixed_media_library
@@ -477,6 +478,17 @@ def install_plan(db: Database, library: Path, root: Path, replace_books: set[str
             raise ValueError(f"目标位置已存在同名文件夹，无法安装：{relative}")
         status = "add" if not destination.exists() else ("same" if sha256_file(destination) == sha256_file(source) else "replace")
         add_file({"item_id": "icons", "name": f"界面图标：{PurePosixPath(relative).name}", "face": "icon",
+                  "source": source.relative_to(library).as_posix(), "target": relative,
+                  "status": status, "direct_copy": True},
+                 lambda source=source: sha256_file(source))
+    for relative, source in collect_clue_library(library):
+        # 线索卡（clueFiles 段）：落回 assets/clues/c[1-5]/，主控台按数据里的
+        # front/back 相对路径取图。同目录的 clue-data.js 等是程序数据，不在这条通道里。
+        destination = safe_target(root, relative)
+        if destination.exists() and not destination.is_file():
+            raise ValueError(f"目标位置已存在同名文件夹，无法安装：{relative}")
+        status = "add" if not destination.exists() else ("same" if sha256_file(destination) == sha256_file(source) else "replace")
+        add_file({"item_id": "clues", "name": f"线索卡：{PurePosixPath(relative).name}", "face": "card",
                   "source": source.relative_to(library).as_posix(), "target": relative,
                   "status": status, "direct_copy": True},
                  lambda source=source: sha256_file(source))

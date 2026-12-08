@@ -100,6 +100,7 @@ function ato_update_path_excluded(string $relative): bool
     if (in_array($parts[0], ATO_UPDATE_BLOCKED_TOP, true)) return true;
     if (ato_update_is_bgm_media($parts)) return true;
     if (ato_update_is_icon_media($parts)) return true;
+    if (ato_update_is_clue_media($parts)) return true;
     // Optional source excerpts and original book crops stay local on updates.
     if (count($parts) >= 4 && implode('/', array_slice($parts, 0, 3)) === 'story/assets/mixed-media'
         && in_array($parts[3], ['mapping.js', 'images'], true)) return true;
@@ -141,6 +142,22 @@ function ato_update_is_bgm_media(array $parts): bool
 function ato_update_is_icon_media(array $parts): bool
 {
     return count($parts) >= 2 && $parts[0] === 'assets' && $parts[1] === 'icons';
+}
+
+/**
+ * 线索卡卡图（assets/clues/c[1-5]/*.png）：版权素材，随资料包的 clueFiles 段分发，
+ * 发布包里没有，更新时既不下载也不删除。同目录的 clue-data.js / clue-groups.json 是
+ * 主控台要读的程序数据，照旧随包更新。
+ * @param string[] $parts 已小写化的路径分量
+ */
+function ato_update_is_clue_media(array $parts): bool
+{
+    if (count($parts) !== 4) return false;
+    $leaf = $parts[3];
+    $dot = strrpos($leaf, '.');
+    if ($dot === false || substr($leaf, $dot) !== '.png') return false;
+    return $parts[0] === 'assets' && $parts[1] === 'clues'
+        && in_array($parts[2], ['c1', 'c2', 'c3', 'c4', 'c5'], true);
 }
 
 /**

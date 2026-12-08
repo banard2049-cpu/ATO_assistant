@@ -168,6 +168,29 @@ PDF 必须带有可提取的文字层。扫描图片型 PDF 不支持 OCR；检�
 收集器只认 `glyphs/` 目录下 `.png` 结尾且名字合规的文件；同目录里的清单文件、带空格或
 大写扩展名的文件一律静默跳过，不会让导出失败。
 
+## 线索卡（assets/clues）
+
+主控台「内蕴奥德赛」下面那排剧情线索卡也不进程序包：卡图是从原书扫描件裁切出来的
+（`assets/clues/c1..c5/`，5 个循环共 230 张正面＋卡背，约 216MB），便携版 ZIP、Docker 镜像
+和 APK 都不带（`.gitignore` 的 `/assets/*` 与 `*.png`；排除规则见
+`tools/packaging/package_common.py` 的 `is_clue_media`）。同目录的 `clue-data.js`、
+`clue-groups.json`、`manifest.json`、`clue-acquisition.csv` 是**程序数据**（主控台按它渲染
+线索区），照旧随程序包发布，收集器一张都不收。
+
+1. 导出 `.atopack` 时卡图写进包内的 `clueFiles` 段（与 `iconFiles` / `crypticFiles` 一样是
+   附加字段，不改变资料包版本号，旧版本读取方会直接忽略）；命令行可用 `--no-clues` 关掉。
+   工程目录没有卡图时退回素材库里已导入的副本。
+2. 导入资料包时卡图存进素材库的 `sources/clues/`，再由“预览自动安装／安装”落回
+   ATO_assistant 的 `assets/clues/c1..c5/`。
+3. Android 端在“从 .atopack 导入资源”时把它们解包到 Web 根目录的 `assets/clues/c1..c5/`
+   （上限 512 张、单张 8MB），主控台按 `clue-data.js` 里的 `front` / `back` 相对路径取用。
+4. Docker 侧只挂这五个循环目录（见 `tools/packaging/docker/compose.yaml`）：同级的
+   `clue-data.js` 等程序数据必须由镜像提供，整目录挂载会把它们一起遮住。
+
+收集器只认 `assets/clues/c[1-5]/` 下 `.png` 结尾、且**目录名与文件名前缀同一个循环**的文件
+（`c1/c2-xxxx.png` 这种错位一律跳过，页面本来就取不到）。打包器打开
+`--image-quality` 时这批卡图与探索卡一样参与重编码（实测 216MB → 三十几MB），成员名不变。
+
 ## 与朋友分享
 
 `.atopack` 包含所选卡图、清单映射、完成状态、文件哈希、校对后的结构化故事和人物小传索引；

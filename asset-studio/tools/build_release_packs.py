@@ -230,7 +230,8 @@ def build_release(*, ato_root: Path, version: str, date: str, output_dir: Path |
             result = vars(build(
                 ato_root=ato_root, output=path, library_path=library_path, cycles=[], modules=[],
                 complete_only=False, include_story_data=True, include_story_files=True,
-                include_bgm=True, include_icons=True, include_cryptic=True, include_mixed_media=True,
+                include_bgm=True, include_icons=True, include_cryptic=True, include_clues=True,
+                include_mixed_media=True,
                 official_story=True, official_scans=edition == "official", official_assets=edition == "official",
                 skip_missing=False, force=force, dry_run=dry_run, compression_name="store",
                 verify_mode="full", verify_sample=32, reporter=reporter,

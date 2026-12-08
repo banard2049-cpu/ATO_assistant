@@ -141,6 +141,7 @@ test('旧存档默认空科技日程，结构化记录独立于每日事件和�
   const { context: c } = harness(['normalizeStructureTechAutomation', 'normalizeState'], {
     defaultState: { day: 1, events: [] }, normalizeCampaignDay: value => value ?? 1,
     normalizeExploration: value => value || {}, normalizeCardTracks: value => value || {},
+    normalizeClues: value => value || {},
     normalizeNextBattleTerrain: value => value || {}, normalizeSurveyConstants: value => value,
   });
   assert.deepEqual(clone(c.normalizeState({}).techAutomation), { version: 1, events: {} });

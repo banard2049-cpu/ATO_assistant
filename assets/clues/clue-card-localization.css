@@ -1,0 +1,179 @@
+.clue-preview-actions button[hidden] {
+  display: none;
+}
+
+button#cluePreviewTranslation[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.clue-preview-body img[data-clue-translation-source] {
+  background: #eee8db;
+}
+
+.clue-preview-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.72fr);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.clue-preview-dialog:not([data-has-translation="true"]) .clue-preview-content {
+  grid-template-columns: 1fr;
+}
+
+.clue-preview-translation[hidden] {
+  display: none;
+}
+
+.clue-preview-translation {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-left: 1px solid var(--line);
+  background:
+    linear-gradient(rgba(250, 249, 244, 0.96), rgba(250, 249, 244, 0.96)),
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(73, 82, 75, 0.06) 27px 28px);
+}
+
+.clue-preview-translation-head {
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(239, 242, 236, 0.88);
+}
+
+.clue-preview-translation-head > span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+
+.clue-preview-translation-head h3 {
+  margin: 0;
+  color: var(--ink);
+  font: 800 20px/1.35 "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+
+.clue-preview-translation-body {
+  min-height: 0;
+  overflow: auto;
+  padding: 22px 24px 30px;
+  overscroll-behavior: contain;
+}
+
+.clue-preview-translation-title {
+  margin: 0 0 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(74, 82, 75, 0.16);
+}
+
+.clue-preview-translation-title:last-child {
+  margin-bottom: 0;
+}
+
+.clue-preview-translation-title h3 {
+  margin: 0;
+  color: #272c28;
+  font: 800 26px/1.4 "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+
+.clue-preview-translation-original {
+  margin: 5px 0 0;
+  color: #777d76;
+  font: 700 11px/1.5 Georgia, "Times New Roman", serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.clue-preview-translation-copy {
+  margin: 0 0 22px;
+}
+
+.clue-preview-translation-copy:last-child {
+  margin-bottom: 0;
+}
+
+.clue-preview-translation-copy p {
+  margin: 0 0 14px;
+  color: #343b35;
+  font: 500 16px/1.85 "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  white-space: pre-line;
+}
+
+.clue-preview-translation-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.clue-preview-translation-copy.is-flavor {
+  padding: 15px 17px;
+  border-left: 3px solid rgba(63, 93, 77, 0.42);
+  background: rgba(225, 231, 224, 0.58);
+}
+
+.clue-preview-translation-copy.is-flavor p {
+  color: #4d554e;
+  font-family: SimSun, "宋体", "Songti SC", serif;
+  font-style: italic;
+}
+
+.clue-preview-translation-note {
+  margin: 0;
+  padding: 13px 15px;
+  border: 1px solid rgba(74, 82, 75, 0.16);
+  background: rgba(255, 255, 255, 0.5);
+  color: #646c65;
+  font: 500 13px/1.7 "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+
+@media (max-width: 820px) {
+  .clue-preview-content,
+  .clue-preview-dialog:not([data-has-translation="true"]) .clue-preview-content {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 58%) minmax(0, 42%);
+  }
+
+  .clue-preview-dialog:not([data-has-translation="true"]) .clue-preview-content {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .clue-preview-body {
+    padding: 10px;
+  }
+
+  .clue-preview-translation {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .clue-preview-translation-head {
+    padding: 10px 14px;
+  }
+
+  .clue-preview-translation-head h3 {
+    font-size: 17px;
+  }
+
+  .clue-preview-translation-body {
+    padding: 14px 16px 20px;
+  }
+
+  .clue-preview-translation-title {
+    margin-bottom: 15px;
+    padding-bottom: 11px;
+  }
+
+  .clue-preview-translation-title h3 {
+    font-size: 21px;
+  }
+
+  .clue-preview-translation-copy p {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+}

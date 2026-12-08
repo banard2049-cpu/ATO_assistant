@@ -21,7 +21,7 @@
       "sections": [
         {
           "en": "Forgotten Knowledge",
-          "zh": "以往的知识",
+          "zh": "遗忘的知识",
           "box": [
             471,
             372,
@@ -625,7 +625,7 @@
         },
         {
           "en": "Place 3 Opening tokens or 2 Fire tokens in the Kratos Pool.",
-          "zh": "在奎托斯池中放置 3 个机会指示物或 2 个火焰指示物。",
+          "zh": "在协力池中放置 3 个机会指示物或 2 个火焰指示物。",
           "box": [
             66,
             391,
@@ -903,7 +903,7 @@
         },
         {
           "en": "[Reaction] Choose a Titan. That Titan may perform Hermes Move 1.",
-          "zh": "［反应］选择一架泰坦。该泰坦可以执行赫尔墨斯机动 1。",
+          "zh": "［反应］选择一架泰坦。该泰坦可以执行赫尔墨斯机动1。",
           "box": [
             66,
             388,
@@ -1282,7 +1282,7 @@
         },
         {
           "en": "Reference. When instructed to apply Ascendancy rules, all Gear cards with a Power Level lower than IV (and without the Ascended keyword) incur the following penalties for the remainder of the Cycle:\n(Weapons only) When you attack with this Weapon, you cannot use any tokens from the Kratos Pool or place any tokens in the Kratos Pool.\nYou do not benefit from Power Re-roll X.\nIncrease all Fate costs on the card by 3.\n(Armor and Shield only) -1 Potential on Armor Roll.\n-1 Evasion re-roll (to a minimum of 0).\n-1 Evasion bonus (to a minimum of 0).",
-          "zh": "参考。按指示应用登升规则时，所有强度等级低于 IV 且没有「登升」关键词的装备卡，在本循环余下时间受到下列惩罚。\n仅限武器：用该武器攻击时，不得使用奎托斯池中的指示物，也不得向池中放置指示物。\n无法受益于强度重投 X。\n卡上所有命运代价 +3。\n仅限护甲和盾牌：护甲掷骰的潜力 -1。\n闪避重投 -1（最低为 0）。\n闪避加成 -1（最低为 0）。",
+          "zh": "参考。按指示应用登升规则时，所有强度等级低于 IV 且没有「登升」关键词的装备卡，在本循环余下时间受到下列惩罚。\n仅限武器：用该武器攻击时，不得使用协力池中的指示物，也不得向池中放置指示物。\n无法受益于强度重投X。\n卡上所有命运代价 +3。\n仅限防具和盾牌：护甲投掷的潜力 -1。\n闪避重投 -1（最低为 0）。\n闪避加成 -1（最低为 0）。",
           "box": [
             92,
             336,
@@ -1459,7 +1459,7 @@
         },
         {
           "en": "Titan Stoa Capacity III",
-          "zh": "泰坦柱廊容量 III",
+          "zh": "泰坦柱廊容量III",
           "box": [
             464,
             633,
@@ -1485,7 +1485,7 @@
         },
         {
           "en": "Permanent. Titan Limit: 20 (including Titan Rearing and Grand Stoa Technologies.)",
-          "zh": "永久。泰坦上限为 20（含泰坦饲育（Titan Rearing）及巨型柱廊（Grand Stoa）的效果）。",
+          "zh": "永久。泰坦上限为 20（含泰坦培育（Titan Rearing）及大柱廊（Grand Stoa）的效果）。",
           "box": [
             92,
             676,
@@ -1956,7 +1956,7 @@
       "sections": [
         {
           "en": "Deprived Respite",
-          "zh": "困苦中的喘息",
+          "zh": "贫困喘息",
           "box": [
             206,
             650,
@@ -2263,7 +2263,7 @@
         },
         {
           "en": "[City] Negotiation. Lose 6 Cycle IV Mortal resources of your choosing and gain +1 Argo Fate to gain +1 Diplomacy with any Faction. Instead of losing Mortal resources, you may gain +1 Debt.",
-          "zh": "［城市］交涉。失去自选的 6 个循环 IV 凡人资源，使阿尔戈号命运 +1，再使与任一派系的外交 +1。可以用巴比伦债务 +1 代替失去凡人资源。",
+          "zh": "［城市］交涉。失去自选的 6 个循环 IV 凡人资源，使阿尔戈号命运 +1，再使与任一阵营的外交 +1。可以用巴比伦债务 +1 代替失去凡人资源。",
           "box": [
             66,
             668,
@@ -2359,7 +2359,7 @@
         },
         {
           "en": "[City] Negotiation. Gain +1 Argo Fate and lose 1 Diplomacy with any other Faction to gain +1 Diplomacy with the Local Faction and lose 1 Debt.",
-          "zh": "［城市］交涉。使阿尔戈号命运 +1，并使与任一其他派系的外交 -1，以使与本地派系的外交 +1、巴比伦债务 -1。",
+          "zh": "［城市］交涉。使阿尔戈号命运 +1，并使与任一其他阵营的外交 -1，以使与本地阵营的外交 +1、巴比伦债务 -1。",
           "box": [
             66,
             709,
@@ -2429,7 +2429,7 @@
       "sections": [
         {
           "en": "Broker Peace",
-          "zh": "调停议和",
+          "zh": "调停和平",
           "box": [
             233,
             548,
@@ -2455,7 +2455,7 @@
         },
         {
           "en": "Immediate. Choose 1 Faction you are At War with and immediately set your Diplomacy Score with this Faction to -8. Lose 3 Diplomacy with any other Faction, and gain +1 Progress. This ability ignores the normal restrictions of the “At War” Diplomacy Threshold.",
-          "zh": "立即。选择 1 个与你交战的派系，将与该派系的外交设为 -8。使与任一其他派系的外交 -3，并获得 1 进展。此能力无视「交战」外交门槛的通常限制。",
+          "zh": "立即。选择 1 个与你开战的阵营，将与该阵营的外交设为 -8。使与任一其他阵营的外交 -3，并获得 1 进展。此能力无视「开战」外交门槛的通常限制。",
           "box": [
             66,
             598,
@@ -2767,7 +2767,7 @@
       "sections": [
         {
           "en": "Breathsail of the Anemoi",
-          "zh": "风神吐息之帆",
+          "zh": "风神呼吸之帆",
           "box": [
             125,
             618,
@@ -2793,7 +2793,7 @@
         },
         {
           "en": "When you are about to move the Argo, gain +2 Argo Fate to move the Argo two times instead, through explored tiles, in a straight line. Do not resolve any other Voyage steps on the first tile you move to. Then [Adversary Activation].",
-          "zh": "即将移动阿尔戈号时，可以使阿尔戈号命运 +2，改为沿直线在已探索板块上移动两次。在第一次移动到达的板块上跳过其余航行步骤。然后激活宿敌。",
+          "zh": "即将移动阿尔戈号时，可以使阿尔戈号命运 +2，改为沿直线在已探索板块上移动两次。在第一次移动到达的板块上跳过其余航行步骤。然后激活仇敌。",
           "box": [
             66,
             665,
@@ -2811,7 +2811,7 @@
           ],
           "icons": [
             [
-              "激活宿敌",
+              "激活仇敌",
               "adversary"
             ]
           ]
@@ -3205,7 +3205,7 @@
       "sections": [
         {
           "en": "Delphian Strains Breeding",
-          "zh": "德尔菲血脉培育",
+          "zh": "德尔菲种属培育",
           "box": [
             117,
             347,
@@ -3231,7 +3231,7 @@
         },
         {
           "en": "Lose 1 Dreamwalker Titan to note a Returner, Ascender or Dawnburner Event on the Timeline, 10 days from now. When you resolve this event, gain one Titan of the corresponding class. You cannot use this ability again until you resolve this event.",
-          "zh": "失去 1 架梦行者泰坦，在时间线上登记 10 天后的归来者、升腾者或黎明燃烧者事件。结算时获得 1 架相应型号的泰坦。结算前不能再次使用此能力。",
+          "zh": "失去 1 架梦行者泰坦，在时间表上登记 10 天后的回归者、进升者或曙光点燃者事件。结算时获得 1 架相应型号的泰坦。结算前不能再次使用此能力。",
           "box": [
             66,
             397,
@@ -3250,7 +3250,7 @@
         },
         {
           "en": "Accelerated Delphian Breeding",
-          "zh": "加速德尔菲培育",
+          "zh": "加速德尔菲血统培育",
           "box": [
             69,
             662,
@@ -3276,7 +3276,7 @@
         },
         {
           "en": "You may gain +1 Argo Fate to use Delphian Strains Breeding with Cooldown: 12 days. If you do, note the chosen Breeding event 5 days from now instead.",
-          "zh": "可使阿尔戈号命运 +1，使用德尔菲血脉培育，冷却 12 天。若这样做，改为将所选培育事件登记在 5 天后。",
+          "zh": "可使阿尔戈号命运 +1，使用德尔菲种属培育，冷却 12 天。若这样做，改为将所选培育事件登记在 5 天后。",
           "box": [
             66,
             709,
@@ -3402,7 +3402,7 @@
       "sections": [
         {
           "en": "Recovery Enamota",
-          "zh": "打捞班组",
+          "zh": "恢复班组",
           "box": [
             193,
             694,
@@ -3708,7 +3708,7 @@
         },
         {
           "en": "You may use this as a Sisyphus Tear. If you do, discard this card and note a Final Tear Event on the Timeline, 30 days from now. When you resolve this event, gain this card. You cannot use this ability again until you resolve this event.",
-          "zh": "可将本卡当作西西弗斯之泪（Sisyphus Tear）使用。若这样做，弃置本卡，并在时间线上登记 30 天后的「最后的泪水」（Final Tear）事件。结算此事件时取回本卡。结算前不能再次使用此能力。",
+          "zh": "可将本卡当作西西弗斯之泪（Sisyphus Tear）使用。若这样做，弃置本卡，并在时间表上登记 30 天后的「最后的泪水」（Final Tear）事件。结算此事件时取回本卡。结算前不能再次使用此能力。",
           "box": [
             66,
             481,
@@ -3793,7 +3793,7 @@
       "sections": [
         {
           "en": "Forgotten Knowledge",
-          "zh": "以往的知识",
+          "zh": "遗忘的知识",
           "box": [
             389,
             326,
@@ -4019,7 +4019,7 @@
       "sections": [
         {
           "en": "Recycled Growth",
-          "zh": "循环生长",
+          "zh": "循环增长",
           "box": [
             150,
             262,
@@ -4414,7 +4414,7 @@
         },
         {
           "en": "The Titan closest to the Primordial immediately performs Pushback X or Pull X, where X is up to 3.",
-          "zh": "距离始徒最近的泰坦立即执行顶推 X 或拉近 X，X 至多为 3。",
+          "zh": "距离始徒最近的泰坦立即执行顶推X 或拉近X，X 至多为 3。",
           "box": [
             87,
             363,
@@ -4520,7 +4520,7 @@
         },
         {
           "en": "Place the Subreme token on any space adjacent to the Board Edge and move it up to 5 spaces or, if the Subreme is already on the Board, move it up to 5 spaces (even if occupied). A spent Subreme can still be moved as normal but loses the Rearm and Detect abilities.",
-          "zh": "将潜航战船指示物放在与版图边缘相邻的任意格，随后最多移动 5 格。若潜航战船已在版图上，则最多移动 5 格（即使格子已被占据）。已耗尽的潜航战船仍可照常移动，但失去重新武装和侦测能力。",
+          "zh": "将潜航战船指示物放在与版边相邻的任意格，随后最多移动 5 格。若潜航战船已在版图上，则最多移动 5 格（即使格子已被占据）。已耗尽的潜航战船仍可照常移动，但失去重新武装和侦测能力。",
           "box": [
             78,
             368,
@@ -4767,7 +4767,7 @@
       "image": "images/split_cards/de08404a37978758_face.jpg",
       "title": {
         "en": "Triskelion Override",
-        "zh": "三曲盘覆盖"
+        "zh": "三幅节重写"
       },
       "titleBox": [
         130,
@@ -4951,7 +4951,7 @@
         },
         {
           "en": "If, during the first Primordial or Titan Round, a Titan dies, replace them with a new Titan from the Stoa. Choose a Battle Board space you want to Deploy (see Cycle V, p. 11) the new Titan to and roll a d10:\n1-5: It lands 3 spaces away from the chosen space in a random direction.\n6-10: It lands on the chosen space.\nIf it lands on the Primordial, place 2 Closing and 1 Hope tokens in the Kratos Pool and Deploy the Titan on any adjacent space.",
-          "zh": "在首个始徒轮或首个泰坦轮中，若有泰坦死亡，从泰坦柱廊取出 1 架新泰坦替代。选择战斗版图上要部署新泰坦的格（见循环 V 故事书第 11 页），掷 1 颗 D10。\n1–5：它落在距所选格 3 格的随机方向上。\n6–10：它落在所选格。\n若落在始徒身上，在奎托斯池中放置 2 个空挡指示物和 1 个希望指示物，并将该泰坦部署在任意相邻格。",
+          "zh": "在首个始徒轮或首个泰坦轮中，若有泰坦死亡，从泰坦柱廊取出 1 架新泰坦替代。选择战斗版图上要部署新泰坦的格（见循环 V 故事书第 11 页），掷 1 颗 D10。\n1–5：它落在距所选格 3 格的随机方向上。\n6–10：它落在所选格。\n若落在始徒身上，在协力池中放置 2 个空挡指示物和 1 个希望指示物，并将该泰坦部署在任意相邻格。",
           "box": [
             66,
             316,
@@ -5088,7 +5088,7 @@
         },
         {
           "en": "Reference. When instructed to apply Ascendancy rules, all Gear cards with a Power Level lower than V (and without the Ascended keyword) incur the following penalties for the remainder of the Cycle: \n(Weapons only) When you attack with this weapon, you cannot use any tokens from the Kratos Pool or place any tokens in the Kratos Pool. \nYou do not benefit from Power Re-roll X \nIncrease all [Fate] costs on the card by 4\n(Armor and Shield only) -1 [Potential] on Armor Roll \n-1 Evasion re-roll [Evasion Re-roll] (to a minimum of 0) \n-1 Evasion bonus [Evasion Bonus] (to a minimum of 0)",
-          "zh": "参考。按指示应用登升规则时，强度等级低于 V 且没有「登升」关键词的所有装备卡，在本循环余下时间内受到以下惩罚：\n（仅限武器）使用此武器攻击时，不能使用奎托斯池的指示物，也不能往池中放置指示物。\n你无法从强度重投 X 获益。\n卡上所有命运代价 +4。\n（仅限护甲和盾牌）护甲掷骰时潜力 −1。\n闪避重投 −1（最低为 0）。\n闪避加成 −1（最低为 0）。",
+          "zh": "参考。按指示应用登升规则时，强度等级低于 V 且没有「登升」关键词的所有装备卡，在本循环余下时间内受到以下惩罚：\n（仅限武器）使用此武器攻击时，不能使用协力池的指示物，也不能往池中放置指示物。\n你无法从强度重投X 获益。\n卡上所有命运代价 +4。\n（仅限防具和盾牌）护甲投掷时潜力 −1。\n闪避重投 −1（最低为 0）。\n闪避加成 −1（最低为 0）。",
           "box": [
             73,
             258,
@@ -5287,7 +5287,7 @@
         },
         {
           "en": "Titan Stoa Capacity III",
-          "zh": "泰坦柱廊容量 III",
+          "zh": "泰坦柱廊容量III",
           "box": [
             349,
             507,
@@ -5369,7 +5369,7 @@
       "sections": [
         {
           "en": "Argo Comissions",
-          "zh": "阿尔戈号征募",
+          "zh": "阿尔戈佣金",
           "box": [
             220,
             738,
@@ -5943,7 +5943,7 @@
       ],
       "flavor": {
         "en": "You send diplomats to the various factions, to diffuse growing tensions.",
-        "zh": "你向各派系派出外交使节，缓和不断加剧的紧张局势。",
+        "zh": "你向各阵营派出外交使节，缓和不断加剧的紧张局势。",
         "box": [
           55,
           232,
@@ -6147,7 +6147,7 @@
       "sections": [
         {
           "en": "Go Off Grid",
-          "zh": "避开追踪",
+          "zh": "脱离网络",
           "box": [
             238,
             510,
@@ -6165,7 +6165,7 @@
         },
         {
           "en": "Immediate. Gain +1 Unavoidable [Doom] to remove the Nemesis and all Adversaries from the Map. Additionally, choose 1 Faction that is Aligned With Nemesis and immediately set your Diplomacy Score with this Faction to -9.\nThis ability ignores the normal restrictions of the \"Aligned With Nemesis\" Diplomacy Threshold.",
-          "zh": "立即。获得 1 点不可避免的灾祸，从地图移除涅墨西斯号和所有宿敌。然后选择 1 个与涅墨西斯号结盟的派系，立即将你与该派系的外交值设为 −9。此能力无视“与涅墨西斯号结盟”外交门槛的通常限制。",
+          "zh": "立即。获得 1 点不可避免的灾祸，从地图移除涅墨西斯号和所有仇敌。然后选择 1 个归顺涅墨西斯号的阵营，立即将你与该阵营的外交值设为 −9。此能力无视“归顺涅墨西斯号”外交门槛的通常限制。",
           "box": [
             71,
             552,
@@ -6247,7 +6247,7 @@
         },
         {
           "en": "[City] Negotiation. Lose 4 Cycle V Mortal resources of your choosing and gain +1 [Argo Fate] to gain +1 Diplomacy with the Local Faction or 12 Mortal resources of your choosing and gain +1 [Argo Fate] to gain +1 Diplomacy with any Faction.",
-          "zh": "城市交涉。阿尔戈号命运 +1，并在以下两项中选择一项：\n失去任选的 4 份循环 V 凡人资源，与当地派系的外交 +1。\n失去任选的 12 份凡人资源，与任选一个派系的外交 +1。",
+          "zh": "城市交涉。阿尔戈号命运 +1，并在以下两项中选择一项：\n失去任选的 4 份循环 V 凡人资源，与当地阵营的外交 +1。\n失去任选的 12 份凡人资源，与任选一个阵营的外交 +1。",
           "box": [
             70,
             635,
@@ -6682,7 +6682,7 @@
         },
         {
           "en": "Nereidan Crow Nests",
-          "zh": "涅瑞伊得瞭望台",
+          "zh": "涅瑞伊得乌鸦巢穴",
           "box": [
             174,
             666,
@@ -7053,7 +7053,7 @@
         },
         {
           "en": "Permanent. As long as the Local Faction is not Aligned With Nemesis, each [Argo Fate] used to activate a Negotiation ability can be used to activate another Negotiation ability.",
-          "zh": "永久。只要当地派系未与涅墨西斯号结盟，每用 1 点阿尔戈号命运激活一项交涉能力，也可用这 1 点命运激活另一项交涉能力。",
+          "zh": "永久。只要当地阵营未归顺涅墨西斯号，每用 1 点阿尔戈号命运激活一项交涉能力，也可用这 1 点命运激活另一项交涉能力。",
           "box": [
             71,
             696,
@@ -7135,7 +7135,7 @@
         },
         {
           "en": "Permanent. When on a tile adjacent to a Map tile with a [City] , you may use a single [City] Negotiation ability as if you were on that tile. Place the Last Visited City token on that [City] Map tile.",
-          "zh": "永久。若你位于某个城市地图板块的相邻板块，可视同位于该城市板块，使用一项城市交涉能力。在该城市板块上放置最后到访城市指示物。",
+          "zh": "永久。若你位于某个城市地图板块的相邻板块，可视同位于该城市板块，使用一项城市交涉能力。在该城市板块上放置最后访问城市指示物。",
           "box": [
             71,
             670,
@@ -7317,7 +7317,7 @@
         },
         {
           "en": "Lose 1 Dreamwalker Titan to note a Cloudsoarer, Wishender, or Lunarlander Event on the Timeline, 10 days from now, or a Shadowdancer Event, 14 days from now. When you resolve this event, gain one Titan of the corresponding class. You cannot use this ability again until you resolve this event.",
-          "zh": "失去 1 架梦行者泰坦，在时间线上 10 天后记录一个翔云者、终愿者或登月者事件，或在 14 天后记录一个影舞者事件。结算事件时获得 1 架对应型号的泰坦。结算前不能再次使用此能力。",
+          "zh": "失去 1 架梦行者泰坦，在时间表上 10 天后记录一个翔云者、终愿者或登月者事件，或在 14 天后记录一个影舞者事件。结算事件时获得 1 架对应型号的泰坦。结算前不能再次使用此能力。",
           "box": [
             69,
             352,
@@ -7336,7 +7336,7 @@
         },
         {
           "en": "Accelerated Persian Breeding",
-          "zh": "加速波斯种属培育",
+          "zh": "加速波斯血统培育",
           "box": [
             98,
             662,
@@ -7570,7 +7570,7 @@
       "image": "images/split_cards/c45_ea2788_back.jpg",
       "title": {
         "en": "Mnestis Training",
-        "zh": "记忆训练"
+        "zh": "忆识训练"
       },
       "titleBox": [
         130,
@@ -7585,7 +7585,7 @@
       "sections": [
         {
           "en": "Mnestis Simulation",
-          "zh": "记忆模拟",
+          "zh": "忆识模拟",
           "box": [
             193,
             628,
@@ -7603,7 +7603,7 @@
         },
         {
           "en": "Permanent. You may gain +1 [Argo Fate] to add a Mnestis Simulation Battle to the Timeline, 1 day from now (See Mnestis Simulation Battles in the Storybook, p. 11), with Cooldown: 12 days.",
-          "zh": "永久。可使阿尔戈号命运 +1，在时间线上安排 1 天后的 记忆模拟战斗 （Mnestis Simulation Battle），见故事书第 11 页。冷却：12 天。",
+          "zh": "永久。可使阿尔戈号命运 +1，在时间表上安排 1 天后的 忆识模拟战斗 （Mnestis Simulation Battle），见故事书第 11 页。冷却：12 天。",
           "box": [
             70,
             669,
@@ -7630,7 +7630,7 @@
               "Mnestis Simulation Battle"
             ],
             "zh": [
-              "记忆模拟战斗",
+              "忆识模拟战斗",
               "Mnestis Simulation Battle"
             ]
           }

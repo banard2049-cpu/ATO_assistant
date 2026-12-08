@@ -92,3 +92,39 @@ test('special obtain-progress mechanisms remain explicit and rules are safe to r
   assert.deepEqual(local(data.tokenRule('c1', 'story', '3A', 'progress').limits), [2, 5, 9]);
   assert.deepEqual(local(data.tokenRules.c1.story['3A']), local(data.cycles.c1.storySteps[4].tokenRules));
 });
+
+test('printed card-face special tokens expose their source crops on every applicable story face', () => {
+  const expected = {
+    c2: { '3A': ['blockade'], '4B': ['edge-marker', 'time-marker', 'support'] },
+  };
+  for (const [cycleId, faces] of Object.entries(expected)) {
+    for (const [label, types] of Object.entries(faces)) {
+      const card = data.cycles[cycleId].storySteps.find(step => step.label === label);
+      assert.deepEqual(local(card.specialTokens.map(token => token.type)), types, `${cycleId} ${label}`);
+    }
+  }
+  const blockadeFace = data.cycles.c2.storySteps.find(step => step.label === '3A');
+  assert.equal(blockadeFace.id, '8b7565-a');
+  assert.deepEqual(local(blockadeFace.specialTokens[0]), {
+    type: 'blockade',
+    label: '封锁',
+    shape: 'circle',
+    sourceWidth: 2560,
+    sourceHeight: 1754,
+    crop: { x: 2292, y: 1387, width: 162, height: 162 },
+    defaultX: 50,
+    defaultY: 76,
+    widthPercent: 6.2,
+  });
+
+  const battleFace = data.cycles.c2.storySteps.find(step => step.label === '4B');
+  assert.deepEqual(local(
+    battleFace.specialTokens.slice(0, 2).map(token => token.crop),
+  ),
+    [
+      { x: 2068, y: 660, width: 124, height: 124 },
+      { x: 2300, y: 660, width: 124, height: 128 },
+    ],
+  );
+  assert.equal(battleFace.specialTokens[2].image, './map/tokens/generic_token_ico.png');
+});
