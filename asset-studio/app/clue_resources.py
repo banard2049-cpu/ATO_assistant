@@ -18,6 +18,8 @@ import hashlib
 import re
 from pathlib import Path
 
+from .official_assets import directory as official_directory
+
 CLUE_DIR = "assets/clues"
 LIBRARY = Path("sources/clues")
 CLUE_SUFFIXES = (".png",)
@@ -65,9 +67,21 @@ def _collect(folder: Path) -> list[tuple[str, Path]]:
     return files
 
 
-def collect(root: Path | None) -> list[tuple[str, Path]]:
-    """工程目录 assets/clues/ 下的线索卡，按循环、文件名排序。"""
-    return _collect(Path(root) / CLUE_DIR) if root is not None else []
+def collect(
+    root: Path | None, *, official_assets: bool = False, fallback_library: Path | None = None,
+) -> list[tuple[str, Path]]:
+    """收集工程线索卡，按目标路径叠加启用的官中卡图。"""
+    files = _collect(Path(root) / CLUE_DIR) if root is not None else []
+    if not files and fallback_library is not None:
+        files = collect_library(fallback_library)
+    overlay = official_directory(root) if official_assets else None
+    if overlay is None:
+        return files
+    by_target = dict(files)
+    by_target.update(_collect(overlay / CLUE_DIR))
+    if len(by_target) > MAX_FILES:
+        raise ValueError(f"线索卡数量超过 {MAX_FILES} 张上限")
+    return sorted(by_target.items(), key=lambda item: item[0].lower())
 
 
 def collect_library(library: Path) -> list[tuple[str, Path]]:
@@ -77,16 +91,14 @@ def collect_library(library: Path) -> list[tuple[str, Path]]:
 
 def add_to_archive(
     archive, manifest: dict, root: Path | None, fallback_library: Path | None = None,
-    fallback_archive=None, fallback_prefix: str = "",
+    fallback_archive=None, fallback_prefix: str = "", *, official_assets: bool = False,
 ) -> int:
     """把线索卡写进资料包；没有本地副本时可从素材库或底包里已有的副本读取。
 
     ``fallback_archive`` 给「增量刷新底包」的路径用（``update_full_pack``）：工程目录与
     素材库都没有这批图时，底包里已经有的那一份就是当前的权威内容，不能被这次更新丢掉。
     """
-    files = collect(root)
-    if not files and fallback_library is not None:
-        files = collect_library(fallback_library)
+    files = collect(root, official_assets=official_assets, fallback_library=fallback_library)
     archive_targets: list[str] = []
     if not files and fallback_archive is not None:
         archive_targets = sorted({

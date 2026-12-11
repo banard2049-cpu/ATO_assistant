@@ -254,7 +254,8 @@ def export_package(
             add_cryptic_to_archive(archive, manifest, ato_root, fallback_library=library,
                                   fallback_files=lambda present: _legacy_cryptic_files(legacy_cryptic_rows, library, present))
         if filters.get("include_clues", True):
-            add_clue_to_archive(archive, manifest, ato_root, fallback_library=library)
+            add_clue_to_archive(archive, manifest, ato_root, fallback_library=library,
+                                official_assets=use_official_assets)
         if filters.get("include_mixed_media", True):
             add_mixed_media_to_archive(archive, manifest, ato_root, fallback_library=library)
         manifest["cardPreviewFiles"] = preview_entries
@@ -948,7 +949,8 @@ def export_compat(
         clue_written = 0
         if filters.get("include_clues", True):
             clue_manifest: dict = {}
-            clue_written = add_clue_to_archive(archive, clue_manifest, ato_root, fallback_library=library)
+            clue_written = add_clue_to_archive(archive, clue_manifest, ato_root, fallback_library=library,
+                                               official_assets=use_official_assets)
             written += clue_written
         mixed_media_written = 0
         if filters.get("include_mixed_media", True):

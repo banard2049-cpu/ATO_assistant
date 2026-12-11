@@ -134,7 +134,8 @@ aibpBoard.append(el["[data-battle-map-terrain-layer]"], aibpLosLayer, el["[data-
 // 1000×700 = 20×14 格，每格 50×50 px，点击坐标好算。
 aibpBoard.getBoundingClientRect = () => ({ left: 0, top: 0, width: 1000, height: 700 });
 
-global.document = { createElement: (tag) => new FakeElement(tag) };
+global.document = { documentElement: new FakeElement("html"), createElement: (tag) => new FakeElement(tag) };
+global.MutationObserver = class { observe() {} };
 global.window = { BattleTerrain: require(path.join(repo, "ss", "terrain-data.js")) };
 require(path.join(repo, "aibp", "battle_los.js"));
 require(path.join(repo, "aibp", "battle_map_control.js"));

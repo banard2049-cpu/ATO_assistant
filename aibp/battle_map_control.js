@@ -96,6 +96,9 @@
     const losPathClearButton = root.querySelector("[data-battle-map-los-path-clear]");
     const losPathSummary = root.querySelector("[data-battle-map-los-path-summary]");
     let selectedId = "";
+    const languageRoot = document.documentElement;
+    const terrainLanguage = () => languageRoot.dataset.atoLanguage || "fan";
+    let renderedTerrainLanguage;
     // Line-of-sight UI state.
     //   source  "titan" = 1 格；"apostle" = 当前始徒，尺寸/盲区/移速都读自面板数据。
     //   reach   攻击距离，默认 1（贴身近战）；射程 = 移速 + 攻击距离。远程 AI 牌自行调大。
@@ -165,7 +168,8 @@
       names.forEach((name) => {
         const option = document.createElement("option");
         option.value = name;
-        option.textContent = name;
+        option.setAttribute("data-language-ignore", "");
+        option.textContent = window.BattleTerrain.getTerrainLabel(name, terrainLanguage());
         terrainSelect.appendChild(option);
       });
       terrainSelect.value = names.includes(previous) ? previous : (names[0] || "");
@@ -585,7 +589,8 @@
       }
       selectionText.replaceChildren();
       const name = document.createElement("strong");
-      name.textContent = selected.name;
+      name.setAttribute("data-language-ignore", "");
+      name.textContent = window.BattleTerrain.getTerrainLabel(selected.name, terrainLanguage(), selected.flipped);
       const coordinates = document.createElement("span");
       coordinates.textContent = `R${selected.row} C${selected.column} · ${selected.rotation}°${selected.flipped ? " · 反面" : ""}`;
       selectionText.append(name, coordinates);
@@ -593,6 +598,7 @@
 
     function renderTerrainCards(map) {
       const cards = window.BattleTerrain.getTerrainCards(map, options.cardAssetBase);
+      const language = terrainLanguage();
       terrainCardList.replaceChildren();
       terrainCardCount.textContent = `${cards.length} 张`;
       terrainCardEmpty.hidden = cards.length > 0;
@@ -600,17 +606,19 @@
         const button = document.createElement("button");
         const image = document.createElement("img");
         const label = document.createElement("span");
+        const name = window.BattleTerrain.getTerrainCardLabel(card, language);
         button.type = "button";
         button.className = "battle-map-card";
-        button.title = `${card.label} - 点击查看大图`;
-        button.setAttribute("aria-label", `查看 ${card.label} 地形卡`);
+        button.setAttribute("data-language-ignore", "");
+        button.title = language === "en" ? `${name} - Click to enlarge` : `${name} - 点击查看大图`;
+        button.setAttribute("aria-label", language === "en" ? `View terrain card: ${name}` : `查看 ${name} 地形卡`);
         image.src = card.src;
-        image.alt = card.label;
+        image.alt = name;
         image.loading = "lazy";
-        label.textContent = card.label;
+        label.textContent = name;
         button.append(image, label);
         if (typeof options.openImageZoom === "function") {
-          button.addEventListener("click", () => options.openImageZoom(card.src, card.label));
+          button.addEventListener("click", () => options.openImageZoom(card.src, name));
         }
         terrainCardList.appendChild(button);
       });
@@ -618,10 +626,13 @@
 
     function renderLightCoverage(map) {
       const coverage = window.BattleTerrain.getLightCoverage(map);
+      const language = terrainLanguage();
       coverage.cells.forEach(({ c, r, sources }) => {
         const light = document.createElement("div");
         light.className = "battle-map-light-range";
-        light.title = `光照 1：${sources.join("、")}`;
+        light.setAttribute("data-language-ignore", "");
+        const names = sources.map((name) => window.BattleTerrain.getTerrainLabel(name, language));
+        light.title = language === "en" ? `Light 1: ${names.join(", ")}` : `光照 1：${names.join("、")}`;
         light.style.left = `${(c - 1) / 20 * 100}%`;
         light.style.top = `${(14 - r) / 14 * 100}%`;
         light.style.width = `${100 / 20}%`;
@@ -631,6 +642,8 @@
     }
 
     function renderMap(map = ensureMap()) {
+      const language = terrainLanguage();
+      renderedTerrainLanguage = language;
       renderSetupOptions(map);
       renderTerrainOptions(map);
       terrainLayer.replaceChildren();
@@ -641,8 +654,10 @@
         button.type = "button";
         button.className = `battle-map-terrain${placement.id === selectedId ? " selected" : ""}`;
         button.dataset.terrainId = placement.id;
-        button.setAttribute("aria-label", placement.name);
-        button.title = `${placement.name}（双击选中，再次双击取消）`;
+        button.setAttribute("data-language-ignore", "");
+        const name = window.BattleTerrain.getTerrainLabel(placement.name, language, placement.flipped);
+        button.setAttribute("aria-label", name);
+        button.title = language === "en" ? `${name} (double-click to select or deselect)` : `${name}（双击选中，再次双击取消）`;
         applyPlacementStyle(button, placement);
         if (definition.special && !definition.file) {
           renderSpecialTerrain(button, placement);
@@ -896,6 +911,12 @@
         options.getFixedSetup?.() || (setupControl.hidden ? undefined : setupSelect.value)
       ));
     });
+
+    // The shared language switch updates this attribute on startup and across tabs.
+    const languageObserver = new MutationObserver(() => {
+      if (terrainLanguage() !== renderedTerrainLanguage) renderMap(currentMap());
+    });
+    languageObserver.observe(languageRoot, { attributeFilter: ["data-ato-language"] });
 
     return {
       render() { renderMap(); },

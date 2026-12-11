@@ -84,6 +84,25 @@ class ClueResourceTests(unittest.TestCase):
         ):
             self.assertFalse(allowed_target(rejected), rejected)
 
+    def test_export_applies_official_clues_only_when_enabled(self) -> None:
+        front = "assets/clues/c1/c1-AC0053.png"
+        back = "assets/clues/c1/c1-AC0053-back.png"
+        official = self.source / "official-assets" / front
+        official.parent.mkdir(parents=True)
+        official_bytes = PNG_FRONT + b"official"
+        official.write_bytes(official_bytes)
+
+        for enabled in (False, True):
+            with self.subTest(official_assets=enabled):
+                export_package(self.db, self.library, self.pack, {"official_assets": enabled},
+                               ato_root=self.source)
+                with zipfile.ZipFile(self.pack) as archive:
+                    manifest = json.loads(archive.read("manifest.json"))
+                    files = {item["target"]: checked_bytes(archive, item) for item in manifest["clueFiles"]}
+                    self.assertEqual(3, len(files))
+                    self.assertEqual(official_bytes if enabled else PNG_FRONT, files[front])
+                    self.assertEqual(PNG_BACK, files[back])
+
     def test_export_inspect_import_install_roundtrip(self) -> None:
         without = SCRATCH / "without-clues.atopack"
         export_package(self.db, self.library, without, {"include_clues": False}, ato_root=self.source)

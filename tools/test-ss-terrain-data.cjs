@@ -315,6 +315,24 @@ const doubleSidedCards = terrain.getTerrainCards({ terrain: [
   { name: "Maze Fissure Z", flipped: true },
 ] }, "cards");
 assert.deepEqual(doubleSidedCards.map((card) => card.label), ["City", "Ruined City", "Maze Fissure"]);
+assert.deepEqual(doubleSidedCards.map((card) => terrain.getTerrainCardLabel(card, "fan")), [
+  "城市", "城市废墟", "迷宫裂隙",
+]);
+assert.deepEqual(doubleSidedCards.map((card) => terrain.getTerrainCardLabel(card, "official")), [
+  "城市", "废墟城市", "迷阵裂隙",
+]);
+for (const name of Object.keys(terrain.catalog)) {
+  assert.match(terrain.getTerrainLabel(name, "fan"), /\p{Script=Han}/u, name);
+  assert.match(terrain.getTerrainLabel(name, "official"), /\p{Script=Han}/u, name);
+  assert.equal(terrain.getTerrainLabel(name, "en"), name);
+}
+assert.equal(terrain.getTerrainLabel("Column", "fan"), "石柱");
+assert.equal(terrain.getTerrainLabel("Column", "official"), "圆柱");
+assert.equal(terrain.getTerrainLabel("Maze Fissure O", "official"), "迷阵裂隙 O");
+assert.equal(terrain.getTerrainLabel("Trench Left 1x1", "official"), "海沟 左端 1×1");
+assert.equal(terrain.getTerrainLabel("City", "official", true), "废墟城市");
+assert.equal(terrain.getTerrainLabel("Arcology", "official"), "生态建筑");
+assert.equal(terrain.getTerrainLabel("Track Tile 1x1", "official"), "深渊轨道端点（1×1）");
 
 const horizontalAtEdge = terrain.snapPlacement({
   name: "Argo Hull 1x4",

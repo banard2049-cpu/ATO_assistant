@@ -101,7 +101,18 @@ const startLayer = elements["[data-battle-map-start-layer]"];
 board.append(terrainLayer, startLayer);
 board.getBoundingClientRect = () => ({ left: 0, top: 0, width: 1000, height: 700 });
 
-global.document = { createElement: (tagName) => new FakeElement(tagName) };
+global.document = {
+  documentElement: new FakeElement("html"),
+  createElement: (tagName) => new FakeElement(tagName),
+};
+let onLanguageChanged;
+global.MutationObserver = class {
+  constructor(callback) { onLanguageChanged = callback; }
+  observe(target, options) {
+    assert.equal(target, document.documentElement);
+    assert.deepEqual(options.attributeFilter, ["data-ato-language"]);
+  }
+};
 global.window = { BattleTerrain: require("../ss/terrain-data.js") };
 require(path.join(__dirname, "..", "aibp", "battle_map_control.js"));
 
@@ -140,11 +151,23 @@ assert.ok(initialTerrainOptions.includes("Irem Tower"));
 assert.ok(initialTerrainOptions.includes("Track Tile 4 1x5"));
 const initialCardLabels = elements["[data-battle-map-card-list]"].children
   .map((button) => button.children[1].textContent);
-assert.deepEqual(initialCardLabels, ["Column", "City"]);
+assert.deepEqual(initialCardLabels, ["石柱", "城市"]);
 assert.equal(elements["[data-battle-map-card-count]"].textContent, "2 张");
 elements["[data-battle-map-card-list]"].children[0].dispatch("click");
-assert.equal(zoomedCard.alt, "Column");
+assert.equal(zoomedCard.alt, "石柱");
 assert.match(zoomedCard.src, /terrain-cards\/column\.jpg/);
+const terrainSelect = elements["[data-battle-map-add-select]"];
+terrainSelect.value = "Labyrinth I";
+const savedMap = map;
+document.documentElement.dataset.atoLanguage = "official";
+onLanguageChanged();
+assert.equal(map, savedMap);
+assert.equal(terrainSelect.value, "Labyrinth I");
+assert.equal(terrainSelect.children.find((option) => option.value === "Labyrinth I").textContent, "迷宫 I");
+assert.equal(elements["[data-battle-map-card-list]"].children[0].children[1].textContent, "圆柱");
+document.documentElement.dataset.atoLanguage = "en";
+onLanguageChanged();
+assert.equal(terrainSelect.children[0].textContent, "Column");
 
 const prioritizedOrder = window.BattleMapControl.getTerrainOrder({
   terrain: [{ name: "Wishstorm" }, { name: "City" }, { name: "Wishstorm" }],
