@@ -98,6 +98,7 @@ from app.map_resources import add_to_archive as add_map_to_archive, validate as 
 from app.fixed_catalog import collect_supplemental_resources  # noqa: E402
 from app.fixed_catalog import fixed_catalog_payload  # noqa: E402
 from app.official_assets import clear_cache as clear_official_cache  # noqa: E402
+from app.official_assets import directory as official_directory  # noqa: E402
 from app.official_assets import resolve as resolve_official_asset  # noqa: E402
 from app.official_resources import DATA as OFFICIAL_STORY_DATA  # noqa: E402
 from app.official_resources import collect as collect_official  # noqa: E402
@@ -1190,10 +1191,9 @@ def write_pack(
                     "mimeType": icon_mime(target),
                 }
             )
-        # 线索卡：本地裁切出来的剧情卡图，随 clueFiles 段分发到 assets/clues/c[1-5]/
-        # （见 app/clue_resources.py）。这批图是 646×992 的整幅卡面，与探索卡同样吃
-        # --image-quality 的重编码（实测 216MB → 三十几MB），成员名保持不变。
+        # 工程线索卡按 --image-quality 压缩，官中线索卡保留源文件字节。
         clue_entries: list[dict] = []
+        official_root = official_directory(ato_root)
         for target, path in clue_files:
             cached = reuse_plain_file(target, path)
             if cached is not None:
@@ -1208,7 +1208,7 @@ def write_pack(
                 )
                 continue
             raw = path.read_bytes()
-            if image_quality and is_image_member(target):
+            if image_quality and not path.is_relative_to(official_root):
                 shrunk = shrink_image(raw, image_quality, member=target, stats=shrink_stats)
                 if shrunk is not None:
                     raw = shrunk
@@ -1632,7 +1632,7 @@ def build(
         bgm = collect_bgm_files(ato_root) if include_bgm else []
         icons = collect_icon_files(ato_root) if include_icons else []
         cryptic = collect_cryptic_files(ato_root) if include_cryptic else []
-        clues = collect_clue_files(ato_root) if include_clues else []
+        clues = collect_clue_files(ato_root, official_assets=official_assets) if include_clues else []
         mixed_media = collect_mixed_media_files(ato_root) if include_mixed_media else []
     except ValueError as error:
         raise PackError(str(error)) from error

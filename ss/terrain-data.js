@@ -386,19 +386,57 @@ const BattleTerrain = (() => {
     entry.los = los;
   });
 
-  const terrainCardCatalog = Object.fromEntries([
-    "abandoned-temple", "ambrosia-cloud", "ambrosia-elephant", "ambrosia-pool",
-    "ambrosia-trail", "arcology", "argo-hull", "black-abyss", "black-glacier",
-    "black-iceberg", "black-lake", "city", "cliff", "column", "cyclops-trap",
-    "damaged-krypteia-outpost", "floating-rocks", "fortified-city",
-    "giant-black-iceberg", "giant-shell", "graveyard-of-the-frail",
-    "hyperborean-ruins", "inkblot", "irem-city", "irem-tower", "krypteia-outpost",
-    "labyrinth", "lightwall", "maze-fissure", "maze-outcrop", "minos-manos-unit",
-    "petrified-vent", "ruined-arcology", "ruined-city", "school-of-creatures",
-    "spartan-river-works", "spot-of-nothingness", "staircase-entrance",
-    "termophylaed-city", "time-frozen-city", "timefront", "trench",
-    "trireme-graveyard", "windblighted-fleet", "wishstorm",
-  ].map((key) => [key, {
+  // [民间卡面, 官中卡面]。缺少已核对的官中名时，两种中文共用民间卡面名。
+  // 卡面来源：ss/terrain-cards/、official-assets/terrain-cards/ 中的同名图片。
+  const terrainCardNames = {
+    "abandoned-temple": ["废弃神庙"],
+    "ambrosia-cloud": ["神浆云"],
+    "ambrosia-elephant": ["神浆铁象", "神浆巨象"],
+    "ambrosia-pool": ["神浆池"],
+    "ambrosia-trail": ["神浆拖痕", "神浆痕迹"],
+    // C5 故事书 0033、0042 的官中正文称 Arcology 为「生态建筑」。
+    "arcology": ["未来城", "生态建筑"],
+    "argo-hull": ["阿尔戈号船体"],
+    "black-abyss": ["黑暗深渊"],
+    "black-glacier": ["黑色冰川"],
+    "black-iceberg": ["黑色冰山"],
+    "black-lake": ["黑色冻湖", "黑色湖泊"],
+    "city": ["城市"],
+    "cliff": ["悬崖"],
+    "column": ["石柱", "圆柱"],
+    "cyclops-trap": ["独眼巨人陷阱"],
+    "damaged-krypteia-outpost": ["损坏的克里普提前哨", "受损的克里普提前哨"],
+    "floating-rocks": ["浮空岩石"],
+    "fortified-city": ["要塞城市", "固防城市"],
+    "giant-black-iceberg": ["大型黑色冰山", "巨型黑色冰山"],
+    "giant-shell": ["塞壬居壳", "巨型贝壳"],
+    "graveyard-of-the-frail": ["弱者的集落", "脆弱者坟场"],
+    "hyperborean-ruins": ["冻土遗迹", "北方乐土遗迹"],
+    "inkblot": ["墨团"],
+    "irem-city": ["伊雷姆城市"],
+    "irem-tower": ["伊雷姆塔"],
+    "krypteia-outpost": ["克里普提前哨"],
+    "labyrinth": ["大迷宫", "迷宫"],
+    "lightwall": ["光墙"],
+    "maze-fissure": ["迷宫裂隙", "迷阵裂隙"],
+    "maze-outcrop": ["迷宫露头", "迷阵露头层"],
+    "minos-manos-unit": ["米诺斯劏盘单元", "米诺斯建筑单元"],
+    "petrified-vent": ["石化烟囱"],
+    "ruined-arcology": ["未来城废墟"],
+    "ruined-city": ["城市废墟", "废墟城市"],
+    "school-of-creatures": ["生物群"],
+    "spartan-river-works": ["斯巴达运河工程", "斯巴达河道工程"],
+    "spot-of-nothingness": ["虚无点", "虚无场地"],
+    "staircase-entrance": ["阶梯入口"],
+    "termophylaed-city": ["温泉关化城市", "严关城市"],
+    "time-frozen-city": ["时光冻结的城市", "时间冻结城市"],
+    "timefront": ["时光前线", "时间锋"],
+    "trench": ["海沟"],
+    "trireme-graveyard": ["沉船墓地"],
+    "windblighted-fleet": ["风疫舰队"],
+    "wishstorm": ["愿望风暴"],
+  };
+  const terrainCardCatalog = Object.fromEntries(Object.keys(terrainCardNames).map((key) => [key, {
     key,
     file: `${key}.jpg`,
     label: key.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join(" "),
@@ -457,6 +495,45 @@ const BattleTerrain = (() => {
   mapTerrainCard(["Trireme Graveyard"], "trireme-graveyard");
   mapTerrainCard(["Windblighted Fleet"], "windblighted-fleet");
   mapTerrainCard(["Wishstorm"], "wishstorm");
+
+  // 无独立卡面的板块沿用故事书术语，编号和尺寸取自 TTS 版图清单。
+  // 「锚」见 C5 9-10；「无尽阶梯」见 C4 半神迪精之战；「深渊轨道／端点」见 C5 harsh-truth-battle。
+  const terrainWithoutCard = {
+    "Blue Anchor": "蓝色锚",
+    "Green Anchor": "绿色锚",
+    "Red Anchor": "红色锚",
+    "Yellow Anchor": "黄色锚",
+    "Endless Staircase Track 1 1x5": "无尽阶梯 1（1×5）",
+    "Endless Staircase Track 2 1x4": "无尽阶梯 2（1×4）",
+    "Endless Staircase Track 3 1x4": "无尽阶梯 3（1×4）",
+    "Endless Staircase Track 4 1x5": "无尽阶梯 4（1×5）",
+    "Track Tile 1x1": "深渊轨道端点（1×1）",
+    "Track Tile 1x2": "轨道板块（1×2）",
+    "Track Tile 1x5": "轨道板块（1×5）",
+    "Track Tile 1 1x5": "深渊轨道 1（1×5）",
+    "Track Tile 2 1x4": "深渊轨道 2（1×4）",
+    "Track Tile 3 1x4": "深渊轨道 3（1×4）",
+    "Track Tile 4 1x5": "深渊轨道 4（1×5）",
+  };
+
+  function getTerrainCardLabel(card, language = "fan") {
+    if (language === "en") return card.label;
+    const [fan, official = fan] = terrainCardNames[card.key] || [];
+    return (language === "official" ? official : fan) || card.label;
+  }
+
+  function getTerrainLabel(name, language = "fan", flipped = false) {
+    const mapping = terrainCardByTerrain[name];
+    if (!mapping) return language === "en" ? name : (terrainWithoutCard[name] || name);
+    const front = terrainCardCatalog[mapping.front];
+    const card = flipped && mapping.back ? terrainCardCatalog[mapping.back] : front;
+    const variant = name.slice(front.label.length);
+    if (language === "en") return card === front ? name : card.label + variant;
+    return getTerrainCardLabel(card, language) + variant
+      .replace(" Left", " 左端").replace(" Right", " 右端")
+      .replace(" Corner", " 转角").replace(" End", " 端点")
+      .replace(/(\d)x(\d)/, "$1×$2");
+  }
 
   const tile = (row, column, rotation = 180, flipped = false) => ({ row, column, rotation, flipped });
   const terrain = (name, tiles) => ({ name, tiles });
@@ -1442,7 +1519,9 @@ const BattleTerrain = (() => {
     getMapTiles,
     getSetupKey,
     getSetupOptions,
+    getTerrainCardLabel,
     getTerrainCards,
+    getTerrainLabel,
     getTiles,
     getTileFlipTransform,
     getTileLosData,
