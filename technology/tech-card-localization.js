@@ -103,6 +103,36 @@
     };
   }
 
+  // A few white symbols (e.g. the black Power die) only exist on the scan.
+  // Sample them before erasing the rules. Keep the shared atlas unchanged.
+  function withPrintedIcons(atlas, original, crops) {
+    if (!crops) return atlas;
+    const entries = Object.entries(crops);
+    const image = document.createElement('canvas');
+    const top = atlas?.image.height || 0;
+    image.width = Math.max(atlas?.image.width || 0, entries.reduce((n, [, box]) => n + box[2], 0));
+    image.height = top + Math.max(...entries.map(([, box]) => box[3]));
+    const context = image.getContext('2d');
+    if (atlas) context.drawImage(atlas.image, 0, 0);
+    const sprites = { ...atlas?.sprites };
+    let left = 0;
+    for (const [name, [x, y, width, height]] of entries) {
+      const tile = context.createImageData(width, height);
+      for (let row = 0; row < height; row++) {
+        for (let col = 0; col < width; col++) {
+          const at = ((y + row) * original.width + x + col) * 4;
+          const offset = (row * width + col) * 4;
+          tile.data.fill(255, offset, offset + 3);
+          tile.data[offset + 3] = (original.data[at + 1] - 65) * 1.5;
+        }
+      }
+      context.putImageData(tile, left, top);
+      sprites[name] = [left, top, width, height];
+      left += width;
+    }
+    return { image, sprites };
+  }
+
   function drawCard(canvas, image, face, ink, atlas) {
     const { naturalWidth: width, naturalHeight: height } = image;
     if (!width || !height || !ink || (face.size && (width !== face.size[0] || height !== face.size[1]))) return '';
@@ -112,6 +142,7 @@
     if (!context) return '';
     context.drawImage(image, 0, 0);
     const original = context.getImageData(0, 0, width, height);
+    atlas = withPrintedIcons(atlas, original, face.iconCrops);
     const shortSide = Math.min(width, height);
     const titlePainted = Boolean(face.titleBox) && ink.paintTitle(context, original, face.title.zh, {
       title: face.titleBox, maxScale: 850, alignBottom: false,

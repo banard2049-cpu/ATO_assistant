@@ -524,6 +524,43 @@ test('every indexed C4/C5 gear scan has bilingual rules and traits for the displ
   assert.match(cards.DJ2298.reverse.rules.zh, /反击攻击/);
   assert.match(cards.DJ2364.reverse.rules.en, /Black 3/);
   assert.match(cards.DJ2386.reverse.rules.zh, /精制/);
+  // The named item and its standalone trait have different glossary entries.
+  assert.equal(cards.DJ2327.title.zh, '风神刀盾');
+  assert.match(cards.DJ2327.traits.zh, /阿涅摩伊/);
+  assert.match(cards.EJ2391.traits.zh, /邦联同盟/);
+});
+
+test('each printed technology symbol has a usable sprite and a unique translation anchor', () => {
+  const { cards, iconAtlas } = require('../technology/tech_card_translations.json');
+  const aliases = {
+    '1 Charge': 'charge', '2 Charges': 'charge+charge', 'Black Power dice': 'black-die',
+    'Adversary Activation': 'adversary', 'Evasion Re-roll': 'evasion-reroll',
+  };
+  for (const [id, face] of Object.entries(cards)) {
+    for (const [name, [x, y, w, h]] of Object.entries(face.iconCrops || {})) {
+      assert.ok(x >= 0 && y >= 0 && w > 0 && h > 0 &&
+        x + w <= face.size[0] && y + h <= face.size[1], `${id} ${name}`);
+    }
+    for (const { en, zh, icons = [] } of face.sections) {
+      const expected = Array.from(en.matchAll(/\[([^\]]+)\]/g), ([, tag]) =>
+        aliases[tag] || tag.toLowerCase().replaceAll(' ', '-'));
+      assert.deepEqual(icons.map(icon => icon[1]).sort(), expected.sort(), `${id} ${en}`);
+      const ranges = [];
+      for (const [phrase, names, occurrence = 0] of icons) {
+        for (const name of names.split('+')) {
+          assert.ok(face.iconCrops?.[name] || iconAtlas.sprites[name], `${id} ${name}`);
+        }
+        let start = 0;
+        for (let n = 0; n <= occurrence; n++) {
+          start = zh.indexOf(phrase, n ? start + phrase.length : 0);
+          assert.ok(start >= 0, `${id} ${phrase} #${n + 1}`);
+        }
+        const end = start + phrase.length;
+        assert.ok(ranges.every(([a, b]) => end <= a || b <= start), `${id} ${phrase}`);
+        ranges.push([start, end]);
+      }
+    }
+  }
 });
 
 test('gear overlay positions cover all translated scans and leave the English title and traits unpainted', () => {

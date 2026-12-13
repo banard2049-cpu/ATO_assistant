@@ -90,13 +90,17 @@ def read_workbook(path: Path) -> dict:
                 value = record[header]
                 if value not in ("∞", "—") and not (isinstance(value, str) and re.fullmatch(r"\d+\*", value)):
                     integer(value, f"row {row_number} {header}")
+            notes = record["条件效果与备注"] or ""
+            # Older workbooks read "pass the Trojan Ire card" as passing a test.
+            if boss["id"] == "DAHAKA" and level == 5 and notes == "未通过 Trojan Ire 卡的条件则死亡":
+                notes = "若你未将「特洛伊之怒」卡传递出去，你死亡。随后，随机一架泰坦获得「特洛伊之怒」卡。"
             boss["levels"][str(level)] = {
                 "level": level, "label": label,
                 "stats": {"wounds": integer(record["生命值"], f"row {row_number} 生命值"),
                           "movementPrinted": record["移动（面板）"], "movement": record["移动（生效）"],
                           "hitRequirement": integer(record["命中要求"], f"row {row_number} 命中要求")},
                 "bonuses": bonuses, "traitChanges": record["新增／移除特质"] or "",
-                "notes": record["条件效果与备注"] or "",
+                "notes": notes,
                 "source": {"card": record["属性来源"], "sheet": sheet.title, "row": row_number},
             }
             row_count += 1

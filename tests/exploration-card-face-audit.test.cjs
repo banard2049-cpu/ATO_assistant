@@ -33,6 +33,24 @@ test('exploration card text uses the shared assets without duplicating icon labe
   assert.equal(after, '地图板块则触发。');
 });
 
+test('Armory rules use the printed helmet and Dog Days keeps its printed condition and reward', () => {
+  const context = { window: {} };
+  for (const script of ['translations-data', 'layouts', 'translations']) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, `../assets/exploration-card-${script}.js`), 'utf8'), context);
+  }
+  const { ATO_EXPLORATION_TRANSLATION_PREVIEW: preview, ATO_EXPLORATION_CARD_LAYOUTS: layouts,
+    ATO_EXPLORATION_CARD_TRANSLATIONS: translations } = context.window;
+  for (const [key, row, expected] of [['c2:13633', 0, 1], ['c4:9326', 1, 1], ['c5:10307', 0, 0]]) {
+    const part = layouts[key].parts.find(p => p.rows.includes(row));
+    const parts = preview.iconParts(part.text ?? translations[key].rules[row][1], key.split(':')[0]);
+    assert.equal(parts.filter(p => p.src?.endsWith('/icon-gear.svg')).length, expected, key);
+  }
+  const gain = layouts['c1:6400'].parts.find(p => p.rows.includes(2));
+  assert.equal(gain.text, '获得');
+  assert.ok(gain.masks.every(([left, , right]) => left > 134 && right < 214));
+  assert.match(translations['c1:6400'].rules[2][1], /2 名陌生人/);
+});
+
 test('card-face audit uses the verified counters instead of the reused OCR glyph names', () => {
   // Ground truth checked on the original card faces, including both Hull and
   // Titan variants of Ancient Repository and the mixed Vanguard glyph rows.

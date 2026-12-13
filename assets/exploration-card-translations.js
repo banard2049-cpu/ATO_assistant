@@ -27,6 +27,7 @@
   const factionIconVersion = ".png?v=apk-33a166d7c1bd-ally-black-fit1";
   const sludgeIcon = ["./assets/exploration-cards/c5/10313.png", "dark", [154, 229, 57, 35]];
   const otherIcons = {
+    "装备": ["./story/assets/mixed-media/images/c4/icon-gear.svg", "dark"],
     "进展指示物": [mapMarkerDir + "progress.png"],
     "灾祸指示物": [mapMarkerDir + "doom.png"],
     "灾祸": [mapMarkerDir + "doom.png"],
@@ -107,6 +108,8 @@
     let end = 0;
     for (const match of text.matchAll(lookup.pattern)) {
       const input = match[0];
+      // Only the Armory rules print the helmet. Mnestis-generated Gear is spelled out.
+      if (input === "装备" && !text.includes("阿尔戈号武库")) continue;
       const base = input.replace(/\s*[（(][ΨΛΩ][）)]$/, "");
       const name = lookup.icons[base] ? base : base.replace(/资源$/, "");
       const [src, tone, crop] = lookup.icons[name];
@@ -228,7 +231,7 @@
     const ruleCard = resourceRules?.getCard(context.dataset, cycle, id);
     const key = cycle + ":" + id;
     return ([badge, text]) => {
-      if (/^(?:若|如果)此能力(?:未|没有)触发/.test(text)) return false;
+      if (/^(?:若|如果)此(?:技能|能力)(?:未|没有)触发/.test(text)) return false;
       const diplomacyBadge = diplomacyBadges.get(badge);
       if (diplomacyBadge) {
         const match = [...(ruleCard?.grants || []), ...(ruleCard?.manual || [])]
@@ -294,7 +297,7 @@
   function leadsInto([condition, text], next, type) {
     if (condition || !next) return false;
     if (type === "diplomacy" && /外交关系.*结算|结算.*外交关系/.test(text)) return true;
-    if (type === "exchange") return /^(?:商人)?交易/.test(text);
+    if (type === "exchange") return /^(?:商人)?(?:贸易|交易)/.test(text);
     return next[0] && next[1].startsWith("改为");
   }
 
