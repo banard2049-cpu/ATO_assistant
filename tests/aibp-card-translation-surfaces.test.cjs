@@ -196,6 +196,21 @@ test('同一张卡只画一次，重复扫描不会反复导出画布', async ()
   assert.equal(pile.style.getPropertyValue('--card-translation-image'), painted);
 });
 
+test('同一张大卡的预览和高清图分别缓存，放大时不会复用低分辨率画布', async () => {
+  const path = 'ps/ALPHA_TEMENOS/ALPHA_TEMENOS_TR_II_001.jpg';
+  const preview = cardImage(path + '.preview.jpg');
+  const full = cardImage(path);
+  Object.assign(preview, { naturalWidth: 1600, naturalHeight: 1100 });
+  Object.assign(full, { naturalWidth: 2380, naturalHeight: 1636 });
+  const h = harness([preview, full]);
+  h.api.setEnabled(true);
+  await flush(h);
+  assert.equal(h.state.exports, 2);
+  h.api.refresh();
+  await flush(h);
+  assert.equal(h.state.exports, 2);
+});
+
 test('旋转的 Trait 缩略图按自己的方向导出', async () => {
   const trait = cardImage('ps/MIDASCORE/MIDASCORE_AI_III_001.jpg', { rotate: '-90' });
   const h = harness([trait]);
@@ -204,7 +219,7 @@ test('旋转的 Trait 缩略图按自己的方向导出', async () => {
   assert.equal(trait.classList.contains('card-translation-painted'), true);
 });
 
-test('民间术语跟随界面版本，在缩略图和放大图上独立于英文卡面的中文开关', async () => {
+test('等级大卡与 AI 卡共用中文开关，界面语言不改变开关状态', async () => {
   const path = 'ps/ALPHA_TEMENOS/ALPHA_TEMENOS_TR_II_001.jpg';
   const back = cardImage(`${path}.preview.jpg`);
   const zoomImage = cardImage(path);
@@ -215,29 +230,52 @@ test('民间术语跟随界面版本，在缩略图和放大图上独立于英�
   const toggle = h.zoom.imageZoomTranslationToggle;
   await flush(h);
   assert.equal(h.api.keyFor(back), path);
-  assert.equal(painted(back), true);
-  assert.equal(painted(english), false);
-  assert.equal(face.hidden, false);
-  assert.equal(toggle.hidden, true);
-
+  assert.equal(toggle.hidden, false);
+  assert.equal(painted(back), false);
+  assert.equal(face.hidden, true);
   h.api.setEnabled(true);
-  h.setLanguage('official');
-  await flush(h);
-  assert.equal(painted(back), false);
-  assert.equal(painted(english), true);
-  assert.equal(face.hidden, true);
-
-  h.setLanguage('en');
-  await flush(h);
-  assert.equal(painted(back), false);
-  assert.equal(face.hidden, true);
-
+  for (const language of ['fan', 'official', 'en']) {
+    h.setLanguage(language);
+    await flush(h);
+    assert.equal(painted(back), true);
+    assert.equal(painted(english), true);
+    assert.equal(face.hidden, false);
+    assert.equal(toggle.textContent, '原图');
+  }
   h.setLanguage('fan');
   h.api.setEnabled(false);
   await flush(h);
-  assert.equal(painted(back), true);
+  assert.equal(painted(back), false);
   assert.equal(painted(english), false);
-  assert.equal(face.hidden, false);
+  assert.equal(face.hidden, true);
+  assert.equal(toggle.textContent, '中文');
+  assert.equal(zoomImage.src, 'https://ato.test/aibp/' + path);
+});
+
+test('十张英文等级面板在原图范围内重绘，保留三张半幅图的宽度', () => {
+  const panels = Object.entries(cards).filter(([, rows]) => rows[0]?.printPanel);
+  assert.equal(panels.length, 10);
+  const cropped = { HEKATON: 1198, CYCLONUS: 1144, ICARIAN_HARPY: 1156 };
+  for (const [key, rows] of panels) {
+    const id = rows[0].printPanel;
+    assert.equal(key.split('/')[1], id);
+    const { width, glyphs, regions, samples } = require('../aibp/level-panels/' + id + '.json');
+    assert.equal(width, cropped[id] || 2400);
+    assert.ok(samples.length >= 3);
+    for (const { box: [x, y, r, b], lines } of regions) {
+      assert.ok(0 <= x && x < r && r * 2 <= width && 0 <= y && y < b && b * 2 <= 1650, key);
+      for (const [left, center, text] of lines) {
+        assert.ok(left >= x && left < r && center >= y && center < b, key);
+        for (const [, token] of text.matchAll(/~([a-z])/g)) {
+          const [sx, sy, w, h] = glyphs[token];
+          assert.ok(sx >= 0 && sy >= 0 && sx + w <= width && sy + h <= 1650, key);
+        }
+      }
+    }
+  }
+  const burden = require('../aibp/level-panels/THE_BURDEN.json');
+  const line = burden.regions.flatMap(r => r.lines).find(row => row[2].startsWith('将时光前线朝上'));
+  assert.ok(Math.abs(line[1] - 313.5) < 1.5);
 });
 
 test('旧日幽魂的实际卡图 blob 地址以原卡路径查找译文', async () => {

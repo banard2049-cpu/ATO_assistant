@@ -106,7 +106,7 @@ test('AI-translated cards use the supplied glossary terms', () => {
     DC2101: 456,
   };
   const cloudSourceOnlyTails = {
-    DC2092: 'Gain +1 Argo Fate.',
+    DC2092: 'Gain +1 Doom.', // 正三角内的骷髅，与探索卡 DB2155 的灾祸图标相同。
     DC2093: 'Gain +1 Progress.',
     DC2094: 'Lose -1 Hull.',
     DC2095: 'Lose -1 Crew.',
@@ -147,13 +147,26 @@ test('AI-translated cards use the supplied glossary terms', () => {
   const liaison = translations.cards.EC3197.blocks;
   assert.equal(liaison[0].text, '联络员');
   assert.match(liaison[1].text, /恩惠、苦痛与备注/);
-  assert.doesNotMatch(liaison[1].text, /增益、苦难|联络官/);
+  assert.doesNotMatch(liaison[1].text, /增益、苦难|联络官|随时/);
 
   for (const code of ['EC3198', 'EC3199', 'EC3200', 'EC3201', 'EC3202', 'EC3203']) {
     const [header, body] = translations.cards[code].blocks;
     assert.match(header.text, /亚特兰提斯首都/);
     assert.equal(header.subtitle, '光图');
     assert.match(body.text, /进展标记/);
+  }
+});
+
+test('C5 coordinates and Phos maps reuse the printed symbol at each matching phrase', () => {
+  for (const code of translatedCodes) {
+    const city = code >= 'EC2667' && code <= 'EC2673';
+    if (!city && !(code >= 'EC3198' && code <= 'EC3203')) continue;
+    const body = translations.cards[code].blocks.find(block => block.kind === 'body');
+    const { phrase, box: [x, y, right, bottom] } = body.inlineIcon;
+    assert.equal(phrase, city ? '城市' : '进展标记', code);
+    assert.equal(body.text.split(phrase).length - 1, city ? 1 : 2, code);
+    assert.ok(x >= body.box[0] && y >= body.box[1] && right <= body.box[2] && bottom <= body.box[3], code);
+    assert.ok(right > x && bottom > y, code);
   }
 });
 
@@ -189,7 +202,7 @@ test('the dashboard supports external and overlay clue translations', () => {
   assert.match(html, /id="cluePreviewTranslationPanel"/);
   assert.match(html, /id="cluePreviewTranslationBody"/);
   assert.match(html, /id="cluePreviewTranslation"/);
-  assert.match(html, /clue-card-localization\.js\?v=20261208-source-tail6/);
+  assert.match(html, /clue-card-localization\.js\?v=20261212-source-tail7/);
   assert.match(html, /clue-data\.js\?v=[^"]+/);
 });
 
@@ -199,7 +212,7 @@ test('the clue localization script keeps both display modes and the sticker buil
     'utf8',
   );
   assert.match(localization, /externalTranslationCodes/);
-  assert.match(localization, /clue-card-translations\.json\?v=20261208-source-tail6/);
+  assert.match(localization, /clue-card-translations\.json\?v=20261212-source-tail7/);
   assert.match(localization, /sourceOnlyTail/);
   assert.match(localization, /blockDrawBox/);
   assert.match(localization, /blockClearBox/);

@@ -3631,7 +3631,7 @@
             "evasionDice": 0
           },
           "traitChanges": "Beginning of the End；Bane of Odysseus",
-          "notes": "未通过 Trojan Ire 卡的条件则死亡",
+          "notes": "若你未将「特洛伊之怒」卡传递出去，你死亡。随后，随机一架泰坦获得「特洛伊之怒」卡。",
           "source": {
             "card": "aibp/ps/DAHAKA/DAHAKA_TR_II_002.jpg",
             "sheet": "等级属性",

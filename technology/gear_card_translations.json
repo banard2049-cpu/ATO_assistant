@@ -546,12 +546,12 @@
         },
         "traits": {
           "en": "Argotech, Anemoi, Primordial, Alive",
-          "zh": "阿尔戈科技、风神、始徒、活的"
+          "zh": "阿尔戈科技、阿涅摩伊、始徒、活的"
         }
       },
       "traits": {
         "en": "Argotech, Anemoi, Primordial, Alive",
-        "zh": "阿尔戈科技、风神、始徒、活的"
+        "zh": "阿尔戈科技、阿涅摩伊、始徒、活的"
       }
     },
     "DJ2299": {
@@ -596,7 +596,7 @@
       "printedId": "DJ2303",
       "traits": {
         "en": "Potion, Metal, Ambrosia, Anemoi, Primordial",
-        "zh": "药剂、金属、神浆、风神、始徒"
+        "zh": "药剂、金属、神浆、阿涅摩伊、始徒"
       }
     },
     "DJ2304": {
@@ -836,7 +836,7 @@
       "printedId": "DJ2327",
       "traits": {
         "en": "Blade, Shield, Umbrella, Anemoi, Ambrosia, Old Babylon",
-        "zh": "刀刃、盾牌、雨伞、风神、神浆、旧巴比伦"
+        "zh": "刀刃、盾牌、雨伞、阿涅摩伊、神浆、旧巴比伦"
       }
     },
     "DJ2328": {
@@ -915,7 +915,7 @@
       "printedId": "DJ2334",
       "traits": {
         "en": "Anemoi, Djinn, Primordial, Cape, Alive",
-        "zh": "风神、迪精、始徒、斗篷、活的"
+        "zh": "阿涅摩伊、迪精、始徒、斗篷、活的"
       }
     },
     "DJ2335": {
@@ -1748,7 +1748,7 @@
       },
       "traits": {
         "en": "Sword, Fire, Argotech, Metal, Symmachy, Rhodian",
-        "zh": "剑、火、阿尔戈科技、金属、同盟、罗得岛的"
+        "zh": "剑、火、阿尔戈科技、金属、邦联同盟、罗得岛的"
       },
       "rules": {
         "en": "Fire 2.\nHope 2. Closing 2.\nPower Re-roll 2.\n[+1 Fate, discard 1 Oxygen token] Heartseeker.\n[Rage 3+, discard 1 Oxygen token] Gain +1 [Power].",

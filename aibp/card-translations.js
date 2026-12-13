@@ -39,6 +39,10 @@
     ["\uf8fd", "挣脱！"],
     ["\uf8fc", "你的回合结束时："],
   ]);
+  const panelBold = new Map([
+    "始徒轮结束时：", "始徒轮开始时，", "泰坦回合结束时：", "战斗开始时：",
+    "额外设置：", "打断连招：", "连招：", "注意：", "攀登：", "失败：", "诸神不回头：",
+  ].map((phrase, index) => [String.fromCharCode(0xf880 + index), phrase]));
   // One internal character per glyph keeps it indivisible during wrapping.
   const iconSources = new Map([
     ["危险", heroIcon("danger"), storyIcon("danger"), storyIcon("danger", 4)],
@@ -111,7 +115,7 @@
   }
 
   function loadCards() {
-    loading ??= fetch(new URL("card-translations.json?v=74", base)).then(response => {
+    loading ??= fetch(new URL("card-translations.json?v=80", base)).then(response => {
       if (!response.ok) throw new Error("Card translations unavailable");
       return response.json();
     }).catch(() => {
@@ -124,6 +128,9 @@
   function prepareInlineIcons(cardPatches) {
     if (typeof Image !== "function") return null;
     const pending = new Set();
+    const panel = cardPatches[0]?.printPanel;
+    const artwork = panel && window.AibpLevelPanels?.prepare(panel);
+    if (artwork) pending.add(artwork);
     for (const { text, icons = [] } of cardPatches) {
       const labels = Array.from(text.matchAll(iconTag), match => match[1]);
       labels.push(...icons.map(icon => typeof icon === "string" ? icon : icon?.label));
@@ -236,7 +243,7 @@
     return cards[original];
   }
 
-  // 术语覆盖跟随界面语言，英文卡面汉化沿用独立的中文开关。
+  // fanOnly marks the source scan's typography, not a separate display switch.
   function fanOnly(cardPatches) {
     return cardPatches?.[0]?.fanOnly === true;
   }
@@ -245,8 +252,8 @@
     return Boolean(patch?.fanOnly && patch.sourceText && patch.sourceText !== patch.text);
   }
 
-  function shouldPaint(cardPatches, language) {
-    return Boolean(cardPatches?.length && (fanOnly(cardPatches) ? language === "fan" : preferChinese));
+  function shouldPaint(cardPatches) {
+    return Boolean(cardPatches?.length && preferChinese);
   }
 
   function localizeBossNames(cardPatches, language) {
@@ -560,6 +567,81 @@
     return dark;
   }
 
+  // White and red type share a dark halftone background on the combo track.
+  // Copy only ink and its antialiasing fringe from a nearby clear paper sample.
+  function coverPanelInk(context, original, rect, sample) {
+    const { left, top, right, bottom } = rect;
+    const width = right - left, height = bottom - top;
+    const sw = sample.right - sample.left, sh = sample.bottom - sample.top;
+    if (sw < 1 || sh < 1) return;
+    const { data, width: stride } = original;
+    const out = context.createImageData(width, height);
+    const radius = Math.max(1, Math.round(stride / 1100));
+    const mask = new Uint8Array(width * height);
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const i = ((top + y) * stride + left + x) * 4;
+        if (data[i] <= 79 && data[i + 1] <= 87 && data[i] - data[i + 1] <= 10) continue;
+        for (let row = Math.max(0, y - radius); row <= Math.min(height - 1, y + radius); row++) {
+          mask.fill(1, row * width + Math.max(0, x - radius), row * width + Math.min(width, x + radius + 1));
+        }
+      }
+    }
+    for (let y = 0; y < height; y++) {
+      const sy = sample.top + (top + y) % sh;
+      for (let x = 0; x < width; x++) {
+        let source = ((top + y) * stride + left + x) * 4;
+        if (mask[y * width + x]) {
+          source = (sy * stride + sample.left + (left + x) % sw) * 4;
+        }
+        const dst = (y * width + x) * 4;
+        for (let c = 0; c < 4; c++) out.data[dst + c] = data[source + c];
+      }
+    }
+    context.putImageData(out, left, top);
+  }
+
+  // Measure paper through the scan's halftone screen. Picking the lightest
+  // individual dots instead would leave a pale rectangle behind every line
+  // (or a dark one under reversed type). Sample whole tiles, not single dots.
+  function coverPanelLine(context, original, rect, ink) {
+    const { left, top, right, bottom } = rect;
+    const width = right - left, height = bottom - top;
+    const step = 6;
+    if (width < step * 2 || height < step * 2) {
+      return coverTexturedLine(context, original, rect, ink);
+    }
+    const { data, width: stride } = original;
+    const tiles = [];
+    for (let y = top; y <= bottom - step; y += 3) {
+      for (let x = left; x <= right - step; x += 3) {
+        let sum = 0;
+        for (let j = 0; j < step; j++) {
+          let pixel = ((y + j) * stride + x) * 4 + 1;
+          for (let i = 0; i < step; i++, pixel += 4) sum += data[pixel];
+        }
+        tiles.push({ x, y, tone: sum / (step * step) });
+      }
+    }
+    tiles.sort((a, b) => a.tone - b.tone);
+    const darkPaper = ink === "light";
+    const tone = tiles[Math.floor(tiles.length * (darkPaper ? .09 : .91))].tone;
+    const donors = tiles.filter(tile => Math.abs(tile.tone - tone) < 4);
+    const mask = context.createImageData(width, height);
+    for (let y = 0; y < height; y += step) {
+      for (let x = 0; x < width; x += step) {
+        const seed = (Math.imul(left + x, 73856093) ^ Math.imul(top + y, 19349663)) >>> 0;
+        const tile = donors[seed % donors.length];
+        for (let j = 0; j < step && y + j < height; j++) {
+          const source = ((tile.y + j) * stride + tile.x) * 4;
+          mask.data.set(data.subarray(source, source + Math.min(step, width - x) * 4),
+            ((y + j) * width + x) * 4);
+        }
+      }
+    }
+    context.putImageData(mask, left, top);
+  }
+
   function coverTexturedLine(context, original, { left, top, right, bottom }, ink) {
     const width = right - left;
     const height = bottom - top;
@@ -672,6 +754,10 @@
 
   function setFont(context, patch, size) {
     const flavor = patch.kind === "flavor";
+    if (patch.panelRole === "list") {
+      context.font = `400 ${size}px KaiTi, STKaiti, "Kaiti SC", ${flavorFont}`;
+      return;
+    }
     const weight = patch.bold ? 700 : patch.kind === "heading" ? 600 : 400;
     const family = flavor || (patch.fanOnly && (weight === 400 || patch.kind === "heading")) ? flavorFont : fontFamily;
     context.font = `${flavor ? "italic " : ""}${weight} ${size}px ${family}`;
@@ -709,7 +795,7 @@
     context.textAlign = "left";
     for (let part of line.split(iconCharacter).filter(Boolean)) {
       const colored = part === redPriorityText;
-      const boldPhrase = inlineBold.get(part);
+      const boldPhrase = inlineBold.get(part) || panelBold.get(part);
       const icon = inlineIcons.get(part);
       if (icon) {
         const iconWidth = iconHeight * icon.width / icon.height;
@@ -849,38 +935,125 @@
     }) ? runs : null;
   }
 
-  function layoutText(context, patch, strips, bodyFontSize, sourceRows) {
-    const input = cardText(patch.text, true);
+  // Rebreak the final pair of lines at a clause or word boundary. Never flow
+  // through a calibrated break: the gap may contain a printed icon.
+  function balancePanelLines(context, input, lines, strips) {
+    const last = lines.length - 1;
+    if (last < 1 || input.includes("\n") || !lines[last - 1] || !lines[last]) return;
+    const a = strips[last - 1], b = strips[last];
+    if (a.bottom > b.top) return;
+    const tail = input.trimEnd().slice(0, -lines[last].length).trimEnd();
+    if (!tail.endsWith(lines[last - 1])) return;
+    const source = input.slice(tail.length - lines[last - 1].length);
+    const boundaries = wordSegmenter && new Set(Array.from(wordSegmenter.segment(source), word => word.index));
+    const tokens = lineTokens(source, boundaries);
+    let best = Infinity, split = 0, index = 0;
+    for (const token of tokens) {
+      index += token.length;
+      const first = source.slice(0, index).trim(), second = source.slice(index).trim();
+      if (!first || !second || /[（「【]$|(?:AI|BP)$/.test(first) || /^[，。！？、；：）」】]/.test(second)) continue;
+      if (/[「（][^」）]*$/.test(first) && /^[^「（]*[」）]/.test(second)) continue;
+      const left = measureLine(context, first), right = measureLine(context, second);
+      const x = textInkWidth(context, left) / (a.right - a.left - 2);
+      const y = textInkWidth(context, right) / (b.right - b.left - 2);
+      if (x > 1 || y > 1 || inkHeight(left) > a.bottom - a.top || inkHeight(right) > b.bottom - b.top) continue;
+      const penalty = /[。！？，、；：]$/.test(first) || second.startsWith("（") ? 0 : .38;
+      const score = Math.abs(x - y - .13) + penalty;
+      if (score < best) {
+        best = score;
+        split = index;
+      }
+    }
+    if (split) {
+      lines[last - 1] = source.slice(0, split).trim();
+      lines[last] = source.slice(split).trim();
+    }
+  }
+
+  // Level panels have repeated fields. Fit a whole typographic level at once,
+  // using the actual glyphs of the current platform rather than stretching text.
+  function layoutPanel(context, placements) {
+    const fan = placements[0]?.patch.fanOnly;
+    const groups = new Map();
+    for (const item of placements) {
+      const key = item.patch.panelRole || item.patch.kind;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(item);
+    }
+    // Fan scans share a printed height of about 1632 px, including half panels.
+    const unit = context.canvas.height / 1632;
+    const printed = { heading: 75, section: 38, side: 35, body: 30, traits: 27,
+      list: 27, banner: 26, badge: 28, diagram: 26, marker: 27, track: 26 };
+    for (const [role, group] of groups) {
+      const heights = group.flatMap(({ strips }) => strips.map(s => s.bottom - s.top)).sort((a, b) => a - b);
+      const typical = heights[Math.floor(heights.length / 2)];
+      const preferred = fan && printed[role] ? unit * printed[role]
+        : role === "section" ? unit * 39
+        : groups.has("roster") && role !== "heading" ? typical * .8
+        : role === "hit" || role === "marker" ? Math.min(typical * .9, unit * 31)
+        : typical * .9;
+      let size = Math.max(7, Math.round(preferred));
+      for (; size >= 7; size--) {
+        let fits = true;
+        for (const item of group) {
+          item.text = layoutText(context, item.patch, item.strips, size, item.sourceRows, true);
+          if (!item.text) {
+            fits = false;
+            if (size > 7) break;
+          }
+        }
+        if (fits) break;
+      }
+    }
+  }
+
+  function layoutText(context, patch, strips, bodyFontSize, sourceRows, fixed = false) {
+    let input = cardText(patch.text, true);
+    if (fixed && !patch.fanOnly) {
+      for (const [token, phrase] of panelBold) input = input.replaceAll(phrase, token);
+    }
     const title = patch.kind === "heading";
     const caption = patch.kind === "caption";
-    const center = patch.kind === "center" || (title && strips[0].left > context.canvas.width * .17);
+    const center = patch.kind === "center" || (title && (fixed || strips[0].left > context.canvas.width * .17))
+      || ["banner", "badge", "marker", "section", "side", "diagram", "hit"].includes(patch.panelRole);
     const availableHeight = Math.max(...strips.map(strip => strip.bottom - strip.top));
     const preferred = patch.kind === "body" ? bodyFontSize : null;
-    let size = patch.fanOnly ? preferred ?? fanTextSize(context, patch, strips, sourceRows)
+    let size = fixed ? bodyFontSize : patch.fanOnly ? preferred ?? fanTextSize(context, patch, strips, sourceRows)
       : title || caption ? Math.round(availableHeight * .89) : bodyFontSize;
     context.textBaseline = "alphabetic";
     context.textAlign = center ? "center" : "left";
     setFont(context, patch, size);
     let lines = null;
-    if (patch.fanOnly) {
+    if (fixed && patch.panelRole === "roster") {
+      const names = input.match(/[^、：]+[、：]?/g);
+      lines = wrapTokens(context, names, strips, true);
+    } else if (patch.fanOnly) {
       // Explicit breaks pair text runs with calibrated slots around printed icons.
       const runs = patch.text.split("\n");
       if (runs.length > 1 && runs.length !== strips.length) return null;
-      lines = fanLines(context, runs, strips);
-      while (!lines && preferred == null && size > 7) {
+      if (fixed && patch.panelRole === "list" && runs.length === 1 && strips.length > 1 && patch.text.includes("、")) {
+        // Keep trait names and their parenthesized references together.
+        lines = wrapTokens(context, patch.text.match(/[^、]+、?/g), strips, true);
+      } else {
+        lines = fanLines(context, runs, strips);
+      }
+      while (!fixed && !lines && preferred == null && size > 7) {
         setFont(context, patch, --size);
         lines = fanLines(context, runs, strips);
       }
     } else {
       const minimum = caption ? Math.round(availableHeight * .55)
         : title ? Math.round(bodyFontSize * .72) : Math.max(7, Math.round(size * .65));
-      lines = wrapInStrips(context, input, strips);
-      while (!lines && size > minimum) {
+      lines = wrapInStrips(context, input, strips, fixed);
+      while (!fixed && !lines && size > minimum) {
         setFont(context, patch, --size);
         lines = wrapInStrips(context, input, strips);
       }
     }
     if (!lines) return null;
+    if (fixed && !["side", "list", "roster"].includes(patch.panelRole)) {
+      balancePanelLines(context, patch.fanOnly ? patch.text : input, lines, strips);
+    }
     context.textBaseline = "alphabetic";
     context.textAlign = center ? "center" : "left";
     return lines.map((line, index) => {
@@ -1043,13 +1216,24 @@
 
   function paintTranslation(image, face, patches, rotated = false) {
     if (!readyToPaint(image)) return false;
+    const artwork = patches[0]?.printPanel;
+    if (artwork && window.AibpLevelPanels) {
+      const painted = window.AibpLevelPanels.paint(artwork, image, face, fontFamily, translationLanguage());
+      if (painted !== null) return painted;
+    }
     // Fan-only backs are already printed in Chinese. Touch only the lines whose
     // terminology actually changes, and leave every unchanged line untouched.
-    const visiblePatches = patches.filter(patch => !patch.fanOnly || fanTextChanged(patch));
+    const visiblePatches = patches.filter(patch => patch.panelRole !== "marker" && patch.panelRole !== "section"
+      && (!patch.fanOnly || fanTextChanged(patch)));
     if (!visiblePatches.length) return false;
     const width = rotated ? image.naturalHeight : image.naturalWidth;
     const height = rotated ? image.naturalWidth : image.naturalHeight;
-    const scale = Math.min(1, 1600 / width, 1900 / height);
+    // Retain the fine print of the full-size scans, including their small
+    // ribbon labels. Small cards keep the original rendering budget.
+    const panel = visiblePatches.some(patch => patch.panelRole);
+    const preview = /\.preview\.jpg(?:[?#]|$)/i.test(image.src || "");
+    const panelScale = preview ? Math.max(1, Math.min(1.5, 1632 / height)) : 1;
+    const scale = panel ? Math.min(panelScale, 2400 / Math.max(width, height)) : Math.min(1, 1600 / width, 1900 / height);
     face.width = Math.round(width * scale);
     face.height = Math.round(height * scale);
     const context = face.getContext("2d", { willReadFrequently: true });
@@ -1108,11 +1292,12 @@
           }
         }
       }
-      const size = fanOnly(visiblePatches) ? fanBodySize(context, active) : bodySize(context, active);
+      if (panel) layoutPanel(context, active);
+      const size = panel ? null : fanOnly(visiblePatches) ? fanBodySize(context, active) : bodySize(context, active);
       const rendered = [];
       for (const placement of active) {
         const { patch, strips, sourceRows } = placement;
-        const text = layoutText(context, patch, strips, size, sourceRows);
+        const text = panel ? placement.text : layoutText(context, patch, strips, size, sourceRows);
         if (!text) continue;
         rendered.push({ patch, strips, text });
       }
@@ -1126,7 +1311,8 @@
           const padding = Math.max(1, Math.round(original.width * .0015));
           for (const box of patch.lines) {
             const rect = rectFor(box);
-            coverTexturedLine(context, original, {
+            const cleanLine = panel && !patch.preserveTexture ? coverPanelLine : coverTexturedLine;
+            cleanLine(context, original, {
               left: Math.max(0, rect.left - padding),
               top: Math.max(0, rect.top - 1),
               right: Math.min(original.width, rect.right + padding),
@@ -1137,7 +1323,9 @@
           // English translation overlays still erase only their calibrated ink.
           for (const box of patch.slots ? patch.lines : []) {
             const rect = rectFor(box);
-            if (patch.preserveTexture) coverTexturedLine(context, original, rect, patch.ink);
+            if (patch.inkSample) coverPanelInk(context, original, rect, rectFor(patch.inkSample));
+            else if (patch.panelRole === "heading") coverPanelLine(context, original, rect, patch.ink);
+            else if (patch.preserveTexture) coverTexturedLine(context, original, rect, patch.ink);
             else coverText(context, original, rect, patch.ink, true, patch.fanOnly);
           }
         }
@@ -1185,7 +1373,7 @@
   function updateView() {
     if (!overlay || !image || !toggle || !face) return;
     const available = Boolean(patches?.length && currentSource() === source && readyToPaint(image));
-    const wanted = available && shouldPaint(patches, localizedLanguage);
+    const wanted = available && shouldPaint(patches);
     if (wanted && paintedSource !== source) {
       const pending = prepareInlineIcons(patches);
       if (pending) {
@@ -1196,7 +1384,7 @@
     }
     const showChinese = wanted && paintedSource === source;
     face.hidden = !showChinese;
-    toggle.hidden = !available || fanOnly(patches);
+    toggle.hidden = !available;
     toggle.textContent = showChinese ? "原图" : "中文";
     toggle.setAttribute("aria-pressed", String(showChinese));
     if (showChinese) image.setAttribute("aria-hidden", "true");
@@ -1258,7 +1446,7 @@
   }
 
   function translatedCardUrl(cardImage, key, language, rotated, cardPatches) {
-    const cacheKey = `${key}|${language}|${rotated ? "rotated" : "flat"}`;
+    const cacheKey = `${key}|${language}|${rotated ? "rotated" : "flat"}|${cardImage.naturalWidth}x${cardImage.naturalHeight}`;
     const stored = cardCache.get(cacheKey);
     if (stored !== undefined) return stored;
     const url = translatedPreviewImage(cardImage, localizeBossNames(cardPatches, language), rotated);
@@ -1280,7 +1468,7 @@
   function refreshPageTranslations() {
     if (!hasPage) return;
     const language = translationLanguage();
-    const selector = preferChinese || language === "fan" ? "img" : `img.${paintedClass}`;
+    const selector = preferChinese ? "img" : `img.${paintedClass}`;
     const candidates = [];
     for (const cardImage of document.querySelectorAll(selector)) {
       // 放大浮层的主图自己用 canvas 叠一层中文，不在这里换图。
@@ -1291,19 +1479,18 @@
       }
       const painted = paintedImages.get(cardImage);
       if (painted && painted.src === cardImage.src && painted.language === language
-        && shouldPaint(painted.cardPatches, language) && cardImage.classList.contains(paintedClass)) continue;
+        && shouldPaint(painted.cardPatches) && cardImage.classList.contains(paintedClass)) continue;
       unpaint(cardImage);
-      if (!preferChinese && (language !== "fan" || !fanPanelBack.test(key))) continue;
+      if (!preferChinese) continue;
       if (!readyToPaint(cardImage)) continue;
       candidates.push({ cardImage, key, src: cardImage.src });
     }
     if (!candidates.length) return;
     void loadCards().then(cards => {
       if (!cards) return;
-      const language = translationLanguage();
       for (const candidate of candidates) {
         const cardPatches = patchesFor(cards, candidate.key);
-        if (!shouldPaint(cardPatches, language)) continue;
+        if (!shouldPaint(cardPatches)) continue;
         const pending = prepareInlineIcons(cardPatches);
         if (pending) void pending.then(() => enqueuePaint({ ...candidate, cardPatches }));
         else enqueuePaint({ ...candidate, cardPatches });
@@ -1340,7 +1527,7 @@
     if (!item) return;
     const { cardImage, key, src, cardPatches } = item;
     const language = translationLanguage();
-    if (shouldPaint(cardPatches, language) && cardImage.isConnected && cardImage.src === src) {
+    if (shouldPaint(cardPatches) && cardImage.isConnected && cardImage.src === src) {
       const url = translatedCardUrl(cardImage, key, language, cardImage.dataset.rotate === "-90", cardPatches);
       if (url) {
         // 只替换绘制内容：缩放、翻面、快照仍然读原图地址。

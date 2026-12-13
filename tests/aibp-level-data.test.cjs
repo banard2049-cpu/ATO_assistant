@@ -47,6 +47,14 @@ test('JSON and offline JS contain the same 21 Bosses and 182 confirmed levels', 
   assert.equal(data.bosses.UR_FLEECE.levels['9'].stats.wounds, 99);
 });
 
+test('Dahaka V requires handing off Trojan Ire and then giving it to a random Titan', () => {
+  const level = data.bosses.DAHAKA.levels['5'];
+  const panels = require('../aibp/card-translations.json');
+  const rule = panels[level.source.card.replace(/^aibp\//, '')].find(row => row.en?.includes('pass the Trojan Ire card'));
+  assert.match(rule.text, /未将「特洛伊之怒」卡传递出去，你死亡。随后，随机一架泰坦获得「特洛伊之怒」卡/);
+  assert.equal(level.notes, rule.text);
+});
+
 test('all recorded levels drive promotion and tokens without repeated setup or ID changes', () => {
   for (const boss of Object.values(data.bosses)) {
     for (const row of Object.values(boss.levels)) {

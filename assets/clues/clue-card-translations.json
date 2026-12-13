@@ -63,7 +63,7 @@
    "sourceImage": "c4/c4-DC2092.png",
    "blocks": [
     {"kind": "header", "box": [20, 32, 626, 181], "source": "PANDORA'S TOWER\nLOOMS", "text": "潘多拉之塔迫近", "subtitleSource": "CLOUD CHASE", "subtitle": "云端追逐", "titleSize": 30},
-    {"kind": "body", "box": [34, 490, 612, 920], "textBox": [34, 525, 612, 920], "boldLines": [0], "sourceOnlyTail": {"text": "Gain +1 Argo Fate.", "box": [34, 805, 612, 869]}, "fontSize": 21, "source": "If this is the 5th+ Cloud Chase card:\nRepeat this card once, if possible.\nIf this is the last card played,\nyou've found the Hanging Gardens! See 0094.\nGain +1 Argo Fate.", "text": "若这是第 5 张及以后的云端追逐牌：\n若可能，再执行一次本卡效果。\n\n若这是最后打出的牌，\n你已找到悬空花园！参见 0094。"}
+    {"kind": "body", "box": [34, 490, 612, 920], "textBox": [34, 525, 612, 920], "boldLines": [0], "sourceOnlyTail": {"text": "Gain +1 Doom.", "box": [34, 805, 612, 869]}, "fontSize": 21, "source": "If this is the 5th+ Cloud Chase card:\nRepeat this card once, if possible.\nIf this is the last card played,\nyou've found the Hanging Gardens! See 0094.\nGain +1 Doom.", "text": "若这是第 5 张及以后的云端追逐牌：\n若可能，再执行一次本卡效果。\n\n若这是最后打出的牌，\n你已找到悬空花园！参见 0094。"}
    ]
   },
   "DC2093": {
@@ -238,7 +238,7 @@
    "sourceImage": "c5/c5-EC2667.png",
    "blocks": [
     {"kind": "header", "box": [20, 32, 626, 181], "source": "UNRELIABLE INTEL V", "text": "不可靠情报五", "subtitleSource": "ATLANTEAN COORDINATES", "subtitle": "亚特兰蒂斯坐标", "titleSize": 32},
-    {"kind": "body", "box": [30, 620, 616, 785], "fontSize": 23, "source": "White Haven is located at IV (062) or\nVI (059). If you start the Story Step on\none of these underwater cities, see 1037.", "text": "白港位于 IV（062）或 VI（059）。\n若你的故事步骤从其中一处\n水下城市开始，参阅 1037。"},
+    {"kind": "body", "box": [30, 620, 616, 785], "fontSize": 23, "inlineIcon": {"phrase": "城市", "box": [399, 721, 440, 762]}, "source": "White Haven is located at IV (062) or\nVI (059). If you start the Story Step on\none of these underwater cities, see 1037.", "text": "白港位于 IV（062）或 VI（059）。\n若你的故事步骤从其中一处\n水下城市开始，参阅 1037。"},
     {"kind": "flavor", "box": [30, 790, 616, 925], "fontSize": 20, "source": "The locations of Atlantean cities are a\nclosely guarded secret. The clues you are\ngiven refer to the Great Atlantean Spiral.", "text": "亚特兰蒂斯城市的位置是严守的秘密。\n你得到的线索指向\n伟大的亚特兰蒂斯回旋。"}
    ]
   },
@@ -247,7 +247,7 @@
    "sourceImage": "c5/c5-EC2668.png",
    "blocks": [
     {"kind": "header", "box": [20, 32, 626, 181], "source": "UNRELIABLE INTEL IV", "text": "不可靠情报四", "subtitleSource": "ATLANTEAN COORDINATES", "subtitle": "亚特兰蒂斯坐标", "titleSize": 32},
-    {"kind": "body", "box": [30, 620, 616, 785], "fontSize": 23, "source": "White Haven is located at V (076) or\nIII (021). If you start the Story Step on\none of these underwater cities, see 1037.", "text": "白港位于 V（076）或 III（021）。\n若你的故事步骤从其中一处\n水下城市开始，参阅 1037。"},
+    {"kind": "body", "box": [30, 620, 616, 785], "fontSize": 23, "inlineIcon": {"phrase": "城市", "box": [396, 720, 437, 761]}, "source": "White Haven is located at V (076) or\nIII (021). If you start the Story Step on\none of these underwater cities, see 1037.", "text": "白港位于 V（076）或 III（021）。\n若你的故事步骤从其中一处\n水下城市开始，参阅 1037。"},
     {"kind": "flavor", "box": [30, 790, 616, 925], "fontSize": 20, "source": "The locations of Atlantean cities are a\nclosely guarded secret. The clues you are\ngiven refer to the Great Atlantean Spiral.", "text": "亚特兰蒂斯城市的位置是严守的秘密。\n你得到的线索指向\n伟大的亚特兰蒂斯回旋。"}
    ]
   },
@@ -256,7 +256,7 @@
    "sourceImage": "c5/c5-EC2669.png",
    "blocks": [
     {"kind": "header", "box": [20, 32, 626, 181], "source": "UNRELIABLE INTEL VI", "text": "不可靠情报六", "subtitleSource": "ATLANTEAN COORDINATES", "subtitle": "亚特兰蒂斯坐标", "titleSize": 32},
-    {"kind": "body", "box": [30, 620, 616, 785], "fontSize": 23, "source": "White Haven is located at V (076) or\nI (026). If you start the Story Step on\none of these underwater cities, see 1037.", "text": "白港位于 V（076）或 I（026）。\n若你的故事步骤从其中一处\n水下城市开始，参阅 1037。"},
+    {"kind": "body", "box": [30, 620, 616, 785], "fontSize": 23, "inlineIcon": {"phrase": "城市", "box": [396, 721, 437, 763]}, "source": "White Haven is located at V (076) or\nI (026). If you start the Story Step on\none of these underwater cities, see 1037.", "text": "白港位于 V（076）或 I（026）。\n若你的故事步骤从其中一处\n水下城市开始，参阅 1037。"},
     {"kind": "flavor", "box": [30, 790, 616, 925], "fontSize": 20, "source": "The locations of Atlantean cities are a\nclosely guarded secret. The clues you are\ngiven refer to the Great Atlantean Spiral.", "text": "亚特兰蒂斯城市的位置是严守的秘密。\n你得到的线索指向\n伟大的亚特兰蒂斯回旋。"}
    ]
   },
@@ -265,7 +265,7 @@
    "sourceImage": "c5/c5-EC2670.png",
    "blocks": [
     {"kind": "header", "box": [20, 32, 626, 181], "source": "UNRELIABLE INTEL III", "text": "不可靠情报三", "subtitleSource": "ATLANTEAN COORDINATES", "subtitle": "亚特兰蒂斯坐标", "titleSize": 32},
-    {"kind": "body", "box": [30, 620, 616, 785], "fontSize": 23, "source": "White Haven is located at II (003) or\nI (026). If you start the Story Step on\none of these underwater cities, see 1037.", "text": "白港位于 II（003）或 I（026）。\n若你的故事步骤从其中一处\n水下城市开始，参阅 1037。"},
+    {"kind": "body", "box": [30, 620, 616, 785], "fontSize": 23, "inlineIcon": {"phrase": "城市", "box": [397, 720, 438, 761]}, "source": "White Haven is located at II (003) or\nI (026). If you start the Story Step on\none of these underwater cities, see 1037.", "text": "白港位于 II（003）或 I（026）。\n若你的故事步骤从其中一处\n水下城市开始，参阅 1037。"},
     {"kind": "flavor", "box": [30, 790, 616, 925], "fontSize": 20, "source": "The locations of Atlantean cities are a\nclosely guarded secret. The clues you are\ngiven refer to the Great Atlantean Spiral.", "text": "亚特兰蒂斯城市的位置是严守的秘密。\n你得到的线索指向\n伟大的亚特兰蒂斯回旋。"}
    ]
   },
@@ -274,7 +274,7 @@
    "sourceImage": "c5/c5-EC2671.png",
    "blocks": [
     {"kind": "header", "box": [20, 32, 626, 181], "source": "UNRELIABLE INTEL I", "text": "不可靠情报一", "subtitleSource": "ATLANTEAN COORDINATES", "subtitle": "亚特兰蒂斯坐标", "titleSize": 34},
-    {"kind": "body", "box": [30, 580, 616, 785], "fontSize": 21, "source": "White Haven is located at II (003),\nVII (009) or VI (059). If you start\nthe Story Step on one of these\nunderwater cities, see 1037.", "text": "白港位于 II（003）、VII（009）\n或 VI（059）。\n若你的故事步骤从其中一处\n水下城市开始，参阅 1037。"},
+    {"kind": "body", "box": [30, 580, 616, 785], "fontSize": 21, "inlineIcon": {"phrase": "城市", "box": [303, 718, 344, 760]}, "source": "White Haven is located at II (003),\nVII (009) or VI (059). If you start\nthe Story Step on one of these\nunderwater cities, see 1037.", "text": "白港位于 II（003）、VII（009）\n或 VI（059）。\n若你的故事步骤从其中一处\n水下城市开始，参阅 1037。"},
     {"kind": "flavor", "box": [30, 790, 616, 925], "fontSize": 20, "source": "The locations of Atlantean cities are a\nclosely guarded secret. The clues you are\ngiven refer to the Great Atlantean Spiral.", "text": "亚特兰蒂斯城市的位置是严守的秘密。\n你得到的线索指向\n伟大的亚特兰蒂斯回旋。"}
    ]
   },
@@ -283,7 +283,7 @@
    "sourceImage": "c5/c5-EC2672.png",
    "blocks": [
     {"kind": "header", "box": [20, 32, 626, 181], "source": "UNRELIABLE INTEL II", "text": "不可靠情报二", "subtitleSource": "ATLANTEAN COORDINATES", "subtitle": "亚特兰蒂斯坐标", "titleSize": 32},
-    {"kind": "body", "box": [30, 620, 616, 785], "fontSize": 22, "source": "White Haven is located at III (021) or I\n(026). If you start the Story Step on one\nof these underwater cities, see 1037.", "text": "白港位于 III（021）或 I（026）。\n若你的故事步骤从其中一处\n水下城市开始，参阅 1037。"},
+    {"kind": "body", "box": [30, 620, 616, 785], "fontSize": 22, "inlineIcon": {"phrase": "城市", "box": [364, 721, 405, 763]}, "source": "White Haven is located at III (021) or I\n(026). If you start the Story Step on one\nof these underwater cities, see 1037.", "text": "白港位于 III（021）或 I（026）。\n若你的故事步骤从其中一处\n水下城市开始，参阅 1037。"},
     {"kind": "flavor", "box": [30, 790, 616, 925], "fontSize": 20, "source": "The locations of Atlantean cities are a\nclosely guarded secret. The clues you are\ngiven refer to the Great Atlantean Spiral.", "text": "亚特兰蒂斯城市的位置是严守的秘密。\n你得到的线索指向\n伟大的亚特兰蒂斯回旋。"}
    ]
   },
@@ -292,7 +292,7 @@
    "sourceImage": "c5/c5-EC2673.png",
    "blocks": [
     {"kind": "header", "box": [20, 32, 626, 181], "source": "UNRELIABLE INTEL VII", "text": "不可靠情报七", "subtitleSource": "ATLANTEAN COORDINATES", "subtitle": "亚特兰蒂斯坐标", "titleSize": 31},
-    {"kind": "body", "box": [30, 620, 616, 785], "fontSize": 22, "source": "White Haven is located at I (026) or VI\n(059). If you start the Story Step on\none of these underwater cities, see 1037.", "text": "白港位于 I（026）或 VI（059）。\n若你的故事步骤从其中一处\n水下城市开始，参阅 1037。"},
+    {"kind": "body", "box": [30, 620, 616, 785], "fontSize": 22, "inlineIcon": {"phrase": "城市", "box": [395, 724, 436, 765]}, "source": "White Haven is located at I (026) or VI\n(059). If you start the Story Step on\none of these underwater cities, see 1037.", "text": "白港位于 I（026）或 VI（059）。\n若你的故事步骤从其中一处\n水下城市开始，参阅 1037。"},
     {"kind": "flavor", "box": [30, 790, 616, 925], "fontSize": 20, "source": "The locations of Atlantean cities are a\nclosely guarded secret. The clues you are\ngiven refer to the Great Atlantean Spiral.", "text": "亚特兰蒂斯城市的位置是严守的秘密。\n你得到的线索指向\n伟大的亚特兰蒂斯回旋。"}
    ]
   },
@@ -301,7 +301,7 @@
    "sourceImage": "c5/c5-EC3197.png",
    "blocks": [
     {"kind": "header", "box": [20, 32, 626, 181], "source": "LIAISON", "text": "联络员", "subtitleSource": "ALLY", "subtitle": "盟友", "titleSize": 36},
-    {"kind": "body", "box": [38, 300, 608, 750], "fontSize": 23, "source": "Write “Liaison” in the Boons,\nAfflictions, and Notes section\nof the Argo Sheet.\nYou may dismiss the Liaison\nat the end of any Voyage Phase.\nYou must dismiss them if you\nremoved your last Liaison tally\nmark. In both cases, see 0101.", "text": "在阿尔戈号记录表的\n“恩惠、苦痛与备注”栏中\n写下“联络员”。\n\n你可以随时在任意航行阶段结束时\n遣散联络员。\n若你移除了最后 1 个联络员计数，\n则必须遣散。\n两种情况下都参见 0101。"},
+    {"kind": "body", "box": [38, 300, 608, 750], "fontSize": 23, "source": "Write “Liaison” in the Boons,\nAfflictions, and Notes section\nof the Argo Sheet.\nYou may dismiss the Liaison\nat the end of any Voyage Phase.\nYou must dismiss them if you\nremoved your last Liaison tally\nmark. In both cases, see 0101.", "text": "在阿尔戈号记录表的\n“恩惠、苦痛与备注”栏中\n写下“联络员”。\n\n你可以在任意航行阶段结束时\n遣散联络员。\n若你移除了最后 1 个联络员计数，\n则必须遣散。\n两种情况下都参见 0101。"},
     {"kind": "flavor", "box": [42, 830, 604, 905], "fontSize": 21, "source": "Cold and aloof.", "text": "冷漠而疏离。"}
    ]
   },
@@ -310,7 +310,7 @@
    "sourceImage": "c5/c5-EC3198.png",
    "blocks": [
     {"kind": "header", "box": [20, 32, 626, 181], "source": "ATLANTEAN CAPITAL\nLOCATION A", "text": "亚特兰提斯首都\n位置 A", "subtitleSource": "PHOS MAP", "subtitle": "光图", "titleSize": 29},
-    {"kind": "body", "box": [34, 607, 612, 790], "textBox": [34, 610, 612, 790], "preserve": [[245, 560, 410, 610]], "fontSize": 21, "source": "If there are 5 or more Progress markers on your\ncurrent Story card, you may\ndiscard 5 Progress markers to see paragraph\n0601 for an exact location.", "text": "若你的当前故事卡上有至少 5 个\n进展标记，\n你可以弃置 5 个进展标记，参阅段落 0601，\n以查明具体位置。"},
+    {"kind": "body", "box": [34, 607, 612, 790], "textBox": [34, 610, 612, 790], "preserve": [[245, 560, 410, 610]], "fontSize": 21, "inlineIcon": {"phrase": "进展标记", "box": [392, 611, 433, 654]}, "source": "If there are 5 or more Progress markers on your\ncurrent Story card, you may\ndiscard 5 Progress markers to see paragraph\n0601 for an exact location.", "text": "若你的当前故事卡上有至少 5 个进展标记，\n你可以弃置 5 个进展标记，\n参阅段落 0601，以查明具体位置。"},
     {"kind": "flavor", "box": [30, 792, 616, 925], "fontSize": 20, "source": "The capital's location was kept hidden\neven from its own citizens—yet even this\nprecaution did not stave off the fall.", "text": "首都的位置甚至对自己的公民保密——\n然而即便这样的预防措施，\n也未能阻止它的陷落。"}
    ]
   },
@@ -319,7 +319,7 @@
    "sourceImage": "c5/c5-EC3199.png",
    "blocks": [
     {"kind": "header", "box": [20, 32, 626, 181], "source": "ATLANTEAN CAPITAL\nLOCATION B", "text": "亚特兰提斯首都\n位置 B", "subtitleSource": "PHOS MAP", "subtitle": "光图", "titleSize": 29},
-    {"kind": "body", "box": [34, 607, 612, 790], "textBox": [34, 610, 612, 790], "preserve": [[245, 560, 410, 610]], "fontSize": 21, "source": "If there are 5 or more Progress markers on your\ncurrent Story card, you may\ndiscard 5 Progress markers to see paragraph\n0602 for an exact location.", "text": "若你的当前故事卡上有至少 5 个\n进展标记，\n你可以弃置 5 个进展标记，参阅段落 0602，\n以查明具体位置。"},
+    {"kind": "body", "box": [34, 607, 612, 790], "textBox": [34, 610, 612, 790], "preserve": [[245, 560, 410, 610]], "fontSize": 21, "inlineIcon": {"phrase": "进展标记", "box": [389, 608, 430, 651]}, "source": "If there are 5 or more Progress markers on your\ncurrent Story card, you may\ndiscard 5 Progress markers to see paragraph\n0602 for an exact location.", "text": "若你的当前故事卡上有至少 5 个进展标记，\n你可以弃置 5 个进展标记，\n参阅段落 0602，以查明具体位置。"},
     {"kind": "flavor", "box": [30, 792, 616, 925], "fontSize": 20, "source": "The capital's location was kept hidden\neven from its own citizens—yet even this\nprecaution did not stave off the fall.", "text": "首都的位置甚至对自己的公民保密——\n然而即便这样的预防措施，\n也未能阻止它的陷落。"}
    ]
   },
@@ -328,7 +328,7 @@
    "sourceImage": "c5/c5-EC3200.png",
    "blocks": [
     {"kind": "header", "box": [20, 32, 626, 181], "source": "ATLANTEAN CAPITAL\nLOCATION C", "text": "亚特兰提斯首都\n位置 C", "subtitleSource": "PHOS MAP", "subtitle": "光图", "titleSize": 29},
-    {"kind": "body", "box": [34, 607, 612, 790], "textBox": [34, 610, 612, 790], "preserve": [[245, 560, 410, 610]], "fontSize": 21, "source": "If there are 5 or more Progress markers on your\ncurrent Story card, you may\ndiscard 5 Progress markers to see paragraph\n0603 for an exact location.", "text": "若你的当前故事卡上有至少 5 个\n进展标记，\n你可以弃置 5 个进展标记，参阅段落 0603，\n以查明具体位置。"},
+    {"kind": "body", "box": [34, 607, 612, 790], "textBox": [34, 610, 612, 790], "preserve": [[245, 560, 410, 610]], "fontSize": 21, "inlineIcon": {"phrase": "进展标记", "box": [393, 609, 434, 651]}, "source": "If there are 5 or more Progress markers on your\ncurrent Story card, you may\ndiscard 5 Progress markers to see paragraph\n0603 for an exact location.", "text": "若你的当前故事卡上有至少 5 个进展标记，\n你可以弃置 5 个进展标记，\n参阅段落 0603，以查明具体位置。"},
     {"kind": "flavor", "box": [30, 792, 616, 925], "fontSize": 20, "source": "The capital's location was kept hidden\neven from its own citizens—yet even this\nprecaution did not stave off the fall.", "text": "首都的位置甚至对自己的公民保密——\n然而即便这样的预防措施，\n也未能阻止它的陷落。"}
    ]
   },
@@ -337,7 +337,7 @@
    "sourceImage": "c5/c5-EC3201.png",
    "blocks": [
     {"kind": "header", "box": [20, 32, 626, 181], "source": "ATLANTEAN CAPITAL\nLOCATION D", "text": "亚特兰提斯首都\n位置 D", "subtitleSource": "PHOS MAP", "subtitle": "光图", "titleSize": 29},
-    {"kind": "body", "box": [34, 607, 612, 790], "textBox": [34, 610, 612, 790], "preserve": [[245, 560, 410, 610]], "fontSize": 21, "source": "If there are 5 or more Progress markers on your\ncurrent Story card, you may\ndiscard 5 Progress markers to see paragraph\n0604 for an exact location.", "text": "若你的当前故事卡上有至少 5 个\n进展标记，\n你可以弃置 5 个进展标记，参阅段落 0604，\n以查明具体位置。"},
+    {"kind": "body", "box": [34, 607, 612, 790], "textBox": [34, 610, 612, 790], "preserve": [[245, 560, 410, 610]], "fontSize": 21, "inlineIcon": {"phrase": "进展标记", "box": [391, 611, 433, 654]}, "source": "If there are 5 or more Progress markers on your\ncurrent Story card, you may\ndiscard 5 Progress markers to see paragraph\n0604 for an exact location.", "text": "若你的当前故事卡上有至少 5 个进展标记，\n你可以弃置 5 个进展标记，\n参阅段落 0604，以查明具体位置。"},
     {"kind": "flavor", "box": [30, 792, 616, 925], "fontSize": 20, "source": "The capital's location was kept hidden\neven from its own citizens—yet even this\nprecaution did not stave off the fall.", "text": "首都的位置甚至对自己的公民保密——\n然而即便这样的预防措施，\n也未能阻止它的陷落。"}
    ]
   },
@@ -346,7 +346,7 @@
    "sourceImage": "c5/c5-EC3202.png",
    "blocks": [
     {"kind": "header", "box": [20, 32, 626, 181], "source": "ATLANTEAN CAPITAL\nLOCATION E", "text": "亚特兰提斯首都\n位置 E", "subtitleSource": "PHOS MAP", "subtitle": "光图", "titleSize": 29},
-    {"kind": "body", "box": [34, 607, 612, 790], "textBox": [34, 610, 612, 790], "preserve": [[245, 560, 410, 610]], "fontSize": 21, "source": "If there are 5 or more Progress markers on your\ncurrent Story card, you may\ndiscard 5 Progress markers to see paragraph\n0605 for an exact location.", "text": "若你的当前故事卡上有至少 5 个\n进展标记，\n你可以弃置 5 个进展标记，参阅段落 0605，\n以查明具体位置。"},
+    {"kind": "body", "box": [34, 607, 612, 790], "textBox": [34, 610, 612, 790], "preserve": [[245, 560, 410, 610]], "fontSize": 21, "inlineIcon": {"phrase": "进展标记", "box": [395, 611, 436, 654]}, "source": "If there are 5 or more Progress markers on your\ncurrent Story card, you may\ndiscard 5 Progress markers to see paragraph\n0605 for an exact location.", "text": "若你的当前故事卡上有至少 5 个进展标记，\n你可以弃置 5 个进展标记，\n参阅段落 0605，以查明具体位置。"},
     {"kind": "flavor", "box": [30, 792, 616, 925], "fontSize": 20, "source": "The capital's location was kept hidden\neven from its own citizens—yet even this\nprecaution did not stave off the fall.", "text": "首都的位置甚至对自己的公民保密——\n然而即便这样的预防措施，\n也未能阻止它的陷落。"}
    ]
   },
@@ -355,7 +355,7 @@
    "sourceImage": "c5/c5-EC3203.png",
    "blocks": [
     {"kind": "header", "box": [20, 32, 626, 181], "source": "ATLANTEAN CAPITAL\nLOCATION F", "text": "亚特兰提斯首都\n位置 F", "subtitleSource": "PHOS MAP", "subtitle": "光图", "titleSize": 29},
-    {"kind": "body", "box": [34, 607, 612, 790], "textBox": [34, 610, 612, 790], "preserve": [[245, 560, 410, 610]], "fontSize": 21, "source": "If there are 5 or more Progress markers on your\ncurrent Story card, you may\ndiscard 5 Progress markers to see paragraph\n0606 for an exact location.", "text": "若你的当前故事卡上有至少 5 个\n进展标记，\n你可以弃置 5 个进展标记，参阅段落 0606，\n以查明具体位置。"},
+    {"kind": "body", "box": [34, 607, 612, 790], "textBox": [34, 610, 612, 790], "preserve": [[245, 560, 410, 610]], "fontSize": 21, "inlineIcon": {"phrase": "进展标记", "box": [393, 613, 435, 655]}, "source": "If there are 5 or more Progress markers on your\ncurrent Story card, you may\ndiscard 5 Progress markers to see paragraph\n0606 for an exact location.", "text": "若你的当前故事卡上有至少 5 个进展标记，\n你可以弃置 5 个进展标记，\n参阅段落 0606，以查明具体位置。"},
     {"kind": "flavor", "box": [30, 792, 616, 925], "fontSize": 20, "source": "The capital's location was kept hidden\neven from its own citizens—yet even this\nprecaution did not stave off the fall.", "text": "首都的位置甚至对自己的公民保密——\n然而即便这样的预防措施，\n也未能阻止它的陷落。"}
    ]
   },

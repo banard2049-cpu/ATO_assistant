@@ -9,12 +9,19 @@
   cursor: pointer;
 }
 
+/* Keep the original's layout box, without showing its edges behind a scan
+   with a different aspect ratio. */
+#imageZoomImg[aria-hidden="true"] {
+  opacity: 0;
+}
+
 .card-translation-face {
   position: absolute;
   inset: 0;
   z-index: 1;
   width: 100%;
   height: 100%;
+  object-fit: contain;
   pointer-events: none;
 }
 

@@ -4,7 +4,7 @@
   const document = root.document;
   const script = document.currentScript;
   const translationUrl = new URL(
-    "clue-card-translations.json?v=20261208-source-tail6",
+    "clue-card-translations.json?v=20261212-source-tail7",
     script.src,
   );
   const storageKey = "ato-clue-card-translation-v1";
@@ -198,7 +198,10 @@
     return { lines, size };
   }
 
-  function drawLines(context, block, lines, box, size, lineHeight, align, color) {
+  // A full-width placeholder reserves one character during wrapping.
+  const iconSlot = "＊";
+
+  function drawLines(context, block, lines, box, size, lineHeight, align, color, picture) {
     const height = lines.length * size * lineHeight;
     const baseline = box[1] + (box[3] - box[1] - height) / 2 + size;
     context.fillStyle = color;
@@ -207,7 +210,26 @@
     const x = align === "left" ? box[0] : (box[0] + box[2]) / 2;
     lines.forEach((line, index) => {
       setFont(context, { ...block, bold: line.bold }, size);
-      context.fillText(line.text, x, baseline + index * size * lineHeight);
+      const y = baseline + index * size * lineHeight;
+      if (!block.inlineIcon || !line.text.includes(iconSlot)) {
+        context.fillText(line.text, x, y);
+        return;
+      }
+      const [left, top, right, bottom] = block.inlineIcon.box;
+      const slot = context.measureText(iconSlot).width;
+      let cursor = align === "left" ? x : x - context.measureText(line.text).width / 2;
+      context.save();
+      context.textAlign = "left";
+      line.text.split(iconSlot).forEach((text, part) => {
+        if (part) {
+          context.drawImage(picture, left, top, right - left, bottom - top,
+            cursor, y - size * 0.88, slot, size);
+          cursor += slot;
+        }
+        context.fillText(text, cursor, y);
+        cursor += context.measureText(text).width;
+      });
+      context.restore();
     });
   }
 
@@ -271,7 +293,7 @@
     context.fillText(text, (box[0] + box[2]) / 2, centerY);
   }
 
-  function drawTextBlock(context, original, block) {
+  function drawTextBlock(context, original, block, picture) {
     if (isTitleBlock(block)) {
       drawTitleTranslationAboveOriginal(context, original, block);
       return;
@@ -286,7 +308,7 @@
     const { lines, size } = fitText(
       context,
       block,
-      block.text,
+      block.inlineIcon ? block.text.replaceAll(block.inlineIcon.phrase, iconSlot) : block.text,
       maxWidth,
       maxHeight,
       starting,
@@ -303,6 +325,7 @@
       block.kind === "flavor" ? 1.38 : 1.42,
       block.align === "left" ? "left" : "center",
       color,
+      picture,
     );
   }
 
@@ -340,7 +363,7 @@
             }
           }
           for (const block of blocks) {
-            drawTextBlock(context, original, block);
+            drawTextBlock(context, original, block, picture);
           }
         }
         return canvas.toDataURL("image/png");

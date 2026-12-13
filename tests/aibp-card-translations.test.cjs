@@ -8,6 +8,15 @@ const script = fs.readFileSync(path.join(__dirname, '../aibp/card-translations.j
 const cards = require('../aibp/card-translations.json');
 const theatreTerms = require('../theatre/terms.js');
 
+test('C4/C5 card transcriptions keep Precision distinct from a hit', () => {
+  for (const [path, patches] of Object.entries(cards)) {
+    for (const { en = '' } of patches) assert.doesNotMatch(en, /@/, path);
+    if (patches.some(({ en }) => /\+\d+ Precision\b/.test(en))) {
+      assert.ok(patches.some(({ text }) => /\+\d+ 精度/.test(text)), path);
+    }
+  }
+});
+
 function renderer(context, createElement) {
   const node = {
     addEventListener() {},
@@ -24,7 +33,7 @@ function renderer(context, createElement) {
   });
   vm.runInContext(script.replace('  void synchronize();', `
     window.test = { bodySize, fanBodySize, layoutText, layoutCardTitle, printedInkRows, coverText, clearOfBanners, clearOfGuards, separateRows, localizeBossNames, fanTextChanged,
-      cardText, drawText, setIcon: (label, icon) => {
+      cardText, drawText, layoutPanel, coverPanelLine, coverPanelInk, setIcon: (label, icon) => {
         const { token, companion, color } = iconSources.get(label);
         inlineIcons.set(token, { ...icon, companion, color });
       },
@@ -333,6 +342,112 @@ test('Afterthought uses the corrected card title and a full-size strip for Least
   assert.ok(right >= nearest.lines[0][2]);
   assert.ok(bottom > inkBottom && bottom < nearest.lines[0][1]);
   assert.ok(bottom - top >= 350);
+});
+
+test('Every translated boss panel fits one font size per level without dropping runs', () => {
+  const { layoutPanel } = renderer();
+  const bosses = require('../aibp/boss-levels-data.json').bosses;
+  const panels = new Set(Object.values(bosses).flatMap(({ sources }) =>
+    [sources.front, sources.back].map(src => cards[src?.slice(5)]).filter(Boolean)));
+  assert.ok(panels.size >= 21);
+  for (const patches of panels) {
+    assert.ok(patches.some(p => p.panelRole), patches[0].text);
+    const ctx = metricsContext();
+    const height = 1632, width = 2372;
+    ctx.canvas = { width, height };
+    const items = patches.filter(p => !['guard', 'card-title'].includes(p.kind)).map(patch => ({
+      patch,
+      strips: (patch.slots || patch.lines).map(([x, y, r, b]) => ({
+        left: x * width / 10000, top: y * height / 10000,
+        right: r * width / 10000, bottom: b * height / 10000,
+      })),
+    }));
+    layoutPanel(ctx, items);
+    const sizes = new Map();
+    for (const { patch, text } of items) {
+      const role = patch.panelRole || patch.kind;
+      assert.ok(text?.length, patch.text);
+      if (patch.fanOnly) {
+        assert.equal(text.map(run => run.line).join('').replace(/\s/g, ''), patch.text.replace(/\s/g, ''));
+      }
+      for (const { font } of text) {
+        const size = Number(font.match(/(\d+)px/)[1]);
+        if (sizes.has(role)) assert.equal(size, sizes.get(role), patch.text);
+        sizes.set(role, size);
+      }
+    }
+  }
+});
+
+test('Trait names and their references wrap together without narrowing other text', () => {
+  const { layoutPanel } = renderer();
+  const ctx = metricsContext();
+  ctx.canvas = { width: 2372, height: 1632 };
+  const patches = cards['ps/THE_NIETZSCJEAN/THE_NIETZSCJEAN_TR_II_001.jpg'];
+  const patch = patches.find(p => p.text.startsWith('暗影烈焰、'));
+  const item = { patch, strips: [0, 1].map(i => ({ left: 0, right: 380, top: i * 34, bottom: i * 34 + 32 })) };
+  layoutPanel(ctx, [item]);
+  assert.deepEqual(Array.from(item.text, t => t.line), ['暗影烈焰、以众敌一（参见卡）、', '时不我待（参见卡）']);
+});
+
+test('Level IX hit masks preserve the printed +3 and the neighboring trait column', () => {
+  const med = cards['ps/MEDUKETOS/MEDUKETOS_TR_V_001.jpg'];
+  const ghost = cards['ps/other/3b6e9d20/b6354455.bin'];
+  for (const [patches, left, right] of [[med, 5300, 6900], [ghost, 2820, 3560]]) {
+    const hits = patches.filter(p => p.panelRole === 'hit');
+    const [x, , r] = hits.at(-1).lines[0];
+    assert.ok(x >= left && r <= right);
+    assert.ok(Math.abs(x - hits.at(-2).lines[0][0]) < 20);
+  }
+});
+
+test('Dahaka combo cleanup removes red and pale lettering while preserving nearby artwork', () => {
+  const { coverPanelInk } = renderer();
+  const width = 14, data = new Uint8ClampedArray(width * 5 * 4);
+  const paper = [32, 34, 37, 255], sample = [41, 44, 48, 255];
+  for (let i = 0; i < data.length; i += 4) data.set(paper, i);
+  data.set(sample, 0);
+  data.set([75, 34, 30, 255], (2 * width + 4) * 4);
+  data.set([239, 235, 227, 255], (2 * width + 9) * 4);
+  let result;
+  coverPanelInk({
+    createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
+    putImageData: (image, x, y) => {
+      assert.deepEqual([x, y], [2, 1]);
+      result = image.data;
+    },
+  }, { width, data }, { left: 2, top: 1, right: 12, bottom: 4 },
+  { left: 0, top: 0, right: 1, bottom: 1 });
+  assert.equal(result.length, 10 * 3 * 4);
+  for (let i = 0; i < 30; i++) {
+    const x = i % 10;
+    const masked = Math.abs(x - 2) <= 1 || Math.abs(x - 7) <= 1;
+    assert.deepEqual(Array.from(result.slice(i * 4, i * 4 + 4)), masked ? sample : paper);
+  }
+});
+
+test('Halftone cleanup keeps the paper tone for dark and reversed text', () => {
+  const { coverPanelLine } = renderer();
+  const width = 120, height = 36;
+  for (const ink of ['light', 'dark']) {
+    const data = new Uint8ClampedArray(width * height * 4);
+    const tone = ink === 'light' ? 94 : 174;
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        let v = tone + ((x + y) % 2 ? 52 : -52);
+        if (x > 30 && x < 80 && y > 10 && y < 26) v = ink === 'light' ? 245 : 20;
+        data.set([v, v, v, 255], (y * width + x) * 4);
+      }
+    }
+    let clean;
+    coverPanelLine({
+      createImageData: () => ({ data: new Uint8ClampedArray(data.length) }),
+      putImageData: image => { clean = image.data; }
+    }, { width, height, data }, { left: 0, top: 0, right: width, bottom: height }, ink);
+    const values = clean.filter((_, i) => i % 4 === 1);
+    assert.ok(Math.abs(values.reduce((a, b) => a + b, 0) / values.length - tone) < 2);
+    assert.ok(new Set(values).size >= 2);
+  }
 });
 
 test('Fan labels in narrow slots shrink proportionally without stretching glyphs', () => {
