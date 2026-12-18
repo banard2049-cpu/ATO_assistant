@@ -173,6 +173,7 @@
     "加入特殊 BP": "Add special BP", "移出特殊 BP": "Remove special BP", "累积强度": "Escalation", "归零": "Reset",
     "累积强度减一": "Decrease Escalation by 1", "累积强度加一": "Increase Escalation by 1", "累积强度加五": "Increase Escalation by 5",
     "战斗布局": "Battle setup", "初始位置": "Starting positions", "显示坐标": "Show coordinates", "重置版图": "Reset board",
+    "下次定时战斗额外地形": "Extra terrain for the next Timeline Battle",
     "当前地形卡": "Current terrain cards", "当前故事文本": "Current story", "视线判断": "Line of sight", "视线来源单位": "LOS source unit",
     "视线来源": "LOS source", "攻击距离（射程 = 移速 + 攻击距离）": "Attack range (reach = movement + attack range)",
     "攻击距离": "Attack range", "朝向（黄色箭头，盲区在其反向）": "Facing (yellow arrow; blind spot opposite)", "朝向": "Facing",
