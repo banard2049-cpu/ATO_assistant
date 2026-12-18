@@ -292,6 +292,25 @@
       font-weight: 700;
     }
 
+    .battle-terrain-reminder:not([hidden]) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 14px;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .battle-terrain-reminder small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
     .apostle-level-select {
       min-height: 36px;
       padding: 6px 10px;
@@ -2506,6 +2525,7 @@
         </div>
       </div>
 
+      <div class="battle-terrain-reminder" data-term-scope="survey-record" role="status" hidden></div>
       <div class="viewer" id="viewer" tabindex="0" aria-label="卡牌展示区，可横向滚动">
         <section class="section">
           <div class="image-wrap" id="panelWrap"></div>
@@ -2623,6 +2643,7 @@
               <button type="button" data-battle-map-reset>重置版图</button>
             </div>
           </header>
+          <div class="battle-terrain-reminder" data-term-scope="survey-record" hidden></div>
           <div class="battle-map-workspace">
             <div class="battle-map-main">
               <div class="battle-map-board" data-battle-map-board>
@@ -3067,6 +3088,7 @@
     let recordApostleLevels = {};
     let campaignMapFactionState = { cycleId: "", tileId: "", factions: [], record: null };
     let campaignMapFactionRefreshInFlight = false;
+    let campaignMapFactionRefreshPending = false;
     const chimeraName = "CHIMERA_METASTASIOS";
     const criticalMassApostles = new Set([chimeraName, "CYCLONUS", "HEKATON", "HYPERTIME_ORACLE"]);
     // 少数始徒印了两张完整面板（大卡）：乌尔-弗里斯原来只有 UR_FLEECE.jpg，后来又补了
@@ -4731,10 +4753,34 @@
       mapFactionStatus.appendChild(chip);
     }
 
+    function renderBattleTerrainReminder(pending) {
+      const terrain = String(pending?.terrain || "").trim();
+      const source = [pending?.hub, pending?.source].map(value => String(value || "").trim()).filter(Boolean).join(" · ");
+      const key = terrain ? JSON.stringify([terrain, source]) : "";
+      document.querySelectorAll(".battle-terrain-reminder").forEach(reminder => {
+        if ((reminder.dataset.terrainKey || "") === key) return;
+        reminder.dataset.terrainKey = key;
+        reminder.hidden = !terrain;
+        reminder.replaceChildren();
+        if (!terrain) return;
+        const label = document.createElement("strong");
+        label.textContent = "下次定时战斗额外地形";
+        const tile = document.createElement("span");
+        tile.textContent = terrain;
+        reminder.append(label, tile);
+        if (source) {
+          const detail = document.createElement("small");
+          detail.textContent = source;
+          reminder.append(detail);
+        }
+      });
+    }
+
     function applyCampaignMapFactionState(campaign, user) {
       heliosAccountId = String(user?.id || "");
       const dashboardCycle = activeDashboardCycleFromCampaign(campaign);
       window.AIBP_CYCLE_THEME?.setCycle(dashboardCycle?.cycleId);
+      renderBattleTerrainReminder(dashboardCycle?.state?.nextBattleTerrain);
       syncHeliosAccess(campaign, dashboardCycle);
       const mapState = dashboardMapFactions(dashboardCycle);
       campaignMapFactionState = {
@@ -4745,7 +4791,12 @@
     }
 
     async function refreshCampaignMapFactionState() {
-      if (theatreRequest || campaignMapFactionRefreshInFlight) return;
+      if (theatreRequest || document.hidden) return;
+      if (campaignMapFactionRefreshInFlight) {
+        campaignMapFactionRefreshPending = true;
+        return;
+      }
+      campaignMapFactionRefreshPending = false;
       campaignMapFactionRefreshInFlight = true;
       try {
         const response = await fetch(recordStorageUrl, { cache: "no-store" });
@@ -4756,6 +4807,7 @@
         renderMapFactionStatus();
       } finally {
         campaignMapFactionRefreshInFlight = false;
+        if (campaignMapFactionRefreshPending) void refreshCampaignMapFactionState();
       }
     }
 
@@ -9721,14 +9773,14 @@
       renderAibpCards();
       if (traitDialog.open) renderTraitCandidates();
     });
+    if (typeof BroadcastChannel === "function") {
+      const dashboardChanges = new BroadcastChannel("ato-dashboard-sync-v1");
+      dashboardChanges.addEventListener("message", theatreRequest ? verifyTheatreBattle : refreshCampaignMapFactionState);
+    }
     if (theatreRequest) {
       showTheatreBattleGate("正在读取剧场战斗…");
       document.addEventListener("DOMContentLoaded", verifyTheatreBattle, { once: true });
       window.addEventListener("focus", verifyTheatreBattle);
-      if (typeof BroadcastChannel === "function") {
-        const dashboardChanges = new BroadcastChannel("ato-dashboard-sync-v1");
-        dashboardChanges.addEventListener("message", verifyTheatreBattle);
-      }
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden) void verifyTheatreBattle();
       });
@@ -9753,7 +9805,7 @@
   <script src="../story/data/english-source-data.js?v=20261011-english4" defer></script>
   <script src="../assets/ato-terms.js?v=20261110-loop-terms" defer></script>
   <script src="../assets/english-terms.js?v=20261011-english4" defer></script>
-  <script src="../assets/english-ui.js?v=20261014-record-tracks2" defer></script>
+  <script src="../assets/english-ui.js?v=20261218-battle-terrain" defer></script>
   <script src="../assets/english-language.js?v=20261011-aibp-state1" defer></script>
   <script src="../assets/term-language.js?v=20261114-picker-label1" defer></script>
 </body>

@@ -42,20 +42,89 @@ test('dashboard notifications update the color theme but keep the fixed module l
   assert.equal(context.document.body.dataset.cycle, 'c5');
 });
 
-test('campaign refresh uses the active dashboard profile, overriding stale URLs', () => {
+function campaignSetup() {
   const { context } = setup('?cycle=c1');
+  const reminders = [...html.matchAll(/class="battle-terrain-reminder" data-term-scope="survey-record"/g)].map(() => ({
+    hidden: true, children: [], dataset: {},
+    replaceChildren() { this.children = []; },
+    append(...items) { this.children.push(...items); },
+  }));
+  context.document.querySelectorAll = selector => selector === '.battle-terrain-reminder' ? reminders : [];
+  context.document.createElement = tagName => ({ tagName });
   Object.assign(context, {
     syncHeliosAccess() {}, dashboardMapFactions: () => ({}),
     recordStateFromCampaign: () => ({}), renderMapFactionStatus() {},
   });
   const dashboard = html.match(/    function activeDashboardCycleFromCampaign\(campaign\) \{[\s\S]*?\n    \}/)[0];
+  const terrain = html.match(/    function renderBattleTerrainReminder\(pending\) \{[\s\S]*?\n    \}/)[0];
   const apply = html.match(/    function applyCampaignMapFactionState\(campaign, user\) \{[\s\S]*?\n    \}/)[0];
-  vm.runInContext(`let heliosAccountId; let campaignMapFactionState; ${dashboard}\n${apply}`, context);
+  vm.runInContext(`let heliosAccountId; let campaignMapFactionState; ${dashboard}\n${terrain}\n${apply}`, context);
   context.campaign = { sections: { dashboard: { activeProfileId: 'current', profiles: {
     old: { activeCycleId: 'c2' }, current: { activeCycleId: 'c4', cycles: { c4: { state: {} } } },
   } } } };
+  return { context, reminders };
+}
+
+test('campaign refresh uses the active dashboard profile, overriding stale URLs', () => {
+  const { context } = campaignSetup();
   vm.runInContext('applyCampaignMapFactionState(campaign, {});', context);
   assert.equal(context.document.body.dataset.cycle, 'c4');
   vm.runInContext('applyCampaignMapFactionState(null, {});', context);
   assert.equal(context.document.body.dataset.cycle, 'c4');
+});
+
+test('both AIBP reminders follow pending terrain without consuming it or retaining the previous profile', () => {
+  const { context, reminders } = campaignSetup();
+  assert.equal(reminders.length, 2);
+  const dashboard = context.campaign.sections.dashboard;
+  const state = dashboard.profiles.current.cycles.c4.state;
+  const pending = Object.freeze({ terrain: ' Cyclops Trap (Outer 3) ', hub: 'Consider the Ant', source: '7-8 · Arms Factory' });
+  state.nextBattleTerrain = pending;
+  const refresh = () => context.applyCampaignMapFactionState(context.campaign, {});
+  refresh();
+  refresh();
+  assert.equal(state.nextBattleTerrain, pending);
+  for (const reminder of reminders) {
+    assert.equal(reminder.hidden, false);
+    assert.deepEqual(reminder.children.map(child => child.textContent),
+      ['下次定时战斗额外地形', 'Cyclops Trap (Outer 3)', 'Consider the Ant · 7-8 · Arms Factory']);
+  }
+  dashboard.activeProfileId = 'old';
+  refresh();
+  assert.ok(reminders.every(item => item.hidden && !item.children.length));
+  dashboard.activeProfileId = 'current';
+  state.nextBattleTerrain = { terrain: 'Giant Shell (Inner 3)' };
+  refresh();
+  assert.ok(reminders.every(item => !item.hidden && item.children.length === 2));
+  for (const value of [null, { terrain: '  ' }]) {
+    state.nextBattleTerrain = value;
+    refresh();
+    assert.ok(reminders.every(item => item.hidden && !item.children.length));
+  }
+});
+
+test('a settlement arriving during dashboard refresh clears both reminders and theatre ignores it', async () => {
+  const { context, reminders } = campaignSetup();
+  const state = context.campaign.sections.dashboard.profiles.current.cycles.c4.state;
+  state.nextBattleTerrain = { terrain: 'Giant Shell (Inner 3)' };
+  let reads = 0;
+  context.fetch = async () => {
+    reads++;
+    const campaign = structuredClone(context.campaign);
+    return { ok: true, json: async () => ({ campaign }) };
+  };
+  context.recordStorageUrl = 'campaign';
+  context.theatreRequest = null;
+  const refresh = html.match(/    async function refreshCampaignMapFactionState\(\) \{[\s\S]*?\n    \}/)[0];
+  vm.runInContext(`let campaignMapFactionRefreshInFlight = false, campaignMapFactionRefreshPending = false; ${refresh}`, context);
+  const loading = context.refreshCampaignMapFactionState();
+  state.nextBattleTerrain = null;
+  await context.refreshCampaignMapFactionState();
+  await loading;
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(reads, 2);
+  assert.ok(reminders.every(item => item.hidden));
+  context.theatreRequest = { valid: true };
+  await context.refreshCampaignMapFactionState();
+  assert.equal(reads, 2);
 });
