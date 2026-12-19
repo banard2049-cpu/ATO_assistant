@@ -88,7 +88,10 @@
             method: 'PUT', headers: { 'Content-Type': 'application/zip', 'X-ATO-Backup': '1' }, body: file,
           });
         }
-        if (imported) show(`已导入 ${imported.imported || 0} 份备份，跳过 ${imported.skipped || 0} 份重复备份。`);
+        if (imported) {
+          const warning = imported.missingImages ? `旧版压缩包未包含 ${imported.missingImages} 张图片，请从原设备重新导出备份。` : '';
+          show(`已导入 ${imported.imported || 0} 份备份，跳过 ${imported.skipped || 0} 份重复备份。${warning}`);
+        }
       } catch (error) {
         show(`${action === 'export' ? '导出' : '导入'}失败：${error?.message || String(error)}`, true);
       } finally {

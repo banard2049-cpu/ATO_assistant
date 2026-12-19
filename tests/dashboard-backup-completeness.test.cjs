@@ -24,7 +24,7 @@ function harness({ offline = false, flushed = true, invalidCampaign, theatreChoi
     console: { warn() {}, error() {} },
     window: { setTimeout() {}, alert: message => alerts.push(message), confirm: () => true },
     TextDecoder, Uint8Array, ArrayBuffer, clearTimeout,
-    authUrl: '/campaign', sessionUser: { id: 'account' },
+    authUrl: '/campaign', sessionUser: { id: 'account' }, campaignSessionEpoch: 1,
     archive: copy(dashboard), state: {}, backupSectionIds: sections,
     campaignSaveTimer: null, campaignSectionRevision: 3, campaignSectionExists: true,
     campaignSectionBaseline: copy(dashboard), campaignServerBaseline: copy(dashboard),
@@ -67,6 +67,58 @@ function harness({ offline = false, flushed = true, invalidCampaign, theatreChoi
     async import(payload) { context.importStateFile(payload); await reads.at(-1); },
   };
 }
+
+test('a switched login or incomplete read stops an import even without theatre data', async () => {
+  for (const failure of ['other-login', 'offline', 'logout-during-flush', 'unflushed', 'changed-during-upload']) {
+    const app = harness({ offline: failure === 'offline', flushed: failure !== 'unflushed' });
+    const ctx = app.context;
+    if (failure === 'other-login') {
+      ctx.fetch = async () => ({ ok: true, json: async () => ({ ok: true, user: { id: 'other' }, campaign: app.server() }) });
+      ctx.stopForAccountMismatch = () => { ctx.sessionUser = null; ctx.campaignSessionEpoch++; };
+    }
+    if (failure === 'logout-during-flush') ctx.flushCampaignSave = async () => { ctx.campaignSessionEpoch++; return true; };
+    if (failure === 'changed-during-upload') ctx.window.ATO_RECORD_ATTACHMENTS = {
+      references: () => ['image'], createClient: () => ({ restoreBlobs: async () => { ctx.sessionUser = { id: 'other' }; } }),
+    };
+    await app.import({ sections: { dashboard, record: { notes: 'imported' } } });
+    assert.equal(app.writes.length, 0, failure);
+    assert.ok(app.alerts.some(message => message.includes('导入失败')), failure);
+  }
+});
+
+test('an old read finishing after a switch cannot log out the new account', async () => {
+  const app = harness();
+  const ctx = app.context;
+  let stopped = false;
+  ctx.stopForAccountMismatch = () => { stopped = true; };
+  ctx.fetch = async () => {
+    ctx.sessionUser = { id: 'new-login' };
+    ctx.campaignSessionEpoch++;
+    return { ok: true, json: async () => ({ ok: true, user: { id: 'account' }, campaign: app.server() }) };
+  };
+  await app.import({ sections: { dashboard, record: { notes: 'imported' } } });
+  assert.equal(stopped, false);
+  assert.equal(app.writes.length, 0);
+});
+
+test('changes after the overwrite preview are checked against the version the player saw', async () => {
+  const app = harness();
+  const ctx = app.context;
+  const campaign = app.server();
+  ctx.loadFullCampaign = async () => copy(campaign);
+  ctx.flushCampaignSave = async () => {
+    campaign.sectionRevisions.dashboard++;
+    campaign.sectionRevisions.record++;
+    return true;
+  };
+  let sent;
+  ctx.importCampaignSections = async (_, revisions) => {
+    sent = copy(revisions);
+    throw new Error('SAVE_CONFLICT');
+  };
+  await app.import({ sections: { dashboard, record: { notes: 'imported' } } });
+  assert.deepEqual(sent, { dashboard: 4, record: 3 });
+});
 
 for (const flushed of [true, false]) {
   test(`a failed full read never downloads a destructive backup (flushed=${flushed})`, async () => {

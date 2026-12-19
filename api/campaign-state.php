@@ -374,10 +374,11 @@ function read_campaign(string $saveFile): array {
   return $campaign;
 }
 
-function write_campaign(string $saveFile, array $campaign): void {
+function write_campaign(string $saveFile, array $campaign): string {
   $campaign['version'] = 1;
   $campaign['updatedAt'] = gmdate('c');
   write_json_file($saveFile, $campaign);
+  return $campaign['updatedAt'];
 }
 
 function campaign_game_day(array $campaign): array {
@@ -1038,7 +1039,8 @@ if ($action === 'record-attachment') {
     respond(500, ['ok' => false, 'error' => '无法创建图片附件目录。']);
   }
   $file = $attachmentDir . DIRECTORY_SEPARATOR . $id . '.json';
-  lock_store($file, 'Could not lock the attachment file.');
+  // A ZIP import can install several images and roll them back together.
+  lock_store($attachmentDir . DIRECTORY_SEPARATOR . '.write', 'Could not lock the attachment store.');
   if (!is_file($file)) write_json_file($file, ['dataUrl' => 'data:image/' . $match[1] . ';base64,' . base64_encode($bytes)]);
   respond(200, ['ok' => true, 'attachment' => [
     'blobId' => $id, 'width' => $image[0], 'height' => $image[1], 'bytes' => strlen($bytes),
@@ -1080,7 +1082,8 @@ if ($action === 'import-sections') {
   $campaign = read_campaign($saveFile);
 
   $expectedAccountId = payload_expected_account_id($payload);
-  if ($expectedAccountId !== null && $expectedAccountId !== (string) $user['id']) {
+  // A multi-section import must always identify the login that started it.
+  if ($expectedAccountId !== (string) $user['id']) {
     respond(409, [
       'ok' => false,
       'code' => 'ACCOUNT_MISMATCH',
@@ -1118,11 +1121,11 @@ if ($action === 'import-sections') {
   }
   // 备份和落盘都只做一次：要么整份进入新状态，要么保持导入前的原样。
   prepare_campaign_backups($saveFile, $currentCampaign, $campaign, $backupCount);
-  write_campaign($saveFile, $campaign);
+  $updatedAt = write_campaign($saveFile, $campaign);
   respond(200, [
     'ok' => true,
     'sections' => $applied,
-    'updatedAt' => $campaign['updatedAt'],
+    'updatedAt' => $updatedAt,
     'user' => public_user($user),
   ]);
 }
@@ -1159,23 +1162,15 @@ if ($action === 'restore-previous-day') {
   migrate_legacy_campaign_backups($saveFile, $backupCount);
   $targetDay = ['parts' => [$payload['profileId'], $payload['cycleId'], $payload['day']]];
   $candidates = glob(campaign_day_backup_dir($saveFile, $targetDay, 'daily') . DIRECTORY_SEPARATOR . '*.json') ?: [];
-  $restored = null;
-  $latestRevision = -1;
-  $latestModified = -1;
-  foreach ($candidates as $file) {
-    $candidate = json_decode((string) file_get_contents($file), true);
-    if (!is_array($candidate) || !is_array($candidate['sections'] ?? null)) continue;
-    $candidateDay = campaign_game_day($candidate);
-    if (!$candidateDay['valid'] || $candidateDay['parts'] !== $targetDay['parts']) continue;
-    // Revisions distinguish repeated visits even when archives share a timestamp.
-    $revision = (int) ($candidate['sectionRevisions']['dashboard'] ?? 0);
-    $modified = (int) filemtime($file);
-    if ($restored === null || $revision > $latestRevision || ($revision === $latestRevision && $modified >= $latestModified)) {
-      $restored = $candidate;
-      $latestRevision = $revision;
-      $latestModified = $modified;
+  require_once dirname(__DIR__) . '/briefing/backup-archive.php';
+  $restored = backup_archive_latest(
+    $candidates,
+    static fn(string $file) => json_decode((string) file_get_contents($file), true),
+    static function (array $candidate) use ($targetDay): ?array {
+      $day = campaign_game_day($candidate);
+      return $day['valid'] && $day['parts'] === $targetDay['parts'] ? $candidate : null;
     }
-  }
+  );
   if ($restored === null) {
     respond(404, ['ok' => false, 'code' => 'BACKUP_NOT_FOUND', 'error' => '没有找到前一天（Day ' . $payload['day'] . '）的可用备份。']);
   }
@@ -1263,12 +1258,12 @@ if ($method === 'POST') {
   $campaign = update_campaign_section($campaign, $payloadSection, $payload['state'], payload_user_id($payload));
   $campaign['sectionRevisions'][$payloadSection] = $currentRevision + 1;
   prepare_campaign_backups($saveFile, $currentCampaign, $campaign, $backupCount);
-  write_campaign($saveFile, $campaign);
+  $updatedAt = write_campaign($saveFile, $campaign);
   respond(200, [
     'ok' => true,
     'section' => $payloadSection,
     'revision' => $campaign['sectionRevisions'][$payloadSection],
-    'updatedAt' => $campaign['updatedAt'],
+    'updatedAt' => $updatedAt,
     'user' => public_user($user),
   ]);
 }

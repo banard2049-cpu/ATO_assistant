@@ -60,6 +60,8 @@ try {
         || ($origin !== '' && strcasecmp($expectedOrigin, (string) ($_SERVER['HTTP_HOST'] ?? '')) !== 0)) backup_endpoint_json(403, ['ok' => false, 'error' => '请从当前程序的战役简报页面操作备份。']);
   }
   $accountRoot = $dataDir . '/backups/' . backup_archive_component($user);
+  $imageDir = $dataDir . '/record-attachments/' . $user;
+  if (is_link(dirname($imageDir)) || is_link($imageDir)) throw new BackupArchiveException('附件目录不能是链接。');
   if (is_link($dataDir . '/backups') || is_link($accountRoot)) throw new BackupArchiveException('备份目录不能是链接。');
   backup_archive_mkdir($accountRoot);
   $lock = fopen($accountRoot . '/.briefing-backups.lock', 'c');
@@ -83,10 +85,10 @@ try {
     $input = fopen('php://input', 'rb'); $output = fopen($workingDirectory . '/upload.zip', 'xb');
     try { backup_archive_copy($input, $output, ATO_BACKUP_ZIP_LIMIT); }
     finally { fclose($input); fclose($output); }
-    $result = backup_archive_import($workingDirectory . '/upload.zip', $accountRoot, $workingDirectory);
+    $result = backup_archive_import($workingDirectory . '/upload.zip', $accountRoot, $workingDirectory, $imageDir);
     backup_endpoint_json(200, $result);
   }
-  $result = backup_archive_export($accountRoot, $workingDirectory);
+  $result = backup_archive_export($accountRoot, $workingDirectory, $imageDir);
   if ($action === 'export') backup_endpoint_download($workingDirectory . '/backups.zip');
   file_put_contents($workingDirectory . '/ready.json', json_encode($result));
   $workingDirectory = null; // Retained for the authenticated, one-use download.

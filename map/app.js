@@ -483,6 +483,9 @@ function normalizeState(saved) {
       previewRevealed: isPlainObject(saved.cycles?.[id]?.previewRevealed)
         ? saved.cycles[id].previewRevealed
         : {},
+      explorationEntries: isPlainObject(saved.cycles?.[id]?.explorationEntries)
+        ? saved.cycles[id].explorationEntries
+        : {},
       tileNotes: isPlainObject(saved.cycles?.[id]?.tileNotes)
         ? saved.cycles[id].tileNotes
         : {},
@@ -777,7 +780,7 @@ function markTileRevealed(cycleState, tileId) {
     if (cycleState.exploredDays[tileId] === undefined) cycleState.exploredDays[tileId] = rawDay;
   }
   if (state.activeCycleId === "c3") {
-    cycleState.explorationEntries ||= {};
+    if (!cycleState.explorationEntries || Array.isArray(cycleState.explorationEntries)) cycleState.explorationEntries = {};
     cycleState.explorationEntries[tileId] = true;
   }
   return true;
@@ -794,7 +797,7 @@ function markTileExplored(cycleState, tileId) {
     cycleState.latestRevealedTile = tileId;
   }
   if (!wasExplored && state.activeCycleId === "c3") {
-    cycleState.explorationEntries ||= {};
+    if (!cycleState.explorationEntries || Array.isArray(cycleState.explorationEntries)) cycleState.explorationEntries = {};
     cycleState.explorationEntries[tileId] = true;
   }
   return !wasExplored;

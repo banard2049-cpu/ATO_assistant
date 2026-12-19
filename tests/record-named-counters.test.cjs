@@ -44,6 +44,12 @@ function harness(saved) {
   return c;
 }
 
+test('adding a note image after removing the last one survives the next JSON save', () => {
+  const c = harness({ cycle:'c2', cycleStats:{ c2:{ noteAttachments:[] } } });
+  c.state.cycleStats.c2.noteAttachments['image-2'] = {blobId:'b'.repeat(64)};
+  assert.equal(clone(c.state).cycleStats.c2.noteAttachments['image-2'].blobId,'b'.repeat(64));
+});
+
 test('old text moves into each cycle note, keeping existing notes and migrating only once', () => {
   const saved = {
     cycle: 'c1', counters: '门卫 3\n倒计时 8', notes: '旧版根笔记',

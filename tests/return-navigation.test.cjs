@@ -58,6 +58,92 @@ function fakeSyncChannel(calls) {
   };
 }
 
+function recordReturnHarness() {
+  const calls = [];
+  const context = vm.createContext({
+    window: { setTimeout, alert: () => calls.push('alert'), ATO_PAGE_ROUTER: {
+      isSinglePageMode: () => true, focusOrNavigate: () => calls.push('navigate'),
+    }},
+    setTimeout, clearTimeout, saveTimer:null, serverSaveTimer:null, serverSaveNeedsRetry:false,
+    serverSaveQueuedBeforeReady:false, serverSaveInFlight:false, serverSavePending:false,
+    serverStorageAvailable:true, campaignSession:{changed:false}, setSaveStatus(){},
+    async saveStateToServer() { calls.push('save'); },
+  });
+  const source = read('record/index.html');
+  vm.runInContext(['queueSave', 'queueServerSave', 'saveState', 'returnFromRecord'].map(n=>extract(source,n)).join('\n'),context);
+  const back = () => context.returnFromRecord({button:0,currentTarget:{href:'../index.html'},preventDefault:()=>calls.push('prevent')});
+  return { context, calls, back };
+}
+
+test('single-window record return drains either debounce and waits for the confirmed write',async()=>{
+  for (const queue of ['queueSave','queueServerSave']) {
+    const {context:c,calls,back}=recordReturnHarness();
+    let release;
+    c.saveStateToServer=()=>new Promise(resolve=>{calls.push('save');release=resolve;});
+    c[queue]();
+    const pending=back();
+    assert.deepEqual(calls,['prevent','save']);
+    assert.equal(c.saveTimer,null);
+    assert.equal(c.serverSaveTimer,null);
+    release();
+    await pending;
+    assert.deepEqual(calls,['prevent','save','navigate']);
+  }
+});
+
+test('record return keeps edits on a failed save and waits for edits made during an earlier write',async()=>{
+  const {context:c,calls,back}=recordReturnHarness();
+  c.serverSaveInFlight=true;
+  c.queueSave();
+  const pending=back();
+  assert.deepEqual(calls,['prevent']);
+  c.serverSaveInFlight=false;
+  c.saveStateToServer=async()=>{calls.push('save');c.serverSaveNeedsRetry=true;};
+  await pending;
+  assert.deepEqual(calls,['prevent','save','alert']);
+  c.saveStateToServer=async()=>{calls.push('retry');c.serverSaveNeedsRetry=false;};
+  await back();
+  assert.deepEqual(calls.slice(-2),['retry','navigate']);
+});
+
+test('record return waits for a conflict merge even when retrying an earlier failed write', async () => {
+  const { context: c, calls, back } = recordReturnHarness();
+  let finish;
+  const delayed = new Promise(resolve => { finish = resolve; });
+  Object.assign(c, {
+    serverSaveNeedsRetry: true, serverConflictMerging: false, serverSectionRevision: 1,
+    serverStateBaseline: {}, state: { notes: 'mine' }, campaignUserId: 'profile',
+    campaignSession: { changed: false, accountId: 'login', accept: value => value },
+    serverStorageUrl: '/api', serverStorageSection: 'record', recordSyncChannel: null,
+    cloneJson: structuredClone, normalizeState: value => value, renderAll() {},
+    readLatestRecordState: async () => ({ userId: 'profile', revision: 2, state: { day: 5 } }),
+    mergeRecordChanges: (_, local, remote) => ({ conflicts: [], value: { ...local, ...remote } }),
+    fetch: async (_, options) => {
+      const { expectedRevision, state } = JSON.parse(options.body);
+      calls.push(expectedRevision);
+      if (expectedRevision === 1) return { status: 409, json: async () => ({ code: 'SAVE_CONFLICT' }) };
+      assert.deepEqual(state, { notes: 'mine', day: 5 });
+      await delayed;
+      return { ok: true, json: async () => ({ ok: true, revision: 3 }) };
+    },
+  });
+  vm.runInContext(extract(read('record/index.html'), 'saveStateToServer'), c);
+  const pending = back();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(calls, ['prevent', 1, 2]);
+  finish();
+  await pending;
+  assert.deepEqual(calls, ['prevent', 1, 2, 'navigate']);
+});
+
+test('record edits are retained if the login changed before the debounce fired', async () => {
+  const { context: c, calls, back } = recordReturnHarness();
+  c.campaignSession.changed = true;
+  c.queueServerSave();
+  await back();
+  assert.deepEqual(calls, ['prevent', 'alert']);
+});
+
 function mapHarness(options = {}) {
   const calls = [];
   const dashboardWindow = fakeDashboardWindow(calls);

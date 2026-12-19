@@ -541,30 +541,17 @@ function collect_backup_days(string $dir): array {
   return ['days' => $days, 'files' => $files];
 }
 
-/** 从一天里最新的一份快照读 state.day（先比 revision 再比修改时间）。 */
+/** 从一天里最新的一份快照读 state.day。 */
 function snapshot_day(array $paths): ?string {
-  $bestDay = null;
-  $bestRevision = -1;
-  $bestModified = -1;
-  foreach ($paths as $path) {
-    unset($campaign, $dashboard, $profile, $state);
-    $campaign = read_json($path);
-    if (!is_array($campaign) || !is_array($campaign['sections']['dashboard'] ?? null)) continue;
+  return backup_archive_latest($paths, 'read_json', static function (array $campaign): ?string {
+    if (!is_array($campaign['sections']['dashboard'] ?? null)) return null;
     $dashboard = $campaign['sections']['dashboard'];
     $profileId = campaign_profile_id($campaign);
     $profile = $dashboard['profiles'][$profileId] ?? [];
     $cycleId = (string) ($profile['activeCycleId'] ?? '');
     $state = $profile['cycles'][$cycleId]['state'] ?? null;
-    if (!is_array($state) || !array_key_exists('day', $state) || !is_scalar($state['day'])) continue;
-    $revision = (int) ($campaign['sectionRevisions']['dashboard'] ?? 0);
-    $modified = backup_archive_timestamp($path);
-    if ($bestDay === null || $revision > $bestRevision || ($revision === $bestRevision && $modified >= $bestModified)) {
-      $bestDay = (string) $state['day'];
-      $bestRevision = $revision;
-      $bestModified = $modified;
-    }
-  }
-  return $bestDay;
+    return is_array($state) && is_scalar($state['day'] ?? null) ? (string) $state['day'] : null;
+  });
 }
 
 /** 目录里已经有这个天数了吗（天数来自快照，可能带斜杠，例如 "T6/00"）。 */
@@ -572,32 +559,19 @@ function day_dir_exists(string $dir, string $day): bool {
   return is_dir($dir . DIRECTORY_SEPARATOR . 'day-' . backup_component($day));
 }
 
-/** 一天里最新的一份快照（先比 revision 再比修改时间，与主控台「恢复前一天」一致）。 */
+/** 与主控台「恢复前一天」共用快照选择规则。 */
 function latest_snapshot(string $cycleId, array $paths, ?string $expectedProfile = null, ?string $dayDirectory = null): ?array {
-  $best = null;
-  $bestRevision = -1;
-  $bestModified = -1;
-  foreach ($paths as $path) {
-    unset($campaign, $dashboard, $profile, $state);
-    $campaign = read_json($path);
-    if (!is_array($campaign) || !is_array($campaign['sections'] ?? null)) continue;
+  return backup_archive_latest($paths, 'read_json', static function (array $campaign) use ($cycleId, $expectedProfile, $dayDirectory): ?array {
     if ($expectedProfile !== null) {
-      if (campaign_profile_id($campaign) !== $expectedProfile) continue;
+      if (campaign_profile_id($campaign) !== $expectedProfile) return null;
       $dashboard = $campaign['sections']['dashboard'] ?? [];
       $profile = $dashboard['profiles'][$expectedProfile] ?? [];
       $state = $profile['cycles'][$cycleId]['state'] ?? null;
-      if (($profile['activeCycleId'] ?? '') !== $cycleId || !is_array($state) || !is_scalar($state['day'] ?? null)) continue;
-      if ($dayDirectory !== null && basename($dayDirectory) !== 'day-' . backup_component((string) $state['day'])) continue;
+      if (($profile['activeCycleId'] ?? '') !== $cycleId || !is_array($state) || !is_scalar($state['day'] ?? null)) return null;
+      if ($dayDirectory !== null && basename($dayDirectory) !== 'day-' . backup_component((string) $state['day'])) return null;
     }
-    $revision = (int) ($campaign['sectionRevisions']['dashboard'] ?? 0);
-    $modified = backup_archive_timestamp($path);
-    if ($best === null || $revision > $bestRevision || ($revision === $bestRevision && $modified >= $bestModified)) {
-      $best = extract_snapshot($campaign, $cycleId);
-      $bestRevision = $revision;
-      $bestModified = $modified;
-    }
-  }
-  return $best;
+    return extract_snapshot($campaign, $cycleId);
+  });
 }
 
 /** List directory names only. A paged request must not decode other days. */

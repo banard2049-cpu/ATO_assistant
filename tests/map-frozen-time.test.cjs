@@ -170,6 +170,14 @@ test('both map movement entry points mark fresh exploration, while loading old e
   const saved = { explored: {}, previewRevealed: { '007': true } };
   const map = vm.createContext({ state: { activeCycleId: 'c3' } });
   vm.runInContext(extract(mapSource, 'markTileExplored'), map);
+  vm.runInContext(extract(mapSource, 'markTileRevealed'), map);
+  for (const method of ['markTileExplored', 'markTileRevealed']) {
+    const tile = {currentTile:'007', explored:{}, previewRevealed:{}, explorationEntries:[]};
+    map[method](tile, '007');
+    const roundTrip = context();
+    roundTrip.map.cycles.c3 = clone(tile);
+    assert.equal(engine.prepareOperation(roundTrip).ok, true, method);
+  }
   map.markTileExplored(saved, '007');
   assert.equal(saved.explorationEntries['007'], true);
   assert.equal(saved.previewRevealed['007'], undefined);

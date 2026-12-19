@@ -1442,9 +1442,10 @@
         }
         serverStorageAvailable = true;
         serverSectionRevision = Number(payload.revision || 0);
-        heroServerBaseline = remote;
         state = { ...next, _userId: serverUser, _lastSyncRevision: serverSectionRevision };
         normalizeState();
+        // On a clean load next and remote share the editable hero objects.
+        heroServerBaseline = heroSnapshot(remote);
         state._dirty = JSON.stringify(heroSnapshot(state)) !== JSON.stringify(remote);
         persistLocal();
         renderAll();

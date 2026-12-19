@@ -1209,6 +1209,16 @@ test('next exploration optional Priest offers do not accept on draw or one-click
   assert.equal(h.record.cycleStats.c1.fate, '3');
 });
 
+test('accepting the first Priest persists both the resource and the track after a PHP round trip', async () => {
+  const entry = drawnEntry('6426', 'Priest');
+  const record = nextRecord('c1', {}, {});
+  record.resources = [];
+  const h = settleHarness({ activePiles: [[entry], []], fullRecord: record });
+  await h.ctx.writeExplorationChoice(entry, 'choice:priest-offer', 'accept');
+  assert.equal(h.written.at(-1).cycleStats.c1.fate, '3');
+  assert.equal(h.written.at(-1).resources.priests, 1);
+});
+
 test('next exploration Dues shows affordable stocks and pays inventory plus tracks atomically', async () => {
   const key = resource => dataset.cycles.c4.resources[resource].storageKey;
   const entry = drawnEntry('9329', 'Diminishing Returns');
@@ -1433,6 +1443,32 @@ test('Weight of Obligations uses one green button and sequential Debt losses wit
   const manual=missing.ctx.createExplorationSettleBlock(entry);
   assert.ok(!manual.buttons.some(button=>button.textContent==='自动结算'));
   assert.ok(manual.descendants().some(node=>node.className==='exploration-settle-manual'));
+});
+
+test('after undo, empty PHP arrays still allow a durable receipt and prevent a second hull loss', async () => {
+  const entry = drawnEntry('9300', 'Hull'), card = dataset.cards['c4:9300'];
+  const h = settleHarness({cycle:'c4', diplomacyBonus:-3, activePiles:[[entry],[]],
+    fullRecord:{cycle:'c4',resources:{},hull:'4',cycleStats:{c4:{hull:'4'}}}});
+  await h.ctx.settleExplorationDraw();
+  const context = h.ctx.explorationCardContext(entry,card);
+  const [item] = h.ctx.explorationEffectDescriptors(entry,card,context);
+  await h.ctx.writeExplorationRecordEffects(entry,[item],context,[],true);
+  const round = h.ctx.explorationRoundId(entry);
+  const ledger = h.record.explorationBatchReceipts[round];
+  assert.equal(h.record.hull,'4');
+  assert.deepEqual(Object.keys(ledger.applied),[]);
+  ledger.applied = []; ledger.delays = [];
+  await h.ctx.writeExplorationRecordEffects(entry,[item],context);
+  h.updateServerRecord(h.record); // JSON round trip
+  await h.ctx.writeExplorationRecordEffects(entry,[item],context);
+  assert.equal(h.record.hull,'3');
+  assert.ok(h.record.explorationBatchReceipts[round].applied[item.id]);
+  const local = h.ctx.explorationEffectState(entry);
+  local.manual = []; local.skipped = []; local.choices = [];
+  for (const name of ['manual','skipped','choices']) {
+    h.ctx.explorationEffectState(entry)[name][item.id] = true;
+    assert.equal(JSON.parse(JSON.stringify(local))[name][item.id],true);
+  }
 });
 
 test('Fate Hull and Babelian Debt pictured cards resolve resources and their real counters together',async()=>{

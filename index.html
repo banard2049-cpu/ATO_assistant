@@ -4239,7 +4239,7 @@
   <script src="./assets/exploration-card-tags.js?v=20261018-card-audit1"></script>
   <script src="./assets/exploration-card-rules.js?v=20261018-card-audit1"></script>
   <script src="./assets/exploration-card-resource-rules.js?v=20261013-automation5"></script>
-  <script src="./assets/exploration-card-effects.js?v=20261018-card-audit1"></script>
+  <script src="./assets/exploration-card-effects.js?v=20261219-record-resources"></script>
   <script src="./assets/exploration-card-conditions.js?v=20261018-card-audit2"></script>
   <script src="./assets/exploration-card-options.js?v=20261117-resource-types1"></script>
   <script src="./assets/exploration-card-choices.js?v=20261013-next-choices12"></script>
@@ -8250,6 +8250,13 @@
         setCampaignSaveStatus("本页只读，已停止保存", "readonly");
         return;
       }
+      // An undo can equal the old baseline while the server is committing a
+      // different snapshot. Compare again after that request is acknowledged.
+      if (campaignSaveInFlight) {
+        campaignSavePending = true;
+        setCampaignSaveStatus("等待保存", "saving");
+        return;
+      }
       if (!campaignHasUnsavedChanges()) {
         clearTimeout(campaignSaveTimer);
         campaignSaveTimer = null;
@@ -8316,6 +8323,7 @@
           return;
         }
         const payload = await response.json().catch(() => null);
+        if (sessionEpoch !== campaignSessionEpoch) return;
         // 服务端明确回答「这份存档属于另一个账号」：写进去就是串档案，立即停手。
 
         if (response.status === 409 && payload?.code === "ACCOUNT_MISMATCH") {
@@ -8371,7 +8379,7 @@
         campaignServerBaseline = cloneJson(archiveBeingSaved);
         campaignSaveQueuedBeforeReady = false;
         campaignReconnectDelay = 2000;
-        setCampaignSaveStatus("已保存", "saved");
+        if (!campaignSavePending) setCampaignSaveStatus("已保存", "saved");
         campaignSyncChannel?.postMessage({ revision: campaignSectionRevision });
       } catch (error) {
         campaignConflictReloading = false;
@@ -12466,7 +12474,7 @@
     function explorationSettlementStore(entry) {
       state.exploration = normalizeExploration(state.exploration);
       const cycleId = currentCycleConfig().id;
-      state.exploration.settledByCycle[cycleId] ||= {};
+      if (!isPlainObject(state.exploration.settledByCycle[cycleId])) state.exploration.settledByCycle[cycleId] = {};
       return {
         cycleId,
         store: state.exploration.settledByCycle[cycleId],
@@ -12799,13 +12807,18 @@
     function explorationEffectState(entry) {
       const { cycleId, key } = explorationSettlementStore(entry);
       const stores = state.exploration.effectStateByCycle;
-      stores[cycleId] ||= {};
-      stores[cycleId][key] ||= { applied: {}, manual: {}, skipped: {} };
+      if (!isPlainObject(stores[cycleId])) stores[cycleId] = {};
+      if (!isPlainObject(stores[cycleId][key])) stores[cycleId][key] = {};
       const value = stores[cycleId][key];
-      value.applied ||= {};
-      value.manual ||= {};
-      value.skipped ||= {};
-      value.choices ||= {};
+      // PHP returns empty maps as []. Named properties on arrays vanish on the next JSON write.
+      for (const field of ["applied", "manual", "skipped", "choices"]) {
+        if (!isPlainObject(value[field])) value[field] = {};
+      }
+      for (const field of ["delays", "tokenPlacements", "tokenPlacementConditions"]) {
+        if (Array.isArray(value[field])) value[field] = {};
+      }
+      if (Array.isArray(value.choices.autoSinglePaused)) value.choices.autoSinglePaused = {};
+      if (Array.isArray(value.choices.saveManual)) value.choices.saveManual = {};
       return value;
     }
 
@@ -12824,8 +12837,8 @@
       }
       const receipt = record.explorationBatchReceipts[roundId];
       if (receipt.technologyIgnored) throw new Error("本张探索卡已由科技忽略，不能再次结算其效果。");
-      receipt.applied ||= {};
-      receipt.delays ||= {};
+      if (!isPlainObject(receipt.applied)) receipt.applied = {};
+      if (!isPlainObject(receipt.delays)) receipt.delays = {};
       if (receipt.context && !explorationResourceRules().diplomacyItems(receipt.context).length) delete receipt.context;
       return receipt;
     }
@@ -12870,6 +12883,7 @@
       const cycleId = currentCycleConfig().id;
       const totals = explorationDashboardTracks(record, dashboardState);
       const receipts = (dashboardState.exploration ||= {}).trackReceiptsByCycle ||= {};
+      if (Array.isArray(receipts[cycleId])) receipts[cycleId] = {};
       const seen = receipts[cycleId] ||= {};
       const locations = { progress: ["story", "progress"], doom: ["doom", "doom"], knowledge: ["inwardOdyssey", "position"] };
       for (const item of record.explorationTrackTransactions || []) {
@@ -13149,7 +13163,9 @@
     function explorationTokenPlacementQueue() {
       state.exploration ||= {};
       const byCycle = state.exploration.tokenPlacementQueueByCycle ||= {};
-      return byCycle[currentCycleConfig().id] ||= {};
+      const cycleId = currentCycleConfig().id;
+      if (Array.isArray(byCycle[cycleId])) byCycle[cycleId] = {};
+      return byCycle[cycleId] ||= {};
     }
 
     function queuedExplorationTokenTask(entry, item) {
@@ -13346,7 +13362,8 @@
         const before = Number(record.resources?.[change.storageKey] ?? 0);
         const after = before + change.amount;
         if (!Number.isSafeInteger(before) || before < 0 || !Number.isSafeInteger(after) || after < 0) throw new Error("资源库存无效或已变化，请重新读取后结算。");
-        (record.resources ||= {})[change.storageKey] = after;
+        if (!isPlainObject(record.resources)) record.resources = {};
+        record.resources[change.storageKey] = after;
         resources.push({ ...change, type: "add", cycleId: context.cycleId,
           label: explorationResourceDataset().cycles[context.cycleId]?.resources[change.resource]?.zh || change.resource, before, after });
       }
@@ -13372,7 +13389,8 @@
       for (const change of receipt.resourceChanges || []) {
         const after = Number(record.resources?.[change.storageKey] ?? 0) - change.amount;
         if (!Number.isSafeInteger(after) || after < 0) throw new Error("资源已被使用，无法完整撤销本项收益。");
-        (record.resources ||= {})[change.storageKey] = after;
+        if (!isPlainObject(record.resources)) record.resources = {};
+        record.resources[change.storageKey] = after;
       }
       return record;
     }
@@ -17429,10 +17447,12 @@
     }
 
     async function loadFullCampaign() {
+      const epoch = campaignSessionEpoch;
       try {
         const response = await fetch(authUrl, { cache: "no-store" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const payload = await response.json();
+        if (epoch !== campaignSessionEpoch) throw accountMismatchError();
         if (!payload.ok) throw new Error(payload.error || "读取失败");
         // 导出会把服务端各 section 与本页内存合到一起；读到别人的存档就等于把
 
@@ -17445,6 +17465,7 @@
         }
         return payload.campaign || null;
       } catch (error) {
+        if (error?.code === "ACCOUNT_MISMATCH") throw error;
         console.warn(error);
         return null;
       }
@@ -17469,14 +17490,15 @@
 
     // 上留下「一半来自导入存档、一半还是原来」的组合，而界面只能报一句「导入失败」。
 
-    async function importCampaignSections(sections, expectedRevisions) {
+    async function importCampaignSections(sections, expectedRevisions, expectedAccountId = sessionUser?.id) {
+      if (!expectedAccountId || expectedAccountId !== sessionUser?.id) throw accountMismatchError();
       const response = await fetch(`${authUrl}?action=import-sections`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           sections,
           expectedRevisions,
-          expectedAccountId: sessionUser?.id || "",
+          expectedAccountId,
         }),
       });
       const payload = await response.json().catch(() => null);
@@ -17617,6 +17639,13 @@
     }
 
     async function applyImportedSections({ sections, dashboardImport, isFullBackup, recordAttachmentBlobs, incompleteBackup = false, includesTheatre = false }) {
+      const accountId = sessionUser?.id;
+      const epoch = campaignSessionEpoch;
+      function assertImportSession() {
+        if (!accountId || sessionUser?.id !== accountId || campaignSessionEpoch !== epoch) throw accountMismatchError();
+        return accountId;
+      }
+      assertImportSession();
       // 校验先于归一化和任何服务端读写，避免 {} / 无关 JSON 被补成空档后覆盖现有档案。
 
       function isLegacyDashboardState(value) {
@@ -17733,8 +17762,10 @@
       // 服务端存档，用户点「取消」时整段返回，连待写入的防抖保存都不会发生。
 
       const importedRecord = importEntries.find(([section]) => section === "record")?.[1];
-      const theatreAccountId = includesTheatre ? sessionUser?.id : "";
-      const currentBeforeImport = importedRecord !== undefined || includesTheatre ? await loadFullCampaign() : null;
+      const needsPreview = importedRecord !== undefined || includesTheatre;
+      const currentBeforeImport = needsPreview ? await loadFullCampaign() : null;
+      assertImportSession();
+      if (needsPreview && !isPlainObject(currentBeforeImport?.sectionRevisions)) throw new Error("无法读取原存档，请恢复连接后重试。");
       const notesWarning = importedRecord === undefined
         ? ""
         : notesOverwriteWarning(importedRecord, currentBeforeImport);
@@ -17742,17 +17773,17 @@
         window.alert("已取消导入：没有写入任何分区，服务器仍是导入前的状态。\n建议先点「导出存档」备份当前存档，再重试导入。");
         return;
       }
+      assertImportSession();
       let restoreTheatre = false;
       if (includesTheatre) {
         const choice = await chooseTheatreRestore();
         if (choice === "cancel") return;
-        if (!theatreAccountId || theatreAccountId !== sessionUser?.id) throw accountMismatchError();
+        assertImportSession();
         restoreTheatre = choice === "restore";
         if (restoreTheatre) {
           if (sections.theatre !== null && !isPlainObject(sections.theatre)) {
             throw new Error("文件中的幻忆剧场记录格式无效。");
           }
-          if (!currentBeforeImport) throw new Error("无法读取当前幻忆剧场进度，请恢复连接后重试。");
           importEntries.push(["theatre", sections.theatre]);
         }
       }
@@ -17762,21 +17793,25 @@
 
       clearTimeout(campaignSaveTimer);
       campaignSaveTimer = null;
-      await flushCampaignSave();
+      if (!await flushCampaignSave()) throw new Error("当前进度尚未保存，请恢复连接后重试。");
+      assertImportSession();
       const currentCampaign = await loadFullCampaign();
-      const currentRevisions = currentCampaign?.sectionRevisions || {};
+      assertImportSession();
+      if (!isPlainObject(currentCampaign?.sectionRevisions)) throw new Error("无法核对存档版本，请恢复连接后重试。");
+      const currentRevisions = currentCampaign.sectionRevisions;
+      // The warning and theatre choice refer to the preview. Only the dashboard
+      // can have an intervening save from our own flush.
+      const expectedRevisions = Object.fromEntries(importEntries.map(([section]) => {
+        const revisions = section === "dashboard" || !needsPreview ? currentRevisions : currentBeforeImport.sectionRevisions;
+        return [section, Math.max(0, Number(revisions[section] ?? 0))];
+      }));
       if (window.ATO_RECORD_ATTACHMENTS?.references(importedRecord).length) {
-        await window.ATO_RECORD_ATTACHMENTS.createClient("./api/campaign-state.php", () => sessionUser?.id || "")
+        await window.ATO_RECORD_ATTACHMENTS.createClient("./api/campaign-state.php", assertImportSession)
           .restoreBlobs(importedRecord, recordAttachmentBlobs);
       }
-      if (includesTheatre && theatreAccountId !== sessionUser?.id) throw accountMismatchError();
-      const result = await importCampaignSections(
-        Object.fromEntries(importEntries),
-        Object.fromEntries(importEntries.map(([section]) => [
-          section,
-          Math.max(0, Number((section === "theatre" ? currentBeforeImport.sectionRevisions : currentRevisions)?.[section] ?? 0)),
-        ]))
-      );
+      assertImportSession();
+      const result = await importCampaignSections(Object.fromEntries(importEntries), expectedRevisions, accountId);
+      if (epoch !== campaignSessionEpoch || sessionUser?.id !== accountId) return;
       // 服务器已经整份写入，这一页这时才切到导入后的状态：失败时本页与服务器都保持原样。
 
       archive = nextArchive;
@@ -17789,7 +17824,7 @@
       if (restoreTheatre && typeof BroadcastChannel === "function") {
         try {
           const channel = new BroadcastChannel("ato-theatre-v1");
-          channel.postMessage({ type: "restored", revision: result.sections?.theatre, accountId: theatreAccountId });
+          channel.postMessage({ type: "restored", revision: result.sections?.theatre, accountId });
           channel.close();
         } catch (error) {
           console.warn(error);
@@ -17803,9 +17838,12 @@
 
     function importStateFile(file) {
       if (!file) return;
+      const epoch = campaignSessionEpoch;
+      const accountId = sessionUser?.id;
       const reader = new FileReader();
       reader.onload = async () => {
         try {
+          if (!accountId || sessionUser?.id !== accountId || epoch !== campaignSessionEpoch) throw accountMismatchError();
           const bytes = new Uint8Array(reader.result || new ArrayBuffer(0));
           const jsave = window.ATO_JSAVE_IMPORT;
           const text = new TextDecoder("utf-8").decode(bytes);
