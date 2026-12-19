@@ -19,6 +19,7 @@ import zipfile
 import pytest
 
 from test_briefing_api import ROOT, PHP, campaign_snapshot, free_port
+from test_record_attachments import DATA_URL
 
 pytestmark = pytest.mark.skipif(PHP is None, reason="PHP is required")
 
@@ -126,6 +127,95 @@ def test_requires_login_and_same_origin_header(backup_server):
     assert request("authzip", "import", package([raw_campaign()]), {"X-ATO-Backup": ""})[0] == 403
     assert request("authzip", "import", package([raw_campaign()]), {"Origin": "https://foreign.invalid"})[0] == 403
     assert request("authzip", "import")[0] == 405
+
+
+def campaign_client(server, user):
+    # Register a synthetic account for the existing fixture session.
+    users = server["data"] / "ato-users.json"
+    store = json.loads(users.read_bytes()) if users.exists() else {"users": {}}
+    store["users"][user] = {"id": user, "username": user, "createdAt": "2026-01-01"}
+    users.write_text(json.dumps(store), encoding="utf-8")
+
+    def call(query="", body=None):
+        path = "/api/campaign-state.php" + query
+        data = json.dumps(dict(body, expectedAccountId=user)).encode() if body is not None else None
+        return server["request"](user, path, data, {"Content-Type": "application/json"})
+    return call
+
+
+def test_local_replay_beats_an_older_import_with_a_larger_revision(backup_server):
+    user = "replayed"
+    call = campaign_client(backup_server, user)
+    request = backup_server["request"]
+    old = raw_campaign(day="1", profile="default", revision=100)
+    assert request(user, "import", package([old]))[0] == 200
+    for day in (1, 2):
+        dashboard = json.loads(raw_campaign(day=str(day), profile="default"))["sections"]["dashboard"]
+        dashboard["profiles"]["default"]["cycles"]["c2"]["state"]["notes"] = "local replay"
+        assert call(body={"section": "dashboard", "state": dashboard})[0] == 200
+    query = "/briefing/api.php?format=snapshots&profile=default&cycle=c2"
+    assert request(user, query)[1]["snapshots"][0]["notes"] == "local replay"
+    status, history = request(user, "export")
+    assert status == 200
+    assert request("replayedagain", "import", history)[0] == 200
+    assert request("replayedagain", query)[1]["snapshots"][0]["notes"] == "local replay"
+    status, result = call("?action=restore-previous-day", {
+        "expectedRevision": 2, "profileId": "default", "cycleId": "c2", "currentDay": "2", "day": "1"})
+    assert status == 200, result
+    state = result["campaign"]["sections"]["dashboard"]["profiles"]["default"]["cycles"]["c2"]["state"]
+    assert state["notes"] == "local replay"
+
+
+def test_historical_images_migrate_once_and_corruption_aborts_before_install(backup_server):
+    request = backup_server["request"]
+    source = campaign_client(backup_server, "imageorigin")
+    target = campaign_client(backup_server, "imagetarget")
+    status, saved = source("?action=record-attachment", {"dataUrl": DATA_URL})
+    assert status == 200, saved
+    image = saved["attachment"]
+    image_id = image["blobId"]
+    for day in (1, 2, 3):
+        dashboard = json.loads(raw_campaign(day=str(day), profile="default"))["sections"]["dashboard"]
+        assert source(body={"section": "dashboard", "state": dashboard})[0] == 200
+        if day == 1:
+            record = {"cycleStats": {"c2": {"noteAttachments": {"one": image}}}}
+            assert source(body={"section": "record", "userId": "default", "state": record})[0] == 200
+    assert source(body={"section": "record", "userId": "default", "state": {}})[0] == 200
+    status, content = request("imageorigin", "export")
+    assert status == 200, content
+    with zipfile.ZipFile(io.BytesIO(content)) as archive:
+        entries = {name: archive.read(name) for name in archive.namelist()}
+    images = [name for name in entries if name.startswith("attachments/")]
+    assert len(images) == 1
+    assert json.loads(entries["manifest.json"])["version"] == 2
+    old_package = package([raw for name, raw in entries.items() if name.startswith("backups/")])
+    status, legacy = request("legacyimages", "import", old_package)
+    assert status == 200 and legacy["missingImages"] == 1
+    assert request("legacyimages", "export")[0] == 400
+    status, repaired = request("legacyimages", "import", content)
+    assert status == 200 and repaired["imported"] == 0 and repaired["skipped"] == legacy["total"]
+    assert repaired["missingImages"] == 0
+    status, new_package = request("legacyimages", "export")
+    assert status == 200
+    with zipfile.ZipFile(io.BytesIO(new_package)) as archive:
+        assert archive.read(images[0]) == entries[images[0]]
+    for _ in range(2):
+        status, result = request("imagetarget", "import", content)
+        assert status == 200, result
+    status, blob = target("?action=record-attachment&expectedAccountId=imagetarget&id=" + image_id)
+    assert status == 200 and blob["dataUrl"] == DATA_URL
+    assert not (backup_server["data"] / "ato-campaign-imagetarget.json").exists()
+    for mode in ("missing", "corrupt"):
+        broken = io.BytesIO()
+        with zipfile.ZipFile(broken, "w") as archive:
+            for name, raw in entries.items():
+                if name in images and mode == "missing":
+                    continue
+                archive.writestr(name, b'{}' if name in images else raw)
+        status, result = request("badimages", "import", broken.getvalue())
+        assert status == 400 and not result["ok"]
+        assert not list((backup_server["data"] / "backups" / "badimages").rglob("import-*.json"))
+        assert not list((backup_server["data"] / "record-attachments" / "badimages").glob("*.json"))
 
 
 def test_import_export_preserves_revisions_and_current_save(backup_server):

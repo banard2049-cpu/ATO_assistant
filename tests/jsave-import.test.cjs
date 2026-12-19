@@ -866,6 +866,7 @@ function runImport(fileBytes, fileName) {
     TextDecoder,
     clearTimeout,
     campaignSaveTimer: null,
+    sessionUser: { id: "fixture" }, campaignSessionEpoch: 1,
     setTimeout,
     queueMicrotask,
     FileReader: function FileReader() { return reader; },

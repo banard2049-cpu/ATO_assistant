@@ -2967,6 +2967,7 @@
       // disappear on JSON.stringify. Restore object buckets before editing.
       Object.keys(stats).forEach((cycleId) => {
         if (!isPlainObject(stats[cycleId])) stats[cycleId] = {};
+        if (Array.isArray(stats[cycleId].noteAttachments)) stats[cycleId].noteAttachments = {};
       });
       const activeCycle = cycleData[value?.cycle] ? value.cycle : defaultState.cycle;
       stats[activeCycle] ||= {};
@@ -3248,18 +3249,24 @@
     }
 
     function queueServerSave() {
-      if (campaignSession.changed) { setSaveStatus("登录账号已切换，已停止保存，请刷新页面。"); return; }
-      if (!serverStorageAvailable) {
+      if (campaignSession.changed || !serverStorageAvailable) {
         serverSaveQueuedBeforeReady = true;
+        if (campaignSession.changed) setSaveStatus("登录账号已切换，已停止保存，请刷新页面。");
         return;
       }
       clearTimeout(serverSaveTimer);
-      serverSaveTimer = setTimeout(saveStateToServer, 260);
+      serverSaveTimer = setTimeout(() => {
+        serverSaveTimer = null;
+        void saveStateToServer();
+      }, 260);
     }
 
     async function saveStateToServer() {
-      if (campaignSession.changed) { setSaveStatus("登录账号已切换，已停止保存，请刷新页面。"); return; }
-      if (!serverStorageAvailable) return;
+      if (campaignSession.changed || !serverStorageAvailable) {
+        serverSaveQueuedBeforeReady = true;
+        if (campaignSession.changed) setSaveStatus("登录账号已切换，已停止保存，请刷新页面。");
+        return;
+      }
       if (serverSaveInFlight) {
         serverSavePending = true;
         return;
@@ -3300,6 +3307,7 @@
                 state = latest.state;
                 renderAll();
                 setSaveStatus("已加载服务器最新记录表");
+                serverSaveNeedsRetry = false;
                 serverConflictMerging = false;
                 return;
               }
@@ -3334,6 +3342,38 @@
       if (!serverSaveNeedsRetry) return;
       if (!serverStorageAvailable || serverSaveInFlight || serverSavePending || serverConflictMerging) return;
       saveStateToServer();
+    }
+
+    async function returnFromRecord(event) {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const router = window.ATO_PAGE_ROUTER;
+      if (router?.isSinglePageMode() === false && typeof BroadcastChannel === "function") return;
+      const queued = () => saveTimer !== null || serverSaveTimer !== null || serverSaveQueuedBeforeReady;
+      if (!queued() && !serverSaveNeedsRetry && !serverSaveInFlight && !returnFromRecord.busy) return;
+      event.preventDefault();
+      if (returnFromRecord.busy) return;
+      const href = event.currentTarget.href;
+      returnFromRecord.busy = true;
+      try {
+        // A conflict retry may start a second POST in the first one's finally block.
+        while (true) {
+          while (serverSaveInFlight) await new Promise(resolve => window.setTimeout(resolve, 40));
+          if (campaignSession.changed || !serverStorageAvailable || serverSaveQueuedBeforeReady) break;
+          if (!queued() && !serverSaveNeedsRetry) {
+            if (router) await router.focusOrNavigate(href);
+            else window.location.href = href;
+            return;
+          }
+          clearTimeout(saveTimer);
+          clearTimeout(serverSaveTimer);
+          saveTimer = serverSaveTimer = null;
+          await saveStateToServer();
+          if (serverSaveNeedsRetry && !serverSaveInFlight) break;
+        }
+        window.alert("记录表尚未保存，已保留本页修改。请检查登录状态和连接后重试。");
+      } finally {
+        returnFromRecord.busy = false;
+      }
     }
 
     function normalizeAdventureTitle(value) {
@@ -3420,7 +3460,10 @@
     function queueSave() {
       setSaveStatus("正在保存...");
       clearTimeout(saveTimer);
-      saveTimer = setTimeout(saveState, 160);
+      saveTimer = setTimeout(() => {
+        saveTimer = null;
+        saveState();
+      }, 160);
     }
 
     function currentCycleStats() {
@@ -5635,6 +5678,7 @@
     });
     elements.powerTideButton.addEventListener("click", restorePowerTide);
     document.querySelector("#exportButton").addEventListener("click", exportState);
+    document.querySelector(".back-to-console").addEventListener("click", returnFromRecord);
     document.querySelector("#importButton").addEventListener("click", () => elements.importInput.click());
     document.querySelector("#printButton").addEventListener("click", () => window.print());
     elements.importInput.addEventListener("change", (event) => {

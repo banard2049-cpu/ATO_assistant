@@ -342,6 +342,51 @@ function heroContext(extra={}) {
     normalizeState:noop,renderAll:noop,setSaveStatus:noop,window:{confirm:()=>true},...extra,
   });
 }
+test('editing a freshly loaded hero never mutates the baseline for a 409 retry', async () => {
+  let remote = {heroes:[{id:'h1',triskelion:{fury:1,fate:0}}],graveyard:[],activeHeroId:'h1'};
+  let revision = 1;
+  const c = heroContext({fetch:async (url,options)=>{
+    if (!options?.method) return response(200,{ok:true,user:{id:'login-A'},state:remote,exists:true,revision});
+    const body = JSON.parse(options.body);
+    if (body.expectedRevision !== revision) return response(409,{code:'SAVE_CONFLICT'});
+    remote=body.state;
+    return response(200,{ok:true,revision:++revision});
+  }});
+  await c.loadFromServer();
+  c.state.heroes[0].triskelion.fury++;
+  c.state._dirty=true;
+  remote.heroes[0].triskelion.fate++;
+  revision++;
+  await c.saveToServer();
+  assert.deepEqual(remote.heroes[0].triskelion,{fury:2,fate:1});
+});
+
+test('undo while a dashboard POST is in flight is persisted after the first response',async()=>{
+  const posted=[];
+  let release;
+  const gate=new Promise(resolve=>{release=resolve;});
+  const c=context('index.html',['campaignArchiveSnapshot','campaignHasUnsavedChanges','queueCampaignSave','saveCampaignSection'],{
+    archive:{done:true},campaignSectionBaseline:{done:false},campaignSectionExists:true,campaignSectionRevision:3,
+    campaignSessionEpoch:1,sessionUser:{id:'login-A'},ownsDashboardWriteLease:()=>true,campaignStorageUrl:'/api',
+    campaignStorageSection:'dashboard',campaignStorageAvailable:true,campaignSaveInFlight:false,campaignSavePending:false,
+    campaignSaveTimer:null,campaignSyncChannel:null,cloneJson:clone,jsonEqual:(a,b)=>JSON.stringify(a)===JSON.stringify(b),
+    setCampaignSaveStatus:noop,clearTimeout,setTimeout,fetch:async(url,options)=>{
+      const body=JSON.parse(options.body);
+      posted.push([body.state.done,body.expectedRevision]);
+      await gate;
+      return response(200,{ok:true,revision:body.expectedRevision+1});
+    },
+  });
+  const p=c.saveCampaignSection();
+  c.archive.done=false;
+  c.queueCampaignSave();
+  release();
+  await p;
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(posted,[[true,3],[false,4]]);
+  assert.equal(c.campaignHasUnsavedChanges(),false);
+});
+
 test('hero merge keeps independent edits to different heroes and fields',()=>{
   const c=heroContext();const base={heroes:[{id:'h1',xp:0,notes:''},{id:'h2',xp:0}],graveyard:[]};
   const local=clone(base),remote=clone(base);local.heroes[0].xp=2;remote.heroes[0].notes='remote';remote.heroes[1].xp=7;

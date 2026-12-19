@@ -30,6 +30,8 @@ class AccountGuardTest(unittest.TestCase):
         (cls.root / 'api').mkdir()
         (cls.root / 'data' / 'sessions').mkdir(parents=True)
         shutil.copyfile(source / 'api' / 'campaign-state.php', cls.root / 'api' / 'campaign-state.php')
+        (cls.root / 'briefing').mkdir()
+        shutil.copyfile(source / 'briefing' / 'backup-archive.php', cls.root / 'briefing' / 'backup-archive.php')
         cls.addClassCleanup(cls.cleanup_files)
         with socket.socket() as sock:
             sock.bind(('127.0.0.1', 0))
@@ -102,6 +104,28 @@ class AccountGuardTest(unittest.TestCase):
                 self.assertEqual(after['revision'], before['revision'])
                 if section == 'theatre':
                     self.assertEqual(after['state'], {'owner': 'audit_bravo'})
+
+    def test_batch_import_requires_a_bound_login(self):
+        _, before = self.request()
+        for account in (None, '', '  ', 'audit_alpha'):
+            body = {'sections': {'dashboard': {'owner': 'wrong'}}}
+            if account is not None:
+                body['expectedAccountId'] = account
+            status, rejected = self.request('?action=import-sections', body)
+            self.assertEqual((status, rejected.get('code')), (409, 'ACCOUNT_MISMATCH'))
+        self.assertEqual(self.request()[1], before)
+
+    def test_save_timestamps_match_disk_for_both_write_paths(self):
+        file = self.root / 'data' / 'ato-campaign-audit_bravo.json'
+        for query, body in [('', {'section': 'story', 'state': {'entry': 'a'}}),
+                            ('?action=import-sections', {'sections': {'story': {'entry': 'b'}}})]:
+            campaign = json.loads(file.read_text(encoding='utf-8'))
+            campaign['updatedAt'] = '2020-01-01T00:00:00+00:00'
+            file.write_text(json.dumps(campaign), encoding='utf-8')
+            status, saved = self.request(query, dict(body, expectedAccountId='audit_bravo'))
+            self.assertEqual(status, 200)
+            self.assertNotEqual(saved['updatedAt'], campaign['updatedAt'])
+            self.assertEqual(saved['updatedAt'], self.request()[1]['campaign']['updatedAt'])
 
     def test_matching_login_can_save(self):
         _, before = self.request('?section=map')

@@ -66,6 +66,7 @@ function importHarness({ currentRecord = null, confirmAnswer = true, hasRecordSe
     queueMicrotask,
     FileReader: function FileReader() { return reader; },
     campaignSaveTimer: null,
+    sessionUser: { id: "fixture" }, campaignSessionEpoch: 1,
     // importStateFile / applyImportedSections 依赖的东西
     backupSectionIds: ["dashboard", "map", "record", "technology", "heroes", "aibp", "story"],
     normalizeArchive: (value) => ({

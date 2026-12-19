@@ -355,7 +355,11 @@
   }
 
   function writeStat(record, cycleId, key, value, counters) {
-    if (key === "priests") { (record.resources ||= {}).priests = value; return; }
+    if (key === "priests") {
+      if (!isObject(record.resources)) record.resources = {};
+      record.resources.priests = value;
+      return;
+    }
     if (key === "nymphCharges") { record.nymphCharges = String(value); return; }
     const stats = cycleStats(record, cycleId);
     if (key === "refugees" && cycleId === "c2") {
