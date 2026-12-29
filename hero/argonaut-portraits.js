@@ -34,7 +34,11 @@
 
   window.ATO_ARGONAUT_PORTRAITS = {
     catalog,
-    src(id) {
+    src(id, customPortrait) {
+      if (byId.get(id)?.unnamed && typeof customPortrait === 'string'
+          && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(customPortrait)) {
+        return customPortrait;
+      }
       const portrait = byId.get(id)?.portrait;
       return portrait ? new URL(portrait, directory).href : '';
     },

@@ -950,6 +950,11 @@ test('PNG reads the matching hero, skill icons and notes and includes both saved
       skills: loadoutSkillLabels(['勇气 3', '智慧 2', '意志 4', '耐力 0', '狡黠 0', '力量 0']), notes: '第一行\n第二行' },
     groups,
   });
+  const custom = clone(heroState);
+  custom.heroes[0].customPortrait = 'data:image/jpeg;base64,/9j/2Q==';
+  assert.equal(c.savedArsenalLoadoutImage(record, 0, custom).hero.src, custom.heroes[0].customPortrait);
+  custom.heroes[0].customPortrait = 'https://example.test/external.jpg';
+  assert.match(c.savedArsenalLoadoutImage(record, 0, custom).hero.src, /argonaut_16_blank.png$/);
   const savedSlot = record.arsenalLoadouts.slots[0];
   const savedRecord = { arsenalLoadouts: { slots: [savedSlot], presets: [
     { ...savedSlot, id: 'other-player', owner: 1, name: '别人的方案' },
