@@ -787,6 +787,16 @@
     .argonaut-picker-card.unnamed span {
       color: var(--muted);
     }
+    .argonaut-picker-card .album-pick,
+    .argonaut-picker-card .default-pick {
+      background: transparent;
+      color: var(--accent);
+      padding: 3px;
+      border: 0;
+      font-size: 12px;
+    }
+    .argonaut-picker-card .album-pick { display: grid; justify-items: center; gap: 5px; }
+    .argonaut-picker-card .default-pick { color: var(--muted); text-decoration: underline; }
     .picker-note {
       margin: 0 0 12px;
       padding: 8px 10px;
@@ -1036,7 +1046,7 @@
 <!-- PLACEHOLDER_SCRIPT -->
   <script src="../assets/cycle-symbols.js?v=20261115-module-logo"></script>
   <script src="../assets/campaign-notes.js?v=20261015"></script>
-  <script src="argonaut-portraits.js?v=2"></script>
+  <script src="argonaut-portraits.js?v=3"></script>
   <script src="hero-skills.js?v=1"></script>
   <script>
     const fetch = window.ATO_CAMPAIGN_NOTES.createFetch(window.fetch.bind(window), {
@@ -1574,7 +1584,7 @@
     function renderHeroColumn(hero, likelihoodType) {
       const hid = hero.id;
       const arg = ARGONAUTS.find(a => a.id === hero.argonaut);
-      const portraitSrc = arg ? argonautPortraitSrc(arg.id) : "";
+      const portraitSrc = arg ? argonautPortraitSrc(arg.id, hero.customPortrait) : "";
       const { total } = getHeroSkills(hero);
       const mnemosCount = MNEMOS_GROUPS.reduce((sum, c) => sum + (hero.mnemos[c] || []).length, 0);
       const fatedCount = MNEMOS_GROUPS.reduce((sum, c) => sum + (hero.fatedMnemos?.[c] || []).length, 0);
@@ -1663,8 +1673,10 @@
       // Double-click portrait to change hero
       const portrait = col.querySelector(`[data-portrait="${hero.id}"]`);
       if (portrait) portrait.ondblclick = () => {
-        openArgonautPicker((argId) => {
+        openArgonautPicker((argId, photo) => {
           hero.argonaut = argId;
+          if (photo) hero.customPortrait = photo;
+          else delete hero.customPortrait;
           queueSave();
           renderAll();
         });
@@ -1973,8 +1985,8 @@
       updatePortrait(hero);
     }
 
-    function argonautPortraitSrc(argId) {
-      return window.ATO_ARGONAUT_PORTRAITS.src(argId);
+    function argonautPortraitSrc(argId, photo) {
+      return window.ATO_ARGONAUT_PORTRAITS.src(argId, photo);
     }
 
     function updatePortrait(hero) {
@@ -1982,7 +1994,7 @@
       if (!box) return;
       const arg = ARGONAUTS.find(a => a.id === hero.argonaut);
       if (arg) {
-        const src = argonautPortraitSrc(arg.id);
+        const src = argonautPortraitSrc(arg.id, hero.customPortrait);
         box.innerHTML = src
           ? `<img src="${escHtml(src)}" alt="${arg.zh}" onerror="this.outerHTML='<span class=portrait-placeholder style=font-size:14px;font-weight:900>${arg.zh}</span>'">`
           : `<span class="portrait-placeholder" style="font-size:14px;font-weight:900;">${arg.zh}</span>`;
@@ -2407,9 +2419,10 @@
 
     function addHero() {
       if (state.heroes.length >= 4) { alert("最多添加 4 个英雄。"); return; }
-      openArgonautPicker((argId) => {
+      openArgonautPicker((argId, photo) => {
         const hero = defaultHero();
         hero.argonaut = argId;
+        if (photo) hero.customPortrait = photo;
         state.heroes.push(hero);
         state.activeHeroId = hero.id;
         queueSave();
@@ -2417,27 +2430,77 @@
       });
     }
 
+    async function preparePortrait(file) {
+      const url = URL.createObjectURL(file);
+      try {
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+        // Match the 64 × 84 portrait frame, keeping only a small cropped copy in the save.
+        const canvas = document.createElement("canvas");
+        canvas.width = 256;
+        canvas.height = 336;
+        const ctx = canvas.getContext("2d");
+        const scale = Math.max(canvas.width / image.naturalWidth, canvas.height / image.naturalHeight);
+        const w = image.naturalWidth * scale, h = image.naturalHeight * scale;
+        ctx.fillStyle = "#f5f3ee";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(image, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+        return canvas.toDataURL("image/jpeg", 0.85);
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
     function openArgonautPicker(onSelect) {
       let html = '<div class="picker-overlay" id="pickerOverlay" onclick="if(event.target===this)closePicker()">';
       html += '<div class="picker-dialog">';
       html += '<div class="picker-head"><h2>选择英雄</h2><button onclick="closePicker()">关闭</button></div>';
       html += '<div class="picker-body">';
-      html += '<p class="picker-note">末尾 7 个标注「未命名」的虚线槽位，对应素材里没有英雄名的占位头像（编号 10–16），可正常选用；选中后双击英雄标题即可改成实际名称。</p>';
+      html += '<p class="picker-note">点击末尾 7 个虚线框中的头像可从相册选图。照片会居中裁剪，随英雄记录保存。双击英雄标题可改名。</p>';
+      html += '<input type="file" accept="image/*" hidden id="portraitFile">';
       html += '<div class="argonaut-picker-grid">';
       ARGONAUTS.forEach(a => {
         const src = argonautPortraitSrc(a.id);
         const imgHtml = src
           ? `<img src="${escHtml(src)}" alt="${escHtml(a.zh)}" onerror="this.outerHTML='<span style=font-size:14px;font-weight:900;padding:20px>${escHtml(a.zh)}</span>'">`
           : `<span style="font-size:14px;font-weight:900;padding:20px">${escHtml(a.zh)}</span>`;
-        const cardTitle = a.unnamed ? `${a.zh}（占位头像槽位，未命名）` : a.zh;
-        html += `<div class="argonaut-picker-card${a.unnamed ? " unnamed" : ""}" data-pick-argonaut="${escHtml(a.id)}" title="${escHtml(cardTitle)}">${imgHtml}<span>${escHtml(a.zh)}</span></div>`;
+        const content = a.unnamed
+          ? `<button type="button" class="album-pick">${imgHtml}<span>${escHtml(a.zh)}</span>＋ 从相册选择</button><button type="button" class="default-pick">使用默认头像</button>`
+          : `${imgHtml}<span>${escHtml(a.zh)}</span>`;
+        html += `<div class="argonaut-picker-card${a.unnamed ? " unnamed" : ""}" data-pick-argonaut="${escHtml(a.id)}">${content}</div>`;
       });
       html += '</div></div></div></div>';
       document.getElementById("pickerOverlay")?.remove();
       document.body.insertAdjacentHTML("beforeend", html);
+      const input = document.getElementById("portraitFile");
+      input.onchange = async () => {
+        const file = input.files[0];
+        if (!file) return;
+        const argId = input.dataset.argId;
+        input.value = "";
+        input.disabled = true;
+        let photo;
+        try {
+          photo = await preparePortrait(file);
+        } catch {
+          if (input.isConnected) alert("无法读取这张图片，请换一张照片或选择 JPEG、PNG 图片。");
+          return;
+        } finally {
+          input.disabled = false;
+        }
+        if (!input.isConnected) return;
+        closePicker();
+        onSelect(argId, photo);
+      };
       document.querySelectorAll("[data-pick-argonaut]").forEach(card => {
-        card.onclick = () => {
+        card.onclick = event => {
           const argId = card.dataset.pickArgonaut;
+          if (card.classList.contains("unnamed") && !event.target.closest(".default-pick")) {
+            input.dataset.argId = argId;
+            input.click();
+            return;
+          }
           closePicker();
           onSelect(argId);
         };
@@ -2490,7 +2553,7 @@
         graveyard.forEach((hero, idx) => {
           const arg = ARGONAUTS.find(a => a.id === hero.argonaut);
           const displayName = hero.customName || (arg ? arg.zh : "未知英雄");
-          const portraitSrc = arg ? argonautPortraitSrc(arg.id) : "";
+          const portraitSrc = arg ? argonautPortraitSrc(arg.id, hero.customPortrait) : "";
           const date = hero.retiredAt ? new Date(hero.retiredAt).toLocaleDateString("zh-CN") : "";
           const { total } = getHeroSkills(hero);
           const skillText = SKILLS.map(s => `${s.abbr}${total[s.id]}`).join(" ");

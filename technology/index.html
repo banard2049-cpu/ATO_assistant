@@ -1136,7 +1136,7 @@ button.gear-group-name:hover {
 <script src="gear-inventory.js?v=20261117-future-gear"></script>
 <script src="ascension-core.js?v=20261118-core-cost1"></script>
 <script src="arsenal-loadout.js?v=20261118-save-all-loadouts1"></script>
-<script src="../hero/argonaut-portraits.js?v=2"></script>
+<script src="../hero/argonaut-portraits.js?v=3"></script>
 <script src="../hero/hero-skills.js?v=1"></script>
 <script src="loadout-image.js?v=9"></script>
 <script>
@@ -2623,7 +2623,7 @@ function savedArsenalLoadoutImage(record, index, heroState, selectedPresetId) {
     const { SKILLS, getHeroSkills } = window.ATO_HERO_SKILLS;
     const { total } = getHeroSkills(hero);
     identity = {
-      src: portraits.src(hero.argonaut),
+      src: portraits.src(hero.argonaut, hero.customPortrait),
       name: portraits.displayName(hero),
       skills: SKILLS.map(skill => ({
         label: `${skill.zh} ${total[skill.id]}`,
