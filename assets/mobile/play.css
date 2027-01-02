@@ -1,4 +1,4 @@
-/* APK portrait-only geometry. Browser and landscape selectors never match. */
+/* Portrait layout for the map, apostle and story pages. */
 /* Layout-only overrides. Original artwork, game overlays and names are untouched. */
 :where(html.ato-apk-portrait) .source-play-header{min-width:0;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:12}
 :where(html.ato-apk-portrait) .source-play-header-line{display:flex;align-items:center;gap:8px;min-width:0;min-height:48px;padding:0 12px}

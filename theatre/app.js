@@ -10,7 +10,7 @@
   const arsenal = window.ATO_THEATRE_ARSENAL;
   const arsenalStore = arsenal.create(session, fetch);
   const returnId = new URLSearchParams(location.search).get('battle');
-  const mobile = matchMedia('(max-width: 760px)');
+  const mobile = window.ATO_MOBILE_LAYOUT;
   let language = 'fan';
   try { language = localStorage.getItem('ato-term-language-v1') || language; } catch { /* Use the default. */ }
   const term = key => terms.ui(key, language);
@@ -41,7 +41,7 @@
   let dashboardCycle = '';
   let loaded = false;
   let revealed = false;
-  let display = mobile.matches ? 'list' : 'graph';
+  let display = 'graph';
   let manualDisplay = false;
   let selected = '';
   let zoom = 1;
@@ -282,7 +282,7 @@
           return `<section><h2>${cycleName(cycle)}</h2>
         <div class="node-list-grid">${cycleNodes.map(node => nodeButton(node)).join('')}</div></section>`;
         }).join('')
-        : `<p class="muted">在右侧勾选某个循环的「已完成」，即可解锁该循环的始徒节点。</p>`;
+        : `<p class="muted">在剧场记录表中勾选已完成的循环，即可解锁该循环的始徒节点。</p>`;
       return;
     }
     const layout = graphLayout();
@@ -296,7 +296,7 @@
       <defs>${arrowHeads}</defs>${graphConnections(layout)}</svg>`
       + (nodes.length ? [...positions].sort((a, b) => a[1].y - b[1].y || a[1].x - b[1].x)
         .map(([id, { x, y }]) => nodeButton(rules.byId.get(id), 'graph-node', `left:${x}px;top:${y}px;width:${cardWidth}px;height:${cardHeight}px`)).join('')
-        : `<p class="muted tree-empty">在右侧勾选某个循环的「已完成」，即可解锁该循环的始徒节点。</p>`);
+        : `<p class="muted tree-empty">在剧场记录表中勾选已完成的循环，即可解锁该循环的始徒节点。</p>`);
     $('graph').classList.toggle('has-selection', positions.has(selected));
     // Cards are narrow: once level and badges have filled the meta row the status
     // word would be squeezed into an ellipsis, so drop it instead.
@@ -596,7 +596,7 @@
   }
 
   function render() {
-    document.title = `${term('theatre')} · ATO 助手`;
+    document.title = language === 'en' ? 'Theatre' : '剧场';
     for (const node of document.querySelectorAll('[data-theatre-term]')) node.textContent = term(node.dataset.theatreTerm);
     $('spoiler-text').textContent = `${term('tree')}会揭示各${term('cycle')}的${term('boss')}与挑战。建议在战役取得${term('theatre')}科技后查看。`;
     $('spoilers').hidden = !loaded || revealed;
@@ -633,7 +633,7 @@
     if (!visibleNode(node)) return;
     selected = id;
     render();
-    if (mobile.matches || document.activeElement === document.body) $('detail-title')?.focus();
+    if (mobile.active || document.activeElement === document.body) $('detail-title')?.focus();
     if (follow && display === 'graph') {
       const position = graphLayout().positions.get(node.id);
       if (position) $('tree-board').scrollTo(Math.max(0, position.x * zoom - 100), Math.max(0, position.y * zoom - 80));
@@ -732,9 +732,14 @@
   $('zoom-out').onclick = () => changeZoom(.8);
   $('zoom-in').onclick = () => changeZoom(1.25);
   $('fit').onclick = () => { fitGraph(); $('tree-board').scrollTo(0, 0); };
-  mobile.addEventListener('change', () => {
-    if (!manualDisplay) display = mobile.matches ? 'list' : 'graph';
-    if (loaded && revealed) render();
+  mobile.register('theatre', ctx => {
+    function setDefaultView(view) {
+      if (manualDisplay) return;
+      display = view;
+      if (loaded && revealed) renderTree();
+    }
+    ctx.cleanup(() => setDefaultView('graph'));
+    setDefaultView('list');
   });
   new ResizeObserver(() => { if (zoomFit && !$('tree-board').hidden) fitGraph(); }).observe($('tree-board'));
 
@@ -820,7 +825,7 @@
     const roll = Math.random();
     selected = rules.byId.has(rules.keyFor(battle.boss, battle.level)) ? rules.keyFor(battle.boss, battle.level) : '';
     void mutate(next => rules.settle(next, { id, outcome, knockouts, roll })).then(() => {
-      if (state.settled[id]) $('detail-title')?.focus({ preventScroll: !mobile.matches });
+      if (state.settled[id]) $('detail-title')?.focus({ preventScroll: !mobile.active });
     });
   });
 

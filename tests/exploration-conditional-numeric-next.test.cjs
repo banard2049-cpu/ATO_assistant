@@ -186,7 +186,7 @@ test('Map clauses use confirmed factions, keep post-event bonuses behind the cor
   assert.equal(plainLenders.remainder, undefined, 'fallback is chosen before the later At War gain');
   const lenders = mapPlan('c4:9334', record('c4', { babelianDebt: 1 }), ['cloudThieves']);
   assert.deepEqual(lenders.effects, [{ type: 'babelianDebt', amount: 2 }]);
-  assert.ok(lenders.remainder.includes('Shortages'));
+  assert.ok(lenders.remainder.includes('短缺'));
   assert.deepEqual(lenders.manualIndexes, [0, 1, 2]);
   assert.deepEqual(lenders.blockedManualIndexes, [3]);
   const tomorrow = mapPlan('c3:13541', record('c3'), ['sunheirs']);

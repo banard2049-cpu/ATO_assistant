@@ -403,7 +403,7 @@ test('exploration follow-up links open precise story entries only while the even
   const [assassinationReminder] = rules.combineManualReminders(
     assassination, rules.describe(assassination, context, resourceRules), context,
   );
-  assert.match(assassinationReminder.remainder, /Rude Awakening/i);
+  assert.match(assassinationReminder.remainder, /粗暴的苏醒/);
   assert.equal(ctx.explorationStoryLink(assassination, assassinationReminder, {
     manual: {}, skipped: {}, applied: {}, choices: {},
   }), null);

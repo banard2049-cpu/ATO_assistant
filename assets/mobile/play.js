@@ -1,4 +1,4 @@
-/* Portrait APK composition of the complete map, apostle and story pages.
+/* Portrait composition of the complete map, apostle and story pages.
  * Existing nodes keep their IDs, original handlers, wording and artwork.
  * Every move and listener belongs to the reversible layout transaction. */
 (() => {

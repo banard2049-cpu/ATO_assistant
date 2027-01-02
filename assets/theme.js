@@ -133,6 +133,12 @@
     }
     document.body.dataset.atoTheme = settings.mode;
     document.body.dataset.themeCycle = settings.mode === "auto" ? cycle : settings.mode;
+    // Each top-level WebView supplies its own palette. Android uses the
+    // selected tab's colors even when other pages update in the background.
+    if (window.top === window && typeof window.ATOAndroid?.setTabTheme === "function") {
+      const rgb24 = name => parseInt(colors[name].slice(1), 16);
+      window.ATOAndroid.setTabTheme(rgb24("--accent-strong"), rgb24("--panel"), rgb24("--accent-soft"));
+    }
     if (modeSelect) modeSelect.value = settings.mode;
     if (customControls) customControls.hidden = settings.mode !== "custom";
     if (colorInput) colorInput.value = hex(settings.rgb);

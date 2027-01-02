@@ -211,7 +211,7 @@
     const drown = isCard(card, context, "c5", "10314");
     if (!hidden && !panic && !drown) return null;
     const base = conditionalBase(hidden ? "hidden-truth" : panic ? "panic-spreads" : "drown-in-fear",
-      hidden ? "隐藏真相：按猜忌结算，保留最后一名船员" : panic ? "恐慌蔓延：按猜忌结算泰坦损失" : "淹没于恐惧：先增加猜忌，再判断 Fractures 事件",
+      hidden ? "隐藏真相：按猜忌结算，保留最后一名船员" : panic ? "恐慌蔓延：按猜忌结算泰坦损失" : "淹没于恐惧：先增加猜忌，再判断「裂痕」事件",
       hidden || drown ? [0, 1] : [0]);
     base.blockedManualIndexes = [hidden || drown ? 2 : 1];
     const paranoia = recordedNumber(context.stats?.paranoia);
@@ -227,7 +227,7 @@
       } else effects.push({ type: "titan", amount: -1 }, { type: "paranoia", amount: -1 });
     }
     const result = resolvedConditional(base, effects, panic ? undefined : "remove");
-    if (drown && paranoia + 1 >= 3) result.remainder = "基础猜忌结算后已达到 3：请处理 Fractures（裂痕）特殊事件，标记完成后再结算命运 5+ 的额外猜忌。";
+    if (drown && paranoia + 1 >= 3) result.remainder = "基础猜忌结算后已达到 3：请处理「裂痕」特殊事件，标记完成后再结算命运 5+ 的额外猜忌。";
     return result;
   }
   function blackSludgeDoom(card, context) {
@@ -367,7 +367,7 @@
   }
   function imperialDues(card, context) {
     if (!isCard(card, context, "c4", "9330")) return null;
-    const base = conditionalBase("imperial-dues", "Imperial Dues：按巴比伦债务结算", [0, 1, 2]);
+    const base = conditionalBase("imperial-dues", "帝国征缴：按巴比伦债务结算", [0, 1, 2]);
     const debt = recordedNumber(context.stats?.babelianDebt);
     if (debt === null) return manualConditional(base, ["babelianDebt"]);
     const triggered = debt >= 3;
@@ -384,7 +384,7 @@
     const lenders = isCard(card, context, "c4", "9334");
     if (!maze && !tomorrow && !lenders) return null;
     const base = conditionalBase(maze ? "maze-pilgrim" : tomorrow ? "tomorrows-edge-map" : "curselenders",
-      maze ? "迷宫朝圣者：按地图派系获得陌生人并判断事件" : tomorrow ? "明日边缘：判断太阳后裔地图板块" : "Curselenders：按云贼地图板块结算债务并判断事件",
+      maze ? "迷宫朝圣者：按地图派系获得陌生人并判断事件" : tomorrow ? "明日边缘：判断太阳后裔地图板块" : "诅咒放贷者：按云贼地图板块结算债务并判断事件",
       maze ? [0, 1] : tomorrow ? [0, 1] : [0, 1, 2]);
     // Later printed bonuses cannot run before the map/base operation or its story event.
     base.blockedManualIndexes = maze ? [2] : lenders ? [3] : [];
@@ -400,7 +400,7 @@
       const result = resolvedConditional(base, effects, footerApplies ? "remove" : undefined);
       if (footerApplies) result.manualIndexes = [0, 1, 3];
       else delete result.removal;
-      if (paradox + (effects.length ? 1 : 0) >= 3) result.remainder = "地图效果后悖论已达到 3：请先处理 Tomorrow’s Edge（明日边缘）特殊事件，再确认未触发分支。";
+      if (paradox + (effects.length ? 1 : 0) >= 3) result.remainder = "地图效果后悖论已达到 3：请先处理「明日的边缘」特殊事件，再确认未触发分支。";
       return result;
     }
     const type = maze ? "strangers" : "babelianDebt";
@@ -412,8 +412,8 @@
     if (lenders && !eventTriggered) effects.push({ type, amount: 1 });
     const result = resolvedConditional(base, effects, "remove");
     if (eventTriggered) result.remainder = maze
-      ? "获得基础陌生人后已达到 3：请处理 Fated Conundrum（命运难题）0014，然后继续处理命运 5+ 的额外陌生人。"
-      : "获得基础债务后已达到 3：请处理 Shortages（短缺）特殊事件，然后继续处理 At War 的额外债务。";
+      ? "获得基础陌生人后已达到 3：请处理「宿命的谜题」0014，然后继续处理命运 5+ 的额外陌生人。"
+      : "获得基础债务后已达到 3：请处理「短缺」特殊事件，然后继续处理开战时的额外债务。";
     return result;
   }
   function planStrangers(record, cycleId, card) {

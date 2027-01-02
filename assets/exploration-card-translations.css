@@ -83,6 +83,71 @@
   vertical-align: 1px;
 }
 
+.exploration-condition-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.exploration-condition-hex {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 8px;
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 50%, calc(100% - 5px) 100%, 5px 100%, 0 50%);
+  background: #c88b16;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.exploration-condition-group:not(.is-met) .exploration-condition-hex {
+  opacity: 0.82;
+}
+
+.exploration-condition-group.is-positive .exploration-condition-hex {
+  background: var(--done, #1f7a4f);
+}
+
+.exploration-condition-group.is-neutral .exploration-condition-hex {
+  background: #c88b16;
+}
+
+.exploration-condition-group.is-negative .exploration-condition-hex {
+  background: #b8322a;
+}
+
+.exploration-condition-hex-icon {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  flex: none;
+}
+
+.exploration-condition-hex-sep {
+  opacity: 0.65;
+  font-weight: 400;
+  transform: skewX(-10deg);
+}
+
+.exploration-condition-hex-val {
+  font-variant-numeric: tabular-nums;
+}
+
+.exploration-condition-or {
+  color: var(--muted, #58636b);
+  font-size: 11px;
+  font-weight: 600;
+}
+
 .exploration-translation-close {
   flex: 0 0 auto;
   width: 32px;

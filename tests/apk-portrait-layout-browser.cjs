@@ -1,4 +1,4 @@
-/* Real DOM regression for APK gating, reversible moves and keyboard resizing. */
+/* Real DOM regression for browser and APK portrait layouts and keyboard resizing. */
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const {spawn} = require('node:child_process');
@@ -22,7 +22,7 @@ async function check(name, callback) { await callback(); checks.push(name); cons
 const source = fs.readFileSync(path.join(root, 'assets/mobile/layout.js'), 'utf8');
 const fixture = `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
 <section id="original"><input id="draft" value="unsaved draft"><button id="action">原按钮</button></section><div style="height:2200px"></div>
-<script>window.originalInput=document.getElementById('draft');window.sourceClicks=0;window.layoutClicks=0;window.mounts=0;document.getElementById('action').addEventListener('click',()=>sourceClicks++);window.ATO_ANDROID_SINGLE_WINDOW=true;</script>
+<script>window.originalInput=document.getElementById('draft');window.sourceClicks=0;window.layoutClicks=0;window.mounts=0;document.getElementById('action').addEventListener('click',()=>sourceClicks++);</script>
 <script>${source}</script><script>
 ATO_MOBILE_LAYOUT.register(ATO_MOBILE_LAYOUT.page,ctx=>{mounts++;const shell=ctx.add(document.createElement('section'),document.body);shell.id='generated';ctx.move(originalInput,shell);ctx.on(document.getElementById('action'),'click',()=>layoutClicks++);window.testSheet=ctx.tools({title:'工具',triggerParent:shell,nodes:[]});});
 </script></body></html>`;
@@ -43,15 +43,14 @@ ATO_MOBILE_LAYOUT.register(ATO_MOBILE_LAYOUT.page,ctx=>{mounts++;const shell=ctx
     if (message.error) item.reject(Error(JSON.stringify(message.error))); else item.resolve(message.result);
   });
   await send('Page.enable'); await send('Runtime.enable');
-  await send('Network.setUserAgentOverride', {userAgent: 'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/130 Mobile Safari/537.36'});
-  await send('Emulation.setDeviceMetricsOverride', {width: 390, height: 844, deviceScaleFactor: 1, mobile: true});
+  await send('Emulation.setDeviceMetricsOverride', {width: 900, height: 1100, deviceScaleFactor: 1, mobile: false});
   const tree = await send('Page.getFrameTree');
   await send('Page.setDocumentContent', {frameId: tree.frameTree.frame.id, html: fixture}); await pause(100);
-  await check('a portrait mobile browser and single-window flag cannot enable APK layout', async () => {
-    assert.equal(await evaluate('ATO_MOBILE_LAYOUT.active'), false);
-    assert.equal(await evaluate('originalInput.parentNode.id'), 'original');
+  await check('portrait desktop browser activates the layout without Android flags or a bridge', async () => {
+    assert.equal(await evaluate('ATO_MOBILE_LAYOUT.active && mounts===1'), true);
+    assert.equal(await evaluate('originalInput.parentNode.id'), 'generated');
   });
-  await check('only native APK portrait geometry enables the layout without replacing source nodes', async () => {
+  await check('native portrait geometry takes over without replacing source nodes', async () => {
     await evaluate(`window.testEnvironment={apk:true,portrait:true,width:390,height:796};window.ATOAndroid={mobileLayoutEnvironment:()=>JSON.stringify(testEnvironment)};window.dispatchEvent(new Event('ato-android-layout-change'))`);
     assert.equal(await evaluate('ATO_MOBILE_LAYOUT.active'), true);
     assert.equal(await evaluate(`document.querySelector('#draft')===originalInput&&originalInput.value==='unsaved draft'&&originalInput.parentNode.id==='generated'`), true);
@@ -87,7 +86,7 @@ ATO_MOBILE_LAYOUT.register(ATO_MOBILE_LAYOUT.page,ctx=>{mounts++;const shell=ctx
     await evaluate(`window.dispatchEvent(new Event('afterprint'))`);
     assert.equal(await evaluate('ATO_MOBILE_LAYOUT.active'), true);
   });
-  await check('event details and Android user-agent cannot substitute for the native method', async () => {
+  await check('without the native method the landscape viewport overrides event details', async () => {
     await evaluate(`delete ATOAndroid.mobileLayoutEnvironment;window.dispatchEvent(new CustomEvent('ato-android-layout-change',{detail:{apk:true,portrait:true,width:390,height:796}}))`);
     assert.equal(await evaluate('ATO_MOBILE_LAYOUT.active'), false);
   });

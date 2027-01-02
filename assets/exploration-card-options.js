@@ -88,15 +88,24 @@
   }
 
   // 商人兑换的次数上限按“类”计算：同一种兑换填任意倍率，仍只占 1 类额度。
-  function tradeIdOf(receipt, menu) {
+  function tradeSummaryLabel(trade, cycleId, dataset) {
+    const format = entries => entries.map((item) => {
+      try { return `${item.amount} ${resourceEntry(dataset, cycleId, item.resource).label}`; }
+      catch { return `${item.amount} ${item.resource}`; }
+    }).join(" + ");
+    return `${format(trade.costs)} → ${format(trade.gains)}`;
+  }
+  function tradeIdOf(receipt, menu, dataset) {
     if (!receipt) return null;
     if (typeof receipt.tradeId === "string" && (!menu || menu.trades.some((trade) => trade.id === receipt.tradeId))) return receipt.tradeId;
     if (!menu) return null;
     // Receipts created before category accounting only saved the printed label.
     const match = String(receipt.summary || "").match(/^(.*?) ×\d+/);
-    return match ? menu.trades.find((trade) => trade.label === match[1].trim())?.id || null : null;
+    const label = match?.[1]?.trim();
+    if (!label) return null;
+    return menu.trades.find((trade) => trade.label === label || tradeSummaryLabel(trade, menu.cycleId, dataset) === label)?.id || null;
   }
-  function usedTrades(previous, menu, history) {
+  function usedTrades(previous, menu, history, dataset) {
     const used = {};
     if (previous && previous.used !== undefined) {
       if (!object(previous.used)) throw new Error("商人兑换类别记录无效");
@@ -110,7 +119,7 @@
     // Rounds saved before this rule only stored a total quantity; the entry's
     // receipts still name each printed exchange, so rebuild the categories.
     for (const receipt of Array.isArray(history) ? history : []) {
-      const id = tradeIdOf(receipt, menu);
+      const id = tradeIdOf(receipt, menu, dataset);
       if (id) used[id] = (used[id] || 0) + 1;
     }
     return used;
@@ -123,7 +132,7 @@
       const rounds = object(record?.explorationTradeRounds) ? record.explorationTradeRounds : {};
       const previous = rounds[safeKey(roundId)];
       if (previous && (!object(previous) || previous.cycleId !== cycleId || previous.merchantId !== cardId)) return null;
-      const used = usedTrades(previous, menu, history);
+      const used = usedTrades(previous, menu, history, dataset);
       return { limit: menu.limit, count: Object.keys(used).length, used: Object.keys(used), menu };
     } catch {
       return null;
@@ -211,7 +220,7 @@
     const rounds = object(record.explorationTradeRounds) ? record.explorationTradeRounds : {};
     const previous = rounds[roundKey];
     if (previous && (!object(previous) || previous.cycleId !== cycleId || previous.merchantId !== cardId)) throw new Error("兑换轮次不属于当前商人");
-    const used = usedTrades(previous, menu, history);
+    const used = usedTrades(previous, menu, history, dataset);
     const existing = Boolean(used[selected.id]);
     if (!existing && Object.keys(used).length >= menu.limit) throw new Error(`本次商人最多兑换 ${menu.limit} 类`);
     const changes = resourceChanges(record, cycleId, selected.costs, selected.gains, count, dataset);
@@ -222,7 +231,7 @@
     const categories = Object.keys(nextUsed).length;
     next.explorationTradeRounds = { ...(object(next.explorationTradeRounds) ? next.explorationTradeRounds : {}),
       [roundKey]: { cycleId, merchantId: cardId, count: categories, used: nextUsed, receiptIds: [...(previous?.receiptIds || []), id] } };
-    const summary = `${selected.label} ×${count}（已用 ${categories}/${menu.limit} 类${existing ? "，同类加量" : ""}）`;
+    const summary = `${tradeSummaryLabel(selected, cycleId, dataset)} ×${count}（已用 ${categories}/${menu.limit} 类${existing ? "，同类加量" : ""}）`;
     return { record: next, changes, summary, receipt: { kind: "trade", id, cycleId, merchantId: cardId, roundId: roundKey, tradeId: selected.id,
       times: count, changes: clone(changes), summary } };
   }
@@ -230,9 +239,9 @@
     const round = record.explorationTradeRounds?.[receipt?.roundId];
     if (receipt?.kind !== "trade" || !round?.receiptIds?.includes(receipt.id) || round.cycleId !== receipt.cycleId || round.merchantId !== receipt.merchantId) throw new Error("这笔兑换已撤销或轮次发生变化");
     const menu = merchant(datasetOf(dataset)?.cards?.[`${receipt.cycleId}:${receipt.merchantId}`]);
-    const tradeId = tradeIdOf(receipt, menu);
+    const tradeId = tradeIdOf(receipt, menu, dataset);
     if (!tradeId) throw new Error("找不到这笔兑换的类别，无法撤销");
-    const used = usedTrades(round, menu, history);
+    const used = usedTrades(round, menu, history, dataset);
     if (used[tradeId] > 1) used[tradeId] -= 1;
     else delete used[tradeId];
     const count = Object.keys(used).length;
@@ -256,7 +265,7 @@
   /** DB2156: choose an affordable payment, or apply the printed failure effect. */
   function duesPlan(record, cycleId, dataset) {
     const base = { cycleId, cardId: "9329", manualIndexes: [0, 1, 2, 3, 4], choices: [], requirements: [], effects: [], removePermanent: false, summary: "" };
-    if (cycleId !== "c4") return { ...base, status: "manual", manualFallback: "Diminishing Returns 只适用于循环 IV" };
+    if (cycleId !== "c4") return { ...base, status: "manual", manualFallback: "收益递减只适用于循环 IV" };
     try {
       if (!object(record)) throw new Error("记录表数据无效");
       const debt = duesStat(record, "babelianDebt", "巴比伦债务");
@@ -315,7 +324,7 @@
   function wishState(record) {
     const state = record.explorationPersistentEffects?.c4?.stringWish;
     if (state == null) return null;
-    if (!object(state) || !["cursedDerelict", "imperialScroll"].includes(state.resource) || integer(state.remaining, "String Wish 标记") > 5) throw new Error("String Wish 标记数据无效，请先核对记录");
+    if (!object(state) || !["cursedDerelict", "imperialScroll"].includes(state.resource) || integer(state.remaining, "许愿线标记") > 5) throw new Error("许愿线标记数据无效，请先核对记录");
     return clone(state);
   }
   function sameWish(a, b) {
@@ -326,7 +335,7 @@
     return record.cycleStats?.c4?.babelianDebt ?? (record.cycle === "c4" ? record.babelianDebt : undefined);
   }
   function wishPlan(record, cycleId, chosenResource, penalty = false, dataset, options = {}) {
-    if (cycleId !== "c4") return { status: "manual", changes: [], manualFallback: "String Wish 只适用于循环 IV", summary: "" };
+    if (cycleId !== "c4") return { status: "manual", changes: [], manualFallback: "许愿线只适用于循环 IV", summary: "" };
     let beforeState;
     try { beforeState = wishState(record); }
     catch (error) { return { status: "manual", changes: [], manualFallback: error.message, summary: "" }; }
@@ -363,7 +372,7 @@
       return { status: "manual", mode, resource, remainingBefore, remainingAfter, changes: [], manualFallback: error.message, summary: "" };
     }
     const afterState = { resource, remaining: remainingAfter, lastReceiptId: receiptId() };
-    const summary = `${!repaying && options.blockGains ? "本次卡堆禁止资源收益" : `${debtFallback ? "资源不足，" : ""}${describe(changes)}`}；String Wish 标记 ${remainingBefore} → ${remainingAfter}`;
+    const summary = `${!repaying && options.blockGains ? "本次卡堆禁止资源收益" : `${debtFallback ? "资源不足，" : ""}${describe(changes)}`}；许愿线标记 ${remainingBefore} → ${remainingAfter}`;
     return { status: "ready", mode, cycleId, resource, resourceStorageKey, balanceBefore, penalty: Boolean(penalty), blockGains: Boolean(options.blockGains), debtFallback, remainingBefore, remainingAfter, beforeState, afterState, changes, summary, manualFallback: "" };
   }
   function setWish(record, state) {
@@ -373,9 +382,9 @@
     else record.explorationPersistentEffects.c4.stringWish = clone(state);
   }
   function applyWish(record, plan) {
-    if (plan?.status !== "ready" || plan.cycleId !== "c4") throw new Error(plan?.manualFallback || "请先选择 String Wish 资源");
-    if (!sameWish(wishState(record), plan.beforeState)) throw new Error("String Wish 标记已变化，请重新结算");
-    if (!(plan.mode === "gain" && plan.blockGains) && integer(record.resources?.[plan.resourceStorageKey], "String Wish 资源") !== plan.balanceBefore) throw new Error("String Wish 资源已变化，请重新结算");
+    if (plan?.status !== "ready" || plan.cycleId !== "c4") throw new Error(plan?.manualFallback || "请先选择许愿线资源");
+    if (!sameWish(wishState(record), plan.beforeState)) throw new Error("许愿线标记已变化，请重新结算");
+    if (!(plan.mode === "gain" && plan.blockGains) && integer(record.resources?.[plan.resourceStorageKey], "许愿线资源") !== plan.balanceBefore) throw new Error("许愿线资源已变化，请重新结算");
     for (const change of plan.changes) {
       const current = change.type === "add" ? record.resources?.[change.storageKey] : currentDebt(record);
       if (integer(current, change.label) !== change.before) throw new Error(`${change.label}已变化，请重新结算`);
@@ -393,7 +402,7 @@
     return { record: next, changes: clone(plan.changes), summary: plan.summary, receipt };
   }
   function undoWish(record, receipt) {
-    if (receipt?.kind !== "wish" || !sameWish(wishState(record), receipt.afterState)) throw new Error("String Wish 已有后续结算，请先撤销后续操作");
+    if (receipt?.kind !== "wish" || !sameWish(wishState(record), receipt.afterState)) throw new Error("许愿线已有后续结算，请先撤销后续操作");
     const next = clone(record);
     applyResourceChanges(next, receipt.changes, true);
     for (const change of receipt.changes.filter((item) => item.type === "stat")) {

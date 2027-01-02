@@ -163,13 +163,16 @@ dialog form { gap: 10px; }
 #reward-preview { width: min(520px, calc(100% - 24px)); }
 #reward-preview-image { display: block; width: auto; max-width: 100%; max-height: 74dvh; margin-inline: auto; object-fit: contain; }
 @media (min-width: 761px) and (max-width: 1160px) { .tracks { grid-template-columns: 1fr; } }
+:where(html.ato-apk-portrait) .content { grid-template-columns: minmax(0, 1fr); }
+:where(html.ato-apk-portrait) .tree-board { height: 40vh; min-height: 230px; }
+:where(html.ato-apk-portrait) .track-levels button { min-height: 32px; }
+:where(html.ato-apk-portrait) .node-list-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:where(html.ato-apk-portrait) .detail-grid { grid-template-columns: 1fr; }
+:where(html.ato-apk-portrait) .node-detail { max-height: 80vh; }
+/* Keep narrow landscape windows wide enough for the record sheet. */
 @media (max-width: 760px) {
   .content { grid-template-columns: minmax(0, 1fr); }
-  .tree-board { height: 40vh; min-height: 230px; }
-  .track-levels button { min-height: 32px; }
-  .node-list-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .detail-grid { grid-template-columns: 1fr; }
-  .node-detail { max-height: 80vh; }
 }
 @media (pointer: coarse) {
   button, .control { min-height: 36px; }

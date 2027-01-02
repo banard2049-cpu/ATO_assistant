@@ -1,9 +1,9 @@
-/* Layout transactions for the installed APK. Business clients and storage stay original. */
+/* Reversible portrait layouts. Business clients and storage stay original. */
 (() => {
   'use strict';
   const installers = new Map();
   const path = location.pathname.replace(/\/+$/, '');
-  const moduleMatch = path.match(/\/(record|hero|aibp|technology|map|story|briefing)(?:\/index\.html)?$/);
+  const moduleMatch = path.match(/\/(record|hero|aibp|technology|map|story|briefing|theatre)(?:\/index\.html)?$/);
   const page = moduleMatch?.[1] || (/\/index\.html$/.test(path) || !path ? 'dashboard' : '');
   let context = null, ready = document.readyState !== 'loading', environment = null, printing = false;
 
@@ -126,8 +126,12 @@
   function refresh() {
     environment = nativeEnvironment();
     const mainPage = window.top === window && !new URLSearchParams(location.search).has('second');
-    const eligible = ready && !printing && mainPage && environment?.apk === true && environment.portrait === true
-      && environment.height > environment.width && environment.width > 0 && installers.has(page);
+    // Native dimensions exclude the keyboard. In browsers use the viewport
+    // ratio, independent of user agent, screen resolution and window mode.
+    const portrait = environment
+      ? environment.portrait === true && environment.height > environment.width && environment.width > 0
+      : window.innerHeight > window.innerWidth && window.innerWidth > 0;
+    const eligible = ready && !printing && mainPage && portrait && installers.has(page);
     if (eligible === Boolean(context)) return;
     const focused = document.activeElement, scroll = {x: scrollX, y: scrollY};
     if (!eligible) {
@@ -135,7 +139,7 @@
     } else {
       const candidate = transaction(); document.documentElement.classList.add('ato-apk-portrait');
       try { installers.get(page)(candidate); context = candidate; }
-      catch (error) { candidate.destroy(); document.documentElement.classList.remove('ato-apk-portrait'); console.error('APK 手机布局加载失败，已恢复原布局。', error); }
+      catch (error) { candidate.destroy(); document.documentElement.classList.remove('ato-apk-portrait'); console.error('手机布局加载失败，已恢复原布局。', error); }
     }
     if (focused?.isConnected && !focused.closest('[hidden]')) {
       try { focused.focus({preventScroll: true}); } catch { }

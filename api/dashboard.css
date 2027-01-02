@@ -387,7 +387,8 @@ button {
 
 .step-title {
   gap: 8px 12px;
-  margin-bottom: 8px;
+  min-height: 30px;
+  margin-bottom: 0;
   font-size: 17px;
   font-weight: 600;
 }
@@ -469,6 +470,357 @@ button {
   padding: 10px 0 0;
 }
 
+/* 抽卡后将印刷效果和操作放在同一格。卡库和暂时移出牌堆仍使用原缩略图。 */
+.exploration-tools.has-results {
+  container: exploration / inline-size;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.has-results .exploration-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.has-results .exploration-buttons { margin-left: auto; }
+.has-results .exploration-buttons button:disabled { color: var(--muted); opacity: .7; }
+.app .has-results .exploration-pursuit {
+  margin: 0;
+  padding: 5px 9px;
+  border-left-width: 2px;
+  background: var(--bg);
+}
+.exploration-active-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 8px;
+  align-items: start;
+}
+.exploration-active-grid .exploration-drawn-card {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.exploration-active-grid .exploration-drawn-card[data-card-status="done"] {
+  border-color: color-mix(in srgb, var(--done) 72%, var(--line));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--done) 35%, transparent);
+}
+.exploration-active-grid .exploration-drawn-card[data-card-status="optional"] {
+  border-color: #d4961a;
+  box-shadow: inset 0 0 0 1px rgb(212 150 26 / 32%);
+}
+.exploration-active-grid .exploration-drawn-card[data-card-status="required"] {
+  border-color: #c93b33;
+  box-shadow: inset 0 0 0 1px rgb(201 59 51 / 32%);
+}
+.exploration-rule-header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+.exploration-rule-title {
+  margin: 0;
+  color: var(--accent-strong);
+  font-size: 14px;
+  line-height: 1.3;
+}
+.exploration-rule-code {
+  font: 11px/1.3 Consolas, monospace;
+  color: var(--muted);
+}
+.app .exploration-rule-header .exploration-show-original {
+  margin-left: auto;
+  padding: 0 2px;
+  min-height: 22px;
+  color: var(--accent);
+  font-size: 11px;
+  background: transparent;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.app .exploration-rule-header .exploration-show-original:hover { text-decoration-color: currentColor; }
+.exploration-rule-body {
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.exploration-rule-empty {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.exploration-rule-body .exploration-translation-rules { padding: 4px 0 0; gap: 4px; }
+.exploration-rule-body .exploration-translation-rules > .exploration-translation-rule:not(:first-child) {
+  padding-top: 0;
+  border: 0;
+}
+.exploration-rule-body .exploration-translation-branches {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.exploration-rule-body .exploration-translation-rule-lead { font-weight: 400; }
+.exploration-active-grid .exploration-translation-condition {
+  font-size: 11px;
+  border-radius: 2px;
+}
+.exploration-active-grid .exploration-translation-condition:has(> .exploration-condition-group) {
+  padding: 0;
+  margin-right: 0;
+  background: transparent;
+  box-shadow: none;
+  vertical-align: baseline;
+}
+.exploration-rule-body .is-threshold-met > .exploration-translation-condition,
+.exploration-active-grid .exploration-translation-condition.is-met:not(:has(> .exploration-condition-group)) {
+  color: var(--done);
+  background: color-mix(in srgb, var(--done) 12%, var(--panel));
+  box-shadow: inset 2px 0 var(--done);
+}
+.exploration-rule-body .is-threshold-met .exploration-translation-rule-text,
+.exploration-active-grid .exploration-translation-icon-label { font-weight: 600; }
+.exploration-active-grid .exploration-translation-icon-label { margin-inline: .12em; }
+.exploration-active-grid .exploration-translation-icon { width: 1.1em; height: 1.1em; vertical-align: -.16em; }
+.exploration-rule-value { color: var(--accent-strong); font-variant-numeric: tabular-nums; }
+.exploration-settle-status strong .exploration-rule-value { color: inherit; }
+.exploration-effect-text { display: block; font-size: 13px; line-height: 1.45; }
+.exploration-rule-body .exploration-translation-footer {
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+}
+.exploration-active-grid .exploration-settle,
+.has-results .exploration-batch-report {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.exploration-active-grid .exploration-settle > * { min-width: 0; }
+.exploration-active-grid .exploration-drawn-card > .exploration-settle {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 0;
+}
+.exploration-active-grid .exploration-drawn-card > .exploration-settle:not(:has(> :not(:empty))) {
+  display: none;
+}
+.exploration-active-grid .exploration-settle > :empty,
+.exploration-active-grid .exploration-option-tools > :empty { display: none; }
+.exploration-active-grid :is(.exploration-option-tools, .exploration-delay-tools) {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+/* 卡片内只在「自动结算」与「手动结算」之间画一条分割线。 */
+.exploration-active-grid [data-settle-divider="true"] {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+.exploration-card-effects { display: grid; gap: 6px; grid-template-columns: minmax(0, 1fr); }
+.exploration-card-effects:empty { display: none; }
+.exploration-active-grid .exploration-option-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.exploration-active-grid .exploration-option-tools > :is(div, select) { width: 100%; }
+.exploration-active-grid .exploration-settle-status,
+.has-results .exploration-settle-manual,
+.has-results .exploration-batch-result {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.exploration-active-grid .exploration-settle > .exploration-settle-status,
+.exploration-card-effects > .exploration-settle-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.exploration-active-grid :is(.exploration-effect-controls, .exploration-settle-actions) {
+  gap: 6px;
+  align-items: center;
+}
+.exploration-active-grid .exploration-effect-controls > span:first-child {
+  margin-right: auto;
+  color: var(--muted);
+}
+.exploration-active-grid :is(.exploration-settle, .exploration-card-effects):has(> .exploration-settle-actions > button:only-child) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.exploration-active-grid :is(.exploration-settle, .exploration-card-effects) > .exploration-settle-actions:has(> button:only-child) { margin-left: auto; }
+.exploration-active-grid .exploration-settle > div:not(.exploration-settle-status, .exploration-settle-actions),
+.exploration-card-effects > ul { width: 100%; }
+.app .exploration-active-grid .exploration-settle :is(button, a.secondary, select) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 28px;
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+  text-align: center;
+  white-space: normal;
+}
+.exploration-active-grid .exploration-settle-actions > :is(button, a, details) {
+  flex: 1 1 auto;
+}
+.exploration-active-grid .exploration-settle-actions > :is(details, .exploration-settle-choice) {
+  flex-basis: 100%;
+}
+.exploration-active-grid .exploration-settle-actions summary,
+.exploration-effect-description > summary,
+.has-results .exploration-batch-report > summary {
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 12px;
+}
+.exploration-active-grid .exploration-settle summary::marker,
+.has-results .exploration-batch-report > summary::marker { color: var(--accent); }
+.exploration-effect-description[open] > div { margin: 6px 0; }
+.exploration-effect-pending {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.exploration-effect-pending::before {
+  content: "";
+  flex: 0 0 5px;
+  height: 5px;
+  align-self: center;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.exploration-active-grid .exploration-settle-manual {
+  list-style: none;
+  padding: 0;
+}
+.exploration-active-grid .exploration-settle-manual > li {
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+}
+.exploration-active-grid .exploration-settle-manual > li + li {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--line);
+}
+
+/* 结算中保留计数并可展开清单。没有待办时与两个折叠入口共享一行。 */
+.has-results > .exploration-batch-report {
+  background: var(--bg);
+  padding: 9px 12px;
+}
+.has-results > details.exploration-batch-report {
+  display: block;
+  padding: 0;
+}
+.has-results > details.exploration-batch-report > summary {
+  padding: 9px 12px;
+  font-weight: 600;
+}
+.has-results > details.exploration-batch-report > summary:hover { background: var(--accent-soft); }
+.has-results > details.exploration-batch-report > :is(ul, p) { margin: 0 12px 10px; }
+.has-results > details.exploration-batch-report > p { color: var(--muted); font-size: 12px; }
+.has-results .exploration-batch-result { padding: 0; }
+.has-results .exploration-batch-report .exploration-settle-manual {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 4px 24px;
+}
+.has-results .exploration-batch-report li { margin: 0; }
+.has-results .exploration-removed-piles {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  border-top: 1px solid var(--line);
+}
+#appShell .has-results .exploration-removed-piles > details { border-top: 0; }
+.has-results .exploration-removed-piles > details[open] { flex-basis: 100%; }
+.has-results .exploration-removed-piles > .exploration-batch-report { margin-left: auto; }
+.exploration-removed-piles .exploration-batch-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--done);
+}
+.exploration-removed-piles .exploration-batch-result::before {
+  content: "";
+  width: 5px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+@container exploration (max-width: 480px) {
+  .has-results .exploration-buttons { width: 100%; }
+  .has-results .exploration-buttons button { flex: 1 1 auto; }
+  .exploration-active-grid .exploration-drawn-card { padding: 9px; gap: 10px; }
+  .app .exploration-rule-header .exploration-show-original { min-height: 44px; }
+  .app .exploration-active-grid .exploration-settle :is(button, a.secondary, select) { min-height: 44px; }
+  .has-results .exploration-removed-piles { gap: 0 12px; }
+  .has-results .exploration-removed-piles > .exploration-batch-report { margin-left: 0; }
+}
+
+.exploration-pile-dialog {
+  box-sizing: border-box;
+  width: min(760px, 94vw);
+  max-width: 94vw;
+  max-height: 88dvh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  overflow: hidden;
+}
+.exploration-pile-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.exploration-pile-dialog::backdrop {
+  background: rgb(0 0 0 / 48%);
+}
+.exploration-pile-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.exploration-pile-dialog-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--accent-strong);
+}
+.exploration-pile-dialog-body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 14px 16px 16px;
+}
+.exploration-pile-dialog .exploration-builder-body {
+  padding: 0;
+}
+.exploration-pile-dialog .exploration-drawn-grid {
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 10px;
+}
+
 .app :is(.survey-constants, .structure-tech-tools) {
   border: 1px solid var(--line);
   border-left: 2px solid var(--accent);
@@ -545,21 +897,10 @@ button {
   background: var(--accent-soft);
 }
 
-.app .step-track-reminder.calamity {
-  border: 1px solid #dcae9f;
-  border-left: 4px solid #a52206;
-  background: #f8ded8;
-}
-
 .app .step-track-reminder.story-progress {
   border: 1px solid #a6cbb6;
   border-left: 4px solid #216849;
   background: #dcefe3;
-}
-
-.app .step-track-reminder.calamity .step-track-tag {
-  background: #a52206;
-  color: #fff;
 }
 
 .app .step-track-reminder:is(.terrain, .calamity, .story-progress) .step-track-desc {
@@ -668,6 +1009,20 @@ button {
   border: 1px solid #d8c48f;
   border-left: 4px solid #8a6a12;
   background: #f7f0dc;
+  color: var(--ink);
+}
+
+/* 灾祸提醒（含探索卡带出的灾祸）必须压过 .exploration-card 的黑灰底，统一用灾祸红。 */
+.app .step-track-reminder.calamity {
+  border: 1px solid #dcae9f;
+  border-left: 4px solid #a52206;
+  background: #f8ded8;
+  color: var(--ink);
+}
+
+.app .step-track-reminder.calamity .step-track-tag {
+  background: #a52206;
+  color: #fff;
 }
 
 /* 整条有底色的提醒，说明文字改用正文色，别在彩底上发灰。 */
@@ -1056,10 +1411,95 @@ button {
 @media (pointer: coarse) {
   .app .structure-tech-entry > summary { min-height: 44px; }
 }
-.app .structure-save-reminder { margin: 8px 0; padding: 8px; font-size: 10px; line-height: 1.55; }
-.app .structure-save-reminder .exploration-settle-actions button { min-width: calc(4em + 18px); }
-.app .structure-save-reminder details { margin: 6px 0; }
-.app .structure-save-reminder p { margin: 6px 0; }
+.app .structure-save-reminder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4px 8px;
+  margin: 5px 0 0;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  background: var(--bg);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.app .structure-save-reminder > details {
+  grid-column: 1;
+  margin: 0;
+  min-width: 0;
+}
+.app .structure-save-reminder > details:first-of-type {
+  grid-row: 1;
+}
+.app .structure-save-reminder > details[open] {
+  grid-column: 1 / -1;
+}
+.app .structure-save-reminder > details > summary {
+  padding: 4px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+.app .structure-save-reminder > details[open]:first-of-type > summary {
+  padding-right: 76px;
+}
+.app .structure-save-reminder.is-manual > details[open]:first-of-type > summary {
+  padding-right: 112px;
+}
+.app .structure-save-reminder > .structure-save-fallback {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  color: var(--muted);
+}
+.app .structure-save-reminder > .exploration-settle-actions {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  align-self: start;
+  margin: 0;
+  z-index: 1;
+}
+.app .structure-save-reminder > .exploration-settle-actions button {
+  flex: 0 0 auto;
+  min-width: calc(3.5em + 12px);
+  white-space: nowrap;
+}
+/* 探索卡放置提醒条里的豁免区与左侧指示物放置块同排：对齐高度（24px 按钮 + 2px 上下内边距 = 30px）。 */
+.app .exploration-token-placement-tools > .card-token-placement-tools {
+  margin-top: 0;
+}
+.app .exploration-token-placement-tools > .structure-save-reminder {
+  margin: 0;
+  padding: 2px 6px;
+  border: 1px solid #0002;
+  border-left: 2px solid var(--accent);
+  background: #ffffff70;
+}
+.app .step-track-reminder.calamity .exploration-token-placement-tools > .structure-save-reminder {
+  border-left-color: #a52206;
+}
+.app .step-track-reminder.advance .exploration-token-placement-tools > .structure-save-reminder {
+  border-left-color: #8a6a12;
+}
+.app .exploration-token-placement-tools > .structure-save-reminder > details > summary {
+  padding-block: 0;
+  line-height: 24px;
+}
+.app .exploration-token-placement-tools > .structure-save-reminder > .structure-save-fallback {
+  line-height: 24px;
+}
+.app .exploration-token-placement-tools > .structure-save-reminder > .exploration-settle-actions button {
+  min-height: 24px;
+  padding: 2px 7px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+.app .structure-save-reminder details details { margin: 5px 0 0; }
+.app .structure-save-reminder p { margin: 5px 0 0; font-weight: 400; color: var(--ink); }
+.app .structure-save-reminder .structure-save-note { color: var(--muted); font-size: 11px; }
 
 .app .exploration-delay-tools {
   font-size: 10px;

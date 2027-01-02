@@ -15,6 +15,7 @@ import android.widget.TextView;
 import android.widget.HorizontalScrollView;
 import android.view.Gravity;
 import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.graphics.Typeface;
 import android.text.TextUtils;
 import android.widget.LinearLayout;
@@ -55,11 +56,26 @@ public final class MainActivity extends Activity {
     StoryWebViewSession story;
     AtomicLong requests = new AtomicLong();
     String title = "新页面";
+    TabTheme theme;
     boolean loginPage;
     boolean dashboardAuthenticated;
   }
+  private static final class TabTheme {
+    // Cycle I until the first page reports its actual palette from assets/theme.js.
+    static final TabTheme DEFAULT = new TabTheme(0x5f341b, 0xfffdfb, 0xf0e3d7);
+    final int accent, panel, soft;
+
+    TabTheme(int accent, int panel, int soft) {
+      this.accent = 0xff000000 | accent;
+      this.panel = 0xff000000 | panel;
+      this.soft = 0xff000000 | soft;
+    }
+  }
   private final ArrayList<PageTab> tabs = new ArrayList<>();
   private PageTab activeTab;
+  private LinearLayout layout;
+  private LinearLayout toolbar;
+  private TextView addTabButton;
   private HorizontalScrollView tabScroll;
   private LinearLayout tabStrip;
   private volatile WebView exportOwner;
@@ -99,11 +115,8 @@ public final class MainActivity extends Activity {
     localApi.attachImageIndex(atopackStore::aibpImageIndex);
     secondScreenServer = new LocalSecondScreenServer(this, atopackStore, localApi);
     localApi.attachSecondScreenServer(secondScreenServer);
-    LinearLayout layout = new LinearLayout(this);
+    layout = new LinearLayout(this);
     layout.setOrientation(LinearLayout.VERTICAL);
-    // Android 15 draws the status bar transparently over this root view.
-    // Paint the inset area dark so the white system clock and icons stay legible.
-    layout.setBackgroundColor(Color.rgb(31, 48, 45));
     // Android 15 enforces edge-to-edge for target SDK 35. Keep both the
     // toolbar and page contents clear of status/navigation bars and cutouts.
     layout.setOnApplyWindowInsetsListener((view, insets) -> {
@@ -121,8 +134,7 @@ public final class MainActivity extends Activity {
       scheduleMobileLayoutEnvironmentUpdate();
       return insets;
     });
-    LinearLayout toolbar = new LinearLayout(this);
-    toolbar.setBackgroundColor(Color.rgb(31, 48, 45));
+    toolbar = new LinearLayout(this);
     toolbar.setGravity(Gravity.CENTER_VERTICAL);
     tabScroll = new HorizontalScrollView(this);
     tabScroll.setHorizontalScrollBarEnabled(false);
@@ -131,14 +143,13 @@ public final class MainActivity extends Activity {
     tabStrip.setOrientation(LinearLayout.HORIZONTAL);
     tabScroll.addView(tabStrip);
     toolbar.addView(tabScroll, new LinearLayout.LayoutParams(0, dp(48), 1));
-    TextView add = new TextView(this);
-    add.setText("＋");
-    add.setTextSize(24);
-    add.setTextColor(Color.WHITE);
-    add.setGravity(Gravity.CENTER);
-    add.setContentDescription("打开新页面");
-    add.setOnClickListener(v -> openNewTab());
-    toolbar.addView(add, new LinearLayout.LayoutParams(dp(48), dp(48)));
+    addTabButton = new TextView(this);
+    addTabButton.setText("＋");
+    addTabButton.setTextSize(24);
+    addTabButton.setGravity(Gravity.CENTER);
+    addTabButton.setContentDescription("打开新页面");
+    addTabButton.setOnClickListener(v -> openNewTab());
+    toolbar.addView(addTabButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
     layout.addView(toolbar);
     rootView = new FrameLayout(this);
     rootView.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
@@ -232,13 +243,27 @@ public final class MainActivity extends Activity {
   }
 
   private void updateTabs(boolean revealActive) {
+    TabTheme theme = activeTab == null ? TabTheme.DEFAULT : activeTab.theme;
+    // Android 15 draws transparent system bars over the root view.
+    layout.setBackgroundColor(theme.accent);
+    if (android.os.Build.VERSION.SDK_INT < 35) {
+      getWindow().setStatusBarColor(theme.accent);
+      getWindow().setNavigationBarColor(theme.accent);
+    }
+    toolbar.setBackgroundColor(theme.panel);
+    addTabButton.setTextColor(theme.accent);
     tabStrip.removeAllViews();
     View selected = null;
     for (PageTab tab : tabs) {
       LinearLayout item = new LinearLayout(this);
       item.setOrientation(LinearLayout.HORIZONTAL);
       item.setGravity(Gravity.CENTER_VERTICAL);
-      item.setBackgroundColor(tab == activeTab ? Color.rgb(245, 241, 232) : Color.rgb(53, 73, 69));
+      boolean active = tab == activeTab;
+      int textColor = active ? Color.WHITE : theme.accent;
+      GradientDrawable background = new GradientDrawable();
+      background.setCornerRadius(dp(6));
+      background.setColor(active ? theme.accent : theme.soft);
+      item.setBackground(background);
       LinearLayout.LayoutParams itemParams = new LinearLayout.LayoutParams(dp(150), dp(42));
       itemParams.setMargins(dp(4), dp(4), 0, dp(2));
       tabStrip.addView(item, itemParams);
@@ -249,20 +274,20 @@ public final class MainActivity extends Activity {
       label.setEllipsize(TextUtils.TruncateAt.END);
       label.setPadding(dp(12), 0, dp(4), 0);
       label.setGravity(Gravity.CENTER_VERTICAL);
-      label.setTextColor(tab == activeTab ? Color.rgb(25, 47, 41) : Color.WHITE);
-      label.setTypeface(null, tab == activeTab ? Typeface.BOLD : Typeface.NORMAL);
+      label.setTextColor(textColor);
+      label.setTypeface(null, active ? Typeface.BOLD : Typeface.NORMAL);
       label.setContentDescription("切换到 " + tab.title);
       label.setOnClickListener(v -> selectTab(tab));
       item.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1));
       TextView close = new TextView(this);
       close.setText("×");
       close.setTextSize(20);
-      close.setTextColor(tab == activeTab ? Color.rgb(25, 47, 41) : Color.WHITE);
+      close.setTextColor(textColor);
       close.setGravity(Gravity.CENTER);
       close.setContentDescription("关闭 " + tab.title);
       close.setOnClickListener(v -> closeTab(tab));
       item.addView(close, new LinearLayout.LayoutParams(dp(42), ViewGroup.LayoutParams.MATCH_PARENT));
-      if (tab == activeTab) selected = item;
+      if (active) selected = item;
     }
     if (revealActive && selected != null) {
       final View target = selected;
@@ -346,6 +371,8 @@ public final class MainActivity extends Activity {
   }
 
   private void createWebView(PageTab tab, String url) {
+    // Avoid a flash of cycle I while a new page is loading.
+    if (tab.theme == null) tab.theme = activeTab == null ? TabTheme.DEFAULT : activeTab.theme;
     final WebView view = new WebView(this);
     tab.view = view;
     tab.story = new StoryWebViewSession(ROOT);
@@ -700,6 +727,16 @@ public final class MainActivity extends Activity {
     @android.webkit.JavascriptInterface public String mobileLayoutEnvironment() {
       return tab.closed || tab.view != owner || owner == retiringStoryWebView
           ? MobileLayoutEnvironment.UNAVAILABLE : mobileLayoutEnvironment;
+    }
+
+    @android.webkit.JavascriptInterface public void setTabTheme(int accent, int panel, int soft) {
+      runOnUiThread(() -> {
+        if (tab.closed || tab.view != owner || owner == retiringStoryWebView) return;
+        TabTheme next = new TabTheme(accent, panel, soft);
+        if (tab.theme.accent == next.accent && tab.theme.panel == next.panel && tab.theme.soft == next.soft) return;
+        tab.theme = next;
+        if (tab == activeTab) updateTabs(false);
+      });
     }
 
     @android.webkit.JavascriptInterface public boolean openModuleTab(String url) {
