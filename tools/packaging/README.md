@@ -20,12 +20,13 @@ creates it through its volume/container startup; Android uses app-private storag
 Finished files are written to the repository's untracked `export` directory.
 The directory is created on demand and ignored in its entirety by Git.
 
-The eight-page compact layout is application code in `assets/mobile/`. It is
-enabled only when the installed host's `mobileLayoutEnvironment()` reports a
-portrait content area. Browser, LAN, second-screen and landscape views retain
-their original composition. The host excludes the keyboard from this geometry.
-Layout transactions move the existing controls and restore them on rotation;
-they do not replace business clients or storage. `tools/mobile-preview/` remains
+The shared portrait layout controller lives in `assets/mobile/`. In the APK,
+`mobileLayoutEnvironment()` measures the content area excluding the keyboard.
+In browsers, the dashboard and all main modules switch to their compact layouts
+when the viewport is taller than it is wide. Square and landscape windows, embedded
+frames, second screens and print views keep their original composition.
+Layout changes move the existing controls and restore them on rotation or
+resize without replacing business clients or storage. `tools/mobile-preview/` remains
 a development-only, memory-backed preview and is excluded from packaged output.
 
 Run `python tools/test_android_campaign_import.py` from the repository root to

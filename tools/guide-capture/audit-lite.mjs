@@ -27,7 +27,7 @@ const ALLOWED_PATHS = new Set([
   'assets/campaign-session.js', 'assets/cycle-symbols.js', 'assets/exploration-card-rules.js',
   'assets/exploration-card-resource-rules.js', 'assets/exploration-card-resources.js',
   'assets/exploration-card-tags.js', 'assets/jsave-import.js', 'assets/jsave-tables.js',
-  'assets/page-focus-router.js', 'assets/story-doom-card-data.js', 'assets/term-language.js',
+  'assets/page-focus-router.js', 'assets/story-doom-card-data.js', 'assets/survey-terrain-localization.js', 'assets/term-language.js',
   'assets/update/app-version.js',
   'assets/update/update-check.css', 'assets/update/update-check.js', 'assets/vendor/gifenc.js',
   'tools/packaging/android/app/src/main/res/drawable-nodpi/app_icon.jpg',

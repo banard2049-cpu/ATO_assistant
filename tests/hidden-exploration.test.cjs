@@ -167,7 +167,7 @@ test('lazy shared library preserves saved hidden selections without opening the 
   class Element {
     constructor(tag) { this.tag = tag; this.children = []; this.listeners = {}; this.style = {}; }
     append(...children) { children.forEach(child => this.appendChild(child)); }
-    prepend(child) { this.appendChild(child); this.children.unshift(this.children.pop()); }
+    prepend(...children) { [...children].reverse().forEach(child => { this.appendChild(child); this.children.unshift(this.children.pop()); }); }
     appendChild(child) {
       if (child.parent) child.parent.children.splice(child.parent.children.indexOf(child), 1);
       child.parent = this;
@@ -212,23 +212,21 @@ test('lazy shared library preserves saved hidden selections without opening the 
   });
   vm.runInContext(fn('createExplorationTools'), ctx);
   const tools = ctx.createExplorationTools();
-  const builder = all(tools).find(node => node.className === 'exploration-builder');
-  const pile = all(tools).find(node => node.className === 'exploration-removed-pile');
-  assert.equal(hiddenBuilds, 0, 'folded tools should not build the hidden menu');
-  builder.open = true;
-  builder.listeners.toggle();
+  const builder = all(tools).find(node => String(node.className || '').includes('exploration-builder'));
+  const pile = all(tools).find(node => String(node.className || '').includes('exploration-removed-pile'));
+  assert.equal(hiddenBuilds, 0, 'unopened dialog should not build the hidden menu');
+  builder.listeners.click();
   const apply = all(tools).find(node => node.textContent === '应用选择');
   apply.listeners.click();
   assert.deepEqual(applied[0], ['6404', '8201'], 'unopened secret menu must retain saved selections');
   hiddenSelected.delete('8201');
   hiddenSelected.add('8202');
-  pile.open = true;
-  pile.listeners.toggle();
-  builder.listeners.toggle();
-  assert.equal(hiddenBuilds, 1, 'moving the shared library must not reset hidden selections');
-  assert.ok(pile.contains(apply));
-  apply.listeners.click();
-  assert.deepEqual(applied[1], ['6404', '8202'], 'new hidden choices must survive pane changes');
+  pile.listeners.click();
+  builder.listeners.click();
+  assert.equal(hiddenBuilds, 1, 'reopening the library dialog must not reset hidden selections');
+  const applyAgain = all(tools).find(node => node.textContent === '应用选择');
+  applyAgain.listeners.click();
+  assert.deepEqual(applied[1], ['6404', '8202'], 'new hidden choices must survive dialog switches');
 });
 
 test('focus after spoiler confirmation preserves the picker when records are unchanged', async () => {

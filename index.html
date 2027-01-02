@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ATO 战役主控台</title>
+  <title>主控台</title>
   <style>
     :root {
       color-scheme: light;
@@ -662,7 +662,7 @@
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
-      margin-bottom: 4px;
+      margin-bottom: 0;
       font-weight: 900;
     }
 
@@ -676,6 +676,63 @@
       color: var(--muted);
       font-size: 12px;
       font-weight: 800;
+    }
+
+    .step-caption,
+    .step-track-caption {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: inherit;
+      align-items: center;
+    }
+
+    [data-dashboard-help],
+    .dashboard-help {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .step-caption,
+    .step-track-caption,
+    .misc-settings-panel [data-dashboard-help] > :first-child {
+      cursor: help;
+    }
+
+    .step-kind,
+    .step-track-title-text,
+    .misc-settings-panel [data-dashboard-help] > :first-child {
+      text-decoration: underline dotted var(--muted);
+      text-underline-offset: 4px;
+    }
+
+    .step-caption > :focus-visible,
+    .step-track-caption > :focus-visible,
+    .step-track-title[data-dashboard-help]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .app .dashboard-help[role="tooltip"] {
+      position: fixed;
+      z-index: 60;
+      width: max-content;
+      max-width: min(28rem, 100vw - 24px);
+      margin: 0;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      background: var(--panel);
+      color: var(--ink);
+      box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
+
+    .dashboard-help strong {
+      color: var(--accent-strong);
     }
 
     .app .settings-language-menu button[aria-checked="true"] {
@@ -717,7 +774,6 @@
       flex-wrap: wrap;
       gap: 7px;
       align-items: center;
-      margin-bottom: 3px;
       font-size: 13px;
       font-weight: 900;
     }
@@ -779,6 +835,7 @@
     }
 
     .step-track-desc {
+      margin-top: 3px;
       color: var(--muted);
       font-size: 13px;
       line-height: 1.45;
@@ -794,7 +851,7 @@
     .card-token-limit-warning { color: #9d4b13; font-weight: 800; }
     .card-track-counter-label.card-token-limit-warning { color: #9d4b13; }
     .card-token-note { flex-basis: 100%; color: var(--muted); font-size: 11px; }
-    .exploration-token-placement-tools { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+    .exploration-token-placement-tools { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-start; margin-top: 6px; }
 
     .mnemos-node-link {
       display: inline-block;
@@ -1036,36 +1093,6 @@
       align-items: start;
     }
 
-    .exploration-active-grid {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .exploration-active-grid > .exploration-drawn-card {
-      width: min(100%, 190px);
-    }
-
-    .exploration-active-grid > .exploration-drawn-card.is-landscape {
-      width: min(100%, 392px);
-    }
-
-    .exploration-active-grid .exploration-drawn-face.is-landscape {
-      position: relative;
-      aspect-ratio: 740 / 470;
-    }
-
-    .exploration-active-grid .exploration-drawn-image.is-rotated {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: calc(100% * 470 / 740);
-      height: calc(100% * 740 / 470);
-      transform: translate(-50%, -50%) rotate(90deg);
-      background-repeat: no-repeat;
-    }
-
     .exploration-drawn-card {
       display: grid;
       gap: 5px;
@@ -1157,9 +1184,14 @@
     }
 
     .exploration-settle-actions button.exploration-settle-choice {
-      border-color: rgba(138, 90, 18, 0.35);
-      background: #fff8e8;
-      color: #8a5a12;
+      border-color: var(--line);
+      background: var(--panel);
+      color: var(--ink);
+    }
+
+    .exploration-settle-actions button.exploration-settle-choice:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .exploration-settle-actions button:disabled {
@@ -1170,7 +1202,7 @@
     .exploration-settle-manual {
       margin: 0;
       padding-left: 14px;
-      color: #8a5a12;
+      color: var(--ink);
       font-size: 10px;
       font-weight: 800;
       line-height: 1.35;
@@ -3355,11 +3387,15 @@
       margin-top: 0;
     }
 
+    #roundEndStatus:not(:empty) {
+      margin-top: 6px;
+    }
+
     .step-action-context {
       grid-column: 1 / -1;
       display: grid;
       gap: 6px;
-      margin-top: 2px;
+      margin-top: 10px;
       border-top: 1px solid var(--line);
       padding-top: 8px;
       color: var(--ink);
@@ -3582,6 +3618,14 @@
       line-height: 1;
     }
 
+    .misc-setting-group .second-screen-card {
+      display: contents;
+    }
+
+    #secondScreenHint:empty {
+      display: none;
+    }
+
     .second-screen-hint {
       color: var(--muted);
       font-size: 12px;
@@ -3594,7 +3638,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 4px;
+      margin-top: 10px;
       padding-top: 10px;
       border-top: 1px solid var(--line);
     }
@@ -3864,24 +3908,24 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./api/dashboard.css?v=20261118-development-events">
+  <link rel="stylesheet" href="./api/dashboard.css?v=20270103-step-center">
   <link rel="stylesheet" href="./assets/theme.css?v=20261114-misc-settings21">
   <script src="./story/data/english-source-data.js?v=20261011-english4"></script>
   <script src="./assets/theme.js?v=20261114-light-sidebar1" defer></script>
   <script src="./assets/misc-picker.js?v=20261114-misc-picker2" defer></script>
   <link rel="stylesheet" href="./assets/update/update-check.css?v=2">
   <link rel="stylesheet" href="./assets/card-art.css?v=20261017-fan-fringe5">
-  <link rel="stylesheet" href="./assets/exploration-card-translations.css?v=8">
+  <link rel="stylesheet" href="./assets/exploration-card-translations.css?v=10">
   <link rel="stylesheet" href="./assets/clues/clue-card-localization.css?v=20261208-clue-mixed1">
   <script src="./assets/fan-card-trims-data.js?v=20261020-fan-scan3" defer></script>
   <script src="./assets/fan-card-trims.js?v=20261205-exploration" defer></script>
   <script src="./assets/card-art.js?v=20261020-title-guard1" defer></script>
   <link rel="stylesheet" href="./technology/tech-card-localization.css?v=20261203-thumbnails">
   <link rel="stylesheet" href="./technology/trade-planner.css?v=20261019-negotiation-layout1">
-  <!-- Mobile composition is enabled only by the installed APK in portrait. -->
+  <!-- Use the compact layout in portrait browser windows and the APK. -->
   <link rel="stylesheet" href="./assets/mobile/common.css?v=20261028-apk-portrait1">
   <link rel="stylesheet" href="./assets/mobile/dashboard.css?v=20261028-apk-portrait1">
-  <script src="./assets/mobile/layout.js?v=20261028-apk-portrait1" defer></script>
+  <script src="./assets/mobile/layout.js?v=20270102-viewport1" defer></script>
   <script src="./assets/mobile/dashboard.js?v=20261028-apk-portrait1" defer></script>
 </head>
 <body data-theme-dashboard>
@@ -4032,10 +4076,10 @@
           <div class="panel-head"><h2>杂项设置</h2></div>
           <div class="panel-body misc-settings-controls">
             <div class="misc-setting-group">
-              <div class="theme-mode-row">
+              <div class="theme-mode-row" data-dashboard-help>
                 <label for="themeModeToggle">界面配色</label>
                 <div class="settings-language-picker misc-picker" data-misc-picker>
-                  <button id="themeModeToggle" type="button" class="secondary settings-toggle-button" aria-haspopup="menu" aria-expanded="false" aria-label="界面配色" title="界面配色" data-dashboard-readonly-allowed><span data-picker-label>自动</span></button>
+                  <button id="themeModeToggle" type="button" class="secondary settings-toggle-button" aria-haspopup="menu" aria-expanded="false" aria-label="界面配色" aria-describedby="themeModeHelp" data-dashboard-readonly-allowed><span data-picker-label>自动</span></button>
                   <div id="themeModeMenu" class="settings-language-menu" role="menu" aria-label="界面配色" hidden></div>
                   <select id="themeModeSelect" class="misc-select" hidden data-dashboard-readonly-allowed>
                     <option value="auto">自动</option>
@@ -4056,20 +4100,20 @@
                   <label>B<input type="number" data-theme-rgb min="0" max="255" step="1" value="38" aria-label="B 蓝色" data-dashboard-readonly-allowed></label>
                 </div>
               </div>
-              <p class="theme-note">同步当前浏览器中的所有模块。自定义颜色会自动生成背景、边框和按钮配色。</p>
+              <p id="themeModeHelp" class="dashboard-help" role="tooltip" hidden>同步当前浏览器中的所有模块。自定义颜色会自动生成背景、边框和按钮配色。</p>
             </div>
             <div class="misc-setting-group">
-              <div class="page-navigation-control">
+              <div class="page-navigation-control" data-dashboard-help>
                 <span>页面跳转</span>
-                <button id="pageNavigationModeToggle" type="button" class="secondary settings-toggle-button" aria-pressed="false" data-dashboard-readonly-allowed>多页跳转</button>
+                <button id="pageNavigationModeToggle" type="button" class="secondary settings-toggle-button" aria-pressed="false" aria-describedby="pageNavigationHelp" data-dashboard-readonly-allowed>多页跳转</button>
               </div>
-              <p class="theme-note">多页模式按模块打开或复用独立网页；单页模式在当前网页中切换模块。</p>
+              <p id="pageNavigationHelp" class="dashboard-help" role="tooltip" hidden>多页模式按模块打开或复用独立网页；单页模式在当前网页中切换模块。</p>
             </div>
             <div class="misc-setting-group">
-              <div class="misc-setting-heading">
+              <div class="misc-setting-heading" data-dashboard-help>
                 <h3>宿敌结算</h3>
                 <div class="settings-language-picker misc-picker" data-misc-picker>
-                  <button id="pursuitSettlementToggle" type="button" class="secondary settings-toggle-button" aria-haspopup="menu" aria-expanded="false" aria-label="探索抽卡后的宿敌处理" title="自动：结算探索卡时按追踪标记自动生成或移动宿敌。手动：只在探索步骤显示追踪标记数量与明细，不自动结算宿敌；宿敌未引入时，追踪标记忽略。" data-dashboard-readonly-allowed><span data-picker-label>自动结算</span></button>
+                  <button id="pursuitSettlementToggle" type="button" class="secondary settings-toggle-button" aria-haspopup="menu" aria-expanded="false" aria-label="探索抽卡后的宿敌处理" aria-describedby="pursuitSettlementHelp" data-dashboard-readonly-allowed><span data-picker-label>自动结算</span></button>
                   <div id="pursuitSettlementMenu" class="settings-language-menu" role="menu" aria-label="探索抽卡后的宿敌处理" hidden></div>
                   <select id="pursuitSettlementMode" class="misc-select" hidden data-dashboard-readonly-allowed>
                     <option value="auto">自动结算</option>
@@ -4077,13 +4121,14 @@
                   </select>
                 </div>
               </div>
-              <p class="misc-note">自动：按追踪标记生成或移动宿敌。手动：只显示标记，由你自行结算。</p>
+              <p id="pursuitSettlementHelp" class="dashboard-help" role="tooltip" hidden data-english-text="Auto: pursuit markers spawn or move the Adversary when you resolve Exploration cards. Manual: the Exploration step shows the markers for you to resolve. Ignore them until the Adversary is introduced.">自动：结算探索卡时按追踪标记自动生成或移动宿敌。手动：只在探索步骤显示追踪标记数量与明细，不自动结算宿敌；宿敌未引入时，追踪标记忽略。</p>
             </div>
             <div class="misc-setting-group">
-              <div class="misc-setting-heading second-screen-heading">
+              <div class="misc-setting-heading second-screen-heading" data-dashboard-help>
                 <h3>第二屏幕</h3>
-                <button id="secondScreenToggle" type="button" class="secondary settings-toggle-button" aria-pressed="false" data-dashboard-readonly-allowed>开启</button>
+                <button id="secondScreenToggle" type="button" class="secondary settings-toggle-button" aria-pressed="false" aria-describedby="secondScreenHelp" data-dashboard-readonly-allowed>开启</button>
               </div>
+              <p id="secondScreenHelp" class="dashboard-help" role="tooltip" hidden>打开后，局域网设备可通过网址查看地图、决战版图或故事。</p>
               <div class="second-screen-card">
                 <div id="secondScreenAddress" class="second-screen-address" hidden>
                   <input id="secondScreenUrl" type="text" readonly aria-label="第二屏幕网址">
@@ -4113,7 +4158,7 @@
                   <button id="secondScreenRotateButton" type="button" class="secondary second-screen-icon-button" aria-label="逆时针旋转第二屏幕左侧区域，当前 0 度" title="当前 0°，点击逆时针旋转 90°">↺</button>
                   <button id="secondScreenSwapButton" type="button" class="secondary second-screen-icon-button" aria-label="交换第二屏幕左右区域" title="交换 Boss/AIBP 与决战版图的位置">⇄</button>
                 </div>
-                <p id="secondScreenHint" class="second-screen-hint">打开后，局域网设备可通过网址查看地图、决战版图或故事。</p>
+                <p id="secondScreenHint" class="second-screen-hint" role="status"></p>
               </div>
             </div>
             <div class="misc-setting-group">
@@ -4238,20 +4283,20 @@
   <script src="./map/c4-cloud-chase.js?v=20261208-cloud-map2"></script>
   <script src="./assets/exploration-card-tags.js?v=20261018-card-audit1"></script>
   <script src="./assets/exploration-card-rules.js?v=20261018-card-audit1"></script>
-  <script src="./assets/exploration-card-resource-rules.js?v=20261013-automation5"></script>
-  <script src="./assets/exploration-card-effects.js?v=20261219-record-resources"></script>
-  <script src="./assets/exploration-card-conditions.js?v=20261018-card-audit2"></script>
-  <script src="./assets/exploration-card-options.js?v=20261117-resource-types1"></script>
+  <script src="./assets/exploration-card-resource-rules.js?v=20270103-zh-settle1"></script>
+  <script src="./assets/exploration-card-effects.js?v=20270103-zh-settle1"></script>
+  <script src="./assets/exploration-card-conditions.js?v=20270103-zh-settle1"></script>
+  <script src="./assets/exploration-card-options.js?v=20270103-zh-settle1"></script>
   <script src="./assets/exploration-card-choices.js?v=20261013-next-choices12"></script>
-  <script src="./assets/exploration-card-delays.js?v=20261013-automation5"></script>
+  <script src="./assets/exploration-card-delays.js?v=20270103-zh-settle1"></script>
   <script src="./assets/exploration-card-resources.js?v=20261018-card-audit1"></script>
   <script src="./assets/exploration-card-translations-data.js?v=8"></script>
   <script src="./assets/exploration-card-layouts.js?v=4"></script>
   <script src="./technology/gear-card-overlay.js?v=20261206-exploration"></script>
-  <script src="./assets/exploration-card-overlay.js?v=10"></script>
+  <script src="./assets/exploration-card-overlay.js?v=11"></script>
   <script src="./aibp/boss-search.js?v=20261206-glossary"></script>
   <script src="./theatre/terms.js?v=6"></script>
-  <script src="./assets/exploration-card-translations.js?v=16"></script>
+  <script src="./assets/exploration-card-translations.js?v=23"></script>
   <script src="./technology/negotiation-rules.js?v=20261117-resource-types1"></script>
   <script src="./technology/voyage-action-rules.js?v=20261110-chronosail"></script>
   <script src="./technology/exploration-tech-rules.js?v=20261017-automation-audit4"></script>
@@ -4267,8 +4312,9 @@
   <script src="./map/map-data.js?v=20260730-cycle-labels"></script>
   <script src="./map/nemesis-path.js?v=20260924-shared"></script>
   <script src="./map/nemesis-battle.js?v=20261003-record"></script>
-  <script src="./assets/exploration-pursuit.js?v=20261016-voyage3"></script>
+  <script src="./assets/exploration-pursuit.js?v=20270103-zh-settle1"></script>
   <script src="./assets/cycle-symbols.js?v=20261115-module-logo"></script>
+  <script src="./assets/survey-terrain-localization.js?v=20270103-1"></script>
   <!-- 官方 App 存档（.jsave）→ ATO sections 的转换器；「导入存档」按内容判定后走它。
 
        jsave-tables.js 是官方枚举/卡名数据表，必须在转换器之前加载；
@@ -6233,7 +6279,7 @@
           : battleBoardVisible
             ? "已开启：新战役时显示决战版图，写入战利品后恢复地图。"
             : "已开启：战斗中显示 AIBP 镜像与地形卡。"
-        : "打开后，局域网设备可通过网址查看地图、决战版图或故事。";
+        : "";
       // 安卓版把整个应用都开放给局域网，且和这台手机共用登录态（可读可写，登录/退出只在本机）；
 
       // 便携版 / Docker 的局域网入口本来就是完整站点，别的设备要自己登录后才能用。
@@ -6930,7 +6976,13 @@
     function getExplorationCardLabel(cardId) {
       const card = getExplorationCard(cardId);
       const cornerNumber = getExplorationCornerNumber(cardId);
-      return `${card?.name || "探索卡"} #${cardId}${cornerNumber ? ` · 黑底${cornerNumber}` : ""}`;
+      const cycleId = currentCycleConfig().id;
+      const rules = typeof explorationResourceRules === "function" ? explorationResourceRules() : null;
+      const dataset = typeof explorationResourceDataset === "function" ? explorationResourceDataset() : null;
+      const name = rules?.cardDisplayName?.(
+        dataset, cycleId, cardId, card?.name || "探索卡", window.ATO_EXPLORATION_CARD_TRANSLATIONS
+      ) || card?.name || "探索卡";
+      return `${name} #${cardId}${cornerNumber ? ` · 黑底${cornerNumber}` : ""}`;
     }
 
     function getAcclimationRule(day = state.day, cycleId = currentCycleConfig().id) {
@@ -7283,7 +7335,7 @@
       if (typeof settleExplorationPursuit === "function" && settleExplorationPursuit.busy) return;
       const library = getExplorationLibrary();
       if (!library.length) {
-        window.alert("当前 Cycle 暂无探索卡组数据。");
+        window.alert("当前循环暂无探索卡组数据。");
         return;
       }
 
@@ -7530,7 +7582,14 @@
           const name = document.createElement("span");
           // 只写卡名：黑底编号本来就印在牌面上，这里再写一遍会在缩略图下面重复。
 
-          name.textContent = getExplorationCard(cardId)?.name || getExplorationCardLabel(cardId);
+          const cardInfo = getExplorationCard(cardId);
+          const rules = typeof explorationResourceRules === "function" ? explorationResourceRules() : null;
+          const dataset = typeof explorationResourceDataset === "function" ? explorationResourceDataset() : null;
+          const displayName = rules?.cardDisplayName?.(
+            dataset, currentCycleConfig().id, cardId, cardInfo?.name || "", window.ATO_EXPLORATION_CARD_TRANSLATIONS
+          ) || cardInfo?.name || getExplorationCardLabel(cardId);
+          name.textContent = displayName;
+          if (cardInfo?.name && cardInfo.name !== displayName) name.setAttribute("data-english-text", cardInfo.name);
           label.append(checkbox, name);
           const inDeck = selectedDestructionIds.includes(cardId);
           if (inDeck) {
@@ -8702,7 +8761,7 @@
           ${cardTokenPlacementTargets(field).filter(target => (!requiredTarget || target.key === requiredTarget)
             && (field !== "progress" || target.key !== "doom" || target.allowed)).map(target => `
             <div class="card-token-placement-target${target.allowed ? "" : " unavailable"}" title="${escapeHtml([target.statusText, target.note].filter(Boolean).join("；"))}">
-              <span class="${target.limits.some(limit => target.count >= limit) ? "card-token-limit-warning" : ""}">${escapeHtml(target.label)} · ${target.allowed ? "" : "不可放 · "}已放 ${target.count}${target.allowed ? ` / 上限 ${target.limits.length ? target.limits.join("/") : "不限"}` : ""}${target.limits.some(limit => target.count > limit) ? " · 超出" : target.limits.some(limit => target.count === limit) ? " · 已达" : ""}${target.gainMode === "remove" ? " · 仅最后访问城市" : ""}</span>
+              <span class="${target.limits.some(limit => target.count >= limit) ? "card-token-limit-warning" : ""}">${escapeHtml(target.label)} · ${target.allowed ? "" : "不可放 · "}${target.count}${target.allowed ? `/${target.limits.length ? target.limits.join("/") : "不限"}` : ""}${target.gainMode === "remove" ? " · 仅最后访问城市" : ""}</span>
               ${target.allowed ? `<button type="button" data-card-token-place="${escapeHtml(target.key)}" data-card-token-field="${field}" data-amount="${amount}"${target.gainMode === "remove" && !target.count ? " disabled" : ""} aria-label="${target.gainMode === "remove" ? "从" : "向"}${escapeHtml(target.label)}${target.gainMode === "remove" ? "移除" : "放置"} ${amount} 枚${field === "doom" ? "灾祸" : "进展"}">${target.gainMode === "remove" ? "−" : "+"}${amount}</button>` : ""}
             </div>`).join("")}
         </div>`).join("")}${extraHtml}</div>`;
@@ -11878,6 +11937,115 @@
       return escapeHtml(desc).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
     }
 
+    // 流程会重绘，竖屏时设置会移进工具对话框。直接显示原说明节点，保留翻译和强调格式。
+    function bindDashboardHelp() {
+      const shell = elements.appShell;
+      let visible = null;
+      let timer = 0;
+      let press = null;
+      let held = null;
+
+      function dismiss() {
+        clearTimeout(timer);
+        press = null;
+        if (visible) visible.hidden = true;
+        visible = null;
+      }
+
+      function show(anchor) {
+        if (!anchor.getClientRects().length) return;
+        const control = anchor.matches("[aria-describedby]") ? anchor : anchor.querySelector("[aria-describedby]");
+        if (!control || control.getAttribute("aria-expanded") === "true") return;
+        const tip = document.getElementById(control.getAttribute("aria-describedby"));
+        if (!tip) return;
+        const rect = anchor.getBoundingClientRect();
+        const edge = 12;
+        const width = document.documentElement.clientWidth;
+        // 手指松开后提示仍在，点提示本身也能收起，避免点到下层按钮。
+        tip.style.pointerEvents = press ? "auto" : "none";
+        tip.style.left = tip.style.top = "0px";
+        tip.hidden = false;
+        const left = Math.min(rect.left, width - tip.offsetWidth - edge);
+        const above = rect.top - tip.offsetHeight - 8;
+        const below = Math.min(rect.bottom + 8, innerHeight - tip.offsetHeight - edge);
+        tip.style.left = `${Math.max(edge, left)}px`;
+        tip.style.top = `${Math.max(edge, above >= edge ? above : below)}px`;
+        visible = tip;
+      }
+
+      shell.addEventListener("pointerover", event => {
+        if (event.pointerType !== "mouse" || event.buttons) return;
+        const anchor = event.target.closest("[data-dashboard-help]");
+        if (!anchor || anchor.contains(event.relatedTarget)) return;
+        dismiss();
+        timer = setTimeout(() => show(anchor), 220);
+      });
+      shell.addEventListener("pointerout", event => {
+        if (event.pointerType !== "mouse") return;
+        const anchor = event.target.closest("[data-dashboard-help]");
+        if (anchor && !anchor.contains(event.relatedTarget)) dismiss();
+      });
+      shell.addEventListener("focusin", event => {
+        const anchor = event.target.closest("[data-dashboard-help]");
+        if (!anchor || !event.target.matches("[aria-describedby]:focus-visible")) return;
+        dismiss();
+        // Tab 可能使页面或工具面板自动滚动，等滚动事件派发后再定位。
+        requestAnimationFrame(() => {
+          if (event.target.matches(":focus-visible") && !visible && !press) show(anchor);
+        });
+      });
+      shell.addEventListener("focusout", event => {
+        if (visible && event.target.getAttribute("aria-describedby") === visible.id) dismiss();
+      });
+
+      document.addEventListener("pointerdown", event => {
+        held = null;
+        // 点浮层时等到 click 再收起，否则浏览器可能把点击派发给原本被遮挡的控件。
+        if (visible?.contains(event.target)) return;
+        dismiss();
+        if (event.pointerType === "mouse" || !event.isPrimary || event.button !== 0) return;
+        const anchor = event.target.closest("[data-dashboard-help]");
+        if (!anchor || event.target.closest('[role="menu"]')) return;
+        press = event;
+        timer = setTimeout(() => {
+          show(anchor);
+          if (visible) held = anchor;
+        }, 480);
+      }, true);
+      document.addEventListener("pointermove", event => {
+        if (press?.pointerId !== event.pointerId) return;
+        if (Math.hypot(event.clientX - press.clientX, event.clientY - press.clientY) > 10) dismiss();
+      });
+      document.addEventListener("pointercancel", dismiss);
+      document.addEventListener("pointerup", event => {
+        if (press?.pointerId !== event.pointerId) return;
+        clearTimeout(timer);
+        press = null;
+      });
+      shell.addEventListener("contextmenu", event => {
+        if ((press || held) && event.target.closest("[data-dashboard-help]")) event.preventDefault();
+      });
+      // 长按松手后保留说明，拦截这次手势产生的点击，避免误开故事卡或切换设置。
+      shell.addEventListener("click", event => {
+        if (!held?.contains(event.target) || !event.detail) {
+          dismiss();
+          return;
+        }
+        held = null;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }, true);
+      document.addEventListener("keydown", event => {
+        if (event.key !== "Escape") return;
+        if (visible) event.preventDefault();
+        dismiss();
+      });
+      document.addEventListener("scroll", dismiss, true);
+      shell.addEventListener("close", dismiss, true);
+      window.addEventListener("resize", dismiss);
+      window.addEventListener("blur", dismiss);
+    }
+
     // 宿敌控制按钮挂在探索步骤的 Map 按钮后面，不跟随第二屏幕开关。
 
     function createNemesisStepTools(stepId) {
@@ -12178,6 +12346,7 @@
 
     function renderFlow() {
       renderTheatreLink();
+      const focusedHelp = elements.flowList.querySelector("[data-dashboard-help] :focus-visible, [data-dashboard-help]:focus-visible")?.getAttribute("aria-describedby");
       elements.flowList.innerHTML = "";
       const fragment = document.createDocumentFragment();
 
@@ -12208,22 +12377,25 @@
 
         const text = document.createElement("div");
         const trackReminders = getStepTrackReminders(step.id);
+        const helpId = `stepHelp-${step.id}`;
         const titleText = step.id === "story" || step.id === "doom"
-          ? `<button type="button" class="flow-title-button" data-term-scope="step-name" data-card-track-open="${step.id}">${escapeHtml(step.title)}</button>`
-          : `<span data-term-scope="step-name"${step.id === "end" ? ' data-english-text="End Step"' : ""}>${escapeHtml(step.title)}</span>`;
+          ? `<button type="button" class="flow-title-button" data-term-scope="step-name" data-card-track-open="${step.id}" aria-describedby="${helpId}">${escapeHtml(step.title)}</button>`
+          : `<span data-term-scope="step-name" tabindex="0" aria-describedby="${helpId}"${step.id === "end" ? ' data-english-text="End Step"' : ""}>${escapeHtml(step.title)}</span>`;
         const descLanguage = step.id === "end"
           ? 'data-english-text="Mark the unexplored tile under the Argo as explored. Proceeding to the next day also does this automatically."'
           : `data-english-source="${({ move: "lbl_MOVEMENT_desc", explore: "lbl_EXPLORATION_desc", survey: "lbl_EXPEDITION_desc", encounter: "lbl_ENCOUNTER_desc", development: "lbl_ADVANCEMENT_desc", story: "lbl_STORY_desc", doom: "lbl_DOOM_desc" })[step.id]}"`;
         text.innerHTML = `
           <div class="step-title">
-            <span class="step-index">${String(index + 1).padStart(2, "0")}</span>
-            ${titleText}
-            <span class="step-kind">${escapeHtml(step.kind)}</span>
+            <span class="step-caption" data-dashboard-help>
+              <span class="step-index">${String(index + 1).padStart(2, "0")}</span>
+              ${titleText}
+              <span class="step-kind">${escapeHtml(step.kind)}</span>
+            </span>
           </div>
-          <p class="step-desc" ${descLanguage}>${renderStepDesc(step.desc)}</p>
+          <p id="${helpId}" class="step-desc dashboard-help" role="tooltip" hidden ${descLanguage}>${renderStepDesc(step.desc)}</p>
           ${step.id === "end" ? '<p class="step-desc" id="roundEndStatus" role="status"></p>' : ""}
           ${step.id === "development" ? '<div id="structureTechDue" class="structure-tech-due" aria-live="polite" hidden></div>' : ""}
-          ${renderStepTrackReminders(trackReminders)}
+          ${renderStepTrackReminders(trackReminders, step.id)}
         `;
         trackReminders.forEach((reminder, reminderIndex) => {
           if (!reminder.explorationToken) return;
@@ -12276,7 +12448,9 @@
         }
         if (nemesisTools) text.appendChild(createMapStepStatus(step.id));
         if (step.id === "explore") {
-          text.appendChild(createExplorationTools());
+          const explorationTools = createExplorationTools(actions);
+          if (actions.children.length && !actions.parentNode) text.querySelector(".step-title")?.appendChild(actions);
+          text.appendChild(explorationTools);
           const explorationTechTools = createStructureTechActionTools("exploration");
           if (explorationTechTools) text.appendChild(explorationTechTools);
         }
@@ -12319,6 +12493,9 @@
       });
 
       elements.flowList.appendChild(fragment);
+      if (focusedHelp) {
+        elements.flowList.querySelector(`[aria-describedby="${focusedHelp}"]`)?.focus({ preventScroll: true });
+      }
       renderStructureTechDue();
       renderProgress();
       updateRecordLinks();
@@ -12379,7 +12556,13 @@
               else selectedIds.delete(card.id);
             });
             const name = document.createElement("span");
-            name.textContent = card.name;
+            const rules = typeof explorationResourceRules === "function" ? explorationResourceRules() : null;
+            const dataset = typeof explorationResourceDataset === "function" ? explorationResourceDataset() : null;
+            const displayName = rules?.cardDisplayName?.(
+              dataset, currentCycleConfig().id, card.id, card.name, window.ATO_EXPLORATION_CARD_TRANSLATIONS
+            ) || card.name;
+            name.textContent = displayName;
+            if (card.name && card.name !== displayName) name.setAttribute("data-english-text", card.name);
             label.append(checkbox, name);
 
             const preview = document.createElement("details");
@@ -12392,7 +12575,7 @@
               const face = document.createElement("div");
               face.className = "exploration-library-preview";
               face.setAttribute("role", "img");
-              face.setAttribute("aria-label", card.name);
+              face.setAttribute("aria-label", displayName);
               face.style.cssText = getExplorationCardImageStyle(card.id);
               window.ATO_EXPLORATION_TRANSLATION_PREVIEW?.bind(face, currentCycleConfig().id, card.id, explorationTranslationContext);
               preview.appendChild(face);
@@ -12663,6 +12846,15 @@
       if (!descriptors.length) return null;
       const box = document.createElement("div");
       box.className = "exploration-delay-tools";
+      const setRich = (node, value) => {
+        const str = String(value ?? "");
+        if (window.ATO_EXPLORATION_TRANSLATION_PREVIEW?.renderRichText) {
+          node.textContent = "";
+          window.ATO_EXPLORATION_TRANSLATION_PREVIEW.renderRichText(node, str, cycleId);
+        } else {
+          node.textContent = str;
+        }
+      };
       const action = (parent, label, callback) => {
         const button = document.createElement("button");
         button.type = "button";
@@ -12674,31 +12866,46 @@
         });
         parent.appendChild(button);
       };
+      let hasAuto = false;
+      let hasManual = false;
       descriptors.forEach((item) => {
         const automatic = item.conditionState === true && item.kind !== "tech-disable" && !item.once;
+        if (automatic) hasAuto = true;
+        else hasManual = true;
         const row = document.createElement("div");
         row.className = automatic ? "exploration-settle-status" : "exploration-effect-controls";
+        row.setAttribute("data-settle-phase", automatic ? "auto" : "manual");
         const text = document.createElement(automatic ? "strong" : "span");
         const receipt = queue.find((value) => value.receiptId === effects.delays?.[item.id]
           || (item.once && value.onceKey === `${cycleId}:${entry.id}:${item.id}` && !["done", "cancelled", "expired"].includes(value.status)));
-        const effectText = explorationEffectRules()?.displayIcons(item.once ? item.text : item.label, cycleId, entry.id, item.badge) || item.label;
-        if (automatic && item.badge) {
-          const condition = document.createElement("div");
-          condition.textContent = `[${item.badge}]`;
-          row.appendChild(condition);
+        const delayContext = { ...context, cycleId, effectRules: explorationEffectRules() };
+        const effectText = rules.displayLabel?.(item, card, delayContext)
+          || explorationEffectRules()?.displayIcons(item.once ? item.text : item.label, cycleId, entry.id, item.badge) || item.label;
+        const badgeText = explorationResourceRules()?.badgeLabel?.(item.badge, { cycleId, conditionRules: context.conditionRules }) || item.badge;
+        const receiptLabel = receipt ? (rules.displayLabel?.(receipt, card, delayContext) || receipt.label || item.label) : "";
+        if (badgeText) {
+          const pill = document.createElement("span");
+          pill.className = `exploration-translation-condition${item.conditionState === true ? " is-met" : ""}`;
+          if (window.ATO_EXPLORATION_TRANSLATION_PREVIEW?.renderConditionBadge) {
+            window.ATO_EXPLORATION_TRANSLATION_PREVIEW.renderConditionBadge(pill, badgeText, cycleId, item.conditionState === true, effectText);
+          } else {
+            setRich(pill, badgeText);
+          }
+          row.appendChild(pill);
         }
-        text.textContent = automatic
+        let labelText = automatic
           ? `${receipt && !["cancelled", "expired"].includes(receipt.status) ? receipt.status === "done" ? "已处理：" : "已登记：" : ""}${effectText}`
-          : `${item.badge ? `[${item.badge}] ` : ""}${effectText}${receipt && receipt.status !== "cancelled" ? ` · 已登记：${technologyReferenceText(receipt.techKey, receipt.label || item.label)}` : ""}`;
+          : `${effectText}${receipt && receipt.status !== "cancelled" ? ` · 已登记：${technologyReferenceText(receipt.techKey, receiptLabel)}` : ""}`;
         if (card.key === "c4:9327" && item.id === "manual:2" && receipt?.badge !== undefined && receipt.badge !== item.badge
-          && ["waiting", "ready"].includes(receipt.status)) text.textContent += " · 旧登记条件已更正为命运 ≥8，请核对或撤销此安排";
+          && ["waiting", "ready"].includes(receipt.status)) labelText += " · 旧登记条件已更正为命运 ≥8，请核对或撤销此安排";
         const placements = item.once ? explorationEffectRules()?.parse(item.text, cycleId, entry.id, item.badge).effects.filter(explorationNeedsPlacement) || [] : [];
-        if (placements.length && !receipt) text.textContent += " · 登记收益后，在故事或灾祸模块放置指示物";
+        if (placements.length && !receipt) labelText += " · 登记收益后，在故事或灾祸模块放置指示物";
+        if (effects.skipped[item.id]) labelText += " · 已确认未触发";
+        setRich(text, labelText);
         row.appendChild(text);
         const actions = automatic ? document.createElement("div") : row;
         if (automatic) actions.className = "exploration-settle-actions";
         if (effects.skipped[item.id]) {
-          text.textContent += " · 已确认未触发";
           action(actions, "恢复待办", () => { if (!ownsDashboardWriteLease()) return; delete effects.skipped[item.id]; saveState(); renderFlow(); });
         } else if (receipt && !["cancelled", "expired"].includes(receipt.status)) {
           if (["waiting", "ready"].includes(receipt.status)) action(actions, "撤销延迟安排", async () => {
@@ -12756,6 +12963,8 @@
         if (automatic && actions.children.length) row.appendChild(actions);
         box.appendChild(row);
       });
+      if (hasAuto) box.setAttribute("data-has-auto", "1");
+      if (!hasAuto && hasManual) box.setAttribute("data-settle-phase", "manual");
       return box;
     }
 
@@ -12781,11 +12990,18 @@
         tag.className = "step-track-tag exploration-card";
         tag.textContent = "探索卡";
         const name = document.createElement("span");
-        name.textContent = item.cardName;
+        const itemCycleId = item.cycleId || cycleId;
+        const resourceRules = typeof explorationResourceRules === "function" ? explorationResourceRules() : null;
+        const dataset = typeof explorationResourceDataset === "function" ? explorationResourceDataset() : null;
+        name.textContent = resourceRules?.cardDisplayName?.(
+          dataset, itemCycleId, item.cardId, item.cardName, window.ATO_EXPLORATION_CARD_TRANSLATIONS
+        ) || item.cardName;
         title.append(tag, name);
         const text = document.createElement("p");
         text.className = "step-track-desc";
-        text.textContent = `${technologyReferenceText(item.techKey, item.label || item.text)}${item.status === "ready" ? " · 到期待处理" : ""}`;
+        const card = resourceRules?.getCard?.(dataset, itemCycleId, item.cardId) || null;
+        const display = rules.displayLabel?.(item, card, { cycleId: itemCycleId, effectRules: explorationEffectRules() }) || item.label || item.text;
+        text.textContent = `${technologyReferenceText(item.techKey, display)}${item.status === "ready" ? " · 到期待处理" : ""}`;
         row.append(title, text);
         if (item.cycleId === "c4" && item.cardId === "9327" && item.id === "manual:2" && /\/3\+$/.test(item.badge || "")) {
           text.textContent += " · 旧登记条件已更正为命运 ≥8，请核对此安排";
@@ -12914,6 +13130,7 @@
       const context = { ...live, ...frozen, stats: live.stats, record: live.record };
       context.appliedEffects = effects.applied;
       context.manualEffects = effects.manual;
+      if (effects.wishReceipt) context.wishReceipt = effects.wishReceipt;
       if (!frozen.diplomacy?.length) {
         context.diplomacy = live.diplomacy;
         if (!live.diplomacy.length && Number.isInteger(effects.choices.diplomacyBonus)) {
@@ -12977,11 +13194,11 @@
       if (!reminders.length && !local.choices.saveManual?.[item.id]) return null;
       if (!placement && local.applied[item.id]) return null;
       const box = document.createElement("div");
-      box.className = "structure-save-reminder exploration-settle-manual";
-      const heading = document.createElement("strong");
-      heading.textContent = "本项可用豁免（按卡面手动检定）";
-      box.appendChild(heading);
-      for (const reminder of reminders) {
+      const manual = Boolean(local.choices.saveManual?.[item.id]);
+      box.className = `structure-save-reminder exploration-settle-manual${manual ? " is-manual" : ""}`;
+      const noteText = manual ? "本项已手动处理，不再自动应用。" : "默认不豁免，按卡面手动检定。";
+      for (let index = 0; index < reminders.length; index += 1) {
+        const reminder = reminders[index];
         const details = document.createElement("details");
         const summary = document.createElement("summary");
         summary.textContent = reminder.title;
@@ -13005,7 +13222,19 @@
           imageContainer.appendChild(img);
           void window.ATOTechCardLocalization?.mount(img);
         }
+        if (index === 0) {
+          const note = document.createElement("p");
+          note.className = "structure-save-note";
+          note.textContent = noteText;
+          details.appendChild(note);
+        }
         box.appendChild(details);
+      }
+      if (!reminders.length) {
+        const fallback = document.createElement("span");
+        fallback.className = "structure-save-fallback";
+        fallback.textContent = noteText;
+        box.appendChild(fallback);
       }
       const actions = document.createElement("div");
       actions.className = "exploration-settle-actions";
@@ -13020,7 +13249,6 @@
         });
         actions.appendChild(button);
       };
-      const manual = Boolean(local.choices.saveManual?.[item.id]);
       if (manual) {
         add("恢复本项待办", () => {
           for (const id of [item.id, ...(item.groupedManualIds || [])]) {
@@ -13036,10 +13264,7 @@
           }
         }, true);
       }
-      const note = document.createElement("div");
-      note.textContent = manual ? "本项已手动处理，不再自动应用。"
-        : "默认不豁免";
-      box.append(actions, note);
+      box.appendChild(actions);
       return box;
     }
 
@@ -13372,7 +13597,7 @@
         removal ? ({ keep: getDestructionCardIds().includes(entry.id) ? "洗回破坏卡组" : "洗回牌堆",
           remove: "暂时移出", permanent: "永久移出" })[removal] : ""].filter(Boolean);
       const descriptor = {};
-      for (const key of ["id", "text", "displayText", "summary", "effects", "resourceChanges", "removal", "remainder", "manualPlacements", "placementOnly", "manualIndexes", "dynamic", "automaticOperation", "blockedManualIndexes", "requiresEffect", "requiresManual", "badge"]) {
+      for (const key of ["id", "text", "displayText", "displayRemainder", "summary", "effects", "resourceChanges", "removal", "remainder", "manualPlacements", "placementOnly", "manualIndexes", "dynamic", "automaticOperation", "blockedManualIndexes", "requiresEffect", "requiresManual", "badge"]) {
         if (item[key] !== undefined) descriptor[key] = JSON.parse(JSON.stringify(item[key]));
       }
       return { record, receipt: { at: Date.now(), ruleVersion: rules.version, batchRoundId: explorationRoundId(entry),
@@ -13428,13 +13653,14 @@
         if (entry.salvageQualificationPending || entry.technologyIgnored || record.explorationBatchReceipts?.[explorationRoundId(entry)]?.technologyIgnored) continue;
         const card = explorationCardResources(entry.id);
         if (!card) continue;
+        const cardName = resourceRules.cardDisplayName?.(explorationResourceDataset(), currentCycleConfig().id, entry.id, entry.name, window.ATO_EXPLORATION_CARD_TRANSLATIONS) || entry.name;
         const local = explorationEffectState(entry);
         let receipt = explorationBatchReceipt(record, entry);
         let context = explorationBatchContext(entry, card, record, receipt);
         const single = options.singleEffectOnly ? explorationSingleAutomaticEffect(entry, card, record, receipt) : null;
         if (options.singleEffectOnly && !single) {
           for (const [id, applied] of Object.entries(receipt.applied)) {
-            if (applied.automaticSingle && !local.applied[id]) completed.push(`${entry.name}：${applied.summary}`);
+            if (applied.automaticSingle && !local.applied[id]) completed.push(`${cardName}：${applied.summary}`);
           }
           updates.push({ entry, receipt: JSON.parse(JSON.stringify(receipt)) });
           continue;
@@ -13457,7 +13683,7 @@
             receipt.resource = { at: Date.now(), day: entry.day, cardId: entry.id, variant: "auto", changes,
               summary: resourceRules.describeChanges(changes), context: explorationContextSnapshot(context), batchRoundId: explorationRoundId(entry) };
             remember();
-            completed.push(`${entry.name}：${receipt.resource.summary}`);
+            completed.push(`${cardName}：${receipt.resource.summary}`);
           }
         }
         // Evaluate each instruction against the record produced by the previous
@@ -13488,7 +13714,7 @@
             ...(single ? { automaticSingle: true } : {}) };
           if (item.requiresResource) liveReceipt.applied[item.id].resourceAttached = true;
           liveReceipt.context ||= explorationContextSnapshot(context);
-          completed.push(`${entry.name}：${applied.receipt.summary}`);
+          completed.push(`${cardName}：${applied.receipt.summary}`);
         }
         const liveReceipt = explorationBatchReceipt(record, entry);
         if (single || options.attachedEffectOnly) {
@@ -13509,7 +13735,7 @@
               record = applied.record;
               explorationBatchReceipt(record, entry).wishReceipt = { ...applied.receipt, summary: applied.summary };
               explorationBatchReceipt(record, entry).context ||= explorationContextSnapshot(context);
-              completed.push(`${entry.name}：${applied.summary}`);
+              completed.push(`${cardName}：${applied.summary}`);
             }
           }
         }
@@ -13536,7 +13762,7 @@
           const delayedReceipt = explorationBatchReceipt(record, entry);
           applied.receipts.forEach((queued) => { delayedReceipt.delays[item.id] = queued.receiptId; });
           delayedReceipt.context ||= explorationContextSnapshot(context);
-          if (applied.changed) completed.push(`${entry.name}：${applied.summary}`);
+          if (applied.changed) completed.push(`${cardName}：${applied.summary}`);
         }
         updates.push({ entry, receipt: JSON.parse(JSON.stringify(explorationBatchReceipt(record, entry))) });
       }
@@ -13861,7 +14087,12 @@
       if (card.key === "c1:6400" && !conditional.length) {
         // Dog Days is one sequential operation. Do not pay its Fate bonus on
         // its own, then pay it again when missing track values become available.
-        const text = (card.manual || []).map((item) => `${item.badge ? `[${item.badge}] ` : ""}${item.text}`).join("；");
+        const text = (card.manual || []).map((item, index) => {
+          const badge = rules?.badgeLabel?.(item.badge, context) || item.badge;
+          const body = effects?.translatedManualRule?.(card, index, item.badge, context)
+            || effects?.displayIcons?.(item.text, context.cycleId, card.cardId, item.badge) || item.text;
+          return `${badge ? `[${badge}] ` : ""}${body}`;
+        }).join("；");
         conditional.push({ id: "conditional:dog-days", dynamic: true, manualIndexes: [0, 1, 2], effects: [],
           text: "坏日子：请补齐陌生人、船员和命运数值，或手动处理完整效果", summary: text,
           remainder: text, conditionState: null });
@@ -13874,7 +14105,7 @@
           for (const id of ["manual:0", "manual:1", "manual:2"]) {
             if (marks[id]) {
               const original = descriptors.find((item) => item.id === id);
-              if (original) partialDogDays.push({ ...original, conditionState: true, remainder: "", text: `旧版已结算部分：${original.text}` });
+              if (original) partialDogDays.push({ ...original, conditionState: true, remainder: "", text: `旧版已结算部分：${original.displayText || original.text}` });
             }
           }
           if (partialDogDays.length) conditional[0] = { ...conditional[0], effects: [], conditionState: null,
@@ -13887,7 +14118,7 @@
         if (!marks["conditional:weight-of-obligations"]) {
           const partial = descriptors.filter(item => marks[item.id]);
           if (partial.length) {
-            partialDogDays.push(...partial.map(item => ({ ...item, conditionState: true, remainder: "", text: `旧版已结算部分：${item.text}` })));
+            partialDogDays.push(...partial.map(item => ({ ...item, conditionState: true, remainder: "", text: `旧版已结算部分：${item.displayText || item.text}` })));
             const warning = "检测到旧版部分结算，请先撤销该部分，或手动处理剩余效果";
             conditional[0] = { ...conditional[0], effects: [], conditionState: null, text: "义务之重", summary: warning, remainder: warning };
           }
@@ -13970,57 +14201,160 @@
       const cycleId = currentCycleConfig().id;
       const piles = state.exploration?.drawStateByCycle?.[cycleId]?.activePiles || [];
       const pending = [];
+      const resourceRules = typeof explorationResourceRules === "function" ? explorationResourceRules() : null;
+      const dataset = typeof explorationResourceDataset === "function" ? explorationResourceDataset() : null;
       piles.flat().forEach((entry) => {
-        if (entry.salvageQualificationPending) { pending.push(`${entry.name}：请先确认本次打捞是否实际获得资源或泰坦`); return; }
+        const cardName = resourceRules?.cardDisplayName?.(dataset, cycleId, entry.id, entry.name, window.ATO_EXPLORATION_CARD_TRANSLATIONS) || entry.name;
+        if (entry.salvageQualificationPending) { pending.push(`${cardName}：请先确认本次打捞是否实际获得资源或泰坦`); return; }
         if (entry.technologyIgnored || typeof cachedArgoRecord !== "undefined" && cachedArgoRecord?.explorationBatchReceipts?.[explorationRoundId(entry)]?.technologyIgnored) return;
         const card = explorationCardResources(entry.id);
         if (!card) {
-          if (!explorationEffectState(entry).manual["missing-data"]) pending.push(`${entry.name}：暂无效果数据，请按卡面处理`);
+          if (!explorationEffectState(entry).manual["missing-data"]) pending.push(`${cardName}：暂无效果数据，请按卡面处理`);
           return;
         }
         const context = explorationCardContext(entry, card);
         const effects = explorationEffectState(entry);
-        if (card.diplomacyMenu && !explorationResourceRules().diplomacyItems(context).length) {
-          pending.push(`${entry.name}：外交关系未记录或未选择`);
+        const badgeText = (badge) => resourceRules?.badgeLabel?.(badge, context) || badge;
+        if (card.diplomacyMenu && !resourceRules.diplomacyItems(context).length) {
+          pending.push(`${cardName}：外交关系未记录或未选择`);
           return;
         }
-        const plan = explorationResourceRules().plan(card, context);
+        const plan = resourceRules.plan(card, context);
         if (!getExplorationSettlement(entry) && (plan.grants.length || plan.variants.some((variant) => variant.grants.length))) {
-          pending.push(`${entry.name}：${plan.status === "choice" ? "资源分支需选择或确认条件" : "资源未结算"}`);
+          pending.push(`${cardName}：${plan.status === "choice" ? "资源分支需选择或确认条件" : "资源未结算"}`);
         }
         explorationEffectDescriptors(entry, card, context).forEach((item) => {
           if (item.automatic || effects.skipped[item.id]) return;
           if (item.receiptMismatch) {
-            pending.push(`${entry.name}：旧版图标转录已更正，请撤销旧结算后重新结算此行`);
+            pending.push(`${cardName}：旧版图标转录已更正，请撤销旧结算后重新结算此行`);
             return;
           }
           const pendingRecord = explorationHasRecordOperation(item) && !effects.applied[item.id] && !((item.dynamic || !item.remainder) && effects.manual[item.id]);
           const pendingManual = item.remainder && !effects.manual[item.id]
             && (includeTokenPlacements || !item.manualPlacements?.length || !item.placementOnly);
-          if (pendingRecord || pendingManual) pending.push(`${entry.name}：${item.badge ? `[${item.badge}] ` : ""}${item.displayText || item.text}`);
+          const label = badgeText(item.badge);
+          if (pendingRecord || pendingManual) pending.push(`${cardName}：${label ? `[${label}] ` : ""}${item.displayText || item.text}`);
         });
         for (const item of explorationManagedChoices(entry, card, context)) {
           if (explorationEffectDescriptors(entry, card, context).some(core => core.id === item.id && core.remainder)) continue;
           if (item.conditionState !== false && !effects.applied[item.id] && !effects.manual[item.id] && !effects.skipped[item.id]) {
-            pending.push(`${entry.name}：${item.legacyIds.length ? "请先更正旧版分项结算" : item.conditionState === null ? "条件数值需补齐" : item.text}`);
+            pending.push(`${cardName}：${item.legacyIds.length ? "请先更正旧版分项结算" : item.conditionState === null ? "条件数值需补齐" : item.text}`);
           }
-          if (includeTokenPlacements && effects.applied[item.id]?.manualPlacements?.length && !effects.manual[item.id]) pending.push(`${entry.name}：${explorationPlacementText(effects.applied[item.id].manualPlacements)}`);
+          if (includeTokenPlacements && effects.applied[item.id]?.manualPlacements?.length && !effects.manual[item.id]) pending.push(`${cardName}：${explorationPlacementText(effects.applied[item.id].manualPlacements)}`);
         }
         const options = explorationOptionRules();
-        if (options?.merchant(card) && !context.blockResourceGains && !effects.merchantDone) pending.push(`${entry.name}：请选择交易方案与次数，或结束交易`);
+        if (options?.merchant(card) && !context.blockResourceGains && !effects.merchantDone) pending.push(`${cardName}：请选择交易方案与次数，或结束交易`);
         if (!context.blockResourceGains) for (const reward of options?.merchant(card)?.rewards || []) {
-          const condition = explorationResourceRules().conditionMet(reward.condition, context);
+          const condition = resourceRules.conditionMet(reward.condition, context);
           if (condition !== false && !effects.applied[reward.id] && !effects.manual[reward.id] && !effects.skipped[reward.id]) {
-            pending.push(`${entry.name}：[${reward.badge}] 请选择商人奖励资源${condition === null ? "（条件需确认）" : ""}`);
+            const label = badgeText(reward.badge);
+            pending.push(`${cardName}：[${label}] 请选择商人奖励资源${condition === null ? "（条件需确认）" : ""}`);
           }
         }
-        if (options && card.key === "c4:9333" && !effects.wishReceipt && !effects.manual["option:string-wish"] && !effects.skipped["option:string-wish"]) pending.push(`${entry.name}：${cachedArgoRecord?.explorationPersistentEffects?.c4?.stringWish?.remaining > 0 ? "还款条件数值未记录，需确认分支" : "请选择首次获得的资源并登记持续标记"}`);
-        (explorationDelayRules()?.delayed(card, context) || []).forEach((item) => {
+        if (options && card.key === "c4:9333" && !effects.wishReceipt && !effects.manual["option:string-wish"] && !effects.skipped["option:string-wish"]) pending.push(`${cardName}：${cachedArgoRecord?.explorationPersistentEffects?.c4?.stringWish?.remaining > 0 ? "还款条件数值未记录，需确认分支" : "请选择首次获得的资源并登记持续标记"}`);
+        const delayRules = explorationDelayRules();
+        (delayRules?.delayed(card, context) || []).forEach((item) => {
           if (explorationDelayManaged(entry, card, context, item)) return;
-          if (item.conditionState !== false && !effects.delays?.[item.id] && !effects.skipped[item.id]) pending.push(`${entry.name}：${item.once ? "请处理本次收益并登记次数限制" : (item.kind === "tech-disable" ? "需确认禁用条件及已解锁 AA 科技" : "需确认延迟效果的触发条件")} · ${item.once ? item.text : item.label}`);
+          if (item.conditionState !== false && !effects.delays?.[item.id] && !effects.skipped[item.id]) {
+            const detail = delayRules.displayLabel?.(item, card, { ...context, cycleId, effectRules: explorationEffectRules() })
+              || (item.once ? item.text : item.label);
+            pending.push(`${cardName}：${item.once ? "请处理本次收益并登记次数限制" : (item.kind === "tech-disable" ? "需确认禁用条件及已解锁 AA 科技" : "需确认延迟效果的触发条件")} · ${detail}`);
+          }
         });
       });
       return pending;
+    }
+
+    // 抽卡外框三态：done（绿色，无需操作）/ optional（黄色，可默认不处理）/ required（红色，必须手动处理）。
+    function explorationCardActionStatus(entry) {
+      const cycleId = currentCycleConfig().id;
+      if (entry.salvageQualificationPending) return "required";
+      if (entry.technologyIgnored || typeof cachedArgoRecord !== "undefined"
+        && cachedArgoRecord?.explorationBatchReceipts?.[explorationRoundId(entry)]?.technologyIgnored) return "done";
+      const card = explorationCardResources(entry.id);
+      const effects = explorationEffectState(entry);
+      if (!card) return effects.manual["missing-data"] ? "done" : "required";
+
+      const resourceRules = typeof explorationResourceRules === "function" ? explorationResourceRules() : null;
+      const saved = getExplorationSettlement(entry);
+      const localFactions = currentMapFactions().filter((id) => id && id !== "none");
+      const needsDiplomacy = [...(card.grants || []), ...(card.manual || [])]
+        .some((item) => item.condition?.type === "diplomacy");
+      const selectedFaction = effects.context?.diplomacyFaction || saved?.context?.diplomacyFaction || effects.choices.diplomacyFaction || "";
+      if (!saved && !card.diplomacyFaction && needsDiplomacy && localFactions.length > 1 && !localFactions.includes(selectedFaction)) {
+        return "required";
+      }
+
+      const context = explorationCardContext(entry, card);
+      if (card.diplomacyMenu && !resourceRules.diplomacyItems(context).length) return "required";
+
+      let hasRequired = false;
+      let hasOptional = false;
+      const plan = resourceRules.plan(card, context);
+      if (!saved && plan.status === "choice") hasRequired = true;
+
+      const core = explorationEffectDescriptors(entry, card, context);
+      core.forEach((item) => {
+        if (item.automatic || effects.skipped[item.id]) return;
+        if (item.receiptMismatch) { hasRequired = true; return; }
+        const isAutoRecord = explorationHasRecordOperation(item) && item.conditionState === true
+          && explorationAutomaticTitanLosses(cachedArgoRecord || {}, item) !== null;
+        const pendingRecord = explorationHasRecordOperation(item) && !effects.applied[item.id]
+          && !((item.dynamic || !item.remainder) && effects.manual[item.id]);
+        const pendingManual = Boolean(item.remainder) && !effects.manual[item.id];
+        const hasSave = !effects.applied[item.id] && !effects.choices.saveManual?.[item.id]
+          && typeof structureSaveReminders === "function"
+          && structureSaveReminders([...(item.effects || []), ...(item.manualPlacements || [])]).length > 0;
+        if (pendingManual) hasRequired = true;
+        else if (pendingRecord && !isAutoRecord) hasRequired = true;
+        else if (pendingRecord && isAutoRecord && hasSave) hasOptional = true;
+      });
+
+      for (const item of explorationManagedChoices(entry, card, context)) {
+        if (core.some((value) => value.id === item.id && value.remainder)) continue;
+        if (item.conditionState !== false && !effects.applied[item.id] && !effects.manual[item.id] && !effects.skipped[item.id]) {
+          if (item.optional) hasOptional = true;
+          else hasRequired = true;
+        }
+        if (effects.applied[item.id]?.manualPlacements?.length && !effects.manual[item.id]) hasRequired = true;
+      }
+
+      const options = explorationOptionRules();
+      const merchant = options?.merchant(card);
+      if (merchant && !context.blockResourceGains) {
+        if (!effects.merchantDone) hasOptional = true;
+        for (const reward of merchant.rewards || []) {
+          const condition = resourceRules.conditionMet(reward.condition, context);
+          if (condition !== false && !effects.applied[reward.id] && !effects.manual[reward.id] && !effects.skipped[reward.id]) {
+            hasRequired = true;
+          }
+        }
+      }
+      if (options && card.key === "c4:9333" && !effects.wishReceipt && !effects.manual["option:string-wish"] && !effects.skipped["option:string-wish"]) {
+        const current = cachedArgoRecord?.explorationPersistentEffects?.c4?.stringWish;
+        const penaltyBadge = card.manual.find((item) => /^Lose 5 Cursed Derelict/.test(item.text))?.badge;
+        const penaltyState = context.conditionRules?.conditionMet({ type: "icon", badge: penaltyBadge }, context) ?? null;
+        if (current?.remaining > 0 && penaltyState !== null) {
+          const savePlan = options.wishPlan(cachedArgoRecord || {}, cycleId, current.resource, penaltyState === true,
+            explorationResourceDataset(), { blockGains: context.blockResourceGains });
+          const hasWishSave = typeof structureSaveReminders === "function"
+            && structureSaveReminders(structureWishSaveItem(savePlan).effects).length > 0;
+          if (hasWishSave) hasOptional = true;
+        } else {
+          hasRequired = true;
+        }
+      }
+
+      const delayRules = explorationDelayRules();
+      (delayRules?.delayed(card, context) || []).forEach((item) => {
+        if (explorationDelayManaged(entry, card, context, item) || explorationNumericOnce(item, context, entry)) return;
+        if (item.conditionState !== false && !effects.delays?.[item.id] && !effects.skipped[item.id]) {
+          const isAutoDelay = item.conditionState === true && item.kind !== "tech-disable" && !item.once;
+          if (!isAutoDelay) hasRequired = true;
+        }
+      });
+
+      return hasRequired ? "required" : hasOptional ? "optional" : "done";
     }
 
     function pendingExplorationTokenReminders() {
@@ -14096,10 +14430,18 @@
       return Object.values(syncExplorationTokenPlacementQueue()).filter(task => !task.done).flatMap(task => {
         const effect = remainingExplorationTokenPlacements(task.entry, task.item).find(value => value.type === field);
         if (!effect) return [];
+        const cycleId = currentCycleConfig().id;
+        const resourceRules = typeof explorationResourceRules === "function" ? explorationResourceRules() : null;
+        const dataset = typeof explorationResourceDataset === "function" ? explorationResourceDataset() : null;
+        const cardName = resourceRules?.cardDisplayName?.(dataset, cycleId, task.entry.id, task.entry.name, window.ATO_EXPLORATION_CARD_TRANSLATIONS) || task.entry.name;
+        const badgeText = resourceRules?.badgeLabel?.(task.item.badge, { cycleId, conditionRules: window.ATO_EXPLORATION_CONDITIONS }) || task.item.badge;
+        const detail = task.item.onceSourceId
+          ? (explorationDelayRules()?.displayLabel?.(task.item, explorationCardResources(task.entry.id), { cycleId, effectRules: explorationEffectRules() }) || task.item.displayText || task.item.text)
+          : (task.item.displayText || task.item.text);
         const type = field === "progress" ? "进展" : "灾祸";
-        return [{ title: `探索卡 · ${task.entry.name} · ${type} +${effect.amount}`, hint: [task.item.badge, task.item.text].filter(Boolean).join(" · "),
+        return [{ title: `探索卡 · ${cardName} · ${type} +${effect.amount}`, hint: [badgeText, detail].filter(Boolean).join(" · "),
           tag: { label: type, className: field === "progress" ? "structure-tech advance" : "battle" },
-          desc: "", className: field === "progress" ? "tech story-progress advance" : "important calamity",
+          desc: "", className: field === "progress" ? "tech story-progress advance exploration-card" : "important calamity exploration-card",
           explorationToken: { entry: task.entry, item: task.item, field },
         }];
       });
@@ -14277,6 +14619,7 @@
       const roundId = explorationRoundId(entry);
       const box = document.createElement("div");
       box.className = "exploration-option-tools";
+      box.setAttribute("data-settle-phase", "manual");
       const status = document.createElement("div");
       status.className = "exploration-settle-status";
       const controls = document.createElement("div");
@@ -14306,13 +14649,15 @@
       if (merchant) {
         const usage = rules.tradeUsage(cachedArgoRecord || {}, cycleId, card.key, roundId, effects.trades || [], explorationResourceDataset());
         const count = usage?.count || 0;
-        status.textContent = `商人交易 ${count}/${merchant.limit} 类${effects.merchantDone ? " · 已结束" : ""}`;
+        status.textContent = count > 0 || effects.merchantDone
+          ? `商人交易 ${count}/${merchant.limit} 类${effects.merchantDone ? " · 已结束" : ""}`
+          : "可与商人兑换资源（最多 5 类）。";
         if (context.blockResourceGains) {
           status.textContent = "本堆禁止获得资源，无法兑换资源。";
           return box;
         }
         let dialog = null;
-        const tradeButton = button("打开交易窗口", () => {
+        const tradeButton = button("开始交易", () => {
           if (dialog?.open) return;
           const profileId = archive.activeProfileId, targetState = state, accountId = sessionUser?.id || "";
           const assertContext = () => {
@@ -14321,7 +14666,8 @@
             if (!ownsDashboardWriteLease()) throw new Error("请先接管编辑再交易。");
           };
           try {
-            dialog = window.ATO_EXPLORATION_TRADE_DIALOG.open({ parent: box, title: `${entry.name} #${entry.id}`,
+            const cardTitle = explorationResourceRules()?.cardDisplayName?.(explorationResourceDataset(), cycleId, entry.id, entry.name, window.ATO_EXPLORATION_CARD_TRANSLATIONS) || entry.name;
+            dialog = window.ATO_EXPLORATION_TRADE_DIALOG.open({ parent: box, title: `${cardTitle} #${entry.id}`,
               card, profileId, day: entry.day, roundId, dataset: explorationResourceDataset(), assertContext,
               history: () => effects.trades || [],
               load: async () => {
@@ -14389,7 +14735,27 @@
           group.className = "exploration-option-tools";
           const label = document.createElement("div");
           label.className = "exploration-settle-status";
-          label.textContent = `[${reward.badge}] ${reward.text}`;
+          const rewardBadge = explorationResourceRules()?.badgeLabel?.(reward.badge, context) || reward.badge;
+          if (rewardBadge) {
+            const pill = document.createElement("span");
+            pill.className = `exploration-translation-condition${condition === true ? " is-met" : ""}`;
+            if (window.ATO_EXPLORATION_TRANSLATION_PREVIEW?.renderConditionBadge) {
+              window.ATO_EXPLORATION_TRANSLATION_PREVIEW.renderConditionBadge(pill, rewardBadge, cycleId, condition === true, reward.text);
+            } else {
+              pill.textContent = rewardBadge;
+            }
+            label.appendChild(pill);
+          }
+          const rewardText = document.createElement("span");
+          const suffix = applied ? ` · 已领取：${applied.summary}`
+            : effects.manual[reward.id] ? " · 手动效果已处理"
+            : effects.skipped[reward.id] ? " · 已确认不适用" : "";
+          if (window.ATO_EXPLORATION_TRANSLATION_PREVIEW?.renderRichText) {
+            window.ATO_EXPLORATION_TRANSLATION_PREVIEW.renderRichText(rewardText, reward.text + suffix, cycleId);
+          } else {
+            rewardText.textContent = reward.text + suffix;
+          }
+          label.appendChild(rewardText);
           group.appendChild(label);
           box.appendChild(group);
           const mark = (field, value) => {
@@ -14421,10 +14787,8 @@
             if (revert) markExplorationSettlePrepared(false);
           }, revert ? "撤销商人奖励" : "领取商人奖励");
           if (applied) {
-            label.textContent += ` · 已领取：${applied.summary}`;
             button("撤销奖励资源", () => settle("", true), group);
           } else if (effects.manual[reward.id] || effects.skipped[reward.id]) {
-            label.textContent += effects.manual[reward.id] ? " · 手动效果已处理" : " · 已确认不适用";
             button("恢复待办", () => mark(effects.manual[reward.id] ? "manual" : "skipped", false), group);
           } else {
             const choice = document.createElement("select");
@@ -14448,7 +14812,7 @@
         }
       } else {
         if (effects.wishReceipt) {
-          status.textContent = `持续标记已结算：${effects.wishReceipt.summary || "String Wish"}`;
+          status.textContent = `持续标记已结算：${effects.wishReceipt.summary || "许愿线"}`;
           button("撤销持续标记结算", () => void run((record) => {
             const ledger = explorationBatchReceipt(record, entry);
             if (!ledger.wishReceipt) return { record };
@@ -14461,9 +14825,9 @@
           return box;
         }
         const current = cachedArgoRecord?.explorationPersistentEffects?.c4?.stringWish;
-        status.textContent = current?.remaining > 0 ? `String Wish · 剩余 ${current.remaining} 次还款` : "String Wish · 选择本次获得的资源";
+        status.textContent = current?.remaining > 0 ? `许愿线 · 剩余 ${current.remaining} 次还款` : "许愿线 · 选择本次获得的资源";
         const select = document.createElement("select");
-        select.setAttribute("aria-label", "String Wish资源");
+        select.setAttribute("aria-label", "许愿线资源");
         ["cursedDerelict", "imperialScroll"].forEach((resource) => {
           const option = document.createElement("option");
           option.value = resource;
@@ -14511,9 +14875,9 @@
 
     const EXPLORATION_STORY_LINKS = {
       "c1:6437": { effect: "conditional:maze-pilgrim", trigger: /\b0014\b/, key: "c1-3-19" },
-      "c3:13541": { effect: "conditional:tomorrows-edge-map", trigger: /Tomorrow.s Edge/i, key: "c3-10-6" },
-      "c4:9334": { effect: "conditional:curselenders", trigger: /Shortages/i, key: "c4-10-7" },
-      "c5:10314": { effect: "conditional:drown-in-fear", trigger: /Fractures/i, key: "c5-supplement-裂痕-fractures" },
+      "c3:13541": { effect: "conditional:tomorrows-edge-map", trigger: /(?:Tomorrow.s Edge|明日(?:的)?边缘)/i, key: "c3-10-6" },
+      "c4:9334": { effect: "conditional:curselenders", trigger: /(?:Shortages|短缺)/i, key: "c4-10-7" },
+      "c5:10314": { effect: "conditional:drown-in-fear", trigger: /(?:Fractures|裂痕)/i, key: "c5-supplement-裂痕-fractures" },
     };
 
     function explorationStoryLink(card, item, effectState) {
@@ -14534,7 +14898,18 @@
       const items = explorationEffectDescriptors(entry, card, context);
       if (!items.length) return null;
       const effectState = explorationEffectState(entry);
+      const cycleId = currentCycleConfig().id;
+      const setRich = (node, value) => {
+        const str = String(value ?? "");
+        if (window.ATO_EXPLORATION_TRANSLATION_PREVIEW?.renderRichText) {
+          node.textContent = "";
+          window.ATO_EXPLORATION_TRANSLATION_PREVIEW.renderRichText(node, str, cycleId);
+        } else {
+          node.textContent = str;
+        }
+      };
       const wrapper = document.createElement("div");
+      wrapper.className = "exploration-card-effects";
       const list = document.createElement("ul");
       list.className = "exploration-settle-manual";
       const refresh = () => { saveState(); renderFlow(); };
@@ -14559,7 +14934,7 @@
         effectState.context ||= explorationContextSnapshot(context);
         refresh();
       };
-      // 已知且无需玩家选择的部分用绿色按钮；未知条件和手动部分才进入黄色待办。
+      // 自动效果和待玩家确认的效果分开显示。
 
       const automaticItem = (item) => !item.receiptMismatch && (item.automatic
         || (explorationHasRecordOperation(item) && (item.conditionState === true || effectState.applied[item.id])
@@ -14578,18 +14953,24 @@
         row.className = "exploration-settle-status";
         const applied = effectState.applied[item.id];
         const summary = item.displayText || item.text;
-        if (item.badge) {
-          const condition = document.createElement("div");
-          condition.textContent = `[${item.badge}]`;
-          row.appendChild(condition);
+        const badgeText = explorationResourceRules()?.badgeLabel?.(item.badge, context) || item.badge;
+        if (badgeText) {
+          const pill = document.createElement("span");
+          pill.className = "exploration-translation-condition is-met";
+          if (window.ATO_EXPLORATION_TRANSLATION_PREVIEW?.renderConditionBadge) {
+            window.ATO_EXPLORATION_TRANSLATION_PREVIEW.renderConditionBadge(pill, badgeText, cycleId, true, summary);
+          } else {
+            setRich(pill, badgeText);
+          }
+          row.appendChild(pill);
         }
         const result = document.createElement("strong");
-        result.textContent = item.automatic ? item.automaticStatus || "已应用整堆限制" : applied ? `已结算：${applied.summary || "数值未变化"}`
+        setRich(result, item.automatic ? item.automaticStatus || "已应用整堆限制" : applied ? `已结算：${applied.summary || "数值未变化"}`
           : effectState.choices.saveManual?.[item.id] ? "已按豁免手动处理本项"
           : effectState.skipped[item.id] ? "已确认不适用" : effectState.manual[item.id] && !item.remainder ? "已手动处理"
           : item.requiresEffect && !effectState.applied[item.requiresEffect] && !effectState.manual[item.requiresEffect] ? `先结算前序效果：${summary}`
           : item.requiresManual && !effectState.manual[item.requiresManual] ? `先处理前序事件：${summary}`
-          : item.requiresResource && !getExplorationSettlement(entry) ? `选择资源时一并结算：${summary}` : summary;
+          : item.requiresResource && !getExplorationSettlement(entry) ? `选择资源时一并结算：${summary}` : summary);
         row.appendChild(result);
         if (typeof createStructureSaveTools === "function") {
           const saveTools = createStructureSaveTools(entry, item);
@@ -14617,7 +14998,7 @@
         const button = document.createElement("button");
         button.type = "button";
         button.textContent = "自动结算";
-        button.title = direct.map((item) => item.text).join("；");
+        button.title = direct.map((item) => item.displayText || item.text).join("；");
         button.addEventListener("click", async () => {
           button.disabled = true;
           try { await settleExplorationCard(entry); }
@@ -14628,7 +15009,41 @@
       }
       items.filter(item => !automaticItem(item) || item.remainder).forEach((item) => {
         const row = document.createElement("li");
-        row.textContent = `${item.badge ? `[${item.badge}] ` : ""}${automaticItem(item) ? item.remainder : item.displayText || item.text}`;
+        const effect = automaticItem(item) ? (item.displayRemainder || item.remainder) : item.displayText || item.text || "";
+        const badgeText = explorationResourceRules()?.badgeLabel?.(item.badge, context) || item.badge;
+        const makePill = () => {
+          const pill = document.createElement("span");
+          pill.className = `exploration-translation-condition${item.conditionState === true ? " is-met" : ""}`;
+          if (window.ATO_EXPLORATION_TRANSLATION_PREVIEW?.renderConditionBadge) {
+            window.ATO_EXPLORATION_TRANSLATION_PREVIEW.renderConditionBadge(pill, badgeText, cycleId, item.conditionState === true, effect);
+          } else {
+            setRich(pill, badgeText);
+          }
+          return pill;
+        };
+        // 长段卡面转录放在明细里，条件和实际操作始终留在卡旁。
+        if (effect.length > 90 || effect.includes("ICON(")) {
+          const details = document.createElement("details");
+          details.className = "exploration-effect-description";
+          const summary = document.createElement("summary");
+          if (badgeText) summary.appendChild(makePill());
+          const summaryLabel = document.createElement("span");
+          summaryLabel.textContent = "效果详情";
+          summaryLabel.setAttribute("data-english-text", "Effect details");
+          summary.appendChild(summaryLabel);
+          const description = document.createElement("div");
+          setRich(description, effect);
+          details.append(summary, description);
+          row.appendChild(details);
+        } else {
+          const textNode = document.createElement("span");
+          textNode.className = "exploration-effect-text";
+          if (badgeText) textNode.appendChild(makePill());
+          const bodySpan = document.createElement("span");
+          setRich(bodySpan, effect);
+          textNode.appendChild(bodySpan);
+          row.appendChild(textNode);
+        }
         const controls = document.createElement("div");
         controls.className = "exploration-effect-controls";
         const status = document.createElement("span");
@@ -14645,6 +15060,9 @@
         else if (applied) status.textContent = `${applied.automaticSingle ? "已自动结算" : "记录表已结算"}：${applied.summary || "数值未变化"}`;
         else if (item.blocked && !item.effects.length) status.textContent = "本堆禁止该项收益";
         else status.textContent = item.requiresResource && !getExplorationSettlement(entry) ? "选择资源时一并结算" : item.conditionState === null ? "条件需确认" : "待处理";
+        if (!effectState.skipped[item.id] && !effectState.manual[item.id] && (!applied || item.remainder)) {
+          status.className = "exploration-effect-pending";
+        }
         controls.appendChild(status);
         const storyLink = explorationStoryLink(card, item, effectState);
         if (storyLink) controls.appendChild(storyLink);
@@ -14708,7 +15126,7 @@
           if (item.remainder && !effectState.choices.saveManual?.[item.id]) {
             if (applied && !automaticItem(item)) {
               const remainder = document.createElement("span");
-              remainder.textContent = `其余效果：${item.remainder}`;
+              remainder.textContent = `其余效果：${item.displayRemainder || item.remainder}`;
               controls.appendChild(remainder);
             }
             const handled = Boolean(effectState.manual[item.id]);
@@ -14727,7 +15145,12 @@
         row.appendChild(controls);
         list.appendChild(row);
       });
-      if (list.children.length) wrapper.appendChild(list);
+      if (automatic.length) wrapper.setAttribute("data-has-auto", "1");
+      if (list.children.length) {
+        list.setAttribute("data-settle-phase", "manual");
+        if (!automatic.length) wrapper.setAttribute("data-settle-phase", "manual");
+        wrapper.appendChild(list);
+      }
       return wrapper;
     }
 
@@ -14736,6 +15159,7 @@
       const local = explorationEffectState(entry);
       const core = explorationEffectDescriptors(entry, card, context);
       const box = document.createElement("div");
+      box.setAttribute("data-settle-phase", "manual");
       const mark = (id, value) => {
         if (mutateExplorationRecord.busy || !ownsDashboardWriteLease()) return;
         if (value) local.manual[id] = true;
@@ -14749,7 +15173,12 @@
         const row = document.createElement("div");
         row.className = applied ? "exploration-settle-status" : "exploration-settle-manual";
         const text = document.createElement(applied ? "strong" : "span");
-        text.textContent = applied ? `已结算：${applied.summary}` : local.manual[item.id] ? "本项已手动处理" : item.text;
+        const choiceText = applied ? `已结算：${applied.summary}` : local.manual[item.id] ? "本项已手动处理" : item.text;
+        if (window.ATO_EXPLORATION_TRANSLATION_PREVIEW?.renderRichText) {
+          window.ATO_EXPLORATION_TRANSLATION_PREVIEW.renderRichText(text, choiceText, currentCycleConfig().id);
+        } else {
+          text.textContent = choiceText;
+        }
         row.appendChild(text);
         const controls = document.createElement("div");
         controls.className = applied ? "exploration-settle-actions" : "exploration-effect-controls";
@@ -14919,6 +15348,7 @@
         actions.appendChild(select);
         if (!localFactions.includes(selectedFaction)) {
           status.textContent = "请选择本次结算适用的本地阵营";
+          block.setAttribute("data-needs-rules", "1");
           return block;
         }
       }
@@ -14941,7 +15371,7 @@
         fallback.appendChild(fallbackTitle);
         const select = document.createElement("select");
         select.setAttribute("aria-label", "探索卡适用外交关系");
-        const choices = [["", "请选择外交关系…"], [2, "Allied · 结盟"], [1, "Friendly · 友善"], [0, "Neutral · 中立"], [-1, "Unfriendly · 不友善"], [-2, "Denounced · 谴责"], [-3, cycleId === "c5" ? "Aligned with Nemesis · 与宿敌结盟" : "At War · 开战"]];
+        const choices = [["", "请选择外交关系…"], [2, "结盟"], [1, "友善"], [0, "中立"], [-1, "交恶"], [-2, "恶劣"], [-3, cycleId === "c5" ? "归顺涅墨西斯号" : "开战"]];
         choices.forEach(([value, label]) => {
           const option = document.createElement("option");
           option.value = String(value);
@@ -14959,6 +15389,7 @@
         actions.appendChild(fallback);
         if (selectedDiplomacy === null) {
           status.textContent = `${mapFactionLabel(cycleId, card.diplomacyFaction || selectedFaction, -1)}：未记录外交关系（记录表未填写数值）。填写后会自动读取并只结算对应关系。`;
+          block.setAttribute("data-needs-rules", "1");
           return block;
         }
         const id = card.diplomacyFaction || selectedFaction || context.diplomacyFactions[0] || "chosen";
@@ -14972,8 +15403,42 @@
         if (message) status.textContent = message;
       };
 
+      const setRich = (node, value) => {
+        const str = String(value ?? "");
+        if (window.ATO_EXPLORATION_TRANSLATION_PREVIEW?.renderRichText) {
+          node.textContent = "";
+          window.ATO_EXPLORATION_TRANSLATION_PREVIEW.renderRichText(node, str, cycleId);
+        } else {
+          node.textContent = str;
+        }
+      };
+      const activeGrants = saved && planInfo.plan.status === "choice"
+        ? (planInfo.plan.variants.find((variant) => variant.id === saved.variant)?.grants || [])
+        : (planInfo.plan.grants || []);
+      const resourceBadges = [...new Set(
+        activeGrants
+          .map((grant) => grant.badge ? (rules.badgeLabel?.(grant.badge, context) || grant.badge) : "")
+          .filter(Boolean)
+      )];
+      const prependResourceBadges = (target, effectHint = "") => {
+        resourceBadges.forEach((badge) => {
+          const pill = document.createElement("span");
+          pill.className = "exploration-translation-condition is-met";
+          if (window.ATO_EXPLORATION_TRANSLATION_PREVIEW?.renderConditionBadge) {
+            window.ATO_EXPLORATION_TRANSLATION_PREVIEW.renderConditionBadge(pill, badge, cycleId, true, effectHint);
+          } else {
+            setRich(pill, badge);
+          }
+          target.appendChild(pill);
+        });
+      };
+
       if (saved) {
-        status.innerHTML = `已结算：<strong>${escapeHtml(saved.summary || "")}</strong>`;
+        const strong = document.createElement("strong");
+        setRich(strong, saved.summary || "");
+        status.textContent = "";
+        prependResourceBadges(status, saved.summary || "");
+        status.append(document.createTextNode("已结算："), strong);
         const undoButton = document.createElement("button");
         undoButton.type = "button";
         undoButton.className = "secondary";
@@ -15008,9 +15473,24 @@
           : (plan.status === "auto" && !plan.grants.length
             ? ""
             : plan.summary);
-        status.textContent = [statusText, selectedFaction && localFactions.length > 1
+        let displayStatusText = statusText;
+        if (plan.status === "auto" && resourceBadges.length) {
+          for (const badge of resourceBadges) {
+            displayStatusText = displayStatusText.replaceAll(`（${badge}）`, "");
+          }
+        }
+        const summaryLine = [displayStatusText, selectedFaction && localFactions.length > 1
           ? `适用：${mapFactionLabel(cycleId, selectedFaction, localFactions.indexOf(selectedFaction))}` : ""]
           .filter(Boolean).join(" · ");
+        if (summaryLine && plan.status === "auto" && resourceBadges.length) {
+          status.textContent = "";
+          prependResourceBadges(status, summaryLine);
+          const bodySpan = document.createElement("span");
+          setRich(bodySpan, summaryLine);
+          status.appendChild(bodySpan);
+        } else {
+          setRich(status, summaryLine);
+        }
 
         const runSettle = async (variant, trigger = null) => {
           if (getExplorationSettlement(entry)) return;
@@ -15072,7 +15552,8 @@
             button.type = "button";
             button.className = "exploration-settle-choice";
             button.textContent = variant.id === "base" ? "基础值结算" : variant.label;
-            const conditionHint = variant.badge ? `条件：${variant.badge}。` : "";
+            const variantBadge = rules.badgeLabel?.(variant.badge, context) || variant.badge;
+            const conditionHint = variantBadge ? `条件：${variantBadge}。` : "";
             button.title = `${conditionHint}${rules.describeChanges(rules.planChanges(explorationResourceDataset(), cycleId, variant.grants))}（卡面条件无法自动判定，请按实际战况选择）`;
             button.addEventListener("click", () => void runSettle(variant, button));
             actions.appendChild(button);
@@ -15081,11 +15562,6 @@
       }
 
       const effectList = createExplorationEffectList(entry, card, context);
-      if (card.diplomacyMenu && context.diplomacy.length) {
-        const relation = document.createElement("div");
-        relation.textContent = `已读取 ${context.diplomacy[0].label}：${context.diplomacy[0].statusLabel || context.diplomacy[0].bonus} · 只结算对应外交条目`;
-        status.appendChild(relation);
-      }
       if (card.key === "c1:6400" && !window.ATO_EXPLORATION_CONDITIONS?.simpleConditionalEffects(card, context).length) {
         const hint = document.createElement("div");
         hint.textContent = "请先在记录表填写陌生人、船员和命运数量，以自动判定坏日子。";
@@ -15098,6 +15574,20 @@
       if (optionTools) block.appendChild(optionTools);
       const delayTools = createExplorationDelayCardTools(entry, card, context);
       if (delayTools) block.appendChild(delayTools);
+      const hasResourceAuto = Boolean(saved || (planInfo.plan.status === "auto" && (planInfo.plan.grants.length || planInfo.plan.blocked)));
+      const hasEffectAuto = effectList?.getAttribute?.("data-has-auto") === "1";
+      const hasDelayAuto = delayTools?.getAttribute?.("data-has-auto") === "1";
+      if (hasResourceAuto || hasEffectAuto || hasDelayAuto) {
+        const effectManual = hasEffectAuto
+          ? [...(effectList.children || [])].find((node) => node.getAttribute?.("data-settle-phase") === "manual")
+          : effectList;
+        const delayManual = hasDelayAuto
+          ? [...(delayTools.children || [])].find((node) => node.getAttribute?.("data-settle-phase") === "manual")
+          : delayTools;
+        const firstManual = [effectManual, choices, optionTools, delayManual]
+          .find((node) => node?.getAttribute?.("data-settle-phase") === "manual");
+        if (firstManual) firstManual.setAttribute("data-settle-divider", "true");
+      }
       return block;
     }
 
@@ -15180,7 +15670,10 @@
       }
       for (const entry of rules.choiceCards(live)) {
         const select = document.createElement("select"); select.name = `pursuitCardChoice-${entry.id}`;
-        select.setAttribute("aria-label", `${entry.name || entry.id} 的命运或追踪分支`);
+        const resourceRules = typeof explorationResourceRules === "function" ? explorationResourceRules() : null;
+        const dataset = typeof explorationResourceDataset === "function" ? explorationResourceDataset() : null;
+        const choiceCardName = resourceRules?.cardDisplayName?.(dataset, currentCycleConfig().id, entry.id, entry.name, window.ATO_EXPLORATION_CARD_TRANSLATIONS) || entry.name || entry.id;
+        select.setAttribute("aria-label", `${choiceCardName} 的命运或追踪分支`);
         for (const [value, text] of [["", "请选择：命运或追踪…"], ["fate", "命运 +1"], ["pursuit", "结算 1 个追踪标记"]]) {
           const option = document.createElement("option"); option.value = value; option.textContent = text; select.appendChild(option);
         }
@@ -15198,7 +15691,10 @@
         summary.textContent = "追踪统计明细"; details.appendChild(summary);
         for (const card of count.cards.filter(card => card.count || card.condition)) {
           const line = document.createElement("p");
-          line.textContent = `${card.name} #${card.cardId}：固定 ${card.printed} + 条件／选择 ${card.extra}${card.ignored ? ` - 外交忽略 ${card.ignored}` : ''} = ${card.count}`
+          const resourceRules = typeof explorationResourceRules === "function" ? explorationResourceRules() : null;
+          const dataset = typeof explorationResourceDataset === "function" ? explorationResourceDataset() : null;
+          const cardName = resourceRules?.cardDisplayName?.(dataset, currentCycleConfig().id, card.cardId, card.name, window.ATO_EXPLORATION_CARD_TRANSLATIONS) || card.name;
+          line.textContent = `${cardName} #${card.cardId}：固定 ${card.printed} + 条件／选择 ${card.extra}${card.ignored ? ` - 外交忽略 ${card.ignored}` : ''} = ${card.count}`
             + (card.condition ? `：${card.condition}${card.conditionStatus ? `（${card.conditionStatus}）` : card.cardId === '10304' ? '' : `（当前命运 ${card.fate ?? '未填写'}${card.condition.includes('债务') ? `、债务 ${card.debt ?? '未填写'}` : ''}）`}` : '');
           details.appendChild(line);
         }
@@ -15253,7 +15749,7 @@
       return box;
     }
 
-    function createExplorationTools() {
+    function createExplorationTools(stepActions = null) {
       const library = getExplorationLibrary();
       const selectedIds = getSelectedExplorationIds();
       const drawState = ensureExplorationDrawState();
@@ -15263,7 +15759,7 @@
       wrapper.className = "exploration-tools";
 
       if (!library.length) {
-        wrapper.innerHTML = '<div class="exploration-summary">当前 Cycle 暂无探索卡组数据。</div>';
+        wrapper.innerHTML = '<div class="exploration-summary">当前循环暂无探索卡组数据。</div>';
         return wrapper;
       }
 
@@ -15271,6 +15767,8 @@
       toolbar.className = "exploration-toolbar";
 
       const hasActiveExplorationDraw = drawState.activePiles.flat().length > 0;
+      const lastSettlement = state.exploration.lastSettlementByCycle?.[currentCycleConfig().id];
+      if (hasActiveExplorationDraw || lastSettlement) wrapper.className += " has-results";
       const status = document.createElement("div");
       status.className = "exploration-status";
       // 派系外交状态常驻显示（当前所在派系会加底色突出），探索中随时能对照。
@@ -15325,39 +15823,65 @@
       // 每次探索都挂在步骤上没什么用。
 
 
-      // 抽出的牌只显示牌面本身：天数/卡名/黑底编号和移出·连抽标签都不再重复印在卡下面，
-      // 卡面上本来就有这些信息；抽出的张数由上方状态行负责说明，不再单独加标题。
-
+      // 本轮直接读效果，暂时移出牌堆仍用缩略图找牌。
       const createDrawnCard = (entry, options = {}) => {
         const drawnCard = document.createElement("article");
         drawnCard.className = "exploration-drawn-card";
-        const drawnFace = document.createElement("div");
-        drawnFace.className = "exploration-drawn-face";
-        drawnFace.setAttribute("aria-label", `${entry.name} #${entry.id}`);
-        drawnFace.setAttribute("role", "img");
-        drawnFace.style.cssText = getExplorationCardImageStyle(entry.id);
-        window.ATO_EXPLORATION_TRANSLATION_PREVIEW?.bind(drawnFace, currentCycleConfig().id, entry.id, explorationTranslationContext);
-        if (options.interactive) {
-          const cycleId = currentCycleConfig().id;
-          const rotate = { c1: "13400", c2: "13640", c3: "13537" }[cycleId] === entry.id;
-          const landscape = rotate || ({ c4: ["9328", "9331"], c5: ["10309"] }[cycleId] || []).includes(entry.id);
-          if (landscape) {
-            drawnCard.className += " is-landscape";
-            drawnFace.className += " is-landscape";
-            if (rotate) {
-              const image = document.createElement("div");
-              image.className = "exploration-drawn-image is-rotated";
-              image.style.cssText = drawnFace.style.cssText;
-              drawnFace.style.cssText = "";
-              drawnFace.appendChild(image);
+        const cycleId = currentCycleConfig().id;
+        const preview = window.ATO_EXPLORATION_TRANSLATION_PREVIEW;
+        const resourceRules = typeof explorationResourceRules === "function" ? explorationResourceRules() : null;
+        const dataset = typeof explorationResourceDataset === "function" ? explorationResourceDataset() : null;
+        const cardName = resourceRules?.cardDisplayName?.(dataset, cycleId, entry.id, entry.name, window.ATO_EXPLORATION_CARD_TRANSLATIONS) || entry.name;
+        if (!options.interactive) {
+          const face = document.createElement("div");
+          face.className = "exploration-drawn-face";
+          face.setAttribute("aria-label", `${cardName} #${entry.id}`);
+          face.setAttribute("role", "img");
+          face.style.cssText = getExplorationCardImageStyle(entry.id);
+          preview?.bind(face, cycleId, entry.id, explorationTranslationContext);
+          drawnCard.appendChild(face);
+          return drawnCard;
+        }
+
+        const rules = document.createElement("div");
+        rules.className = "exploration-card-rules";
+        const settleBlock = createExplorationSettleBlock(entry);
+        const settleNeedsRules = (block) => {
+          if (!block) return true;
+          if (block.getAttribute?.("data-needs-rules") === "1") return true;
+          return ![...(block.children || [])].some((node) => {
+            if (node.className === "exploration-settle-status" || node.className === "exploration-settle-actions") {
+              return Boolean((node.textContent || "").trim() || node.children?.length);
             }
+            return true;
+          });
+        };
+        const getContext = () => explorationCardContext(entry, explorationCardResources(entry.id));
+        const renderRules = (block = settleBlock) =>
+          preview?.renderEffects?.(rules, cycleId, entry.id, getContext, { body: settleNeedsRules(block) });
+        if (!renderRules(settleBlock)) {
+          const link = document.createElement("a");
+          link.href = `./assets/exploration-cards/${cycleId}/${entry.id}.png`;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = `${cardName} #${entry.id} · 查看原卡`;
+          rules.appendChild(link);
+        }
+        drawnCard.appendChild(rules);
+        if (settleBlock) drawnCard.appendChild(settleBlock);
+        const updateCardStatus = () => {
+          if (typeof explorationCardActionStatus === "function") {
+            drawnCard.setAttribute("data-card-status", explorationCardActionStatus(entry));
           }
-        }
-        drawnCard.append(drawnFace);
-        if (options.interactive) {
-          const settleBlock = createExplorationSettleBlock(entry);
-          if (settleBlock) drawnCard.appendChild(settleBlock);
-        }
+        };
+        updateCardStatus();
+        // 临时指定外交关系只替换结算区，卡面条件与边框状态也要跟着更新。
+        drawnCard.addEventListener("change", event => {
+          if (drawnCard.isConnected && event.target.tagName === "SELECT") {
+            renderRules(drawnCard.querySelector?.(".exploration-settle"));
+            updateCardStatus();
+          }
+        });
         return drawnCard;
       };
 
@@ -15374,17 +15898,18 @@
         drawnCards.appendChild(drawnGrid);
       }
 
-      // 「选择探索卡库」折叠区：横向与「暂时移出牌堆」并排，同时只允许打开一个。
-
-      const builder = document.createElement("details");
-      builder.className = "exploration-builder";
-      builder.open = false;
-      const builderSummary = document.createElement("summary");
-      builderSummary.textContent = "选择探索卡库";
-      builder.appendChild(builderSummary);
-
-      // 结算会重绘探索工具；折叠时不创建整套卡库，第一次展开才构建并在两处复用。
+      // 两个入口放在探索行右侧按钮的左边，点击后以弹窗展示，不再占用牌面下方空间。
+      let activeDialog = null;
       let builderBody = null;
+      const closeActiveDialog = () => {
+        if (!activeDialog) return;
+        const current = activeDialog;
+        activeDialog = null;
+        if (typeof current.close === "function" && current.open) current.close();
+        else current.open = false;
+        if (current.parentNode) current.parentNode.removeChild?.(current) || current.remove?.();
+      };
+
       const ensureLibraryBody = () => {
         if (builderBody) return builderBody;
         builderBody = document.createElement("div");
@@ -15402,9 +15927,10 @@
         restoreDefaultButton.className = "secondary step-action-button";
         restoreDefaultButton.textContent = "恢复初始";
         restoreDefaultButton.hidden = !defaultExplorationSelections[currentCycleConfig().id]?.length;
-        restoreDefaultButton.addEventListener("click", restoreDefaultExplorationSelection);
-
-        // 卡库内容只建一次，哪个折叠区打开就挂到哪个里面（见下面的 onPaneToggle）。
+        restoreDefaultButton.addEventListener("click", () => {
+          closeActiveDialog();
+          restoreDefaultExplorationSelection();
+        });
 
         const libraryList = document.createElement("div");
         libraryList.className = "exploration-library";
@@ -15416,10 +15942,15 @@
         const hiddenMenu = createHiddenExplorationMenu(hiddenCards, hiddenSelected, destructionSet);
         library.filter((card) => !card.hidden).forEach((card) => {
           const item = document.createElement("label");
+          const resourceRules = typeof explorationResourceRules === "function" ? explorationResourceRules() : null;
+          const dataset = typeof explorationResourceDataset === "function" ? explorationResourceDataset() : null;
+          const cardName = resourceRules?.cardDisplayName?.(
+            dataset, currentCycleConfig().id, card.id, card.name, window.ATO_EXPLORATION_CARD_TRANSLATIONS
+          ) || card.name;
           const preview = document.createElement("div");
           preview.className = "exploration-library-preview";
           preview.setAttribute("role", "img");
-          preview.setAttribute("aria-label", card.name);
+          preview.setAttribute("aria-label", cardName);
           preview.style.cssText = getExplorationCardImageStyle(card.id);
           window.ATO_EXPLORATION_TRANSLATION_PREVIEW?.bind(preview, currentCycleConfig().id, card.id, explorationTranslationContext);
           const checkbox = document.createElement("input");
@@ -15432,7 +15963,7 @@
           const tag = getExplorationCardTag(card.id);
           const removalLabel = tag.removal === "permanent" ? "永久移出" : (tag.removal === "remove" ? "暂时移出" : "非移出");
           const drawLabel = tag.draw === "chain" ? "连抽" : "不连抽";
-          text.textContent = `${card.name} #${card.id}${cornerNumber ? ` · 黑底${cornerNumber}` : ""} · ${removalLabel} · ${drawLabel}${destructionSet.has(card.id) ? " · 破坏卡" : ""}`;
+          text.textContent = `${cardName} #${card.id}${cornerNumber ? ` · 黑底${cornerNumber}` : ""} · ${removalLabel} · ${drawLabel}${destructionSet.has(card.id) ? " · 破坏卡" : ""}`;
           item.append(preview, checkbox, text);
           if (specialRule && !destructionSet.has(card.id)) {
             const destructionButton = document.createElement("button");
@@ -15442,6 +15973,7 @@
             destructionButton.addEventListener("click", (event) => {
               event.preventDefault();
               event.stopPropagation();
+              closeActiveDialog();
               addCardToDestructionPile(card.id);
             });
             item.appendChild(destructionButton);
@@ -15453,18 +15985,15 @@
           ...[...libraryList.querySelectorAll('input[type="checkbox"]:checked')].map((input) => input.value),
           ...hiddenSelected,
         ];
-        applyButton.addEventListener("click", () => applyExplorationSelection(getCheckedIds()));
-
-        // 「选择探索卡库」的工具栏 + 隐藏卡菜单 + 卡库列表共用同一个 body。
+        applyButton.addEventListener("click", () => {
+          const ids = getCheckedIds();
+          closeActiveDialog();
+          applyExplorationSelection(ids);
+        });
 
         builderActions.append(applyButton, restoreDefaultButton);
-        // 破坏卡组（只有带 destructionIds 的循环才有）跟卡库放在同一层子菜单里，
-        // 排在卡库列表**上面**：先处理破坏卡组，再往下才是那一大片卡库列表。
-
         const destructionTools = createExplorationDestructionTools(selectedIds, destructionPileIds);
         builderBody.append(builderActions, hiddenMenu, ...(destructionTools ? [destructionTools] : []), libraryList);
-        // 选择数量属于卡库内容，随卡库一起折叠。
-
         const selectedCount = document.createElement("div");
         selectedCount.className = "exploration-count";
         selectedCount.textContent = `已选 ${selectedIds.length} / ${library.length} 张`;
@@ -15472,110 +16001,106 @@
         return builderBody;
       };
 
-      // 两个折叠区横向并排，同时只允许打开一个；打开后占满整个宽度（跨两列），另一个
-
-      // 折叠回标题行、落在下一行左侧。所以两处都不适合再套一层自己的网格布局。
-
-      const temporarySection = document.createElement("details");
-      temporarySection.className = "exploration-removed-pile";
-      temporarySection.open = false;
-      const temporaryHead = document.createElement("summary");
-      temporaryHead.textContent = `暂时移出牌堆（${drawState.temporaryRemoved.length} 张）`;
-      temporarySection.appendChild(temporaryHead);
-      let temporaryContentsBuilt = false;
-      const ensureTemporaryContents = () => {
-        if (temporaryContentsBuilt) return;
-        temporaryContentsBuilt = true;
+      let temporaryBody = null;
+      const ensureTemporaryBody = () => {
+        if (temporaryBody) return temporaryBody;
+        temporaryBody = document.createElement("div");
+        temporaryBody.className = "exploration-removed-pile-body";
         if (drawState.temporaryRemoved.length) {
           const temporaryGrid = document.createElement("div");
           temporaryGrid.className = "exploration-drawn-grid";
           drawState.temporaryRemoved.forEach((entry) => temporaryGrid.appendChild(createDrawnCard(entry)));
-          temporarySection.appendChild(temporaryGrid);
+          temporaryBody.appendChild(temporaryGrid);
         } else {
           const empty = document.createElement("div");
           empty.className = "exploration-summary";
           empty.textContent = "暂无暂时移出的卡牌";
-          temporarySection.appendChild(empty);
+          temporaryBody.appendChild(empty);
         }
+        return temporaryBody;
       };
 
-      // 卡库内容永远跟着"当前打开的那个折叠区"走；谁都没打开时回到卡库自己的折叠区。
+      const openExplorationDialog = (kind) => {
+        closeActiveDialog();
+        const dialog = document.createElement("dialog");
+        dialog.className = `exploration-pile-dialog${kind === "library" ? " is-library" : ""}`;
+        dialog.setAttribute("data-exploration-dialog", kind);
+        const titleText = kind === "library" ? "编辑探索牌堆" : `暂时移出牌堆（${drawState.temporaryRemoved.length} 张）`;
+        dialog.setAttribute("aria-label", titleText);
 
-      // 注意不能只按"刚收起的那一个"来搬：收起暂时移出牌堆会被程序性地触发一次 toggle，
+        const header = document.createElement("header");
+        header.className = "exploration-pile-dialog-header";
+        const heading = document.createElement("h3");
+        heading.textContent = titleText;
+        const closeButton = document.createElement("button");
+        closeButton.type = "button";
+        closeButton.className = "secondary";
+        closeButton.textContent = "关闭";
+        closeButton.setAttribute("data-dashboard-readonly-allowed", "");
+        closeButton.addEventListener("click", () => {
+          if (typeof dialog.close === "function") dialog.close();
+          else closeActiveDialog();
+        });
+        header.append(heading, closeButton);
 
-      // 而那时卡库可能已经被别的操作重新打开了，按收起方判断会把内容搬错地方。
+        const body = document.createElement("div");
+        body.className = "exploration-pile-dialog-body";
+        body.appendChild(kind === "library" ? ensureLibraryBody() : ensureTemporaryBody());
 
-      const attachLibraryBody = (container) => {
-        const body = ensureLibraryBody();
-        if (!container.contains(body)) container.appendChild(body);
+        dialog.append(header, body);
+        dialog.addEventListener("click", (event) => {
+          if (event.target === dialog && typeof dialog.close === "function") dialog.close();
+        });
+        dialog.addEventListener("close", () => {
+          if (activeDialog === dialog) activeDialog = null;
+          dialog.remove?.();
+        });
+        wrapper.appendChild(dialog);
+        activeDialog = dialog;
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        else dialog.open = true;
       };
-      // 收起方要记下来：toggle 事件是异步派发的，等它到达时 open 属性可能已经被别的操作
-      // 改回去了，光看"谁现在开着"会把刚收起的那个又当成打开的那个。
 
-      let closingPane = null;
-      const onPaneOpen = (pane) => {
-        // 用 closePane 走"程序性收起"，这样另一个折叠区异步派发来的 toggle 也能被
+      const temporaryButton = document.createElement("button");
+      temporaryButton.type = "button";
+      temporaryButton.className = "secondary step-action-button exploration-removed-pile-button";
+      temporaryButton.textContent = `暂时移出牌堆（${drawState.temporaryRemoved.length} 张）`;
+      temporaryButton.setAttribute("aria-haspopup", "dialog");
+      temporaryButton.setAttribute("data-dashboard-readonly-allowed", "");
+      temporaryButton.addEventListener("click", () => openExplorationDialog("temporary"));
 
-        // closingPane 认出来，不会把卡库内容又搬回去。
+      const builderButton = document.createElement("button");
+      builderButton.type = "button";
+      builderButton.className = "secondary step-action-button exploration-builder-button";
+      builderButton.textContent = "编辑探索牌堆";
+      builderButton.setAttribute("aria-haspopup", "dialog");
+      builderButton.setAttribute("data-dashboard-readonly-allowed", "");
+      builderButton.addEventListener("click", () => openExplorationDialog("library"));
 
-        if (pane === temporarySection) closePane(builder);
-        else closePane(temporarySection);
-        if (pane === temporarySection) {
-          ensureTemporaryContents();
-          attachLibraryBody(temporarySection);
-        }
-        else attachLibraryBody(builder);
-      };
-      const onPaneClose = (pane) => {
-        if (pane === closingPane) closingPane = null;
-        if (!builderBody) return;
-        // 空牌堆也保留入口，卡库内容仍跟随当前打开的折叠区。
-
-        if (builder.open) attachLibraryBody(builder);
-        else if (temporarySection.open && temporarySection !== closingPane && !temporarySection.hidden) {
-          attachLibraryBody(temporarySection);
-        } else {
-          attachLibraryBody(builder);
-        }
-      };
-      const closePane = (pane) => {
-        if (!pane.open) return;
-        closingPane = pane;
-        pane.open = false;
-      };
-      temporarySection.addEventListener("toggle", () => {
-        if (temporarySection.open) onPaneOpen(temporarySection);
-        else onPaneClose(temporarySection);
-      });
-      builder.addEventListener("toggle", () => {
-        if (builder.open) onPaneOpen(builder);
-        else onPaneClose(builder);
-      });
-
-      // 两个入口在所有循环常驻，空的暂时移出牌堆展示说明。
-
-      const removedPiles = document.createElement("section");
-      removedPiles.className = "exploration-removed-piles";
-      removedPiles.append(temporarySection, builder);
+      const targetBar = stepActions || buttons;
+      targetBar.prepend(builderButton);
+      targetBar.prepend(temporaryButton);
 
       wrapper.append(toolbar);
       if (pursuitTools) wrapper.appendChild(pursuitTools);
-      const lastSettlement = state.exploration.lastSettlementByCycle?.[currentCycleConfig().id];
       if (lastSettlement) {
-        const report = document.createElement("div");
-        report.className = "exploration-settle exploration-batch-report";
-        report.setAttribute("aria-live", "polite");
         const pending = hasActiveExplorationDraw ? pendingExplorationEffects() : lastSettlement.pending || [];
         const count = (lastSettlement.completed || []).length;
-        // 「查看自动结算明细」折叠区已按需求整块删除（不再逐条列自动处理了什么），只留
-
-        // 一句概括 + 还需要玩家手动处理的清单。
-
-        const result = document.createElement("div");
+        // 抽出的牌旁已有逐项操作。只在卡牌仍在场时折叠重复的待办清单。
+        const collapsible = hasActiveExplorationDraw && pending.length > 0;
+        const report = document.createElement(collapsible ? "details" : "div");
+        report.className = "exploration-settle exploration-batch-report";
+        report.setAttribute("aria-live", "polite");
+        const result = document.createElement(collapsible ? "summary" : "div");
         result.className = "exploration-batch-result";
-        result.textContent = `本次自动处理 ${count} 项。${pending.length
-          ? `还有 ${pending.length} 项需要选择、确认或手动处理；处理后点「结算完毕」结束本轮。`
-          : "全部效果已处理。"}`;
+        if (collapsible) {
+          result.textContent = `自动处理 ${count} 项 · 待处理 ${pending.length} 项`;
+          result.setAttribute("data-english-text", `Resolved automatically: ${count} · Pending: ${pending.length}`);
+        } else {
+          result.textContent = `本次自动处理 ${count} 项。${pending.length
+            ? `还有 ${pending.length} 项需要选择、确认或手动处理；处理后点「结算完毕」结束本轮。`
+            : "全部效果已处理。"}`;
+        }
         report.appendChild(result);
         if (pending.length) {
           const list = document.createElement("ul");
@@ -15586,13 +16111,16 @@
             list.appendChild(item);
           });
           report.appendChild(list);
+          if (collapsible && explorationSettlePrepared) {
+            const hint = document.createElement("p");
+            hint.textContent = "处理后点「结算完毕」结束本轮。";
+            hint.setAttribute("data-english-text", "Select Resolved after handling the remaining effects to finish this round.");
+            report.appendChild(hint);
+          }
         }
         wrapper.appendChild(report);
       }
       if (drawState.activePiles.flat().length) wrapper.appendChild(drawnCards);
-      wrapper.appendChild(removedPiles);
-      // 破坏卡组不在这里挂：它已经并入上面「选择探索卡库」折叠区的 body。
-
       return wrapper;
     }
 
@@ -16915,10 +17443,13 @@
       const saveFateButtons = doomSaveFateSources().map(source =>
         `<button type="button" class="map-progress-fate" data-doom-save-fate="${escapeHtml(source.techKey)}">命运 +1</button>`).join("");
 
+      const baseDesc = `${currentMapTileLabel()} 带有灾祸标记。请在灾祸步骤放置 1 个灾祸指示物。`;
       return [{
         title: "当前板块放置灾祸指示物",
         tag: { label: "灾祸", className: "battle" },
-        desc: `${currentMapTileLabel()} 带有灾祸标记。请在灾祸步骤放置 1 个灾祸指示物。${saveHint ? ` ${saveHint}` : ""}`,
+        desc: `${baseDesc}${saveHint ? ` ${saveHint}` : ""}`,
+        helpDesc: baseDesc,
+        inlineDesc: saveHint,
         placements: [{ type: "doom", amount: 1 }],
         placementHtml: saveFateButtons,
         className: "important calamity",
@@ -16931,13 +17462,16 @@
 
       const terrain = state.nextBattleTerrain;
       const source = [terrain.hub, terrain.source].filter(Boolean).join(" · ");
+      const fallbackDesc = `${terrain.terrain}${source ? `，来源：${source}` : ""}。`;
+      const descVariants = window.ATO_SURVEY_TERRAIN_LOCALIZATION?.formatNextBattleTerrainReminder(terrain) || null;
       return [{
         title: "下次战斗特殊板块",
         tag: { label: "板块", className: "battle-tech tile" },
-        desc: `${terrain.terrain}${source ? `，来源：${source}` : ""}。`,
+        desc: descVariants?.fan || fallbackDesc,
+        descVariants,
+        showDesc: true,
         className: "tile",
-        // 地形与分支名都出自勘察步骤的定数框，官方翻译沿用同一段术语（survey-record）。
-
+        // 地形与分支名都出自勘察步骤的定数框，保留 survey-record 作用域并在三语间精确映射。
         scope: "survey-record",
       }];
     }
@@ -16987,23 +17521,50 @@
       return [];
     }
 
-    function renderStepTrackReminders(reminders) {
+    function renderStepTrackReminders(reminders, stepId = "") {
       if (!reminders.length) return "";
+      const scopeId = String(stepId || "step").replace(/[^A-Za-z0-9_-]/g, "");
       return `
         <div class="step-track-reminders">
-          ${reminders.map((reminder, reminderIndex) => `
-            <${reminder.collapsible ? "details" : "div"} class="step-track-reminder ${reminder.className}">
-              <${reminder.collapsible ? "summary" : "div"} class="step-track-title">
-                <span class="step-track-tag ${reminder.tag.className}">${escapeHtml(reminder.tag.label)}</span>
-                <span${reminder.hint ? ` title="${escapeHtml(reminder.hint)}"` : ""}>${escapeHtml(reminder.title)}</span>
+          ${reminders.map((reminder, reminderIndex) => {
+            const inlineDesc = reminder.showDesc ? (reminder.desc || "") : (reminder.inlineDesc || "");
+            const helpText = reminder.showDesc ? "" : (reminder.helpDesc || reminder.desc || reminder.hint || "");
+            const helpId = helpText ? `stepReminderHelp-${scopeId}-${reminderIndex}` : "";
+            const scopeAttr = reminder.scope ? ` data-term-scope="${reminder.scope}"` : "";
+            const helpMarkup = helpText
+              ? `<p id="${helpId}" class="dashboard-help" role="tooltip" hidden${scopeAttr}>${escapeHtml(helpText)}</p>`
+              : "";
+            const tagMarkup = `<span class="step-track-tag ${reminder.tag.className}">${escapeHtml(reminder.tag.label)}</span>`;
+            const titleTextMarkup = helpId && !reminder.collapsible
+              ? `<span class="step-track-title-text" tabindex="0" aria-describedby="${helpId}">${escapeHtml(reminder.title)}</span>`
+              : `<span${helpId ? ' class="step-track-title-text"' : ""}>${escapeHtml(reminder.title)}</span>`;
+            const captionMarkup = helpId && !reminder.collapsible
+              ? `<span class="step-track-caption" data-dashboard-help>${tagMarkup}${titleTextMarkup}</span>`
+              : `${tagMarkup}${titleTextMarkup}`;
+            const titleOpen = reminder.collapsible
+              ? `<summary class="step-track-title"${helpId ? ` data-dashboard-help aria-describedby="${helpId}"` : ""}>`
+              : '<div class="step-track-title">';
+            const activeLang = window.ATO_LANGUAGE?.get?.()
+              || (typeof document !== "undefined" ? document.documentElement?.dataset?.atoLanguage : "")
+              || "fan";
+            const inlineDescHtml = reminder.showDesc && reminder.descVariants
+              ? ["fan", "official", "en"].map((variant) => `<span data-term-variant="${variant}" data-language-ignore${variant === activeLang ? "" : " hidden"}>${escapeHtml(reminder.descVariants[variant] || "")}</span>`).join("")
+              : escapeHtml(inlineDesc);
+            return `
+            <${reminder.collapsible ? "details" : "div"} class="step-track-reminder ${reminder.className || ""}">
+              ${titleOpen}
+                ${captionMarkup}
                 ${reminder.html ? `<span class="step-track-action">${reminder.html}</span>` : ""}
                 ${reminder.argoFate ? argoFateChipHtml() : ""}
               </${reminder.collapsible ? "summary" : "div"}>
-              ${reminder.desc ? `<p class="step-track-desc"${reminder.scope ? ` data-term-scope="${reminder.scope}"` : ""}>${escapeHtml(reminder.desc)}</p>` : ""}
+              ${inlineDesc ? `<p class="step-track-desc"${scopeAttr}>${inlineDescHtml}</p>` : ""}
               ${reminder.placements?.length ? renderCardTokenPlacementTools(reminder.placements, reminder.placementHtml || "") : ""}
               ${reminder.explorationToken ? `<div data-exploration-token-reminder="${reminderIndex}"></div>` : ""}
+              ${!reminder.collapsible ? helpMarkup : ""}
             </${reminder.collapsible ? "details" : "div"}>
-          `).join("")}
+            ${reminder.collapsible ? helpMarkup : ""}
+          `;
+          }).join("")}
         </div>
       `;
     }
@@ -17926,6 +18487,7 @@
         .replace(/'/g, "&#039;");
     }
 
+    bindDashboardHelp();
     elements.dayInput.addEventListener("input", () => {
       state.day = normalizeCampaignDay(elements.dayInput.value, currentCycleConfig().id);
       state.latestSurveyAdventureAction = null;
@@ -18437,9 +18999,9 @@
     setAuthMode("login");
     initAuth();
   </script>
-  <script src="./assets/ato-terms.js?v=20261110-loop-terms"></script>
+  <script src="./assets/ato-terms.js?v=20270103-exploration-official1"></script>
   <script src="./assets/english-terms.js?v=20261011-english4"></script>
-  <script src="./assets/english-ui.js?v=20261116-mnemos-choice"></script>
+  <script src="./assets/english-ui.js?v=20270103-zh-settle1"></script>
   <script src="./assets/english-language.js?v=20261011-english4"></script>
   <script src="./assets/term-language.js?v=20261114-picker-label1"></script>
   <script src="./assets/update/app-version.js?v=2"></script>

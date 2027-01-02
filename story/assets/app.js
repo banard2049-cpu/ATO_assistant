@@ -3805,6 +3805,9 @@
   function syncUrlToEntry(entry) {
     if (!window.history || !entry) return;
     const params = new URLSearchParams();
+    // The first entry is shown before the deferred layout controller runs.
+    const second = new URLSearchParams(window.location.search).get("second");
+    if (second !== null) params.set("second", second);
     params.set("book", entryBookId(entry));
     params.set("chapter", entry.chapterKey || "all");
     if (entry.encounterKey) params.set("encounter", entry.encounterKey);

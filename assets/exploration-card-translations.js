@@ -63,6 +63,8 @@
     ["归顺涅墨西斯号", "Aligned with Nemesis"],
   ]);
   const disposalRule = /^(?:改为\s*)?(?:永久移出(?:卡|牌)组|移出(?:卡|牌)组[，,]?\s*直到下一(?:次|场)定时战斗|洗回破坏卡组)[。.]?$/;
+  const debtZeroDisposalRule = /^若结算此卡后你的巴比伦债务为\s*0[，,]将此卡永久移出(?:卡|牌)组[。.]?$/;
+  const fallbackPrefix = /^(?:若|如果)此(?:技能|能力)(?:未|没有)触发[，,]\s*(?:则)?/;
   const panelId = "exploration-card-translation";
   const previewId = "exploration-card-preview";
   const gap = 10;
@@ -123,28 +125,38 @@
   function setIconText(node, text, lookup) {
     for (const part of iconParts(lookup.bossNames?.(text) ?? text, lookup)) {
       if (typeof part === "string") {
-        node.append(part);
+        if (!lookup.inline) node.append(part);
+        else {
+          const chunks = part.split(/((?:[+−-]|×)?\d+(?:–\d+)?\+?)/);
+          chunks.forEach((value, index) => {
+            if (value) node.append(index % 2 ? element("strong", "exploration-rule-value", value) : value);
+          });
+        }
         continue;
       }
       const { src, tone, crop, name } = part;
       const label = element("span", "exploration-translation-icon-label");
       const img = element("img", "exploration-translation-icon");
-      img.alt = name;
+      img.alt = lookup.inline ? "" : name;
       if (tone) img.classList.add("is-" + tone);
       img.addEventListener("load", () => img.classList.add("is-loaded"), { once: true });
       img.addEventListener("error", () => {
         const visible = img.isConnected;
-        img.replaceWith(name);
+        if (lookup.inline) img.remove();
+        else img.replaceWith(name);
         if (visible) position();
       }, { once: true });
       label.append(img);
+      if (lookup.inline) label.append(name);
       node.append(label);
       if (crop) {
         const loading = root.ATOExplorationCardOverlay?.loadIcon(src, tone, crop);
         if (loading) loading.then(icon => {
           if (icon) img.src = icon.tile.toDataURL();
+          else if (lookup.inline) img.remove();
           else img.replaceWith(name);
         });
+        else if (lookup.inline) img.remove();
         else img.replaceWith(name);
       } else img.src = src;
     }
@@ -224,61 +236,435 @@
     return paranoia ? "猜忌 " + paranoia[1] + "+" : "";
   }
 
-  function thresholdMatcher(cycle, id, context) {
+  function preSettlementContext(context) {
+    if (!context) return context;
+    const applied = context.appliedEffects;
+    if (!applied || typeof applied !== "object") return context;
+    const receipts = Object.values(applied);
+    if (!receipts.length) return context;
+    const rules = context.conditionRules;
+    let stats = context.stats ? { ...context.stats } : null;
+    let resources = context.record?.resources ? { ...context.record.resources } : null;
+    let statsChanged = false;
+    let resourcesChanged = false;
+    for (const receipt of receipts) {
+      for (const change of receipt?.changes || []) {
+        if (change?.type && change.type !== "titan" && Number.isSafeInteger(change.amount) && stats) {
+          const current = rules?.recordedNumber(stats[change.type], change.type === "humanity");
+          if (current !== null && current !== undefined) {
+            stats[change.type] = current - change.amount;
+            statsChanged = true;
+          }
+        }
+      }
+      for (const change of receipt?.resourceChanges || []) {
+        if (change?.storageKey && Number.isSafeInteger(change.amount) && resources) {
+          const current = rules?.recordedNumber(resources[change.storageKey]);
+          if (current !== null && current !== undefined) {
+            resources[change.storageKey] = Math.max(0, current - change.amount);
+            resourcesChanged = true;
+          }
+        }
+      }
+    }
+    if (!statsChanged && !resourcesChanged) return context;
+    return {
+      ...context,
+      ...(statsChanged ? { stats } : {}),
+      ...(resourcesChanged ? { record: { ...context.record, resources } } : {}),
+    };
+  }
+
+  function evaluateCondition(cycle, id, [badge, text], context) {
     const rules = context?.conditionRules;
-    if (!rules || context.cycleId !== cycle) return () => false;
+    if (!rules || context.cycleId !== cycle) return null;
     const resourceRules = context.resourceRules;
     const ruleCard = resourceRules?.getCard(context.dataset, cycle, id);
     const key = cycle + ":" + id;
-    return ([badge, text]) => {
-      if (/^(?:若|如果)此(?:技能|能力)(?:未|没有)触发/.test(text)) return false;
-      const diplomacyBadge = diplomacyBadges.get(badge);
-      if (diplomacyBadge) {
-        const match = [...(ruleCard?.grants || []), ...(ruleCard?.manual || [])]
-          .find(({ condition }) => condition?.type === "diplomacy" && condition.badge === diplomacyBadge);
-        return Boolean(match && resourceRules.conditionMet(match.condition, context) === true);
+    if (/^(?:若|如果)此(?:技能|能力)(?:未|没有)触发/.test(text)) return null;
+    const diplomacyBadge = diplomacyBadges.get(badge);
+    if (diplomacyBadge) {
+      const match = [...(ruleCard?.grants || []), ...(ruleCard?.manual || [])]
+        .find(({ condition }) => condition?.type === "diplomacy" && condition.badge === diplomacyBadge);
+      return match ? resourceRules.conditionMet(match.condition, context) : null;
+    }
+    if (key === "c2:13635" && !badge) {
+      const band = text.match(/^(\d+)(?:–(\d+)|\+)：/);
+      if (band) {
+        const stock = rules.recordedNumber(context.record?.resources?.["c2-violentAmbrosia"]);
+        if (stock === null) return null;
+        return stock >= Number(band[1]) && (!band[2] || stock <= Number(band[2]));
       }
-      if (key === "c2:13635" && !badge) {
-        const band = text.match(/^(\d+)(?:–(\d+)|\+)：/);
-        if (band) {
-          const stock = rules.recordedNumber(context.record?.resources?.["c2-violentAmbrosia"]);
-          return stock !== null && stock >= Number(band[1]) && (!band[2] || stock <= Number(band[2]));
-        }
+    }
+    const condition = rules.conditionFromBadge(badge || thresholdBadge(text), cycle);
+    if (!condition) return null;
+    // These removal clauses follow a successful Paradox effect.
+    if (cycle === "c3" && text.startsWith("改为移出卡组")) {
+      if (key === "c3:13541") {
+        const removal = rules.simpleConditionalEffects(ruleCard, context)[0]?.removal;
+        return removal === "remove" ? true : removal ? false : null;
       }
-      const condition = rules.conditionFromBadge(badge || thresholdBadge(text), cycle);
-      if (!condition) return false;
-      // These removal clauses follow a successful Paradox effect.
-      if (cycle === "c3" && text.startsWith("改为移出卡组")) {
-        if (key === "c3:13541") return rules.simpleConditionalEffects(ruleCard, context)[0]?.removal === "remove";
-        if (["c3:13536", "c3:13538", "c3:13540"].includes(key)) {
-          return rules.conditionMet(rules.conditionFromBadge("悖论 3+", cycle), context) === true
-            && rules.simpleConditionalEffects(ruleCard, context)[0]?.removal === "remove";
-        }
+      if (["c3:13536", "c3:13538", "c3:13540"].includes(key)) {
+        const triggered = rules.conditionMet(rules.conditionFromBadge("悖论 3+", cycle), context);
+        if (triggered !== true) return triggered === false ? false : null;
+        const removal = rules.simpleConditionalEffects(ruleCard, context)[0]?.removal;
+        return removal === "remove" ? true : removal ? false : null;
       }
-      // Check Paradox after the preceding printed effect on these cards.
-      if (key === "c3:13535" || key === "c3:13541") {
-        const before = rules.recordedNumber(context.stats?.paradox);
-        let change = -2;
-        if (key === "c3:13541") {
-          const [effect] = rules.simpleConditionalEffects(ruleCard, context);
-          if (effect?.conditionState !== true) return false;
-          change = effect.effects.find((item) => item.type === "paradox")?.amount ?? 0;
-        }
-        const stats = { ...context.stats, paradox: before === null ? null : Math.max(0, before + change) };
-        return rules.conditionMet(condition, { ...context, stats }) === true;
+    }
+    // Check Paradox after the preceding printed effect on these cards.
+    if (key === "c3:13535" || key === "c3:13541") {
+      const before = rules.recordedNumber(context.stats?.paradox);
+      let change = -2;
+      if (key === "c3:13541") {
+        if (context.mapKnown !== true || !Array.isArray(context.mapFactions)) return null;
+        change = context.mapFactions.includes("sunheirs") ? 1 : 0;
       }
-      return rules.conditionMet(condition, context) === true;
+      const stats = { ...context.stats, paradox: before === null ? null : Math.max(0, before + change) };
+      return rules.conditionMet(condition, { ...context, stats });
+    }
+    return rules.conditionMet(condition, context);
+  }
+
+  function thresholdMatcher(cycle, id, context) {
+    return (row) => evaluateCondition(cycle, id, row, context) === true;
+  }
+
+  function stripInstead(text) {
+    return text.replace(/^改为\s*/, "");
+  }
+
+  function stripFallback(text) {
+    return text.replace(fallbackPrefix, "");
+  }
+
+  // Narrow a drawn card's printed rules to only the effect(s) that will resolve
+  // (or whose condition is still undetermined). Merchant exchange tables and
+  // disposal/pursuit footers are omitted because the card's trade button and
+  // exploration controls handle them directly.
+  function resolveActiveRules(cycle, id, card, context) {
+    const key = cycle + ":" + id;
+    const raw = (card.rules || []).filter(([, text]) => !disposalRule.test(text) && !debtZeroDisposalRule.test(text));
+    const isMerchant = raw.some(row => branchType(row) === "exchange");
+    const nonExchange = [];
+    for (let index = 0; index < raw.length; index++) {
+      const row = raw[index];
+      const next = raw[index + 1];
+      if (branchType(row) === "exchange") continue;
+      if (next && branchType(next) === "exchange" && leadsInto(row, next, "exchange")) continue;
+      nonExchange.push(row);
+    }
+    const merchantSummary = ["", "可与商人兑换资源（最多 5 类）。"];
+
+    const ctx = preSettlementContext(context);
+    const rules = ctx?.conditionRules;
+    const hasContext = Boolean(rules && ctx.cycleId === cycle);
+    const metSet = new Set();
+    const keepRow = (row, met = false) => {
+      if (met) metSet.add(row);
+      return row;
     };
+
+    if (!hasContext) {
+      return { rows: isMerchant ? [merchantSummary, ...nonExchange] : nonExchange, merchant: isMerchant, isMet: () => false };
+    }
+
+    const evalRow = (row) => evaluateCondition(cycle, id, row, ctx);
+    const stat = (name, signed = false) => rules.recordedNumber(ctx.stats?.[name], signed);
+    const mapKnown = ctx.mapKnown === true && Array.isArray(ctx.mapFactions);
+
+    // Special multi-clause narrative cards with interdependent branches.
+    if (key === "c4:9333") {
+      const hasRecord = Boolean(ctx.wishReceipt || ctx.record?.cycle || ctx.record?.resources || ctx.record?.explorationPersistentEffects);
+      if (!hasRecord) return { rows: nonExchange, merchant: false, isMet: (row) => evalRow(row) === true };
+      const wish = ctx.wishReceipt ? ctx.wishReceipt.beforeState : ctx.record?.explorationPersistentEffects?.c4?.stringWish;
+      if (Number(wish?.remaining || 0) <= 0) {
+        return { rows: nonExchange.slice(0, 2), merchant: false, isMet: () => false };
+      }
+      const penalty = evalRow(nonExchange[4]);
+      const resource = wish.resource;
+      const storageKey = resource === "cursedDerelict" ? "c4-cursedDerelict" : "c4-imperialScroll";
+      const stock = rules.recordedNumber(ctx.record?.resources?.[storageKey] ?? 0);
+      if (penalty !== null && stock !== null && (resource === "cursedDerelict" || resource === "imperialScroll")) {
+        const need = resource === "cursedDerelict" ? (penalty ? 5 : 3) : (penalty ? 3 : 2);
+        const label = resource === "cursedDerelict" ? "诅咒船骇" : "帝国卷轴";
+        if (stock < need) {
+          return { rows: [["", "无法失去所需资源，巴比伦债务 +1，并擦除 1 个许愿线标记。"]], merchant: false, isMet: () => false };
+        }
+        const row = [penalty ? nonExchange[4][0] : "", `失去 ${need} 个${label}，并擦除 1 个许愿线标记。`];
+        if (penalty) metSet.add(row);
+        return { rows: [row], merchant: false, isMet: (item) => metSet.has(item) };
+      }
+      return { rows: nonExchange.slice(2), merchant: false, isMet: (row) => evalRow(row) === true };
+    }
+
+    // Build a working list of rows after card-specific branch narrowing;
+    // any remaining conditional badges are filtered in the general pass below.
+    let working = nonExchange;
+    if (key === "c1:6400") {
+      const strangers = stat("strangers"), crew = stat("crew");
+      if (strangers !== null && crew !== null) {
+        const groups = Math.floor(strangers / 3);
+        const crewLoss = Math.min(crew, groups);
+        working = [];
+        if (groups > 0) working.push(nonExchange[0]);
+        if (crewLoss === 0) working.push(groups === 0 ? ["", "获得 1 名陌生人。"] : nonExchange[1]);
+        working.push(nonExchange[2]);
+      }
+    } else if (key === "c1:6437") {
+      if (mapKnown) {
+        const onLabyrinth = ctx.mapFactions.includes("labyrinthians");
+        const strangers = stat("strangers");
+        working = [["", onLabyrinth ? "获得 2 名陌生人。" : "获得 1 名陌生人。"]];
+        if (strangers === null || strangers + (onLabyrinth ? 2 : 1) >= 3) working.push(nonExchange[1]);
+        working.push(...nonExchange.slice(2));
+      }
+    } else if (["c2:13630", "c2:13631", "c2:13632", "c2:13633", "c4:9330", "c4:9331"].includes(key)) {
+      const fallbackIndex = nonExchange.findIndex(([, text]) => fallbackPrefix.test(text));
+      const primary = evalRow(nonExchange[0]);
+      if (fallbackIndex > 0 && primary === true) {
+        working = nonExchange.filter((_, index) => index !== fallbackIndex);
+      } else if (fallbackIndex > 0 && primary === false) {
+        working = [["", stripFallback(nonExchange[fallbackIndex][1])], ...nonExchange.slice(fallbackIndex + 1)];
+      }
+    } else if (key === "c2:13634") {
+      const primary = evalRow(nonExchange[0]);
+      if (primary === false) working = nonExchange.filter(([badge]) => Boolean(badge));
+    } else if (key === "c2:13635") {
+      const stock = rules.recordedNumber(ctx.record?.resources?.["c2-violentAmbrosia"]);
+      if (stock !== null) {
+        const bandRows = stock <= 15 ? [nonExchange[1]] : stock <= 25 ? nonExchange.slice(2, 4) : nonExchange.slice(4, 6);
+        working = [...bandRows, nonExchange[6]];
+      }
+    } else if (key === "c3:13534") {
+      const p3 = evalRow(nonExchange[0]);
+      if (p3 === true) working = [nonExchange[0], ...nonExchange.slice(2)];
+      else if (p3 === false) working = [["", stripFallback(nonExchange[1][1])], ...nonExchange.slice(2)];
+    } else if (["c3:13536", "c3:13538", "c3:13540"].includes(key)) {
+      const p3 = evalRow(nonExchange[0]);
+      if (p3 === true) working = [nonExchange[0]];
+      else if (p3 === false) working = [["", stripFallback(nonExchange[1][1])]];
+    } else if (key === "c3:13541") {
+      const rows = [];
+      if (!mapKnown) rows.push(nonExchange[0]);
+      else if (ctx.mapFactions.includes("sunheirs")) rows.push(["", "获得+1悖论。"]);
+      const p3 = evalRow(nonExchange[1]);
+      if (p3 === true) rows.push(nonExchange[1]);
+      else if (p3 === false) rows.push(["", stripFallback(nonExchange[2][1])]);
+      else rows.push(nonExchange[1], nonExchange[2]);
+      working = rows;
+    } else if (key === "c4:9329") {
+      const debt = stat("babelianDebt");
+      const hasResources = Boolean(ctx.record && (ctx.record.resources || ctx.record.cycle));
+      if (debt !== null && hasResources) {
+        const costs = debt >= 3 ? [5, 3, 2] : [3, 2, 1];
+        const stocks = ["c4-cursedDerelict", "c4-imperialScroll", "c4-babylonianContraption"]
+          .map(storage => rules.recordedNumber(ctx.record?.resources?.[storage] ?? 0));
+        if (stocks.every(value => value !== null)) {
+          const canPay = stocks.some((value, index) => value >= costs[index]);
+          if (canPay) working = [nonExchange[0], nonExchange[1], nonExchange[3]];
+          else working = [["", "无法失去所需资源，获得 1 枚灾祸指示物。"], nonExchange[3]];
+        }
+      }
+    } else if (key === "c4:9332") {
+      const atWar = evalRow(nonExchange[3]);
+      if (atWar === true) {
+        const replaced = [nonExchange[3][0], stripInstead(nonExchange[3][1])];
+        metSet.add(replaced);
+        working = [nonExchange[0], nonExchange[2], replaced];
+      } else if (atWar === false) {
+        working = [nonExchange[0], nonExchange[1], nonExchange[2]];
+      }
+    } else if (key === "c4:9334") {
+      if (mapKnown) {
+        const onCloud = ctx.mapFactions.includes("cloudThieves");
+        const debt = stat("babelianDebt");
+        working = [["", onCloud ? "巴比伦债务 +2。" : "巴比伦债务 +1。"]];
+        if (debt === null) working.push(nonExchange[1], nonExchange[2]);
+        else if (debt + (onCloud ? 2 : 1) >= 3) working.push(nonExchange[1]);
+        else working.push(["", stripFallback(nonExchange[2][1])]);
+        working.push(...nonExchange.slice(3));
+      }
+    } else if (key === "c4:9340") {
+      const debt = stat("babelianDebt"), crew = stat("crew");
+      if (debt !== null && crew !== null) {
+        const crewLost = debt >= 3 && crew > 1;
+        if (crewLost) working = [nonExchange[0], nonExchange[1], nonExchange[4]];
+        else if (debt < 3) working = [nonExchange[1], ["", "巴比伦债务 +1。"], nonExchange[4]];
+        else working = [nonExchange[1], nonExchange[2], nonExchange[3], nonExchange[4]];
+      }
+    } else if (key === "c5:10306") {
+      const paranoia = stat("paranoia"), crew = stat("crew");
+      if (paranoia !== null) {
+        if (paranoia < 3) working = [nonExchange[2]];
+        else if (crew !== null && crew > 1) working = [nonExchange[0], nonExchange[2]];
+      }
+    } else if (key === "c5:10310") {
+      const paranoia = stat("paranoia");
+      if (paranoia !== null && paranoia < 3) working = [nonExchange[1]];
+    } else if (key === "c5:10314") {
+      const paranoia = stat("paranoia");
+      if (paranoia !== null && paranoia + 1 < 3) working = [nonExchange[0], nonExchange[2]];
+    }
+
+    // General pass: narrow diplomacy menus, replacement pairs, and conditional badges.
+    const resolved = [];
+    let index = 0;
+    while (index < working.length) {
+      const row = working[index];
+      const next = working[index + 1];
+
+      // 1) Base row followed by one or more "[condition] 改为..." replacements.
+      if (!row[0] && next && next[0] && next[1].startsWith("改为")) {
+        const replacements = [];
+        let cursor = index + 1;
+        while (cursor < working.length && working[cursor][0] && working[cursor][1].startsWith("改为")) {
+          replacements.push({ row: working[cursor], state: evalRow(working[cursor]) });
+          cursor++;
+        }
+        const matched = replacements.filter(item => item.state === true);
+        if (matched.length) {
+          for (const item of matched) {
+            resolved.push(keepRow([item.row[0], stripInstead(item.row[1])], true));
+          }
+        } else {
+          resolved.push(keepRow(row, evalRow(row) === true));
+          for (const item of replacements) {
+            if (item.state === null) resolved.push(item.row);
+          }
+        }
+        index = cursor;
+        continue;
+      }
+
+      // 2) Diplomacy menu lead followed by diplomacy branches.
+      if (!row[0] && next && diplomacyBadges.has(next[0]) && leadsInto(row, next, "diplomacy")) {
+        const branches = [];
+        let cursor = index + 1;
+        while (cursor < working.length && diplomacyBadges.has(working[cursor][0])) {
+          branches.push({ row: working[cursor], state: evalRow(working[cursor]) });
+          cursor++;
+        }
+        const resolvedAll = branches.every(item => item.state !== null);
+        if (resolvedAll) {
+          for (const item of branches) {
+            if (item.state === true) resolved.push(keepRow(item.row, true));
+          }
+        } else {
+          resolved.push(row);
+          for (const item of branches) {
+            if (item.state !== false) resolved.push(keepRow(item.row, item.state === true));
+          }
+        }
+        index = cursor;
+        continue;
+      }
+
+      // 3) Standalone row with a condition badge (or pre-marked met replacement).
+      if (metSet.has(row)) {
+        resolved.push(row);
+        index++;
+        continue;
+      }
+      if (row[0]) {
+        const state = evalRow(row);
+        if (state !== false) resolved.push(keepRow(row, state === true));
+        index++;
+        continue;
+      }
+
+      // 4) Unconditional row.
+      resolved.push(keepRow(row, evalRow(row) === true));
+      index++;
+    }
+
+    return {
+      rows: isMerchant ? [merchantSummary, ...resolved] : resolved,
+      merchant: isMerchant,
+      isMet: (row) => metSet.has(row),
+    };
+  }
+
+  const shortDiplomacyBadges = new Map([
+    ["友善或更佳", "友善+"],
+    ["Friendly+", "友善+"],
+    ["恶劣或更差", "恶劣−"],
+    ["Denounced-", "恶劣−"],
+  ]);
+
+  const positiveDiplomacyBadges = new Set(["结盟", "友善", "友善或更佳", "友善+", "Allied", "Friendly", "Friendly+"]);
+  const neutralDiplomacyBadges = new Set(["中立", "Neutral"]);
+  const negativeDiplomacyBadges = new Set(["交恶", "恶劣", "恶劣或更差", "恶劣−", "开战", "归顺涅墨西斯号", "Unfriendly", "Denounced", "Denounced-", "At War", "Aligned with Nemesis"]);
+
+  function conditionTone(conditionText, effectText = "") {
+    const text = String(conditionText || "").trim();
+    if (positiveDiplomacyBadges.has(text)) return "positive";
+    if (neutralDiplomacyBadges.has(text)) return "neutral";
+    if (negativeDiplomacyBadges.has(text)) return "negative";
+    const effect = String(effectText || "");
+    if (/难民/.test(text) && (/(?:资源|×\d+|阿尔戈号命运\s*[−-]\d+)/.test(effect) || /(?:\+\d+.*(?:迷宫碎片|岩雕|舰材|战械|独眼巨人牙齿))/.test(effect))) {
+      return "positive";
+    }
+    if (/(?:命运|难民|债务|悖论|猜忌)/.test(text)) return "negative";
+    return "neutral";
+  }
+
+  function buildConditionBadge(conditionText, lookup, met = false, effectText = "") {
+    const tone = conditionTone(conditionText, effectText);
+    const group = element("span", `exploration-condition-group is-${tone}${met ? " is-met" : ""}`);
+    const parts = String(conditionText || "").trim().split(/\s+或\s+/);
+    parts.forEach((rawPart, index) => {
+      if (index > 0) group.append(element("span", "exploration-condition-or", "或"));
+      const part = rawPart.trim();
+      const shortLabel = shortDiplomacyBadges.get(part);
+      if (shortLabel) {
+        const hex = element("span", "exploration-condition-hex", shortLabel);
+        hex.title = part;
+        group.append(hex);
+        return;
+      }
+      const trackMatch = part.match(/^(.+?)\s*(?:(≥|≤|=)\s*(\d+)|(\d+[+−-]?))$/);
+      if (trackMatch) {
+        const stat = trackMatch[1].trim();
+        const op = trackMatch[2];
+        const value = op
+          ? trackMatch[3] + (op === "≥" ? "+" : op === "≤" ? "−" : "")
+          : trackMatch[4].replace("-", "−");
+        const iconEntry = lookup.icons[stat];
+        if (iconEntry) {
+          const hex = element("span", "exploration-condition-hex is-track");
+          hex.title = `${stat} ${value}`;
+          const img = element("img", "exploration-condition-hex-icon");
+          img.alt = stat;
+          img.src = iconEntry[0];
+          img.addEventListener("error", () => img.replaceWith(stat), { once: true });
+          const sep = element("span", "exploration-condition-hex-sep", "/");
+          sep.setAttribute("aria-hidden", "true");
+          const val = element("span", "exploration-condition-hex-val", value);
+          hex.append(img, sep, val);
+          group.append(hex);
+          return;
+        }
+      }
+      const hex = element("span", "exploration-condition-hex", part);
+      group.append(hex);
+    });
+    return group;
+  }
+
+  function renderConditionBadge(node, text, cycle, met = false, effectText = "") {
+    if (!node) return;
+    const lookup = lookupWithNames(iconsForCycle(cycle));
+    const badge = buildConditionBadge(text, lookup, met, effectText);
+    node.replaceChildren(badge);
   }
 
   function renderRule(row, lookup, thresholdMet) {
     const [condition, text] = row;
     const rule = element("li", "exploration-translation-rule");
-    rule.classList.toggle("is-threshold-met", thresholdMet(row));
+    const met = thresholdMet(row);
+    rule.classList.toggle("is-threshold-met", met);
     if (condition) {
-      const badge = element("span", "exploration-translation-condition");
-      setIconText(badge, condition, lookup);
-      rule.append(badge);
+      rule.append(buildConditionBadge(condition, lookup, met, text));
       rule.classList.add("has-condition");
     }
     const body = element("span", "exploration-translation-rule-text");
@@ -408,6 +794,22 @@
     if (restoreFocus && previous.isConnected) previous.focus({ preventScroll: true });
   }
 
+  const EXPLORATION_TERM_SCOPE = ".exploration-tools, .exploration-drawn-card, .exploration-card-rules, .exploration-translation, .exploration-card-preview, .exploration-trade-dialog, .step-track-reminder.exploration-card";
+
+  function translateOfficialText(text) {
+    if (currentLanguage() !== "official" || !text) return text;
+    return root.ATO_LANGUAGE?.translate?.(text, [EXPLORATION_TERM_SCOPE]) ?? text;
+  }
+
+  function applyOfficialTerms(node) {
+    if (currentLanguage() !== "official" || !node || !root.ATO_LANGUAGE?.translate) return;
+    const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const next = root.ATO_LANGUAGE.translate(walker.currentNode.nodeValue, [EXPLORATION_TERM_SCOPE]);
+      if (walker.currentNode.nodeValue !== next) walker.currentNode.nodeValue = next;
+    }
+  }
+
   function openHover(face, card, lookup, getThresholdMatcher) {
     clearLeave();
     if (anchor !== face) {
@@ -415,9 +817,10 @@
       anchor = face;
       renderActive = () => {
         const names = lookupWithNames(lookup);
-        heading.textContent = names.bossNames?.(card.zh) ?? card.zh;
+        heading.textContent = translateOfficialText(names.bossNames?.(card.zh) ?? card.zh);
         subtitle.textContent = card.code ? card.en + " · " + card.code : card.en;
         renderTranslation(content, card, names, getThresholdMatcher());
+        applyOfficialTerms(content);
       };
       renderActive();
       panel.hidden = false;
@@ -428,22 +831,22 @@
     position();
   }
 
-  function showCardPreview(face, cycle, id, card, lookup, getThresholdMatcher) {
+  function showCardPreview(face, cycle, id, card, lookup, getThresholdMatcher, original = false) {
     const previous = document.getElementById(previewId);
     if (previous?.open) return;
     previous?.remove();
     close();
     const overlay = root.ATOExplorationCardOverlay;
-    const preview = overlay?.preview(face);
+    const preview = overlay?.preview(face, cycle, id);
     const source = preview?.source || (face.tagName === "IMG" ? face.src : `./assets/exploration-cards/${cycle}/${id}.png`);
-    const chineseName = lookup.bossNames?.(card.zh) ?? card.zh;
+    const chineseName = translateOfficialText(lookup.bossNames?.(card.zh) ?? card.zh);
     const originalName = card.en || chineseName;
     const dialog = element("dialog", "exploration-card-preview");
     dialog.id = previewId;
     dialog.setAttribute("aria-labelledby", previewId + "-heading");
     dialog.setAttribute("data-language-ignore", "");
 
-    let chinese = overlay?.useChinese() ?? currentLanguage() !== "en";
+    let chinese = !original && (overlay?.useChinese() ?? currentLanguage() !== "en");
     const header = element("header", "exploration-card-preview-header");
     const title = element("h3", "exploration-translation-title", chinese ? chineseName : originalName);
     title.id = previewId + "-heading";
@@ -474,7 +877,7 @@
     async function refresh() {
       if (!dialog.open) return;
       const request = ++revision;
-      chinese = overlay?.useChinese() ?? chinese;
+      if (!original) chinese = overlay?.useChinese() ?? chinese;
       title.textContent = chinese ? chineseName : originalName;
       toggleLanguage.textContent = chinese ? "原文" : "译文";
       toggleLanguage.setAttribute("aria-pressed", String(chinese));
@@ -487,12 +890,13 @@
       image.alt = localized ? chineseName : originalName;
       if (chinese && !localized) {
         renderTranslation(fallback, card, lookup, getThresholdMatcher());
+        applyOfficialTerms(fallback);
         fallback.hidden = false;
       }
     }
 
     toggleLanguage.addEventListener("click", () => {
-      if (overlay) overlay.setChinese(!chinese);
+      if (overlay && !original) overlay.setChinese(!chinese);
       else {
         chinese = !chinese;
         void refresh();
@@ -511,6 +915,59 @@
     face.focus({ preventScroll: true });
     dialog.showModal();
     void refresh();
+  }
+
+  // Drawn cards show only the printed effect(s) that will resolve (or whose
+  // condition cannot yet be determined). When the settlement block already
+  // displays every active effect, pass { body: false } to render only the header
+  // so no text is duplicated. Inspecting the scan still shows the full card.
+  function renderEffects(target, cycle, id, getContext, options = {}) {
+    const card = cards[cycle + ":" + id];
+    if (!card?.rules?.length) return false;
+    const lookup = { ...lookupWithNames(iconsForCycle(cycle)), inline: true };
+    const context = getContext?.(cycle, id);
+    const match = () => thresholdMatcher(cycle, id, getContext?.(cycle, id));
+    const header = element("header", "exploration-rule-header");
+    const name = element("h3", "exploration-rule-title", lookup.bossNames?.(card.zh) ?? card.zh);
+    if (card.en) name.setAttribute("data-english-text", card.en);
+    header.append(name);
+    if (card.code) header.append(element("span", "exploration-rule-code", card.code));
+    const preview = element("button", "exploration-show-original", "查看原卡");
+    preview.type = "button";
+    preview.setAttribute("data-english-text", "View original");
+    preview.setAttribute("data-dashboard-readonly-allowed", "");
+    preview.setAttribute("aria-haspopup", "dialog");
+    preview.addEventListener("click", () => {
+      showCardPreview(preview, cycle, id, card, lookupWithNames(iconsForCycle(cycle)), match, true);
+    });
+    header.append(preview);
+    if (options.body === false) {
+      target.replaceChildren(header);
+      return true;
+    }
+    const active = resolveActiveRules(cycle, id, card, context);
+    if (active.rows.length) {
+      const body = element("div", "exploration-rule-body");
+      body.lang = "zh-Hans";
+      body.replaceChildren(renderRules(active.rows, lookup, active.isMet));
+      target.replaceChildren(header, body);
+    } else if (!active.merchant) {
+      const body = element("div", "exploration-rule-body");
+      body.lang = "zh-Hans";
+      const empty = element("p", "exploration-rule-empty", "当前无生效效果");
+      empty.setAttribute("data-english-text", "No effects apply");
+      body.append(empty);
+      target.replaceChildren(header, body);
+    } else {
+      target.replaceChildren(header);
+    }
+    return true;
+  }
+
+  function renderRichText(node, text, cycle) {
+    if (!node) return;
+    const lookup = { ...lookupWithNames(iconsForCycle(cycle)), inline: true };
+    setIconText(node, String(text ?? ""), lookup);
   }
 
   function bind(face, cycle, id, getContext) {
@@ -549,6 +1006,13 @@
 
   root.ATO_EXPLORATION_TRANSLATION_PREVIEW = {
     bind,
+    renderEffects,
+    renderRichText,
+    renderConditionBadge,
+    resolveActiveRules: (cycle, id, context) => {
+      const card = cards[cycle + ":" + id];
+      return card ? resolveActiveRules(cycle, id, card, context) : null;
+    },
     iconParts: (text, cycle) => iconParts(text, iconsForCycle(cycle)),
   };
 })(window);

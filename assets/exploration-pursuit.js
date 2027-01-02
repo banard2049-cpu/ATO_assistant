@@ -105,6 +105,12 @@
     for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
     return `pursuit-${cycle}-${(hash >>> 0).toString(16)}`;
   }
+  function cardDisplayName(cycle, card) {
+    const key = `${cycle}:${card.id}`;
+    return root.ATO_EXPLORATION_CARD_TRANSLATIONS?.[key]?.zh
+      || root.ATO_EXPLORATION_CARD_RESOURCES?.cards?.[key]?.titleZh
+      || card.name || card.id;
+  }
   function countMarkers(ctx) {
     const cycle = ctx.cycleId || ctx.cycle, cards = entries(ctx).filter(card => !card.negotiationId && !technologyIgnored(ctx, card));
     const unknown = cards.find(card => !Object.prototype.hasOwnProperty.call(manifest, `${cycle}:${card.id}`));
@@ -114,29 +120,30 @@
     const currentFate = stat(ctx, 'fate'), fate = currentFate === null ? null : currentFate + fateChoices, debt = stat(ctx, 'babelianDebt');
     const unresolved = [], values = cards.map(card => {
       const key = `${cycle}:${card.id}`, rule = conditional[key];
+      const name = cardDisplayName(cycle, card);
       const printed = manifest[key];
       let extra = 0, ignored = 0, condition = '', conditionStatus = '', active = false;
       if (rule) {
         condition = rule.debt ? `命运 ≥${rule.fate} 或巴比伦债务 ≥${rule.debt}` : `命运 ≥${rule.fate}`;
         active = fate !== null && fate >= rule.fate || Boolean(rule.debt && debt !== null && debt >= rule.debt);
-        if (!active && (fate === null || rule.debt && debt === null)) unresolved.push(`${card.name || card.id}：请补齐${condition}的记录表数值`);
+        if (!active && (fate === null || rule.debt && debt === null)) unresolved.push(`${name}：请补齐${condition}的记录表数值`);
         extra = active ? 1 : 0;
       }
       if (key === 'c5:10304') {
         condition = '选择命运 +1 或结算 1 个追踪标记';
         const chosen = choices[card.id];
-        if (!['fate','pursuit'].includes(chosen)) unresolved.push(`${card.name || card.id}：请选择命运 +1 或追踪标记`);
+        if (!['fate','pursuit'].includes(chosen)) unresolved.push(`${name}：请选择命运 +1 或追踪标记`);
         extra = chosen === 'pursuit' ? 1 : 0;
       }
       if (ignores[key]) {
         condition = '当地外交为结盟时忽略本卡宿敌标记';
         const allied = alliedState(ctx, card);
-        if (allied === null) unresolved.push(`${card.name || card.id}：请先确认本卡适用的本地阵营并填写外交关系，以判定结盟时忽略宿敌标记`);
+        if (allied === null) unresolved.push(`${name}：请先确认本卡适用的本地阵营并填写外交关系，以判定结盟时忽略宿敌标记`);
         ignored = allied === true ? printed : 0;
         conditionStatus = allied === null ? '外交条件待确认' : allied ? '已结盟，忽略' : '未结盟，保留';
         active = allied === true;
       }
-      return { cardId: card.id, name: card.name || card.id, printed, extra, ignored, count: printed + extra - ignored, condition, conditionStatus, active, fate, debt };
+      return { cardId: card.id, name, printed, extra, ignored, count: printed + extra - ignored, condition, conditionStatus, active, fate, debt };
     });
     return { ok: true, total: values.reduce((sum, card) => sum + card.count, 0), cards: values, unresolved, fateChoices };
   }

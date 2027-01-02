@@ -820,6 +820,7 @@ function settleHarness(options = {}) {
     fn('setPursuitSettlementMode'),
     fn('explorationEffectDescriptors'),
     fn('pendingExplorationEffects'),
+    fn('explorationCardActionStatus'),
     fn('mutateExplorationRecord'),
     fn('writeExplorationRecordEffects'),
     fn('writeExplorationResourceChanges'),
@@ -983,7 +984,7 @@ test('four requested Drown in Fear freezes its event check before the later bonu
     if (before === 2) {
       const url = new URL(storyLink().href, 'http://example.test/');
       assert.equal(url.searchParams.get('key'), 'c5-supplement-裂痕-fractures');
-      assert.match(textOf(h.ctx.createExplorationSettleBlock(entry)), /Fractures/);
+      assert.match(textOf(h.ctx.createExplorationSettleBlock(entry)), /裂痕/);
       assert.equal(h.ctx.pendingExplorationEffects().length, 2);
       await clickAndWait(buttonNamed(h.ctx.createExplorationSettleBlock(entry), '已处理其余效果'));
       await clickAndWait(buttonNamed(h.ctx.createExplorationSettleBlock(entry), '自动结算'));
@@ -1499,23 +1500,30 @@ test('all cycles retain card selection and temporary pile entrances even when bo
   for(const cycle of ['c1','c2','c3','c4','c5']){
     const h=settleHarness({cycle});
     h.ctx.createExplorationDestructionTools=()=>null;
-    const ui=h.ctx.createExplorationTools();
-    const panes=ui.children.find(node=>node.className==='exploration-removed-piles');
-    assert.ok(panes,cycle+' has attached card library and removed-pile controls');
-    const builder=panes.children.find(node=>node.className==='exploration-builder');
-    const removed=panes.children.find(node=>node.className==='exploration-removed-pile');
-    assert.ok(builder,cycle+' has its card library');
-    assert.ok(removed && !removed.hidden,cycle+' has its empty temporary pile entrance');
-    assert.equal(removed.children.length,1,cycle+' defers the closed temporary pile contents');
-    removed.open=true; removed.listeners.toggle();
-    assert.match(textOf(removed),/暂无暂时移出的卡牌/);
+    const stepActions=h.ctx.document.createElement('div');
+    const existingAction=h.ctx.document.createElement('a');
+    existingAction.textContent='打开地图';
+    stepActions.appendChild(existingAction);
+    const ui=h.ctx.createExplorationTools(stepActions);
+    assert.equal(stepActions.children.length,3,cycle+' prepends both dialog buttons to the left of step actions');
+    const removed=stepActions.children[0];
+    const builder=stepActions.children[1];
+    assert.equal(stepActions.children[2],existingAction,cycle+' keeps existing step buttons on the right');
+    assert.ok(builder.className.includes('exploration-builder'),cycle+' has its card library button');
+    assert.ok(removed.className.includes('exploration-removed-pile'),cycle+' has its empty temporary pile button');
+    assert.equal(ui.descendants().filter(node=>node.tag==='dialog').length,0,cycle+' defers temporary pile contents until clicked');
+    removed.listeners.click();
+    const emptyDialog=ui.descendants().find(node=>node.tag==='dialog');
+    assert.ok(emptyDialog?.open,cycle+' opens temporary pile dialog');
+    assert.match(textOf(emptyDialog),/暂无暂时移出的卡牌/);
     h.drawState.temporaryRemoved.push(drawnEntry(cycle==='c2'?'13601':cycle==='c3'?'13501':cycle==='c4'?'9301':cycle==='c5'?'10301':'6401','Removed'));
-    const withCard=h.ctx.createExplorationTools();
-    const withCardRemoved=withCard.descendants().find(node=>node.className==='exploration-removed-pile');
-    assert.equal(withCardRemoved.children.length,1,cycle+' defers temporary cards until expansion');
-    withCardRemoved.open=true; withCardRemoved.listeners.toggle();
+    const withCardActions=h.ctx.document.createElement('div');
+    const withCard=h.ctx.createExplorationTools(withCardActions);
+    const withCardRemoved=withCardActions.children[0];
+    assert.equal(withCard.descendants().filter(node=>node.tag==='dialog').length,0,cycle+' defers temporary cards until clicked');
+    withCardRemoved.listeners.click();
     const grid=withCard.descendants().find(node=>node.className==='exploration-drawn-grid');
-    assert.ok(grid?.children.length,cycle+' shows its temporary card');
+    assert.ok(grid?.children.length,cycle+' shows its temporary card inside the dialog');
   }
 });
 
@@ -1588,7 +1596,7 @@ test('single-effect auto resolution rechecks the latest record and preserves new
   await neutral.ctx.settleSingleExplorationEffects([entry]);
   assert.equal(neutral.record.cycleStats.c4.fate,'8');
   assert.equal(neutral.ctx.pendingExplorationEffects().length,1);
-  assert.match(neutral.ctx.pendingExplorationEffects()[0],/Curse/);
+  assert.match(neutral.ctx.pendingExplorationEffects()[0],/诅咒苦痛/);
 });
 
 test('a lost single-effect save response retries through the shared receipt without a second Titan',async()=>{
@@ -1801,7 +1809,7 @@ test('an unsettled card offers both branches when no faction status is known', (
   const block = harness.ctx.createExplorationSettleBlock({ id: '6404', name: 'Trade Post', day: 12 });
   const labels = block.buttons.map((button) => button.textContent);
   assert.ok(labels.some((label) => label === '基础值结算'), `要给出基础值选项：${labels.join(' | ')}`);
-  assert.ok(labels.some((label) => /Friendly\+/.test(label)), `要给出 Friendly+ 选项：${labels.join(' | ')}`);
+  assert.ok(labels.some((label) => /友善或更佳/.test(label)), `要给出友善或更佳选项：${labels.join(' | ')}`);
 });
 
 test('a card with extra effects settles only the resources and lists the rest', async () => {
@@ -1812,7 +1820,7 @@ test('a card with extra effects settles only the resources and lists the rest', 
   assert.equal(harness.written[0].resources['c1-trireme'], 2);
   const manual = block.descendants().find((node) => node.className === 'exploration-settle-manual');
   assert.ok(manual, 'Denounced 时要把额外效果列出来');
-  assert.match(textOf(manual), /Chosen Argonaut/);
+  assert.match(textOf(manual), /选定一名阿尔戈英雄获得 \+1 危险/);
 });
 
 test('a card without resource effects still lists its manual effects', () => {
@@ -2306,6 +2314,7 @@ test('the faction row is always rendered, and the report keeps only its summary 
   const tools = harness.ctx.createExplorationTools();
   const report = tools.descendants().find((node) => node.className === 'exploration-settle exploration-batch-report');
   assert.ok(report, '结算报告还在');
+  assert.equal(report.parentNode, tools, '已完成的简报直接挂在探索工具区');
   assert.equal(report.descendants().some((node) => node.className === 'exploration-settle-details'), false,
     '「查看自动结算明细」已经删掉');
   const result = report.children.find((node) => node.className === 'exploration-batch-result');
@@ -2314,6 +2323,23 @@ test('the faction row is always rendered, and the report keeps only its summary 
   const status = tools.descendants().find((node) => node.className === 'exploration-status');
   assert.ok(status.children.some((node) => node.className === 'exploration-faction-status'),
     '派系关系常驻显示');
+});
+
+test('active exploration keeps counts and controls visible while folding duplicate tasks and long transcripts', () => {
+  const entry = drawnEntry('6400', 'Dog Days');
+  const { ctx } = settleHarness({ activePiles: [[entry], []] });
+  ctx.state.exploration.lastSettlementByCycle = { c1: { completed: ['a', 'b'], pending: [] } };
+  const tools = ctx.createExplorationTools();
+  const report = tools.children.find(node => node.className === 'exploration-settle exploration-batch-report');
+  assert.equal(report.tag, 'details');
+  assert.ok(!report.open);
+  assert.equal(report.children[0].tag, 'summary');
+  assert.match(report.children[0].textContent, /自动处理 2 项 · 待处理 1 项/);
+  const description = tools.descendants().find(node => node.className === 'exploration-effect-description');
+  assert.ok(description && !description.open);
+  assert.match(textOf(description), /坏日子/);
+  assert.equal(description.buttons.length, 0, '操作按钮不能被折叠');
+  assert.ok(buttonNamed(tools, '已手动处理完整效果'));
 });
 
 test('a settlement with nothing auto-resolved still shows its summary line', () => {
@@ -2415,7 +2441,7 @@ test('a Titan loss needs an explicit choice before it can write', async () => {
 // ---- 商人兑换 -------------------------------------------------------------------
 async function merchantWindow(harness, entry) {
   const block = harness.ctx.createExplorationSettleBlock(entry);
-  await clickAndWait(buttonNamed(block, '打开交易窗口'));
+  await clickAndWait(buttonNamed(block, '开始交易'));
   const dialog = block.descendants().find(node => node.tag === 'dialog');
   assert.ok(dialog?.open, harness.alerts.join(' | '));
   await dialog.ready;
@@ -2574,7 +2600,7 @@ test('paragraph reminders combine manual tasks, preserve partial saves and resto
   const rows = () => h.ctx.explorationEffectDescriptors(entry, card, h.ctx.explorationCardContext(entry, card));
   assert.equal(rows().length, 2, 'direction, marker and blockage form one reminder plus the independent Nemesis condition');
   assert.equal(local.manual['manual-group:0-1-2'], undefined, 'one completed old sentence does not complete the whole paragraph');
-  assert.match(rows()[1].displayText, /宿敌标记/);
+  assert.match(rows()[1].displayText, /仇敌追踪标记|宿敌标记/);
   await clickAndWait(buttonNamed(h.ctx.createExplorationSettleBlock(entry), '已手动处理'));
   for (const id of ['manual-group:0-1-2', 'manual:0', 'manual:1', 'manual:2']) assert.equal(local.manual[id], true);
   assert.equal(h.ctx.pendingExplorationEffects().length, 1);
@@ -2928,4 +2954,147 @@ test('identical Save abilities render one reminder while retaining every source 
   assert.equal(new Set(images.map(node=>node.src)).size,4);
   assert.equal(tools.buttons.filter(node=>node.textContent==='豁免').length,1);
   for (const name of ['高级船员扩招','阿尔戈号安保','阿尔戈号时光安保','阿尔戈号哲学']) assert.ok(textOf(tools).includes(name));
+});
+
+test('Chinese exploration settlement renders card names, diplomacy options, conditions, manual effects, and battles in Chinese across all 223 cards', () => {
+  const allowedTokens = /\b(?:AA|IV|III|II|d10|D\d+)\b/g;
+  const hasEnglishWord = (text) => /[A-Za-z]{3}/.test(String(text || '').replace(allowedTokens, ''));
+
+  const translationsCtx = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'assets/exploration-card-translations-data.js'), 'utf8'), translationsCtx);
+  const translations = translationsCtx.window.ATO_EXPLORATION_CARD_TRANSLATIONS;
+
+  for (const [key, card] of Object.entries(dataset.cards)) {
+    const cycleId = card.cycleId;
+    const cardName = rules.cardDisplayName(dataset, cycleId, card.cardId, card.titleEn, translations);
+    assert.equal(hasEnglishWord(cardName), false, `${key} cardName: ${cardName}`);
+
+    for (const dip of [[], [{ id: card.diplomacyFaction || 'local', bonus: 2, label: '本地阵营' }], [{ id: card.diplomacyFaction || 'local', bonus: -2, label: '本地阵营' }]]) {
+      const ctx = { cycleId, dataset, diplomacy: dip, conditionRules: conditions, translations };
+      const plan = rules.plan(card, ctx);
+      assert.equal(hasEnglishWord(plan.summary), false, `${key} plan.summary: ${plan.summary}`);
+      for (const variant of plan.variants || []) {
+        assert.equal(hasEnglishWord(variant.label), false, `${key} variant.label: ${variant.label}`);
+        assert.equal(hasEnglishWord(rules.badgeLabel(variant.badge, ctx)), false, `${key} variant.badge: ${variant.badge}`);
+      }
+      const changes = rules.planChanges(dataset, cycleId, plan.grants);
+      assert.equal(hasEnglishWord(rules.describeChanges(changes)), false, `${key} changes: ${rules.describeChanges(changes)}`);
+    }
+
+    const baseCtx = { cycleId, dataset, conditionRules: conditions, translations, stats: {} };
+    for (const delayed of delayRules.delayed(card, { ...baseCtx, resourceRules: rules })) {
+      const label = delayRules.displayLabel(delayed, card, { ...baseCtx, effectRules });
+      assert.equal(hasEnglishWord(label), false, `${key} delay: ${label}`);
+      assert.equal(hasEnglishWord(rules.badgeLabel(delayed.badge, baseCtx)), false, `${key} delay badge: ${delayed.badge}`);
+    }
+    for (const cond of conditions.simpleConditionalEffects(card, baseCtx)) {
+      for (const field of [cond.text, cond.summary, cond.remainder]) {
+        assert.equal(hasEnglishWord(field), false, `${key} cond: ${field}`);
+      }
+    }
+  }
+
+  // Diplomacy fallback dropdown and String Wish UI stay pure Chinese.
+  const dipHarness = settleHarness({ cycle: 'c1', factions: [], diplomacyBonus: null });
+  const dipBlock = dipHarness.ctx.createExplorationSettleBlock(drawnEntry('6401', 'Minoan Fleet'));
+  const dipSelect = dipBlock.descendants().find((node) => node.tag === 'select');
+  const dipLabels = dipSelect.children.map((option) => option.textContent);
+  assert.deepEqual(dipLabels, ['请选择外交关系…', '结盟', '友善', '中立', '交恶', '恶劣', '开战']);
+
+  const c5Harness = settleHarness({ cycle: 'c5', factions: [], diplomacyBonus: null });
+  const c5Block = c5Harness.ctx.createExplorationSettleBlock(drawnEntry('10300', 'Followers of Areté Mission'));
+  const c5Select = c5Block.descendants().find((node) => node.tag === 'select');
+  assert.equal(c5Select.children.at(-1).textContent, '归顺涅墨西斯号');
+
+  const wishHarness = settleHarness({ cycle: 'c4', activePiles: [[drawnEntry('9333', 'String Wish')], []], fullRecord: nextRecord('c4') });
+  const wishBlock = wishHarness.ctx.createExplorationSettleBlock(drawnEntry('9333', 'String Wish'));
+  assert.equal(hasEnglishWord(textOf(wishBlock)), false, `String Wish block: ${textOf(wishBlock)}`);
+  assert.match(textOf(wishBlock), /许愿线/);
+
+  // Pending tasks and battle delays render Chinese card names and battle labels.
+  const battleEntry = drawnEntry('6440', 'Heart of the Maze');
+  const battleHarness = settleHarness({ cycle: 'c1', activePiles: [[battleEntry], []], fullRecord: nextRecord('c1', { fate: '8' }) });
+  const battleBlock = battleHarness.ctx.createExplorationSettleBlock(battleEntry);
+  assert.match(textOf(battleBlock), /探索结束后进入吞域兽之战/);
+  assert.match(textOf(battleBlock), /这场战斗开始时，晋升 1/);
+  assert.equal(hasEnglishWord(textOf(battleBlock)), false, `Battle block: ${textOf(battleBlock)}`);
+  const pending = battleHarness.ctx.pendingExplorationEffects();
+  assert.ok(pending.every((line) => line.startsWith('迷宫之心：') && !hasEnglishWord(line)), pending.join(' | '));
+});
+
+test('drawn card places a single divider strictly between automatic and manual settlement phases', () => {
+  const dividersOf = (block) => block.descendants().filter((node) => node.getAttribute?.('data-settle-divider') === 'true');
+
+  // Pure automatic cards have no divider.
+  const pureAuto = settleHarness({ diplomacyBonus: 1, fullRecord: { cycle: 'c1', fate: '0' } });
+  assert.equal(dividersOf(pureAuto.ctx.createExplorationSettleBlock(drawnEntry('6404', 'Trade Post'))).length, 0);
+  const pureAutoRecord = settleHarness({ diplomacyBonus: -3, fullRecord: { cycle: 'c1', crew: '5', fate: '0' } });
+  assert.equal(dividersOf(pureAutoRecord.ctx.createExplorationSettleBlock(drawnEntry('6402', 'Hornsworn Fleet'))).length, 0);
+
+  // Automatic resource + manual effect puts one divider on the manual effect list container.
+  const resPlusManual = settleHarness({ diplomacyBonus: -2, fullRecord: { cycle: 'c1', fate: '0' } });
+  const resDividers = dividersOf(resPlusManual.ctx.createExplorationSettleBlock(drawnEntry('6406', 'Fishing Pier')));
+  assert.equal(resDividers.length, 1);
+  assert.equal(resDividers[0].className, 'exploration-card-effects');
+
+  // Automatic record effect + manual effect puts one divider on the manual <ul>.
+  const recPlusManual = settleHarness({ diplomacyBonus: -3, fullRecord: { cycle: 'c1', crew: '5', fate: '7' } });
+  const recDividers = dividersOf(recPlusManual.ctx.createExplorationSettleBlock(drawnEntry('6402', 'Hornsworn Fleet')));
+  assert.equal(recDividers.length, 1);
+  assert.equal(recDividers[0].className, 'exploration-settle-manual');
+
+  // Pure manual cards (merchant / delay) have no divider.
+  const merchant = settleHarness({ cycle: 'c2', diplomacyBonus: 0, fullRecord: { cycle: 'c2', fate: '0' } });
+  assert.equal(dividersOf(merchant.ctx.createExplorationSettleBlock(drawnEntry('13640', 'Smuggler'))).length, 0);
+  const delayOnly = settleHarness({ diplomacyBonus: 0, fullRecord: { cycle: 'c1', fate: '0' } });
+  assert.equal(dividersOf(delayOnly.ctx.createExplorationSettleBlock(drawnEntry('6434', 'Hekatrap'))).length, 0);
+
+  // Trigger reason pills (e.g. Friendly+, Denounced-, At War, Fate 7+) remain visible inline on conditional effects.
+  const pillsOf = (block) => block.descendants()
+    .filter((node) => String(node.className || '').includes('exploration-translation-condition'))
+    .map((node) => node.textContent);
+  const tpBlock = pureAuto.ctx.createExplorationSettleBlock(drawnEntry('6404', 'Trade Post'));
+  assert.deepEqual(pillsOf(tpBlock), ['友善或更佳']);
+  assert.ok(!textOf(tpBlock).includes('（友善或更佳）'), '资源后不再重复括注同一条件');
+  assert.deepEqual(pillsOf(resPlusManual.ctx.createExplorationSettleBlock(drawnEntry('6406', 'Fishing Pier'))), ['恶劣或更差']);
+  assert.deepEqual(pillsOf(recPlusManual.ctx.createExplorationSettleBlock(drawnEntry('6402', 'Hornsworn Fleet'))), ['开战', '阿尔戈号命运 ≥ 7']);
+});
+
+test('drawn exploration card border status distinguishes done (green), optional (yellow), and required (red)', () => {
+  // Green: purely automatic or no-op cards need no user action.
+  const autoTrade = settleHarness({ diplomacyBonus: 1, fullRecord: { cycle: 'c1', fate: '0' } });
+  assert.equal(autoTrade.ctx.explorationCardActionStatus(drawnEntry('6404', 'Trade Post')), 'done');
+  const noopCackle = settleHarness({ diplomacyBonus: 0, fullRecord: { cycle: 'c1', fate: '3' } });
+  assert.equal(noopCackle.ctx.explorationCardActionStatus(drawnEntry('6436', 'Cackle')), 'done');
+  const autoCrewNoSave = settleHarness({ diplomacyBonus: -3, fullRecord: { cycle: 'c1', crew: '5', fate: '0' } });
+  assert.equal(autoCrewNoSave.ctx.explorationCardActionStatus(drawnEntry('6402', 'Hornsworn Fleet')), 'done');
+
+  // Yellow: optional actions that can be left at default (Save available, merchant trading, optional Priest offer).
+  const saveCard = drawnEntry('6402', 'Hornsworn Fleet');
+  const withSave = settleHarness({ cycle: 'c1', diplomacyBonus: -3, activePiles: [[saveCard], []], fullRecord: nextRecord('c1') });
+  enableStructureSaves(withSave, 'c1', ['advanced crew expansion']);
+  assert.equal(withSave.ctx.explorationCardActionStatus(saveCard), 'optional');
+  const smuggler = settleHarness({ cycle: 'c2', diplomacyBonus: 0, fullRecord: { cycle: 'c2', fate: '0' } });
+  const smugglerEntry = drawnEntry('13640', 'Smuggler');
+  assert.equal(smuggler.ctx.explorationCardActionStatus(smugglerEntry), 'optional');
+  smuggler.ctx.explorationEffectState(smugglerEntry).merchantDone = true;
+  assert.equal(smuggler.ctx.explorationCardActionStatus(smugglerEntry), 'done');
+  const priestOffer = settleHarness({ cycle: 'c1', diplomacyBonus: 0, fullRecord: nextRecord('c1') });
+  assert.equal(priestOffer.ctx.explorationCardActionStatus(drawnEntry('6426', 'Hidden Temple')), 'optional');
+
+  // Red: mandatory manual actions (manual Hero effect, unknown diplomacy, mandatory choices, merchant bonus reward).
+  const manualEffect = settleHarness({ diplomacyBonus: -2, fullRecord: { cycle: 'c1', fate: '0' } });
+  const pier = drawnEntry('6406', 'Fishing Pier');
+  assert.equal(manualEffect.ctx.explorationCardActionStatus(pier), 'required');
+  manualEffect.ctx.explorationEffectState(pier).manual['manual:0'] = true;
+  assert.equal(manualEffect.ctx.explorationCardActionStatus(pier), 'done');
+  const unknownDiplomacy = settleHarness({ diplomacyBonus: null, fullRecord: { cycle: 'c1', fate: '0' } });
+  assert.equal(unknownDiplomacy.ctx.explorationCardActionStatus(drawnEntry('6401', 'Minoan Fleet')), 'required');
+  const friendlyTrader = settleHarness({ cycle: 'c1', diplomacyBonus: 1, fullRecord: { cycle: 'c1', fate: '0' } });
+  assert.equal(friendlyTrader.ctx.explorationCardActionStatus(drawnEntry('13400', 'Theban Trader')), 'required');
+
+  // Rendered drawn cards carry the data-card-status attribute directly.
+  const tools = withSave.ctx.createExplorationTools();
+  const cardEl = tools.descendants().find((node) => node.className === 'exploration-drawn-card');
+  assert.equal(cardEl.getAttribute('data-card-status'), 'optional');
 });

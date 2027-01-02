@@ -9,6 +9,37 @@
   const KINDS = new Set(["end-step-battle", "battle-modifier", "token-clear", "once-until-timeline", "return-exploration-card", "tech-disable"]);
   const TRIGGERS = new Set(["explore-end", "development", "timeline-battle-start", "timeline-battle-end", "card-battle-start"]);
   const TERMINAL = new Set(["done", "cancelled", "expired"]);
+  const BATTLE_LABELS = {
+    "Ambush Battle": "伏击战",
+    "Temenos Battle": "吞域兽之战",
+    "Cruel Lesson Battle": "「残酷说教之战」",
+    "Pandora Horizon Battle": "潘多拉地平线之战",
+  };
+  function battleLabel(battle) {
+    return BATTLE_LABELS[battle] || battle;
+  }
+  function displayLabel(item, card = null, context = {}) {
+    if (!item) return "";
+    const cycleId = context?.cycleId || card?.cycleId || item.cycleId || "";
+    const effectRules = context?.effectRules
+      || (typeof globalThis !== "undefined" ? globalThis.ATO_EXPLORATION_EFFECT_RULES : null)
+      || (typeof module === "object" && module.exports && typeof require === "function" ? require("./exploration-card-effects.js") : null);
+    if (item.once) {
+      const index = Number(String(item.id || "").split(":")[1]);
+      const translated = card && Number.isInteger(index)
+        ? effectRules?.translatedManualRule?.(card, index, item.badge, { ...context, cycleId })
+        : "";
+      return translated || effectRules?.displayIcons?.(item.text, cycleId, card?.cardId || item.cardId || "", item.badge) || item.label || item.text || "";
+    }
+    const raw = String(item.label || item.text || "");
+    const battleMatch = raw.match(/^探索结束后进入\s+(.+ Battle)$/);
+    if (battleMatch) return `探索结束后进入${battleLabel(battleMatch[1])}`;
+    const nextEscalate = raw.match(/^At the start of the next Timeline Battle, Escalate (\d+)\.$/i);
+    if (nextEscalate) return `下一次定时战斗开始时，晋升 ${nextEscalate[1]}`;
+    const thisEscalate = raw.match(/^At the start of this battle, Escalate (\d+)\.$/i);
+    if (thisEscalate) return `这场战斗开始时，晋升 ${thisEscalate[1]}`;
+    return raw;
+  }
 
   function object(value) { return Boolean(value) && typeof value === "object" && !Array.isArray(value); }
   function clone(value) { return JSON.parse(JSON.stringify(value)); }
@@ -74,11 +105,13 @@
       const base = { id: `manual:${index}`, text, badge: item.badge || "", manualIndexes: [index] };
       let descriptor = null;
       if (/^At the end of (?:this Exploration Step|the current step), (?:resolve (?:an?|the)|go to the) .+? Battle\b/i.test(text)) {
-        descriptor = { kind: "end-step-battle", trigger: "explore-end", battle, label: `探索结束后进入 ${battle}` };
+        descriptor = { kind: "end-step-battle", trigger: "explore-end", battle, label: `探索结束后进入${battleLabel(battle)}` };
       } else if (/^At the start of the next Timeline Battle, Escalate (\d+)\.$/i.test(text)) {
-        descriptor = { kind: "battle-modifier", trigger: "timeline-battle-start", modifier: "escalate", amount: Number(text.match(/Escalate (\d+)/i)[1]), label: text };
+        const amount = Number(text.match(/Escalate (\d+)/i)[1]);
+        descriptor = { kind: "battle-modifier", trigger: "timeline-battle-start", modifier: "escalate", amount, label: `下一次定时战斗开始时，晋升 ${amount}` };
       } else if (/^At the start of this battle, Escalate (\d+)\.$/i.test(text) && battle) {
-        descriptor = { kind: "battle-modifier", trigger: "card-battle-start", battle, modifier: "escalate", amount: Number(text.match(/Escalate (\d+)/i)[1]), label: text };
+        const amount = Number(text.match(/Escalate (\d+)/i)[1]);
+        descriptor = { kind: "battle-modifier", trigger: "card-battle-start", battle, modifier: "escalate", amount, label: `这场战斗开始时，晋升 ${amount}` };
       } else if (/^Add a random Cursed Trait to the next Timeline Battle\.$/i.test(text)) {
         descriptor = { kind: "battle-modifier", trigger: "timeline-battle-start", modifier: "cursed-trait", label: "下次定时战斗增加一个随机诅咒特性" };
       } else if (/^Discard .+ token after the next Timeline Battle\.$/i.test(text) || /^下一次定时战斗后弃置此 .+ 指示物。$/.test(text)) {
@@ -166,7 +199,7 @@
         ...(onceKey ? { onceKey } : {}),
       };
       if (descriptor.kind === "tech-disable") {
-        if (cycleId !== "c2") throw new Error("山门的科技禁用只适用于 Cycle II。");
+        if (cycleId !== "c2") throw new Error("山门的科技禁用只适用于循环 II。");
         const chosen = techChoice({ ...next, explorationDelays: state }, cycleId, options);
         receipt.techKey = chosen.key;
         receipt.techLabel = chosen.label;
@@ -272,5 +305,5 @@
     return { record: next, receipt: clone(receipt), changed: true, summary: `${receipt.label || receipt.text}：已撤销安排` };
   }
 
-  return { delayed, schedule, process, complete, cancel, getQueue, getTechLock, isTechDisabled };
+  return { delayed, schedule, process, complete, cancel, getQueue, getTechLock, isTechDisabled, battleLabel, displayLabel };
 });

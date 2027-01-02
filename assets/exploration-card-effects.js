@@ -1,8 +1,8 @@
 (function (root, factory) {
-  const api = factory();
+  const api = factory(root);
   if (typeof module === "object" && module.exports) module.exports = api;
   root.ATO_EXPLORATION_EFFECT_RULES = api;
-})(typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : this, function () {
+})(typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : this, function (root) {
   const CREW_MAX = { c1: 6, c2: 9, c3: 10, c4: 6, c5: 6 };
   const HULL_MAX = { c1: 5, c2: 6, c3: 7, c4: 5, c5: 6 };
   // 阿尔戈号命运轨道上限 9；悖论另有自己的上限 12（记录表的失败提示按「命运 ≥ 10」读段落）。
@@ -118,6 +118,90 @@
     "c3:13506": [[0, 1]], "c3:13534": [[2, 3]], "c3:13535": [[0, 1]],
     "c4:9331": [[0, 1, 2, 3]], "c4:9344": [[0, 1, 2]], "c5:10313": [[0, 1, 2]],
   };
+  const DIPLOMACY_BADGE_ZH = {
+    Allied: "结盟",
+    Friendly: "友善",
+    "Friendly+": "友善或更佳",
+    Neutral: "中立",
+    Unfriendly: "交恶",
+    Denounced: "恶劣",
+    "Denounced-": "恶劣或更差",
+    "At War": "开战",
+    "Aligned with Nemesis": "归顺涅墨西斯号",
+  };
+  const DISPOSAL_RULE = /^(?:改为\s*)?(?:永久移出(?:卡|牌)组|移出(?:卡|牌)组[，,]?\s*直到下一(?:次|场)定时战斗|洗回破坏卡组)[。.]?$/;
+  let cachedNodeTranslations;
+  function translationsMap(context = {}) {
+    if (context?.translations) return context.translations;
+    if (root?.ATO_EXPLORATION_CARD_TRANSLATIONS) return root.ATO_EXPLORATION_CARD_TRANSLATIONS;
+    if (cachedNodeTranslations !== undefined) return cachedNodeTranslations;
+    cachedNodeTranslations = null;
+    if (typeof module === "object" && module.exports && typeof require === "function") {
+      try {
+        const fs = require("node:fs");
+        const path = require("node:path");
+        const vm = require("node:vm");
+        const sandbox = { window: {} };
+        vm.runInNewContext(fs.readFileSync(path.join(__dirname, "exploration-card-translations-data.js"), "utf8"), sandbox);
+        cachedNodeTranslations = sandbox.window.ATO_EXPLORATION_CARD_TRANSLATIONS || null;
+      } catch {
+        cachedNodeTranslations = null;
+      }
+    }
+    return cachedNodeTranslations;
+  }
+  function cardTranslationRows(card, context = {}) {
+    const key = card?.key || (card?.cycleId && card?.cardId ? `${card.cycleId}:${card.cardId}` : "");
+    const entry = key ? translationsMap(context)?.[key] : null;
+    if (!Array.isArray(entry?.rules) || !entry.rules.length) return [];
+    let end = entry.rules.length;
+    while (end > 0 && DISPOSAL_RULE.test(String(entry.rules[end - 1]?.[1] || ""))) end -= 1;
+    return entry.rules.slice(0, end);
+  }
+  function sameTranslatedBadge(rawBadge, zhBadge, cycleId, context = {}) {
+    const raw = String(rawBadge || "").trim();
+    const zh = String(zhBadge || "").trim();
+    if (!raw && !zh) return true;
+    if (!raw || !zh) return false;
+    if (Object.prototype.hasOwnProperty.call(DIPLOMACY_BADGE_ZH, raw)) return DIPLOMACY_BADGE_ZH[raw] === zh;
+    if (raw === zh) return true;
+    const conditionRules = context?.conditionRules
+      || root?.ATO_EXPLORATION_CONDITIONS
+      || (typeof module === "object" && module.exports && typeof require === "function" ? require("./exploration-card-conditions.js") : null);
+    if (typeof conditionRules?.conditionFromBadge === "function") {
+      const a = conditionRules.conditionFromBadge(raw, cycleId)?.label;
+      const b = conditionRules.conditionFromBadge(zh, cycleId)?.label;
+      if (a && b) return a === b;
+    }
+    return false;
+  }
+  function translatedManualRule(card, index, badge = "", context = {}) {
+    const rows = cardTranslationRows(card, context);
+    if (!rows.length) return "";
+    const cycleId = card?.cycleId || context?.cycleId || "";
+    const matches = rows.filter(([rowBadge]) => sameTranslatedBadge(badge, rowBadge, cycleId, context));
+    if (matches.length === 1) return matches[0][1];
+    if (matches.length > 1 && !(card?.grants?.length) && Number.isInteger(index)
+      && rows[index] && sameTranslatedBadge(badge, rows[index][0], cycleId, context)) {
+      return rows[index][1];
+    }
+    return "";
+  }
+  function translatedManualGroup(card, indexes, badge = "", context = {}) {
+    const rows = cardTranslationRows(card, context);
+    if (!rows.length) return "";
+    const cycleId = card?.cycleId || context?.cycleId || "";
+    if (String(badge || "").trim()) {
+      const matches = rows.filter(([rowBadge]) => sameTranslatedBadge(badge, rowBadge, cycleId, context));
+      if (matches.length) return matches.map((row) => row[1]).join("");
+    }
+    if (!String(badge || "").trim() && !(card?.grants?.length)
+      && indexes.every((index) => rows[index] && !String(rows[index][0] || "").trim())) {
+      return indexes.map((index) => rows[index][1]).join("");
+    }
+    return "";
+  }
+
   function combineManualReminders(card, items, context = {}) {
     const key = card?.key || `${card?.cycleId}:${card?.cardId}`;
     let result = [...items];
@@ -132,7 +216,10 @@
         const text = chosen === replacement ? "Every Argonaut without a Curse Affliction gains a Curse Affliction."
           : chosen === base ? base.text
           : "A random Argonaut without a Curse Affliction gains a Curse Affliction; at War, every Argonaut without one gains it instead.";
-        const merged = { ...base, id, text, displayText: text, remainder: text, effects: [],
+        const displayText = chosen === replacement ? "每名没有诅咒苦痛的阿尔戈英雄都获得一项诅咒苦痛。"
+          : chosen === base ? String(base.displayText || "从没有诅咒苦痛的阿尔戈英雄中随机选出一名，该英雄获得一项诅咒苦痛。").replace(/^然后[，,]\s*/, "")
+          : "从没有诅咒苦痛的阿尔戈英雄中随机选出一名获得一项诅咒苦痛；开战时，改为每名没有诅咒苦痛的阿尔戈英雄都获得一项诅咒苦痛。";
+        const merged = { ...base, id, text, displayText, remainder: displayText, displayRemainder: displayText, effects: [],
           badge: chosen === replacement ? replacement.badge : "", conditionState: chosen ? true : null,
           groupedManualIds: ids, manualIndexes: [1, 3],
           manualComplete: Boolean(context.manualEffects?.[id] || (chosen && context.manualEffects?.[chosen.id])),
@@ -154,10 +241,12 @@
       if (new Set(qualified.map(item => item.badge)).size > 1) continue;
       const conditions = qualified.length ? qualified : members;
       const id = `manual-group:${indexes.join("-")}`;
+      const badge = qualified[0]?.badge || "";
       const text = members.map(item => item.text).join(" ");
-      const displayText = members.map(item => item.displayText || item.text).join(" ");
-      const merged = { ...members[0], id, text, displayText, remainder: displayText, effects: [],
-        badge: qualified[0]?.badge || "", groupedManualIds: ids, manualIndexes: indexes,
+      const displayText = translatedManualGroup(card, indexes, badge, context)
+        || members.map(item => item.displayText || item.text).join(" ");
+      const merged = { ...members[0], id, text, displayText, remainder: displayText, displayRemainder: displayText, effects: [],
+        badge, groupedManualIds: ids, manualIndexes: indexes,
         conditionState: conditions.some(item => item.conditionState === false) ? false
           : conditions.some(item => item.conditionState === null) ? null : true,
         manualComplete: Boolean(context.manualEffects?.[id] || ids.every(source => context.manualEffects?.[source])),
@@ -285,11 +374,17 @@
       const oldReceipt = context.appliedEffects?.[id];
       const wrongType = oldReceipt?.changes?.some(change => !parsed.effects.some(effect => effect.type === change.type));
       const blocked = Boolean(context.blockGains && parsed.effects.some((effect) => ["titan", "priests"].includes(effect.type) && effect.amount > 0));
+      const translated = translatedManualRule(card, index, badge, effectiveContext);
+      const fallbackDisplay = displayIcons(text, card?.cycleId || context.cycleId, card?.cardId, badge);
+      const displayRemainder = parsed.effects.length && parsed.remainder && translated
+        ? translated.replace(/^获得\s*\d+\s*点猜忌(?:及|和|并)\s*/, "获得")
+        : (!parsed.effects.length && translated ? translated : "");
       return {
-        id, text, badge, conditionState, displayText: displayIcons(text, card?.cycleId || context.cycleId, card?.cardId, badge),
+        id, text, badge, conditionState, displayText: translated || fallbackDisplay,
         ...(item.requiresResource ? { requiresResource: true } : {}),
         effects: blocked ? parsed.effects.filter((effect) => !["titan", "priests"].includes(effect.type) || effect.amount < 0) : parsed.effects,
         remainder: parsed.remainder,
+        ...(displayRemainder ? { displayRemainder } : {}),
         ...(parsed.effects.length && !parsed.remainder
           ? { displayText: parsed.effects.map(effect=>`${LABELS[effect.type]} ${effect.amount >= 0 ? "+" : ""}${effect.amount}`).join("，") } : {}),
         ...(blocked ? { blocked: true } : {}), replacement: /\binstead[.。]?$/i.test(text),
@@ -539,5 +634,5 @@
     return next;
   }
 
-  return { parse, describe, combineManualReminders, apply, revert, iconType, iconIdentity, displayIcons, dreamwalkerLosses, automaticTitanLosses, version: 2 };
+  return { parse, describe, combineManualReminders, apply, revert, iconType, iconIdentity, displayIcons, translatedManualRule, dreamwalkerLosses, automaticTitanLosses, version: 2 };
 });

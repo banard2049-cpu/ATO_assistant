@@ -1,4 +1,4 @@
-/* APK portrait layout only. Original tree, equipment and mutations are retained. */
+/* Portrait layout. Original tree, equipment and mutations are retained. */
 (() => {
   'use strict';
   window.ATO_MOBILE_LAYOUT.register('technology', ctx => {

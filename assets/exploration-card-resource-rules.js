@@ -12,6 +12,21 @@
   const KIND_RESOURCE_ONLY = "resource-only";
   const KIND_RESOURCE_PLUS = "resource-plus";
   const KIND_NONE = "none";
+  const DIPLOMACY_BADGE_ZH = {
+    Allied: "结盟",
+    Friendly: "友善",
+    "Friendly+": "友善或更佳",
+    Neutral: "中立",
+    Unfriendly: "交恶",
+    Denounced: "恶劣",
+    "Denounced-": "恶劣或更差",
+    "At War": "开战",
+    "Aligned with Nemesis": "归顺涅墨西斯号",
+  };
+  const RARE_NAME_ZH = {
+    "Antedeluvian Sirenshell": "上古塞壬壳",
+    "Golden Bough": "金枝",
+  };
 
   function isPlainObject(value) {
     return Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -79,9 +94,72 @@
     });
   }
 
-  function conditionLabel(condition) {
+  function rareLabel(name) {
+    const key = String(name || "").trim();
+    return RARE_NAME_ZH[key] || key;
+  }
+
+  let cachedNodeTranslations;
+  function translationsMap(translations = null) {
+    if (translations) return translations;
+    if (typeof globalThis !== "undefined" && globalThis.ATO_EXPLORATION_CARD_TRANSLATIONS) return globalThis.ATO_EXPLORATION_CARD_TRANSLATIONS;
+    if (cachedNodeTranslations !== undefined) return cachedNodeTranslations;
+    cachedNodeTranslations = null;
+    if (typeof module === "object" && module.exports && typeof require === "function") {
+      try {
+        const fs = require("node:fs");
+        const path = require("node:path");
+        const vm = require("node:vm");
+        const sandbox = { window: {} };
+        vm.runInNewContext(fs.readFileSync(path.join(__dirname, "exploration-card-translations-data.js"), "utf8"), sandbox);
+        cachedNodeTranslations = sandbox.window.ATO_EXPLORATION_CARD_TRANSLATIONS || null;
+      } catch {
+        cachedNodeTranslations = null;
+      }
+    }
+    return cachedNodeTranslations;
+  }
+
+  function cardDisplayName(dataset, cycleId, cardId, fallback = "", translations = null) {
+    const id = String(cardId || "").split(":").pop();
+    const key = cycleId && id ? `${cycleId}:${id}` : "";
+    const tr = translationsMap(translations);
+    const card = key ? getCard(dataset, cycleId, id) : null;
+    return tr?.[key]?.zh || card?.titleZh || fallback || id;
+  }
+
+  function badgeLabel(badge, context = {}) {
+    const raw = String(badge || "").trim();
+    if (!raw) return "";
+    if (Object.prototype.hasOwnProperty.call(DIPLOMACY_BADGE_ZH, raw)) return DIPLOMACY_BADGE_ZH[raw];
+    const conditionRules = context?.conditionRules
+      || (typeof globalThis !== "undefined" ? globalThis.ATO_EXPLORATION_CONDITIONS : null);
+    const parsed = conditionRules?.conditionFromBadge?.(raw, context?.cycleId);
+    if (parsed?.label) return parsed.label;
+    if (/ICON\(/i.test(raw)) return "卡面图标条件";
+    return raw;
+  }
+
+  function conditionLabel(condition, context = {}) {
     if (!condition) return "";
-    return condition.label || condition.badge || "条件";
+    if (condition.type === "diplomacy") {
+      const label = String(condition.label || "").trim();
+      if (label) {
+        for (const [en, zh] of Object.entries(DIPLOMACY_BADGE_ZH).sort((a, b) => b[0].length - a[0].length)) {
+          if (label === en) return zh;
+          if (label.startsWith(`${en}（`) || label.startsWith(`${en}(`)) return zh + label.slice(en.length);
+        }
+        return label;
+      }
+      return badgeLabel(condition.badge, context) || "条件";
+    }
+    if (condition.type === "icon") {
+      const parsed = badgeLabel(condition.badge, context);
+      if (parsed && parsed !== condition.badge) return parsed;
+      if (condition.label && !/ICON\(/i.test(condition.label)) return condition.label;
+      return "卡面图标条件";
+    }
+    return condition.label || badgeLabel(condition.badge, context) || "条件";
   }
 
   function matchingFaction(condition, context) {
@@ -107,7 +185,7 @@
       rareName: grant.rareName || "",
       badge: condition?.badge || "",
       reason: condition
-        ? `${conditionLabel(condition)}${faction ? `（${faction.label || faction.id} ${formatBonus(faction.bonus)}）` : ""}`
+        ? `${conditionLabel(condition, context)}${faction ? `（${faction.label || faction.id} ${formatBonus(faction.bonus)}）` : ""}`
         : "基础收益",
     };
   }
@@ -252,11 +330,11 @@
       const grant = grants[index];
       const extra = grantEntry(grant, grant.condition, context);
       const variantGrants = resolveActiveGrants(card, [...activeIndexes, index], context);
-      // A picture badge has no name to print, so the button only says "卡面图标
-      // 条件"; the full description stays in the variant's unresolved entry.
+      // A picture badge has no name to print, so fall back to "卡面图标条件"
+      // when its icon cannot be resolved to a track threshold.
       const shortLabel = grant.condition?.type === "icon"
-        ? "卡面图标条件"
-        : conditionLabel(grant.condition);
+        ? (badgeLabel(grant.condition.badge, context) || "卡面图标条件")
+        : conditionLabel(grant.condition, context);
       variants.push({
         id: `grant:${index}`,
         label: `若 ${shortLabel}：${summarize([extra], context)}`,
@@ -282,11 +360,11 @@
       unresolved: [
         ...unknownIndexes.map((index) => ({
           badge: grants[index].condition?.badge || "",
-          label: conditionLabel(grants[index].condition),
+          label: conditionLabel(grants[index].condition, context),
         })),
         ...choiceIndexes.map((index) => ({
           badge: grants[index].condition?.badge || "",
-          label: `${grants[index].name}：二选一，请选择本次获得的资源`,
+          label: `${alternativesOf(grants[index]).map((item) => grantName({ resource: item.key }, context)).join(" / ")}：二选一，请选择本次获得的资源`,
         })),
       ],
       summary: summarize(baseGrants, context),
@@ -337,14 +415,17 @@
   function summarize(grants, context) {
     if (!Array.isArray(grants) || !grants.length) return "无资源变化";
     return grants
-      .map((grant) => `${grantName(grant, context)} ×${grant.amount}${grant.badge ? `（${grant.badge}）` : ""}`)
+      .map((grant) => {
+        const badge = badgeLabel(grant.badge, context);
+        return `${grantName(grant, context)} ×${grant.amount}${badge ? `（${badge}）` : ""}`;
+      })
       .join("，");
   }
 
   // Resource names are shown in the record sheet's own wording (zh) whenever the
   // dataset carries it; the raw key is only a last resort.
   function grantName(grant, context) {
-    if (grant.rareName) return grant.rareName;
+    if (grant.rareName) return rareLabel(grant.rareName);
     const dataset = getDataset(context?.dataset);
     const cycleId = context?.cycleId || "";
     const entry = dataset?.cycles?.[cycleId]?.resources?.[grant.resource];
@@ -369,7 +450,7 @@
 
   function resourceLabel(dataset, cycleId, resourceKey) {
     const entry = cycleResources(dataset, cycleId)[resourceKey];
-    return entry?.zh ? `${entry.zh}（${entry.en}）` : resourceKey;
+    return entry?.zh || entry?.en || resourceKey;
   }
 
   // Rare resources are a free-text field on the record sheet, so a second copy
@@ -413,7 +494,7 @@
           resource: grant.resource,
           rareName: grant.rareName,
           amount: Math.max(1, Number(grant.amount) || 1),
-          label: `${grant.rareName}（稀有资源）`,
+          label: `${rareLabel(grant.rareName)}（稀有资源）`,
         }];
       }
       return [{
@@ -476,6 +557,9 @@
     diplomacyItems,
     conditionMet,
     conditionLabel,
+    badgeLabel,
+    rareLabel,
+    cardDisplayName,
     plan,
     summarize,
     storageKeyFor,

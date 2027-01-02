@@ -127,3 +127,42 @@ test('各页面使用同一个 term-language.js 缓存版本', () => {
   }
   assert.equal(versions.size, 1, `各页面的版本号不一致：${[...versions].join('、')}`);
 });
+
+test('探索卡官方中文：卡名、卡面条件与结算区外交词统一且无词条误替换', () => {
+  const expScope = '.exploration-tools, .exploration-drawn-card, .exploration-card-rules, .exploration-translation, .exploration-card-preview, .exploration-trade-dialog, .step-track-reminder.exploration-card';
+  const dipScope = '.diplomacy-row, .exploration-faction-status, .exploration-settle';
+  const both = [dipScope, expScope];
+
+  // 卡面规则区与结算区外交词一致
+  for (const [source, official] of [
+    ['友善或更佳', '友好或更佳'], ['恶劣或更差', '敌对或更差'],
+    ['交恶', '不和'], ['恶劣', '敌对'], ['开战', '交战'], ['结盟', '结盟'],
+  ]) {
+    assert.equal(engine.translate(source, [expScope]), official);
+    assert.equal(engine.translate(source, both), official);
+  }
+
+  // 核对 C1–C3 官方中文卡面标题与剧情事件名
+  for (const [source, official] of [
+    ['坏日子', '酷暑难当'], ['角誓者舰队', '断角誓从舰队'], ['迷宫徒轮船', '迷宫教徒舰队'],
+    ['战船残骸', '三列桨座战船残骸'], ['军需库', '武器藏匿点'], ['造船厂', '船坞'],
+    ['百臂陷阱', '百手陷阱'], ['咯咯笑', '怪笑'], ['忒修斯的宝藏', '忒修斯的藏匿点'],
+    ['底比斯商人', '底比斯交易商'], ['吞域兽恐惧储存层', '卫域畏惧含水层'],
+    ['帕里罗亚战船', '海潮舰队三列桨座战船'], ['山门', '柱门'], ['三幅节系统', '三曲盘系统'],
+    ['神浆泄漏', '神浆溢出'], ['黑色淤泥', '黑色污泥'], ['走私者', '走私贩'],
+    ['代达罗斯考古工坊', '第达罗斯大工匠铺'], ['塞壬的许珀里翁神殿', '海妖的许珀里翁神庙'],
+    ['暮光开拓者', '日暮寻路者'], ['赫利俄斯圣裁', '赫利俄斯神圣裁决者'],
+    ['快进', '时间快进'], ['倒带', '时间倒流'], ['努比亚商人', '努比亚交易商'],
+    ['粗暴的苏醒', '粗暴觉醒'], ['明日的边缘', '明日边缘'], ['宿命的谜题', '宿命的迷境'],
+  ]) {
+    assert.equal(engine.translate(source, [expScope]), official);
+    assert.equal(engine.translate(source, both), official);
+  }
+
+  // 防止叠词与串联误替换
+  assert.equal(engine.translate('获得 1 枚进展指示物。', [expScope]), '获得 1 枚进度标记。');
+  assert.equal(engine.translate('同盟联络员', both), '同盟联络员');
+  assert.equal(engine.translate('被遗弃的船骇', both), '被遗弃的船骇');
+  assert.equal(engine.translate('隐藏真相：按猜忌结算', both), '隐藏真相：按猜忌结算');
+  assert.equal(engine.translate('隐藏的真相', both), '隐藏的真相');
+});

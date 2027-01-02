@@ -290,8 +290,16 @@
     refreshLanguage();
   });
 
-  function preview(face) {
-    const view = views.get(face);
+  function preview(face, cycle, id) {
+    let view = views.get(face);
+    // Text-only draws have no thumbnail to bind. Resolve the scan on demand.
+    if (!view && cycle && id) {
+      const key = cycle + ":" + id;
+      if (layouts?.[key] && cards?.[key]) {
+        const source = new URL(`./assets/exploration-cards/${cycle}/${id}.png`, document.baseURI).href;
+        view = { key, source, cycle, layout: layouts[key], card: cards[key] };
+      }
+    }
     if (!view) return null;
     return { source: view.source, rotate: view.layout.rotate, translate: () => localizedImage(view) };
   }

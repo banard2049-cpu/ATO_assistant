@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const { normalize, palette, luminance } = require('../assets/theme.js');
 const source = fs.readFileSync(path.join(__dirname, '../assets/theme.js'), 'utf8');
 
-function page(cycle = 'c1', saved = null, storageFails = false, attributes = []) {
+function page(cycle = 'c1', saved = null, storageFails = false, attributes = [], android = null) {
   const properties = new Map(), listeners = {}, channels = {}, writes = new Map();
   let observer;
   const body = {
@@ -29,9 +29,36 @@ function page(cycle = 'c1', saved = null, storageFails = false, attributes = [])
     CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options.detail; } },
     URLSearchParams,
   };
+  context.window.top = context.window;
+  context.window.ATOAndroid = android;
   vm.runInNewContext(source, context);
   return { api: context.window.ATO_THEME, body, properties, writes, channels, listeners, refresh: () => observer() };
 }
+
+test('Android tabs use the same accent, paper and tint as the current page', () => {
+  const updates = [];
+  const android = { setTabTheme: (...rgb) => updates.push(rgb) };
+  const p = page('c1', null, false, [], android);
+  function checkTheme() {
+    const [accent, panel, soft] = updates.at(-1);
+    assert.deepEqual([accent, panel, soft], ['--accent-strong', '--panel', '--accent-soft']
+      .map(name => parseInt(p.properties.get(name).slice(1), 16)));
+    const light = rgb => luminance([rgb >> 16, (rgb >> 8) & 255, rgb & 255]);
+    for (const bg of [0xffffff, panel, soft]) assert.ok((light(bg) + .05) / (light(accent) + .05) >= 4.5);
+  }
+  checkTheme();
+  for (const cycle of ['c2', 'c3', 'c4', 'c5']) {
+    p.body.dataset.cycle = cycle;
+    p.refresh();
+    checkTheme();
+  }
+  assert.equal(new Set(updates.map(([accent]) => accent)).size, 5);
+  p.api.set({ mode: 'c2' });
+  checkTheme();
+  p.api.set({ mode: 'custom', rgb: [30, 110, 180] });
+  checkTheme();
+  assert.doesNotThrow(() => page('c1', null, false, [], {}));
+});
 
 test('automatic mode follows content cycle; fixed mode never changes campaign cycle', () => {
   const p = page('c2');

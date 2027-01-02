@@ -1,4 +1,4 @@
-/* APK portrait composition. Existing controls retain their nodes and handlers. */
+/* Portrait composition. Existing controls retain their nodes and handlers. */
 (() => {
   'use strict';
   window.ATO_MOBILE_LAYOUT.register('dashboard', ctx => {

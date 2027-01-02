@@ -586,6 +586,8 @@ test('legacy map saves without reveal days keep the previous reminder timing', (
 test('map progress and doom reminders retain normal quick placement', () => {
   const app = mapReminderDashboard();
   app.state.cardTracks.story.progress = 3;
+  app.state.cardTracks.inwardOdyssey.progress = 2;
+  app.state.cardTracks.doom.doom = 5;
   const progress = app.renderStepTrackReminders(app.getStoryMapReminders());
   const doom = app.renderStepTrackReminders(app.getDoomMapReminders());
   assert.match(progress, /新探索板块放置进展/);
@@ -595,6 +597,17 @@ test('map progress and doom reminders retain normal quick placement', () => {
   assert.equal(hasPlacement(progress, 'inwardOdyssey', 'progress', 1), true);
   assert.equal(hasPlacement(doom, 'doom', 'doom', 1), true);
   assert.match(doom, /title="[^"]*上限/);
+  // 进展与灾祸快捷放置标签统一精简为 X/Y，不再显示「已放」「上限」「已达」「超出」。
+  const progressLabels = [...progress.matchAll(/<div class="card-token-placement-target[^"]*"[^>]*>\s*<span[^>]*>([^<]+)<\/span>/g)].map(m => m[1]);
+  assert.ok(progressLabels.length >= 2);
+  for (const label of progressLabels) {
+    assert.doesNotMatch(label, /已放|上限|已达|超出/);
+  }
+  assert.ok(progressLabels.some(label => /内蕴奥德赛.*· 2\/1$/.test(label)));
+  const doomLabel = doom.match(/<div class="card-token-placement-target[^"]*"[^>]*>\s*<span[^>]*>([^<]+)<\/span>/);
+  assert.ok(doomLabel);
+  assert.match(doomLabel[1], /· 5\/\d+$/);
+  assert.doesNotMatch(doomLabel[1], /已放|上限|已达|超出/);
 });
 
 test('a calamity reminder belongs to the day the tile is revealed', () => {
@@ -607,16 +620,19 @@ test('a calamity reminder belongs to the day the tile is revealed', () => {
   assert.equal(app.getDoomMapReminders()[0].placements[0].type, 'doom');
 });
 
-test('map Doom appends the Save cost, check and effect to the tile description without blocking placement', () => {
+test('map Doom shows the Save cost, check and effect inline while moving the base tile text to tooltip', () => {
   for (const [cycle, key, name, expected] of [
     ['c1', 'hope logic', '希望之解', /\+1 命运.*检定 8\+.*成功时本次灾祸增加量降低 1。/],
     ['c3', 'sun shielding', '太阳防护', /失去 1 凝固时光.*掷 1d10.*4\+ 忽略本次灾祸增加/],
   ]) {
     const app = mapReminderDashboard(cycle, [key]);
-    const markup = app.renderStepTrackReminders(app.getDoomMapReminders());
+    const markup = app.renderStepTrackReminders(app.getDoomMapReminders(), 'doom');
     const hint = markup.match(/<p class="step-track-desc">([^]*?)<\/p>/);
+    const help = markup.match(/<p id="([^"]+)" class="dashboard-help" role="tooltip" hidden>([^]*?)<\/p>/);
     assert.ok(hint);
-    assert.match(hint[1], new RegExp(`带有灾祸标记。请在灾祸步骤放置 1 个灾祸指示物。 ${name}：`));
+    assert.ok(help);
+    assert.match(help[2], /带有灾祸标记。请在灾祸步骤放置 1 个灾祸指示物。$/);
+    assert.match(hint[1], new RegExp(`^${name}：`));
     assert.match(hint[1], expected);
     assert.doesNotMatch(hint[1], /X|当前灾祸卡编号/);
     assert.ok(markup.indexOf(hint[0]) < markup.indexOf('data-card-token-place='));
