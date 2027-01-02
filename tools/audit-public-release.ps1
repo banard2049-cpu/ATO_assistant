@@ -1,4 +1,4 @@
-param(
+﻿param(
   [switch]$Staged
 )
 
@@ -89,6 +89,7 @@ $allowedPaths = @(
   'assets/jsave-tables.js',
   'assets/page-focus-router.js',
   'assets/story-doom-card-data.js',
+  'assets/survey-terrain-localization.js',
   'assets/term-language.js',
   'assets/theme.css',
   'assets/theme.js',
